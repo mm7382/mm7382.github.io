@@ -36,7 +36,8 @@ const sky = `<defs>
 <mask id="sea-mask"><rect x="-20" y="-20" width="1160" height="640" fill="white"/><path d="${land}" fill="black"/></mask>
 </defs>`;
 const esc = (s) => String(s).replace(/[&<>"']/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
-function art(){return `<defs><filter id="softshadow"><feGaussianBlur stdDeviation="2"/></filter><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".2 .8" numOctaves="3" seed="12" result="noise"/><feComposite in="noise" in2="SourceGraphic" operator="in" result="clipped"/><feBlend in="SourceGraphic" in2="clipped" mode="soft-light"/></filter><linearGradient id="plank"><stop stop-color="#c0a678"/><stop offset=".55" stop-color="#8b704c"/><stop offset="1" stop-color="#624b34"/></linearGradient></defs><image href="./assets/bay.png" x="0" y="0" width="1120" height="600" preserveAspectRatio="none"/><rect id="stormwash" width="1120" height="600" fill="#102b46" opacity="0" pointer-events="none"/><g id="places"></g><g id="structures"></g><g id="ship"><ellipse cx="5" cy="13" rx="65" ry="9" fill="#102e29" opacity=".25" filter="url(#softshadow)"/><svg x="-78" y="-118" width="156" height="138" viewBox="570 630 684 624" overflow="hidden"><image href="./assets/actors-ship.png" width="1254" height="1254"/></svg></g><g id="actors"></g>`;}
+const sceneUnitsPerMetre=12;
+function art(){return `<defs><filter id="softshadow"><feGaussianBlur stdDeviation="2"/></filter><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".2 .8" numOctaves="3" seed="12" result="noise"/><feComposite in="noise" in2="SourceGraphic" operator="in" result="clipped"/><feBlend in="SourceGraphic" in2="clipped" mode="soft-light"/></filter><linearGradient id="plank"><stop stop-color="#c0a678"/><stop offset=".55" stop-color="#8b704c"/><stop offset="1" stop-color="#624b34"/></linearGradient></defs><image href="./assets/bay.png" x="0" y="0" width="1120" height="600" preserveAspectRatio="none"/><rect id="stormwash" width="1120" height="600" fill="#102b46" opacity="0" pointer-events="none"/><g id="places"></g><g id="structures"></g><g id="ship"><ellipse cx="5" cy="13" rx="65" ry="9" fill="#102e29" opacity=".25" filter="url(#softshadow)"/><svg x="-75" y="-116.84210526315789" width="150" height="136.8421052631579" viewBox="570 630 684 624" overflow="hidden"><image href="./assets/actors-ship.png" width="1254" height="1254"/></svg></g><g id="actors"></g>`;}
 scene.innerHTML = art();
 el('ship').append(as('g',{id:'ship-cargo'}));
 scene.insertBefore(as('g',{id:'shore-cargo'}),el('actors'));
@@ -55,8 +56,13 @@ function ensureActors(snapshot){
   if(chars.has(a.id))continue;
   const col=crew[a.id]?.[1]||'#deb779';
   const g=as('g',{class:'person-mark',role:'button',tabindex:0,'aria-label':`近看${name(a)}`,'aria-pressed':'false'});
-  const crop={harbor:'0 0 627 627',craft:'627 0 627 627',merchant:'0 627 627 627'}[a.id];
-  g.innerHTML=`<title>${esc(name(a))}</title><ellipse class="pickring" cy="3" rx="7" ry="2" fill="none" stroke="#f4d39a" opacity=".65"/><ellipse cx="7" cy="5" rx="7" ry="2" fill="#26302a" opacity=".35" filter="url(#softshadow)"/><svg class="photo-person" x="-24" y="-47" width="48" height="48" viewBox="${crop}" overflow="hidden"><image href="./assets/actors-ship.png" width="1254" height="1254"/></svg><g class="cargo" opacity="0" transform="translate(0,-15) scale(.55)"><path d="m3-13 13 2v7L3-6z" fill="#99734a" stroke="#4e3b27"/><path d="m3-13 3-3 13 2-3 3z" fill="#d0b381"/><path d="m7-12v7m5-6v7" stroke="#d9c79b"/></g><circle cy="-23" r="24" fill="transparent"/>`;
+  const [crop,spriteHeight,feet]={
+   harbor:['0 0 627 627',580,623],
+   craft:['627 0 627 627',568,621],
+   merchant:['0 627 627 627',570,609],
+  }[a.id];
+  const size=1.75*sceneUnitsPerMetre*627/spriteHeight;
+  g.innerHTML=`<title>${esc(name(a))}</title><ellipse class="pickring" cy="3" rx="7" ry="2" fill="none" stroke="#f4d39a" opacity=".65"/><ellipse cx="7" cy="5" rx="7" ry="2" fill="#26302a" opacity=".35" filter="url(#softshadow)"/><svg class="photo-person" x="${-size/2}" y="${-size*feet/627}" width="${size}" height="${size}" viewBox="${crop}" overflow="hidden"><image href="./assets/actors-ship.png" width="1254" height="1254"/></svg><g class="cargo" opacity="0" transform="translate(0,-8) scale(.44)"><path d="m3-13 13 2v7L3-6z" fill="#99734a" stroke="#4e3b27"/><path d="m3-13 3-3 13 2-3 3z" fill="#d0b381"/><path d="m7-12v7m5-6v7" stroke="#d9c79b"/></g><circle cy="-13" r="19" fill="transparent"/>`;
   const choose=()=>setFocus(selected===a.id?null:a.id);
   g.addEventListener('click',choose);
   g.addEventListener('keydown',(e)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose();}});
@@ -67,6 +73,9 @@ function ensureActors(snapshot){
   details.append(title,task);button.append(emblem,details);el('crew').append(button);panels.set(a.id,{button,title,task});
  }
 }
+const coastalStructures={"shelter":{"crop":"9 13 711 684","spanMetres":6,"campOffset":[75,-11],"sheet":["./assets/buildings.png",2172,724]},"well":{"crop":"771 16 681 688","spanMetres":2.4,"campOffset":[-58,30],"sheet":["./assets/buildings.png",2172,724]},"waterworks":{"crop":"0 0 640 311","spanMetres":4.4,"campOffset":[-120,52],"sheet":["./assets/low-stone-watercourse.png",640,311]},"power_grid":{"crop":"418 55 398 321","spanMetres":6.5,"campOffset":[474,-9],"sheet":["./assets/coastal-structures.webp",1254,1254]},"pottery_storehouse":{"crop":"837 70 408 313","spanMetres":5.2,"campOffset":[488,58],"sheet":["./assets/coastal-structures.webp",1254,1254]},"urban_district":{"crop":"5 450 413 350","spanMetres":12,"campOffset":[354,105],"sheet":["./assets/coastal-structures.webp",1254,1254]},"navigation_marker":{"crop":"467 432 307 395","spanMetres":2.1,"campOffset":[0,0],"sheet":["./assets/coastal-structures.webp",1254,1254]},"granary":{"crop":"836 446 403 358","spanMetres":4.8,"campOffset":[112,79],"sheet":["./assets/coastal-structures.webp",1254,1254]},"garden":{"crop":"8 897 400 313","spanMetres":7.2,"campOffset":[10,83],"sheet":["./assets/coastal-structures.webp",1254,1254]},"workshop":{"crop":"419 864 411 337","spanMetres":5.2,"campOffset":[197,28],"sheet":["./assets/coastal-structures.webp",1254,1254]},"chart_house":{"crop":"419 864 411 337","spanMetres":4.5,"campOffset":[-231,53],"sheet":["./assets/coastal-structures.webp",1254,1254]},"market":{"crop":"836 890 412 306","spanMetres":6.2,"campOffset":[228,94],"sheet":["./assets/coastal-structures.webp",1254,1254]}};
+const harborStructures={"landing":{"spanMetres":1.4,"originalWidth":24},"pier":{"spanMetres":2,"originalWidth":24},"breakwater":{"spanMetres":8,"originalWidth":100}};
+const markerOffsets={cove:[-83,-32],strand:[-7,-30],point:[70,-52]};
 function structures(snapshot){
  el('places').replaceChildren(...(snapshot.sites||[]).map(site=>{
   const g=as('g',{transform:`translate(${site.x*W},${site.y*H})`});
@@ -79,31 +88,31 @@ function structures(snapshot){
   const x=finite(s.x,site?.x??.35)*W,y=finite(s.y,site?.y??.57)*H;
   const full=s.complete!==false, ratio=clamp(finite(s.progress,1)/Math.max(1,finite(s.required,1)),.14,1);
   const group=as('g',{transform:`translate(${x},${y})`});
-  if(s.kind==='navigation_marker'){group.innerHTML=full?'<image href="./assets/navigation-marker-v1.png" x="-32" y="-82" width="64" height="82"/>':'<path d="M-15 0h30l-4-'+Math.round(ratio*45)+'h-22Z" fill="#a99b7e"/>'; }else if(['shelter','well','garden'].includes(s.kind)){
-   const offsets={shelter:[75,-25],well:[-58,24],garden:[72,91]};
-   const [dx,dy]=offsets[s.kind];group.setAttribute('transform','translate('+(x+dx)+','+(y+dy)+')');
-   const foundation='<path d="M-20 0 0-10 23 0 2 12Z" fill="#85775e" stroke="#655b4c"/>';
-   if(s.kind==='shelter')group.innerHTML=foundation+'<path d="M-17 0v-23m34 23v-23M-17-23 0-34 17-23" stroke="#796142" stroke-width="3" fill="none"/>'+(ratio>=.66?'<path d="M-17-22 17-22 17 0 0 8-17 0Z" fill="#bba37f"/><path d="M-4 5v-17h8V5" fill="#463d30"/>':'')+(full?'<path d="M-23-21 0-37 23-21 0-13Z" fill="#8b7957" stroke="#b5a16f"/>':'');
-   if(s.kind==='well')group.innerHTML=foundation+'<ellipse cy="-4" rx="12" ry="7" fill="#a7997f" stroke="#716653" stroke-width="'+(3+ratio*4)+'"/>'+(full?'<ellipse cy="-5" rx="7" ry="3" fill="#294943"/>':'');
-   if(s.kind==='garden')group.innerHTML='<path d="M-23 0 0-11 27 0 4 13Z" fill="#685840"/>'+Array.from({length:Math.ceil(ratio*4)},(_,j)=>'<path d="M'+(-15+j*7)+' 1l18-8" stroke="'+(full?'#738259':'#a08a61')+'" stroke-width="3"/>').join('');
-   if(full){const cell={shelter:0,well:1,garden:2}[s.kind],size={shelter:110,well:48,garden:92}[s.kind];
-    group.innerHTML='<svg x="'+(-size/2)+'" y="'+(-size*.83)+'" width="'+size+'" height="'+size+'" overflow="hidden" viewBox="'+(cell*724)+' 0 724 724"><image href="./assets/buildings.png" width="2172" height="724"/></svg>';
+  if(Object.hasOwn(harborStructures,s.kind)){
+   const harbor=harborStructures[s.kind];
+   const scale=harbor.spanMetres*sceneUnitsPerMetre/harbor.originalWidth;
+   group.setAttribute('transform','translate('+x+','+y+') scale('+scale+')');
+  }
+  if(Object.hasOwn(coastalStructures,s.kind)){
+   const {crop,spanMetres,campOffset,sheet}=coastalStructures[s.kind];
+   const [dx,dy]=s.site==='camp'?campOffset:[0,0];
+   const [, , imageWidth,imageHeight]=crop.split(' ').map(Number);
+   const width=spanMetres*sceneUnitsPerMetre;
+   const height=width*imageHeight/imageWidth;
+   const [shoreX,shoreY]=s.kind==='navigation_marker'?(markerOffsets[s.site]??[0,0]):[0,0];
+   group.setAttribute('transform','translate('+(x+dx+shoreX)+','+(y+dy+shoreY)+')');
+   if(full){
+    const photo=as('svg',{x:-width/2,y:-height+4,width,height,viewBox:crop,overflow:'hidden'});
+    const [href,sheetWidth,sheetHeight]=sheet;
+    photo.append(as('image',{href,width:sheetWidth,height:sheetHeight}));
+    group.append(photo);
+   } else {
+    const footprint=Math.round(width*.67);
+    group.append(as('ellipse',{rx:footprint*.5,ry:footprint*.2,fill:'#544636',opacity:'.36'}));
+    for(let row=0;row<Math.ceil(ratio*4);row++){
+     group.append(as('path',{d:'M'+(-footprint*.43)+' '+(-row*4)+'q'+(footprint*.41)+' -9 '+footprint*.86+' -3',fill:'none',stroke:'#9d896d','stroke-width':4,'stroke-linecap':'round'}));
+    }
    }
-  }else if(['waterworks','granary','workshop','market','power_grid','urban_district'].includes(s.kind)){
-   const cityKinds=['waterworks','granary','workshop','market','power_grid','urban_district'];
-   const offsets=[[-80,52],[38,80],[137,52],[106,102],[171,5],[205,100]];
-   const [dx,dy]=offsets[cityKinds.indexOf(s.kind)];
-   group.setAttribute('transform','translate('+(x+dx)+','+(y+dy)+')');
-   const base='<path d="M-29 0 1-14 29-1 0 14Z" fill="#9b8970" stroke="#4b4437"/>';
-   const art={
-    waterworks:'<path d="M-23 0v-12l23-10 23 10V0L0 10Z" fill="#c6b395" stroke="#72604b"/><path d="m-12-11 12-5 13 6L0-4Z" fill="#47968c"/>',
-    granary:'<path d="M-16 2v-17L0-23l16 8V2L0 10Z" fill="#d0aa76" stroke="#6d563c"/><path d="m-20-14 20-14 20 14-20 8Z" fill="#84603e"/>',
-    workshop:'<path d="M-20 0v-14l24-11 17 9V1L4 10Z" fill="#bc9a71" stroke="#645548"/><path d="m-21-13 25-16 18 12L0-7Z" fill="#8d5340"/><path d="M13-20v-14l6-2v14Z" fill="#635347"/>',
-    market:'<path d="M-22-10 0-22l22 12L0 1Z" fill="#e2b072" stroke="#875742"/><path d="M-22-10V0M22-10V0M0 1v9M-11-16 11-4M0-22l22 12" stroke="#875742" stroke-width="2"/>',
-    power_grid:'<path d="M-23 0v-20l18-8 21 8V0L-4 10Z" fill="#77939c" stroke="#39494d"/><path d="M17 4l8-41 8 36M19-14h12M21-24h8" stroke="#dcd4ac" fill="none" stroke-width="2"/>',
-    urban_district:'<path d="M-23 1v-33l12-6 13 6V1l-13 6Z M4 4v-25l12-7 12 7V4l-12 7Z" fill="#b9cad4" stroke="#425c6d"/><path d="M-17-25v24m8-28v24m20-14V2m8-17V-2" stroke="#538b9e" stroke-width="2"/>'
-   };
-   group.innerHTML=base+(full?art[s.kind]:'<path d="M-15-5v-14h3V-5m18-7v-14h3v14M-14-14l23-11" stroke="#d5ac68" stroke-width="3"/>');
   }else if(s.kind==='breakwater'){
    const rubble=Array.from({length:Math.ceil(28*ratio)},(_,j)=>{const x=j*2.9-27,y=j*.65+7+Math.sin(j*2.5)*4;return `<path d="m${x.toFixed(1)} ${y.toFixed(1)}q8-6 13-1l3 5-12 4-7-4z" fill="${['#b6a386','#978c72','#847965'][j%3]}" stroke="#645b50" stroke-width=".6"/>`;}).join('');
    group.innerHTML=`<ellipse cx="0" cy="21" rx="${50*ratio}" ry="12" fill="#245b63" opacity=".45"/>${rubble}`;
@@ -113,7 +122,7 @@ function structures(snapshot){
     <path d="M-9 0v${end+4}m18-${end+4}v${end+4}" stroke="#735336" stroke-width="2"/>
     <path d="M-11 0H11V${end}H-11Z" fill="url(#plank)" stroke="#654833"/>${boards}<path d="M-12 ${end}h24v4h-24z" fill="#714d35"/>`;
   }
-  const t=as('title');t.textContent=`${({landing:'簡易碼頭',pier:'棧橋',breakwater:'防波堤',waterworks:'公共水道',granary:'公共糧站',workshop:'工坊',market:'市場與鋪石街',power_grid:'發電站與電網',urban_district:'現代城市街區'})[s.kind]||s.kind||'工程'}：${full?'完工':'施工中'}`;group.append(t);return group;
+  const t=as('title');t.textContent=`${({"landing":"簡易碼頭","pier":"棧橋","breakwater":"防波堤","shelter":"住屋","well":"水井","garden":"菜園","navigation_marker":"航行標誌","waterworks":"公共水道","granary":"公共糧站","workshop":"工坊","market":"市場與鋪石街","power_grid":"發電站與電網","urban_district":"現代城市街區","pottery_storehouse":"陶甕倉","chart_house":"海圖室"})[s.kind]||s.kind||'工程'}：${full?'完工':'施工中'}`;group.append(t);return group;
  }));
 }
 // Cargo counts come only from recorded snapshots. Interpolation is visual only.
@@ -156,7 +165,7 @@ function anchorBubble(ev) {
  if(el('speaker').hidden||!ev)return;
  const xy=positions[ev.actorId];if(!xy)return;
  const m=scene.getScreenCTM();if(!m)return;
- const p=scene.createSVGPoint();[p.x,p.y]=[xy[0],xy[1]-50];
+ const p=scene.createSVGPoint();[p.x,p.y]=[xy[0],xy[1]-31];
  const q=p.matrixTransform(m),b=wrap.getBoundingClientRect();
  if(q.x < b.left-10||q.x>b.right+10||q.y<b.top-10||q.y>b.bottom+10){el('speaker').style.visibility='hidden';return;}
  el('speaker').style.visibility='';
@@ -195,9 +204,7 @@ function drawMotion(s, ev, transition){
    
    const distance=Math.hypot(p[0]-xy[0],p[1]-xy[1]);
    const walking=k<1&&distance>1;
-   const depth=.86+clamp((positions[id][1]-130)/240,0,1)*.14;
    move(g,...positions[id]);
-   g.setAttribute('transform','translate('+positions[id][0]+','+positions[id][1]+') scale('+depth+')');
    g.dataset.moving=String(walking);
    const picture=g.querySelector('.photo-person');
    if(distance>1)g.dataset.facing=xy[0]<p[0]?'left':'right';
@@ -264,7 +271,11 @@ function render(transition=false){
  el('frame-count').value=`${i} / ${max}`;
  el('timeline').setAttribute('aria-valuetext',`第 ${i} 幕，共 ${max} 幕`);
  const outcome=s.outcome==='unloaded'?'首艘商船已卸貨':s.outcome==='ship-departed'?'首艘商船未完成卸貨':'';
- el('stage-note').textContent=outcome || (ev?.message?String(ev.message):i===0?(replay?.phase==='settlement'?'聚落階段起點 · 港口已完成':'開場 · 尚未修建港口'):'觀察回放');
+ const stageNote=el('stage-note');
+ const actionType=ev?.action?.type??ev?.action;
+ const routineEvent=actionType==='idle_cycle'||(actionType==='maintain'&&ev.ok);
+ stageNote.hidden=!outcome&&routineEvent;
+ stageNote.textContent=stageNote.hidden?'':outcome || (ev?.message?String(ev.message):i===0?(replay?.phase==='settlement'?'聚落階段起點 · 港口已完成':'開場 · 尚未修建港口'):'觀察回放');
  eventLog(ev,s);
  updateBubble(ev,s);
  drawMotion(s,ev,transition);
@@ -316,7 +327,7 @@ function load(data){
 }
 el('latest').onclick=()=>{stop();i=replay?.frames.length||0;selected=null;el('overview').disabled=true;render();el('session').textContent='最新保存成果 · 2.5D';};
 el('harbor-record').onclick=()=>fetch('./replay.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(load).catch(()=>{el('stage-note').textContent='港口紀錄載入失敗';});
-el('settlement-record').onclick=()=>fetch('./settlement.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(load).catch(()=>{el('stage-note').textContent='聚落 AI 紀錄尚未匯出';});
+el('settlement-record').onclick=()=>fetchAtlantis('./settlement.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(load).catch(()=>{el('stage-note').textContent='聚落 AI 紀錄尚未匯出';});
 function prepareZoom(){if(manualView){oldView=manualView.slice();manualView=null;}}
 el('zoom-in').onclick=()=>{prepareZoom();mapZoom=Math.min(4,mapZoom+.5);render(true);};
 el('zoom-out').onclick=()=>{prepareZoom();mapZoom=Math.max(1,mapZoom-.5);render(true);};
@@ -380,6 +391,6 @@ if(globalThis.ATLANTIS_REPLAY){
 } else if(location.protocol==='file:'){
  el('stage-note').textContent='請用右上角「匯入紀錄」載入 replay.json。';
 } else {
- fetch('./settlement.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json();}).catch(()=>fetch('./replay.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json();})).then(load).catch(()=>{el('stage-note').textContent='紀錄載入失敗';});
+ fetchAtlantis('./settlement.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json();}).catch(()=>fetch('./replay.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json();})).then(load).catch(()=>{el('stage-note').textContent='紀錄載入失敗';});
 }
 })();
