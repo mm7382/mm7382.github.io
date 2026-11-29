@@ -21,8 +21,8 @@
       text: '畫桌旁有一張空椅子，我的注意力停在那裡。\n那份心情裡有一點想念，更多的是平靜。她想我在旁邊，就算來了也可以各做各的。'
     },
     {
-      title: '還來得及多看一眼',
-      text: '我又往窗外看了一眼。瀑布還在往谷底落，遠處的樓並沒有變。\n我這才懂了，就算我想多站一會兒，她也願意留著那個位置。'
+      title: '她替我留著的位置',
+      text: '她傳來的畫面還停在心裡。窗外的瀑布往谷底落，窗邊那張空椅子還留著。\n我懂了，就算我想在橋上多站一會兒，她也願意等。'
     },
     {
       title: '我知道往哪裡走',
@@ -41,7 +41,7 @@
       '把視線收回空橋內側日光下的弧形牆面',
       '感受到 Lucy 分享的書房畫面，她坐在畫桌旁',
       'Lucy 分享的畫面裡，窗邊有一張空椅子',
-      '從空橋再看一眼窗外的瀑布與城市',
+      'Lucy 傳來的書房畫面裡，空椅在窗邊，遠處的瀑布落向谷底',
       '轉向 Lucy 的方向，前方是被夕陽照亮的長廊',
       '沿著同一條空橋往書房方向踏出第一步'
     ],
@@ -59,7 +59,7 @@
 
   function gallery(lens) {
     const [first, ...extraPhotos] = descriptions[lens].map((alt, index) => ({
-      src: `assets/study-sequence/${lens}-${String(index + 1).padStart(2, '0')}.webp?v=2`,
+      src: `assets/study-sequence/${lens}-${String(index + 1).padStart(2, '0')}.webp?v=3`,
       alt
     }));
     return {photo: first.src, alt: first.alt, extraPhotos};
