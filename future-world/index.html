@@ -296,7 +296,7 @@ body[data-viewpoint="Meet"] #book-reading :is(.reading-count,.reading-nav button
     <div class="space-map-open" data-chapter-list="Earth" aria-labelledby="space-map-ending-title" aria-describedby="space-map-ending-note"></div>
   </section>
 </dialog>
-<dialog id="project-dialog" aria-labelledby="project-title" aria-describedby="project-summary"><button class="close" data-close aria-label="關閉展示說明">×</button><p class="eyebrow">回來以後 · <time datetime="2026-11-10">2026.11.10</time></p><h2 id="project-title">Coming soon</h2><p id="project-summary">更多故事與空間，Coming soon。你可以先體驗目前開放的片段。</p><dl class="release-scope"><dt>目前可體驗</dt><dd>Michael 的空橋場景與文字閱讀；Lucy 的畫桌短片、房間靜態畫面與獨立敘事。兩人相遇、藝術房間、工作室、輕重庭園和無名花園也可從空間地圖進入。</dd><dt>Coming soon</dt><dd>後續房間、完整人物動畫與連續城市探索。</dd></dl><p class="note">目前可體驗的片段保留原有閱讀與互動。</p><button class="primary" data-close>返回展示</button></dialog><script src="narrative.js?v=20261103-dual2b"></script><script src="study-sequence.js?v=20261129-study3"></script><script src="later-stories.js?v=20261129"></script><script>
+<dialog id="project-dialog" aria-labelledby="project-title" aria-describedby="project-summary"><button class="close" data-close aria-label="關閉展示說明">×</button><p class="eyebrow">回來以後 · <time datetime="2026-11-10">2026.11.10</time></p><h2 id="project-title">Coming soon</h2><p id="project-summary">更多故事與空間，Coming soon。你可以先體驗目前開放的片段。</p><dl class="release-scope"><dt>目前可體驗</dt><dd>Michael 的空橋場景與文字閱讀；Lucy 的畫桌短片、房間靜態畫面與獨立敘事。兩人相遇、藝術房間、工作室、輕重庭園和無名花園也可從空間地圖進入。</dd><dt>Coming soon</dt><dd>後續房間、完整人物動畫與連續城市探索。</dd></dl><p class="note">目前可體驗的片段保留原有閱讀與互動。</p><button class="primary" data-close>返回展示</button></dialog><script src="narrative.js?v=20261103-dual2b"></script><script src="study-sequence.js?v=20261130-study4"></script><script src="later-stories.js?v=20261130"></script><script>
 const $=id=>document.getElementById(id),room=$('lucy-room'),artScene=$('art-scene'),workshopScene=$('workshop-scene');
 const lenses={michael:'Michael',lucy:'Lucy',third:'第三人稱'};
 const laterStories=window.FW_LATER;
@@ -306,15 +306,37 @@ let mediaLens=validLens(new URL(location.href).searchParams.get('pov'))
   ?? (['','#michael'].includes(location.hash.toLowerCase())?'michael':null);
 const illustratedScene=(prefix,descriptions)=> {
   const [first,...extraPhotos]=descriptions.map((alt,index)=>({
-    src:`assets/scene-sequences/${prefix}-0${index+1}.webp`,alt
+    src:`assets/scene-sequences/${prefix}-${String(index+1).padStart(2,'0')}.webp?v=20261130`,alt
   }));
   return {photo:first.src,alt:first.alt,extraPhotos};
 };
 const povAssets={
-  Michael:{michael:{photo:'lm-city.webp',alt:'從空橋望向 LM 城市',extraPhotos:[
+  Michael:{
+    michael:{photo:'lm-city.webp',alt:'從空橋望向 LM 城市',extraPhotos:[
     {src:'bridge-michael-step.webp',alt:'往前一步，透過同一座空橋的玻璃看見高低交錯的橋群與深谷'},
     {src:'bridge-michael-lucy-direction.webp',alt:'把視線從城市移回空橋前方，轉向 Lucy 所在的方向'}
-  ],films:[{title:'她也停了下來',src:'bridge-lucy-stops.mp4'}]}},
+    ],films:[{title:'她也停了下來',src:'bridge-lucy-stops.mp4'}]},
+    lucy:illustratedScene('bridge-lucy',[
+      '從書房窗邊望向映著夕光的弧形塔樓',
+      '往窗下看，高低不同的空橋跨過深谷',
+      '書房窗前，熟悉的椅子與遠處的未來城市',
+      '畫筆停在畫紙旁，夕光落在桌上',
+      '從桌邊看著空橋的畫，想到 Michael',
+      '回望替 Michael 留著的空椅',
+      '從書房看向半開的門和門外的玻璃走廊',
+      '站在書房門邊，回望畫桌與窗外遠處的空橋'
+    ]),
+    third:illustratedScene('bridge-third',[
+      'Michael 在空橋上看向遠處映著夕光的弧形建築',
+      'Michael 透過玻璃俯瞰高低交錯的空橋與深谷',
+      'Michael 停在玻璃窗邊，打量眼前似曾相識的景色',
+      'Michael 放鬆地站在走廊裡，兩腳踩穩地面',
+      '感受到 Lucy 的邀請後，Michael 抬眼望向走廊',
+      'Michael 的表情慢慢放鬆，目光轉向書房的方向',
+      'Michael 停在橋上，望向空橋盡頭亮著燈的門口',
+      'Michael 微微一笑，轉身往 Lucy 的方向走'
+    ])
+  },
   Lucy:{
     ...window.FW_STUDY.galleries,
     third:{photo:'assets/study-sequence/third-poster.webp',alt:'原片畫面：Lucy 坐在畫桌前',films:[{title:'她沒有催他',src:'study.mp4'}]}
@@ -329,7 +351,16 @@ const povAssets={
       '從桌上的筆記抬眼，Lucy 正望向 Michael',
       '從聆聽者的位置看 Lucy 在大鋼琴前彈奏'
     ]),
-    third:{photo:'art-room.webp',alt:'光影作品與史坦威鋼琴所在的藝術房間',walk:true}
+    lucy:illustratedScene('art-lucy',[
+      '從 Lucy 的位置看 Michael 在左牆的發光空橋作品前停步',
+      'Michael 從桌上的文字與作品抬眼，先朝 Lucy 微笑',
+      '從 Lucy 的位置看雙手在大鋼琴上彈奏'
+    ]),
+    third:illustratedScene('art-third',[
+      'Lucy 帶 Michael 進藝術房間，一起來到左牆的發光空橋作品前',
+      'Michael 看完桌上的文字與創作，抬頭朝 Lucy 微笑',
+      'Lucy 坐在大鋼琴前彈奏，Michael 在一旁聆聽'
+    ])
   },
   Workshop:{
     michael:illustratedScene('workshop-michael',[
@@ -369,7 +400,7 @@ const gardenPages={
     {"text": "有些光停在較低的位置，有些形狀在視線移動時才顯出另一個面。聲音不是從單一地方要求他抬頭，而是隨著靠近、遠離，有的清楚一些，有的退到後面。這裡不像一件等著人看完的作品，更像許多人留下的想法暫時住在一起。\n\nLucy 先帶他到她喜歡的一個角落。\n\n她沒有先解釋理由，只讓他在她平常停留的位置站一下。Michael 留意一會兒，才感到那裡的變化比較緩，沒有哪一部分急著搶先出現。他把自己感覺到的安靜傳給她，收到她輕輕的認同。"},
     {"text": "可是他又被另一處吸引了。\n\n不是那一處更漂亮，而是從他現在站的位置，有一道變化剛好出現在邊緣。他往旁邊移時，那個原本不明顯的形狀和後方的光疊在一起，讓他想再靠近一點。\n\n他看向 Lucy，把自己的好奇送過去。"},
     {"text": "她沒有說這不是她原本打算帶他看的地方，只是跟著轉了方向。\n\n走到那裡後，Michael 才發現自己剛才看見的樣子只在某個位置成立。他稍微後退，示意她站到自己剛才站過的地方。Lucy 照做了，停了片刻，又往另一邊移一點。\n\n他收到她意外的高興。"},
-    {"text": "原來她以前沒有從這個角度看過。\n\n這一次，他不需要一直等她介紹。兩人交換位置，把各自剛看見的變化傳給對方。那不是誰對這個花園比較熟悉的問題，只是她知道這裡很多地方，而他恰好被另一處吸引。\n\n附近有人正在慢慢調整一小段聲音。Michael 看了一會兒，沒有立刻加入。沒有誰因為他站著觀看，就要求他必須留下作品。他喜歡這份沒有交換條件的參與方式。"},
+    {"text": "原來她以前沒有從這個角度看過。\n\n這一次，他不需要一直等她介紹。兩人交換位置，把各自剛看見的變化傳給對方。那不是誰對這個花園比較熟悉的問題，只是她知道這裡很多地方，而他恰好被另一處吸引。\n\n附近有一台機器人正在慢慢調整一小段聲音。Michael 看了一會兒，沒有立刻加入。沒有誰因為他站著觀看，就要求他必須留下作品。他喜歡這份沒有交換條件的參與方式。"},
     {"text": "他也許下次會想試，也許今天只想記住這個角度。\n\nLucy 站在他身邊，似乎也沒有急著離開自己剛發現的新位置。"}
   ],
   Lucy: [
@@ -377,7 +408,7 @@ const gardenPages={
     {"text": "他沒有急著問這是誰的作品，也沒有找一個必須看懂的主題。我感到他慢慢安靜下來，便以為我們大概會在這裡待一會兒。\n\n可是他的目光移開了。\n\n我順著看過去，先沒有發現哪裡特別。他卻已經把好奇傳給我，想靠近另一處看看。"},
     {"text": "我跟著他走。\n\n途中我忽然想到，自己對這個花園也有習慣。每次走熟悉的方向，停在喜歡的位置，看見的便多半是那些我知道會讓自己舒服的部分。今天 Michael 並不知道我的路線，所以他也看見了路線以外的東西。\n\n他到了那裡，先往前，再退後一點。接著邀我站到他原先的位置。"},
     {"text": "我照著站過去，才看見他剛才注意到的重疊。\n\n那個形狀沒有突然改變，是我換了位置。\n\n我把自己的意外傳給他，裡面有一點很新鮮的開心。他察覺後，像也為自己找到這一處而高興，但沒有把它變成誰發現得比較好的證明。"},
-    {"text": "我又挪了一步，找到另一個變化，這次換我請他來看。\n\n那一小段時間裡，我們不再是帶路和跟隨的人。我知道的可以給他，他看到的也可以把我帶到新的地方。這比把原本安排好的幾個角落都走完，更讓我喜歡。\n\n附近有人正在修改聲音，動作不快。Michael 看了看，沒有加入，我也沒有替他解釋成害羞或不會。他可以只是看。若他想試，會讓我知道。"},
+    {"text": "我又挪了一步，找到另一個變化，這次換我請他來看。\n\n那一小段時間裡，我們不再是帶路和跟隨的人。我知道的可以給他，他看到的也可以把我帶到新的地方。這比把原本安排好的幾個角落都走完，更讓我喜歡。\n\n附近有一台機器人正在調整聲音，動作不快。Michael 看了看，沒有加入，我也沒有替他解釋成害羞或不會。他可以只是看。若他想試，會讓我知道。"},
     {"text": "我想，這裡沒有固定名字，也許還有一個我以前沒想到的好處。\n\n當我下次想起今天，不一定會想到某個正式名稱。我可能只會想到，他帶我看見另一個角度的地方。"}
   ]
 };
@@ -497,7 +528,8 @@ const bridgePhotoStarts=[0,1,4];
 const isMichaelBridgeGallery=()=>activeViewpoint==='Michael'&&mediaLens==='michael';
 const isStudyGallery=()=>activeViewpoint==='Lucy'&&(mediaLens==='michael'||mediaLens==='lucy');
 const usesReadingGallery=()=>isStudyGallery()||
-  (activeViewpoint==='Art'&&mediaLens==='michael')||
+  (activeViewpoint==='Michael'&&(mediaLens==='lucy'||mediaLens==='third'))||
+  (activeViewpoint==='Art'&&mediaLens!==null)||
   (activeViewpoint==='Workshop'&&mediaLens!==null)||
   (activeViewpoint==='Garden'&&mediaLens!==null)||
   (activeViewpoint==='Gravity'&&(mediaLens==='michael'||mediaLens==='lucy'));
@@ -599,7 +631,7 @@ function syncView(){const lucy=activeViewpoint==='Lucy', art=activeViewpoint==='
  document.body.classList.toggle('chapter-reading',!!chapter);
  document.body.classList.toggle('media-reading',!!chapter||
    ['Lucy','Meet','Workshop','Garden'].includes(activeViewpoint)||
-   ((art||gravity)&&usesReadingGallery()));
+   ((art||gravity||bridge)&&usesReadingGallery()));
  $('chapter-note').hidden=!chapter?.note;
  $('chapter-note').textContent=chapter?.note??'';
  const chapterIndex=mainChapterOrder.indexOf(activeViewpoint);
@@ -612,7 +644,7 @@ function syncView(){const lucy=activeViewpoint==='Lucy', art=activeViewpoint==='
  room.hidden=!lucy;artScene.hidden=!art;workshopScene.hidden=!workshop;roomImages.Garden.hidden=!garden;
  for(const [id,visible,url] of [
   ['art-walk',art,'art-room-walk.html?v=six-scenes'],
-  ['gravity-walk',gravity,'gravity-garden-walk.html?v=five-hd']
+  ['gravity-walk',gravity,'gravity-garden-walk.html?v=20261130']
  ]){
   const walk=$(id);
   const show=visible&&(!mediaLens||sceneAsset(activeViewpoint,mediaLens)?.walk);
@@ -631,15 +663,14 @@ function syncView(){const lucy=activeViewpoint==='Lucy', art=activeViewpoint==='
 if(!lucy)$('reading-viewpoint').textContent=`感知 / ${activeViewpoint} 視角`;$('show-invitation').textContent=isStudyGallery()?'再讀心聲':'閱讀這一幕';$('reading-forward').hidden=true;$('lucy-next').hidden=true;$('scene-film-start').hidden=!lucy&&!meet;$('scene-film-start').textContent=meet?'▶ 並肩看城':'看這一幕';$('room-nav').hidden=bridge;$('next-art').hidden=!meet;$('next-workshop').hidden=!art;$('next-gravity').hidden=!workshop;$('next-garden').hidden=!gravity;$('garden-perspective').hidden=!dualScenes[activeViewpoint]||!!mediaLens;$('stop-space-map').hidden=!bridge||!entered;renderReading();renderPovMedia();}
 async function selectViewpoint(name){document.dispatchEvent(new Event('study-view-changing'));const mine=++token;document.querySelectorAll('dialog[open]').forEach(d=>d.close());states[activeViewpoint].entered=entered;switching=true;$('invitation').hidden=true;$('show-invitation').hidden=true;$('stop-space-map').hidden=true;document.body.classList.add('switching');
  if(roomImages[name]&&!mediaLens){try{await roomImages[name].decode();}catch(e){if(mine===token){switching=false;document.body.classList.remove('switching');$('status').textContent='房間尚未載入，請再試一次。';syncView();if(entered)showReading();}return;}}
- if(mine!==token)return;activeViewpoint=name;if(!mediaLens&&name==='Lucy')mediaLens='lucy';if(!mediaLens&&(name==='Workshop'||name==='Garden'||laterStories[name]))mediaLens='third';alignReadingLens(name,mediaLens);const target=new URL(location.href);if(mediaLens)target.searchParams.set('pov',mediaLens);else target.searchParams.delete('pov');target.hash=viewHashes[name];history.replaceState(null,'',target);entered=name!=='Michael'||states.Michael.entered;states[name].entered=entered;syncView();await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));if(mine!==token)return;switching=false;document.body.classList.remove('switching');$('status').textContent=laterStories[name]?'已開啟'+sceneNames[name]:name==='Gravity'?'已進入輕重庭園':name==='Garden'?'已進入無名花園':name==='Workshop'?'已進入工作室':name==='Art'?'已進入藝術房間':name==='Meet'?'已進入兩人相遇':name==='Lucy'?'房間停點 · 靜態視角':entered?'已停下 · 依你的步調閱讀':'空橋已在眼前。';if(name==='Lucy'||usesReadingGallery()||laterStories[name])showReading();else if(entered)hideReading();document.dispatchEvent(new Event('story-view-ready'));}
+ if(mine!==token)return;activeViewpoint=name;if(!mediaLens&&name==='Lucy')mediaLens='lucy';if(!mediaLens&&(name==='Art'||name==='Workshop'||name==='Garden'||laterStories[name]))mediaLens='third';alignReadingLens(name,mediaLens);const target=new URL(location.href);if(mediaLens)target.searchParams.set('pov',mediaLens);else target.searchParams.delete('pov');target.hash=viewHashes[name];history.replaceState(null,'',target);entered=name!=='Michael'||states.Michael.entered;states[name].entered=entered;syncView();await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));if(mine!==token)return;switching=false;document.body.classList.remove('switching');$('status').textContent=laterStories[name]?'已開啟'+sceneNames[name]:name==='Gravity'?'已進入輕重庭園':name==='Garden'?'已進入無名花園':name==='Workshop'?'已進入工作室':name==='Art'?'已進入藝術房間':name==='Meet'?'已進入兩人相遇':name==='Lucy'?'房間停點 · 靜態視角':entered?'已停下 · 依你的步調閱讀':'空橋已在眼前。';if(name==='Lucy'||usesReadingGallery()||laterStories[name])showReading();else if(entered)hideReading();document.dispatchEvent(new Event('story-view-ready'));}
 $('hide-invitation').onclick=hideReading;$('show-invitation').onclick=showReading;$('reading-prev').onclick=()=>{if(entered&&!switching&&reading().index>0){reading().index--;reading().detail=false;renderReading(true);}};$('reading-next').onclick=()=>{if(entered&&!switching&&reading().index<pages().length-1){reading().index++;reading().detail=false;renderReading(true);}};$('reading-detail-toggle').onclick=()=>{if(!entered||switching)return;reading().detail=!reading().detail;renderReading();};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());document.querySelectorAll('[data-story-lens]').forEach(b=>b.addEventListener('click',()=>{
   if(switching)return;
   const lens=b.dataset.storyLens;
-  const scene=lens==='third'&&activeViewpoint==='Michael'?'Meet':activeViewpoint;
-  if(lens===mediaLens&&scene===activeViewpoint)return;
+  if(lens===mediaLens)return;
   mediaLens=lens;
-  selectViewpoint(scene);
+  selectViewpoint(activeViewpoint);
 }));
 window.__stopPoint={snapshot:()=>({entered,playing:false,switching,movementPlayed:false,michaelMovementPlayed:false,viewpoint:activeViewpoint,availableViewpoints:['Michael','Lucy','third'],scene:activeViewpoint==='Michael'?'bridge':activeViewpoint==='Lucy'?'lucy-room-stop':activeViewpoint==='Meet'?'meeting':activeViewpoint==='Workshop'?'workshop':activeViewpoint==='Garden'?'nameless-garden':activeViewpoint==='Gravity'?'gravity-garden':'art-room',sceneType:(activeViewpoint==='Gravity'||activeViewpoint==='Art')?'illustrated-walk':'static-illustration',developmentStatus:'coming-soon',releaseType:'preview',lucyMovementStatus:'coming-soon',characterAnimationStatus:'coming-soon',pageIndex:reading().index,pageCount:pages().length,detailOpen:reading().detail,frameCount:activeViewpoint==='Gravity'?5:activeViewpoint==='Art'?6:0,renderResolution:null,stillResolution:activeViewpoint==='Michael'?[1536,736]:activeViewpoint==='Lucy'?[1536,768]:[1672,941],stopImageVisible:false,roomImageVisible:!room.hidden,artImageVisible:!artScene.hidden,workshopImageVisible:!workshopScene.hidden,openDialog:document.querySelector('dialog[open]')?.id||null,videoTime:0,ready:activeViewpoint==='Michael'?$('lm-city').complete&&$('lm-city').naturalWidth>0:activeViewpoint==='Lucy'?room.complete&&room.naturalWidth>0:(roomImages[activeViewpoint]?.naturalWidth>0||activeViewpoint==='Meet'||activeViewpoint==='Gravity')})};
 renderReading();
@@ -652,6 +683,7 @@ document.querySelector('.book-page').append($('pov-controls'));
 if(location.hash.toLowerCase()==='#study-door'&&!mediaLens)mediaLens='michael';
 const initialView=viewFromHash();
 if(initialView&&initialView!=='Michael') selectViewpoint(initialView);
+else if(usesReadingGallery())showReading();
 window.addEventListener('hashchange',()=>{
   const requested=viewFromHash();
   if(!requested)return;

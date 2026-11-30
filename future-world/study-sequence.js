@@ -59,7 +59,7 @@
 
   function gallery(lens) {
     const [first, ...extraPhotos] = descriptions[lens].map((alt, index) => ({
-      src: `assets/study-sequence/${lens}-${String(index + 1).padStart(2, '0')}.webp?v=3`,
+      src: `assets/study-sequence/${lens}-${String(index + 1).padStart(2, '0')}.webp?v=4`,
       alt
     }));
     return {photo: first.src, alt: first.alt, extraPhotos};
