@@ -149,7 +149,11 @@ body.media-reading:not(.scene-film-open) main {
   grid-template-rows:clamp(205px,56.25vw,70dvh) auto auto;
 }
 body:is([data-viewpoint="Lucy"],[data-viewpoint="Garden"],[data-viewpoint="Gravity"]:is([data-map-lens="michael"],[data-map-lens="lucy"])) .scene #pov-photo {object-fit:cover;object-position:center}
-body.chapter-reading[data-viewpoint]:not(.scene-film-open) main {grid-template-rows:76px auto auto}
+body.chapter-reading:not(.chapter-illustrated):not(.scene-film-open) main {grid-template-rows:76px auto auto}
+body.chapter-illustrated:not(.scene-film-open) main {grid-template-rows:56.25vw auto auto}
+body.gravity-wide:not(.scene-film-open) main {grid-template-rows:calc(56.25vw + 83px) auto auto}
+body.gravity-wide #gravity-walk {inset:0;height:100%}
+#space-map [data-chapter-list] .map-thumb:has(img) {aspect-ratio:16/9}
 body[data-viewpoint="Lucy"][data-map-lens="michael"] {--pov-story-ink:#153f79;--pov-story-accent:#184780}
 body[data-viewpoint="Lucy"][data-map-lens="third"] {--pov-story-ink:#155343;--pov-story-accent:#155343}
 body.media-reading .book-page {
@@ -288,15 +292,15 @@ body[data-viewpoint="Meet"] #book-reading :is(.reading-count,.reading-nav button
   </div>
   <section class="space-map-later" aria-labelledby="space-map-later-title">
     <h3 id="space-map-later-title">後續故事 · 劇本順序</h3>
-    <div class="space-map-open" data-chapter-list="Dining Sensory Home" aria-labelledby="space-map-later-title"></div>
+    <div class="space-map-open" data-chapter-list="Dining Sensory" aria-labelledby="space-map-later-title"></div>
     <h3 id="space-map-unplaced-title" class="space-map-unplaced-title">待定位</h3>
     <div class="space-map-open" data-chapter-list="Repair Zero Handling" aria-labelledby="space-map-unplaced-title"></div>
     <h3 id="space-map-ending-title" class="space-map-unplaced-title">故事結尾</h3>
     <p id="space-map-ending-note">建議看完其他故事後，再觀賞地球結尾。</p>
-    <div class="space-map-open" data-chapter-list="Earth" aria-labelledby="space-map-ending-title" aria-describedby="space-map-ending-note"></div>
+    <div class="space-map-open" data-chapter-list="Home Earth" aria-labelledby="space-map-ending-title" aria-describedby="space-map-ending-note"></div>
   </section>
 </dialog>
-<dialog id="project-dialog" aria-labelledby="project-title" aria-describedby="project-summary"><button class="close" data-close aria-label="關閉展示說明">×</button><p class="eyebrow">回來以後 · <time datetime="2026-11-10">2026.11.10</time></p><h2 id="project-title">Coming soon</h2><p id="project-summary">更多故事與空間，Coming soon。你可以先體驗目前開放的片段。</p><dl class="release-scope"><dt>目前可體驗</dt><dd>Michael 的空橋場景與文字閱讀；Lucy 的畫桌短片、房間靜態畫面與獨立敘事。兩人相遇、藝術房間、工作室、輕重庭園和無名花園也可從空間地圖進入。</dd><dt>Coming soon</dt><dd>後續房間、完整人物動畫與連續城市探索。</dd></dl><p class="note">目前可體驗的片段保留原有閱讀與互動。</p><button class="primary" data-close>返回展示</button></dialog><script src="narrative.js?v=20261103-dual2b"></script><script src="study-sequence.js?v=20261130-study4"></script><script src="later-stories.js?v=20261130"></script><script>
+<dialog id="project-dialog" aria-labelledby="project-title" aria-describedby="project-summary"><button class="close" data-close aria-label="關閉展示說明">×</button><p class="eyebrow">回來以後 · <time datetime="2026-11-10">2026.11.10</time></p><h2 id="project-title">Coming soon</h2><p id="project-summary">更多故事與空間，Coming soon。你可以先體驗目前開放的片段。</p><dl class="release-scope"><dt>目前可體驗</dt><dd>Michael 的空橋場景與文字閱讀；Lucy 的畫桌短片、房間靜態畫面與獨立敘事。兩人相遇、藝術房間、工作室、輕重庭園和無名花園也可從空間地圖進入。</dd><dt>Coming soon</dt><dd>後續房間、完整人物動畫與連續城市探索。</dd></dl><p class="note">目前可體驗的片段保留原有閱讀與互動。</p><button class="primary" data-close>返回展示</button></dialog><script src="narrative.js?v=20261103-dual2b"></script><script src="study-sequence.js?v=20261130-study5"></script><script src="later-stories.js?v=20261130"></script><script>
 const $=id=>document.getElementById(id),room=$('lucy-room'),artScene=$('art-scene'),workshopScene=$('workshop-scene');
 const lenses={michael:'Michael',lucy:'Lucy',third:'第三人稱'};
 const laterStories=window.FW_LATER;
@@ -306,11 +310,41 @@ let mediaLens=validLens(new URL(location.href).searchParams.get('pov'))
   ?? (['','#michael'].includes(location.hash.toLowerCase())?'michael':null);
 const illustratedScene=(prefix,descriptions)=> {
   const [first,...extraPhotos]=descriptions.map((alt,index)=>({
-    src:`assets/scene-sequences/${prefix}-${String(index+1).padStart(2,'0')}.webp?v=20261130`,alt
+    src:`assets/scene-sequences/${prefix}-${String(index+1).padStart(2,'0')}.webp?v=20261130b`,alt
   }));
   return {photo:first.src,alt:first.alt,extraPhotos};
 };
 const povAssets={
+  Dining:{
+    michael:illustratedScene('dining-michael',["Lucy 和桌上熟悉的溫熱食物", "看著 Lucy 品嚐分給她的一口", "從座位望向 Lucy 和留有少量食物的桌面"]),
+    lucy:illustratedScene('dining-lucy',["Michael 在桌對面嚐第一口溫熱的食物", "Michael 把一小份溫熱食物留在桌中央", "Michael 在用餐尾聲輕觸白石"]),
+    third:illustratedScene('dining-third',["兩人在窗邊桌前坐下，選了溫熱食物與透光薄片", "兩人把各自選的食物分一小份給對方", "Michael 碰了碰白石，Lucy 面前仍是原來的薄片"]),
+  },
+  Sensory:{
+    michael:illustratedScene('sensory-michael',["Lucy 說明如何暫停感官體驗", "從座位感受先後傳來的震動", "暫停後轉向 Lucy，在原位分享感受"]),
+    lucy:illustratedScene('sensory-lucy',["從座位看 Michael 確認如何停止體驗", "震動的間隙裡，Michael 留意另一側的方向", "從座位看 Michael 自己選擇較短的一段"]),
+    third:illustratedScene('sensory-third',["Lucy 向 Michael 說明開始與停止的位置", "兩人坐穩，各自留意震動來向與間隔", "體驗結束，兩人留在座位上交換感受"]),
+  },
+  Home:{
+    michael:illustratedScene('home-michael',["從居所內看向窗邊的藍色暮光與 Lucy", "在沙發旁看向安靜陪伴的 Lucy", "手指放下白石，Lucy 往房內走"]),
+    lucy:illustratedScene('home-lucy',["Michael 在沙發上慢慢眨眼，窗外天色已暗", "陪在 Michael 身旁，見他慢慢放鬆", "看著 Michael 放下白石旁的手"]),
+    third:illustratedScene('home-third',["Michael 和 Lucy 回到共同居所，窗外是晚霞", "Lucy 留在 Michael 身旁，兩人在暖光下安靜坐著", "Michael 放下手準備休息，Lucy 起身往房內走"]),
+  },
+  Repair:{
+    michael:illustratedScene('repair-michael',["從躺椅旁查看訊號支持模組的說明與透明構件"]),
+    lucy:illustratedScene('repair-lucy',["Lucy 望向正在讀說明的 Michael 和靜置的座椅"]),
+    third:illustratedScene('repair-third',["Michael 在躺椅旁查看說明，Lucy 在一旁等候"]),
+  },
+  Zero:{
+    michael:illustratedScene('zero-michael',["從入口望進無重力室，扶把與軟墊圍出活動空間"]),
+    lucy:illustratedScene('zero-lucy',["從另一側望進無重力室，近處有扶把和固定點"]),
+    third:illustratedScene('zero-third',["旁觀鏡頭看無重力室的整體空間"]),
+  },
+  Handling:{
+    michael:illustratedScene('handling-michael',["看向減載區的導引軌與支撐裝置"]),
+    lucy:illustratedScene('handling-lucy',["近看承托、定位和制動裝置"]),
+    third:illustratedScene('handling-third',["從側面看搬運區、定位與備援承載設備"]),
+  },
   Michael:{
     michael:{photo:'lm-city.webp',alt:'從空橋望向 LM 城市',extraPhotos:[
     {src:'bridge-michael-step.webp',alt:'往前一步，透過同一座空橋的玻璃看見高低交錯的橋群與深谷'},
@@ -528,6 +562,7 @@ const bridgePhotoStarts=[0,1,4];
 const isMichaelBridgeGallery=()=>activeViewpoint==='Michael'&&mediaLens==='michael';
 const isStudyGallery=()=>activeViewpoint==='Lucy'&&(mediaLens==='michael'||mediaLens==='lucy');
 const usesReadingGallery=()=>isStudyGallery()||
+  (!!laterStories[activeViewpoint]&&!!sceneAsset(activeViewpoint,mediaLens)?.photo)||
   (activeViewpoint==='Michael'&&(mediaLens==='lucy'||mediaLens==='third'))||
   (activeViewpoint==='Art'&&mediaLens!==null)||
   (activeViewpoint==='Workshop'&&mediaLens!==null)||
@@ -609,7 +644,7 @@ function renderPovMedia(){
   if(mediaLens)document.body.dataset.mapLens=mediaLens;
   else delete document.body.dataset.mapLens;
   const showWalk=mediaLens&&asset?.walk;
-  stage.hidden=!mediaLens||!!showWalk||!!laterStories[activeViewpoint];
+  stage.hidden=!mediaLens||!!showWalk||!!(laterStories[activeViewpoint]&&!asset?.photo);
   $('pov-controls').hidden=!mediaLens;
   $('bridge-play').hidden=true;
   syncStoryBar();
@@ -629,9 +664,12 @@ function renderPovMedia(){
 function syncView(){const lucy=activeViewpoint==='Lucy', art=activeViewpoint==='Art', meet=activeViewpoint==='Meet', workshop=activeViewpoint==='Workshop', garden=activeViewpoint==='Garden', gravity=activeViewpoint==='Gravity', bridge=activeViewpoint==='Michael';document.body.dataset.viewpoint=activeViewpoint;
  const chapter=laterStories[activeViewpoint];
  document.body.classList.toggle('chapter-reading',!!chapter);
+ document.body.classList.toggle('chapter-illustrated',!!chapter&&!!sceneAsset(activeViewpoint,mediaLens)?.photo);
+ const gravityWide=gravity&&(!mediaLens||mediaLens==='third');
+ document.body.classList.toggle('gravity-wide',gravityWide);
  document.body.classList.toggle('media-reading',!!chapter||
    ['Lucy','Meet','Workshop','Garden'].includes(activeViewpoint)||
-   ((art||gravity||bridge)&&usesReadingGallery()));
+   gravityWide||((art||gravity||bridge)&&usesReadingGallery()));
  $('chapter-note').hidden=!chapter?.note;
  $('chapter-note').textContent=chapter?.note??'';
  const chapterIndex=mainChapterOrder.indexOf(activeViewpoint);
@@ -644,7 +682,7 @@ function syncView(){const lucy=activeViewpoint==='Lucy', art=activeViewpoint==='
  room.hidden=!lucy;artScene.hidden=!art;workshopScene.hidden=!workshop;roomImages.Garden.hidden=!garden;
  for(const [id,visible,url] of [
   ['art-walk',art,'art-room-walk.html?v=six-scenes'],
-  ['gravity-walk',gravity,'gravity-garden-walk.html?v=20261130']
+  ['gravity-walk',gravity,'gravity-garden-walk.html?v=20261130-wide']
  ]){
   const walk=$(id);
   const show=visible&&(!mediaLens||sceneAsset(activeViewpoint,mediaLens)?.walk);

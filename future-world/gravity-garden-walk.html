@@ -13,12 +13,13 @@ body { margin: 0; font: 15px/1.4 system-ui, sans-serif; color: #fff6e9; }
 main {
   min-height: 100dvh;
   display: grid;
-  place-content: center;
+  grid-template-rows: auto auto auto;
+  align-content: start;
   justify-items: center;
 }
 .scene {
   position: relative;
-  width: min(100vw, calc((100dvh - 89px) * 16 / 9));
+  width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
   background: #27261e;
