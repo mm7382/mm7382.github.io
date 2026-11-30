@@ -87,6 +87,7 @@
 - [身強身弱怎麼看？日主強弱與喜用神入門｜Is my Day Master strong or weak? Day Master strength and the favourable element](https://mm7382.github.io/learn/day-master-strength.html)
 - [空亡是什麼意思？六十甲子的旬空與常見讀法｜What does kong wang (void emptiness) mean in a Bazi chart?](https://mm7382.github.io/learn/kong-wang.html)
 - [錯卦、綜卦、互卦是什麼？一個卦能推出的四種衍生卦｜What are the opposite, inverted and nuclear hexagrams?](https://mm7382.github.io/learn/derived-hexagrams.html): 四種衍生卦的求法：之卦只翻動爻（取決於這次擲出的數字）；錯卦（旁通卦）六爻陰陽全部互換；綜卦（反卦）整卦上下顛倒；互卦（互體、中爻）取二三四爻為下卦、三四五爻為上卦。乾、坤、坎、離、頤、大過、中孚、小過這八個卦的綜卦是自己，所以卦序改用錯卦配對。六十四卦的互卦只有十六種：乾、坤、剝、復、頤、大過、家人、睽、蹇、解、夬、姤、漸、歸妹、既濟、未濟，其中只有乾與坤的互卦是自己。泰與否、既濟與未濟這四個卦的錯卦與綜卦是同一個卦。教學文章，不是吉凶預測。
+- [行星逆行多久一次？水星到冥王星的逆行週期與天數對照表｜How often does each planet go retrograde? Cycles and durations from Mercury to Pluto](https://mm7382.github.io/learn/planet-retrograde-cycles.html): 八個天體的逆行節奏對照表。會合週期（地球與該行星回到相同相對位置所需時間，決定逆行頻率）由 1/S = |1/P行星 − 1/P地球| 算出：水星 116 天（一年 3 至 4 次，每次約 20–24 天，佔約 19%）、金星 584 天（約 19 個月一次，每次約 40–43 天，佔約 7%）、火星 780 天（約 26 個月一次，每次約 55–80 天，佔約 9%）、木星 399 天（約 4 個月，佔約 30%）、土星 378 天（約 4.5 個月，佔約 37%）、天王星 370 天（約 5 個月，佔約 41%）、海王星 367 天（約 5 個月，佔約 43%）、冥王星 367 天（約 5 至 6 個月，佔約 47%）。太陽與月亮永遠不會逆行，星曆上不會出現 Sun Rx 或 Moon Rx。水星與金星在下合（inferior conjunction）逆行，火星以外的行星在衝（opposition）逆行。每次逆行天數會隨距離與軌道條件變動，表上給的是常見範圍，確切起訖日須查星曆。教學文章，不是事件預測。
 - [十二長生是什麼？長生、帝旺、墓、絕的完整對照表｜What are the twelve stages in Bazi? Growth, prime, tomb and the full table](https://mm7382.github.io/learn/twelve-life-stages.html): 十二長生（五行寄生十二宮）的完整對照表與排法。順序為長生、沐浴、冠帶、臨官、帝旺、衰、病、死、墓、絕、胎、養；每個天干各有一張表，陽干（甲丙戊庚壬）順行、陰干（乙丁己辛癸）逆行，長生起點為甲亥、丙戊寅、庚巳、壬申，陰干的長生起於同五行陽干的死位（甲死午而乙長生午，丙死酉而丁長生酉，戊死酉而己長生酉，庚死子而辛長生子，壬死卯而癸長生卯）。三條可驗算的規律：臨官欄等於十干祿位（甲寅乙卯丙戊巳丁己午庚申辛酉壬亥癸子）；陽干的長生、帝旺、墓三格剛好組成三合局（甲亥卯未木局、丙寅午戌火局、庚巳酉丑金局、壬申子辰水局）；陽干的墓位就是辰未戌丑四墓庫。戊比照丙、己比照丁，因土寄火鄉。八字的十二長生與紫微斗數同名的十二長生排法不同，不可互換。教學文章，不是吉凶預測。
 - [逆行是什麼意思？水逆（水星逆行）到底在說什麼｜What does retrograde actually mean?](https://mm7382.github.io/learn/retrograde.html)
 - [廟旺利陷是什麼意思？紫微斗數的星曜亮度｜Star brightness in Zi Wei Dou Shu](https://mm7382.github.io/learn/star-brightness.html)
@@ -392,6 +393,7 @@
 - [Is my Day Master strong or weak? Day Master strength and the favourable element](https://mm7382.github.io/learn/en/day-master-strength.html)
 - [What does kong wang (void emptiness) mean in a Bazi chart?](https://mm7382.github.io/learn/en/kong-wang.html)
 - [What are the opposite, inverted and nuclear hexagrams?](https://mm7382.github.io/learn/en/derived-hexagrams.html)
+- [How often does each planet go retrograde? Cycles and durations from Mercury to Pluto](https://mm7382.github.io/learn/en/planet-retrograde-cycles.html)
 - [What are the twelve stages in Bazi? Growth, prime, tomb and the full table](https://mm7382.github.io/learn/en/twelve-life-stages.html)
 - [What does the Qian hexagram mean? The first hexagram of the I Ching in plain words](https://mm7382.github.io/learn/en/qian-hexagram.html)
 - [What does the Kun hexagram mean? The second hexagram of the I Ching in plain words](https://mm7382.github.io/learn/en/kun-hexagram.html)
