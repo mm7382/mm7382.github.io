@@ -25,7 +25,7 @@
  }
  function trafficAttribution(){
   const path=location.pathname;
-  if(['/pec-ai-agent-training/eden-ai-agents-shelter-water.html','/pec-ai-agent-training/journal-ai-world-lab-civilization-test.html'].includes(path)){
+  if(['/pec-ai-agent-training/eden-ai-agents-shelter-water.html','/pec-ai-agent-training/journal-ai-world-lab-civilization-test.html','/pec-ai-agent-training/eden-decision-replay.html','/pec-ai-agent-training/eden-decision-replay-en.html'].includes(path)){
    const params=new URLSearchParams(location.search);
    if(params.get('utm_source')==='reader_share'&&params.get('utm_campaign')==='eden_field_notes'){
     return {source:'reader_share',medium:'referral',campaign:'eden_field_notes'};
