@@ -25,6 +25,8 @@
 
 ## Personal site
 - [Future Lab](https://mm7382.github.io/pec-ai-agent-training/): AI agent learning hub with public methods, tutorials and engineering notes (zh-Hant). Details: https://mm7382.github.io/pec-ai-agent-training/llms.txt
+- [Autonomous AI Worlds](https://mm7382.github.io/pec-ai-agent-training/worlds.html): Access maps, settlement logs and resident decisions from Atlantis, Ancient Egypt and Eden.
+- [Eden field notes in English](https://mm7382.github.io/pec-ai-agent-training/eden-ai-agents-shelter-water.html): Two AI residents build shelters and fail four attempts to drink, with a saved map, recorded decisions and a short captioned video.
 - [About Future Lab](https://mm7382.github.io/pec-ai-agent-training/about.html): Working method, public projects, deliverables and how a collaboration runs.
 - [Which tasks suit an AI agent?](https://mm7382.github.io/pec-ai-agent-training/ai-agent-workflow-fit.html): Four questions to judge whether one task is ready for an AI agent pilot.
 - [AI Agent adoption and workflow design](https://mm7382.github.io/pec-ai-agent-training/services.html): Scope one real task, check data access and human review, then agree on a small pilot and handover. Contact through the service page.
