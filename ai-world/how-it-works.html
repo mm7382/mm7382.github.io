@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 自主世界怎麼跑？沒有劇本的多代理人實驗規則與回放讀法</title>
+<meta name="description" content="AI 自主世界把幾個 AI 角色放進空白地景，不給劇本，看他們自己找水、蓋屋、分工。本文寫清楚五條實際規則：現實 1 分鐘等於世界 1 天、對話來自模型回覆但施工由模擬規則判定、提出建築需求不等於已完工、網頁是已保存的回放不是直播、地形與服裝是創作設定而選擇是角色自己的。另附雅特蘭提斯、金字塔、伊甸、古埃及四個世界的起點與限制。">
+<link rel="canonical" href="https://mm7382.github.io/ai-world/how-it-works.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://mm7382.github.io/ai-world/how-it-works.html">
+<link rel="alternate" hreflang="en" href="https://mm7382.github.io/ai-world/en/how-it-works.html">
+<link rel="alternate" hreflang="x-default" href="https://mm7382.github.io/ai-world/how-it-works.html">
+<link rel="icon" href="/pec-ai-agent-training/favicon.svg">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 自主世界怎麼跑？沒有劇本的多代理人實驗規則與回放讀法">
+<meta property="og:description" content="五條實際規則、四個世界的起點與限制，以及怎麼分辨「角色說過的話」和「真的蓋起來的東西」。">
+<meta property="og:url" content="https://mm7382.github.io/ai-world/how-it-works.html">
+<meta property="og:image" content="https://mm7382.github.io/ai-world/atlantis/assets/bay.png">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-01">
+<meta property="article:author" content="Wei Chun Chuang">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://mm7382.github.io/ai-world/how-it-works.html#article",
+   "headline": "AI 自主世界怎麼跑？沒有劇本的多代理人實驗規則與回放讀法",
+   "alternativeHeadline": "How the AI Worlds experiment works: the rules behind a multi-agent society with no script",
+   "description": "AI 自主世界把幾個 AI 角色放進空白地景，不給劇本。本文寫清楚五條實際規則，以及雅特蘭提斯、金字塔、伊甸、古埃及四個世界的起點與限制。",
+   "inLanguage": ["zh-Hant", "en"],
+   "author": {"@type": "Person", "name": "Wei Chun Chuang", "url": "https://mm7382.github.io/learn/about.html"},
+   "datePublished": "2026-12-01",
+   "dateModified": "2026-12-01",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "isPartOf": {"@type": "CreativeWork", "name": "AI 自主世界", "url": "https://mm7382.github.io/ai-world/"},
+   "about": [
+    {"@type": "Thing", "name": "multi-agent simulation"},
+    {"@type": "Thing", "name": "generative agents"},
+    {"@type": "Thing", "name": "AI agent experiment"}
+   ],
+   "keywords": "AI 自主世界, 多代理人模擬, generative agents, multi-agent simulation, AI 角色, AI agent 實驗"
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://mm7382.github.io/ai-world/how-it-works.html#faq",
+   "mainEntity": [
+    {"@type": "Question", "name": "網頁上看到的是直播嗎？",
+     "acceptedAnswer": {"@type": "Answer", "text": "不是。每個世界頁面播放的是已經保存下來的紀錄，重新播放一次只會得到同一段結果。公開頁面是唯讀觀察，無法透過網頁操作模型。"}},
+    {"@type": "Question", "name": "角色說的話是真的模型輸出，還是人寫好的台詞？",
+     "acceptedAnswer": {"@type": "Answer", "text": "對話來自模型回覆，不是預先寫好的台詞。但施工結果不是模型說了就算，而是由模擬規則判定，所以紀錄把「說過的話」和「動作結果」分開保存。"}},
+    {"@type": "Question", "name": "角色說要蓋一棟建築，就代表蓋好了嗎？",
+     "acceptedAnswer": {"@type": "Answer", "text": "不代表。材料、工次與選址都要符合條件才會成立，只有實際安放的紀錄才計入成果。提出建築需求只是提案。"}},
+    {"@type": "Question", "name": "世界時間怎麼算？",
+     "acceptedAnswer": {"@type": "Answer", "text": "現實 1 分鐘等於世界 1 天，日結在真實決策被保存時更新。所以世界日期前進的速度取決於有沒有新的決策被保存，不是單純看牆上的時鐘。"}},
+    {"@type": "Question", "name": "畫面裡的東西都是 AI 蓋的嗎？",
+     "acceptedAnswer": {"@type": "Answer", "text": "不是。地形、資源數量、服裝與部分佈景是創作設定，例如金字塔世界後方的石台屬於初始佈景，不計入 AI 的新建成果。被計入的只有角色自己的選擇與實際安放紀錄。"}}
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://mm7382.github.io/ai-world/how-it-works.html#breadcrumb",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "未來實驗室", "item": "https://mm7382.github.io/pec-ai-agent-training/"},
+    {"@type": "ListItem", "position": 2, "name": "AI 自主世界", "item": "https://mm7382.github.io/ai-world/"},
+    {"@type": "ListItem", "position": 3, "name": "實驗規則與回放讀法", "item": "https://mm7382.github.io/ai-world/how-it-works.html"}
+   ]
+  }
+ ]
+}</script>
+</head>
+<body>
+<nav aria-label="麵包屑"><a href="/pec-ai-agent-training/index.html?lang=zh-Hant">未來實驗室</a> › <a href="/ai-world/">AI 自主世界</a> › 實驗規則與回放讀法</nav>
+<main>
+<h1>AI 自主世界怎麼跑？沒有劇本的多代理人實驗規則與回放讀法</h1>
+<p><strong>先給答案：</strong>AI 自主世界把三到幾位 AI 角色放進一片空白地景，沒有人告訴他們要說什麼、要蓋什麼。他們自己決定怎麼找水、怎麼立起第一間屋、怎麼分食物、怎麼互相講話。網頁上看到的全部是<strong>已經保存下來的回放</strong>，不是直播；而且紀錄刻意把「角色說過的話」和「動作真的成立了沒有」分開存，不預設成功。</p>
+
+<p><a href="/ai-world/en/how-it-works.html" hreflang="en">Read this page in English</a></p>
+
+<h2>這個實驗在問什麼</h2>
+<p>多代理人模擬（multi-agent simulation）常見的做法是先寫好劇本或任務清單，再看模型照著跑得順不順。這裡反過來：<strong>不給劇本</strong>，只給一片地景、幾個角色與一組物理與資源規則，然後看會不會長出合作、分工與聚落。要觀察的不是「模型會不會講得像人」，而是「在資源有限、動作會失敗的條件下，他們選了什麼」。</p>
+
+<h2>五條實際規則</h2>
+<ol>
+<li><strong>現實 1 分鐘＝世界 1 天。</strong>日結在真實決策被保存時更新，所以世界日期前進的速度跟著「有沒有新的決策被保存」走。</li>
+<li><strong>對話來自模型回覆，施工結果由模擬規則判定。</strong>角色講什麼是模型自己產生的，但講完不等於做到；動作要經過規則結算才算成立。</li>
+<li><strong>提出建築需求不代表已完工。</strong>材料、工次與選址都要符合條件，只有實際安放的紀錄才計入成果。外觀素材被生成出來，也不代表建築已經蓋好。</li>
+<li><strong>網頁是回放，不是直播。</strong>地圖、角色移動與對話都來自保存的結果，公開頁面是唯讀觀察，不能透過網頁操作模型。</li>
+<li><strong>創作設定與角色選擇要分開看。</strong>地形、資源數量、服裝與部分佈景是創作設定；被當成實驗結果的只有角色自己的選擇與動作紀錄。</li>
+</ol>
+
+<h2>目前有哪些世界</h2>
+<h3>伊甸 · 流放之前</h3>
+<p>最新、仍在開發中的世界。觀看器顯示的是最近一次公開保存的存檔。經文描述兩棵樹與一條分成四支的河；地形、資源數量與服裝屬於創作設定，對話與動作則來自實際測試。<a href="/ai-world/adam-eve/">開啟伊甸世界</a></p>
+
+<h3>雅特蘭提斯 · 從空海灣開始</h3>
+<p>起點是一片空的海灣，目標先建港口，再追求能自給自足的聚落。駐島三人分別是港務官涅里奧、工匠伊莉亞與商人馬洛，行動與分工由他們自己選。日常是採集食物與飲水、搬運材料、勘查與施工，依規則結算。<a href="/ai-world/atlantis/">開啟雅特蘭提斯世界</a></p>
+
+<h3>金字塔世界</h3>
+<p>由工地協調、搬運與砌築工班合作建立小型金字塔。角色依觀察提出方案，也能討論新的建築需求。要注意兩件事：後方石台是初始佈景，不計入 AI 的新建成果；運輸受力、支撐與建築工序目前採簡化模擬，坡道施工、完整人體接觸與整體結構應力尚未建模，服裝與工具仍待考古核對。<a href="/ai-world/pyramid/">開啟金字塔世界</a></p>
+
+<h3>古埃及世界</h3>
+<p>以古埃及為場景的自主世界觀察頁。<a href="/ai-world/egypt/">開啟古埃及世界</a></p>
+
+<h3>已停止的四個早期世界</h3>
+<p>文明起源、第一間屋、雨後、黎明世界這四個早期測試已經停止。紀錄仍可回放，但不會再往前推進。入口在<a href="/ai-world/">世界總覽</a>的「歷史實驗」區。</p>
+
+<h2>怎麼讀一段回放</h2>
+<p>看回放時建議照這個順序，才不會把提案當成成果：</p>
+<ul>
+<li>先看世界日期與存檔時間，確認這是第幾天的紀錄。</li>
+<li>再看事件列表，分清楚哪幾行是對話、哪幾行是動作結算。</li>
+<li>再看庫存與營地數字（木料、石料、食物、飲水），這些是動作真的成立之後才會變的。</li>
+<li>最後才看畫面上的建築物，並對照「是不是初始佈景」。</li>
+</ul>
+
+<h2>這個實驗還不能做什麼</h2>
+<p>照實說比較有用：目前的模擬在物理上是簡化的，建築工序、受力與人體接觸都不完整；服裝與工具的考古正確性還沒核對完；公開頁面不能即時互動。所以這些紀錄適合當成「AI 角色在限制下的選擇樣本」，不適合當成歷史重建或工程模擬的依據。</p>
+
+<h2>延伸閱讀</h2>
+<ul>
+<li><a href="/ai-world/">AI 自主世界總覽（繁體中文）</a></li>
+<li><a href="/ai-world/en/" hreflang="en">AI Worlds overview (English)</a></li>
+<li><a href="/ai-world/records/">實驗日誌與觀察紀錄</a></li>
+<li><a href="/pec-ai-agent-training/worlds.html?lang=zh-Hant">未來實驗室的世界入口頁</a></li>
+</ul>
+
+<hr>
+<p><small>作者：Wei Chun Chuang。本頁文字以 <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a> 釋出。<a href="/learn/about.html">關於作者與授權</a></small></p>
+</main>
+</body>
+</html>

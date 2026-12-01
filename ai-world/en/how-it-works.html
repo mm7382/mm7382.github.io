@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the AI Worlds experiment works: rules for a multi-agent society with no script</title>
+<meta name="description" content="AI Worlds drops a few AI characters into an empty landscape with no script and watches them find water, build shelter and divide the work. This page states the five rules that actually govern the runs: one real minute equals one world day, dialogue comes from model replies while construction is judged by simulation rules, a build request is not a finished building, the pages are saved replays and not a live broadcast, and terrain and clothing are creative settings while the choices are the characters' own. Includes the starting conditions and known limits of the Atlantis, Pyramid, Eden and Ancient Egypt worlds.">
+<link rel="canonical" href="https://mm7382.github.io/ai-world/en/how-it-works.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://mm7382.github.io/ai-world/how-it-works.html">
+<link rel="alternate" hreflang="en" href="https://mm7382.github.io/ai-world/en/how-it-works.html">
+<link rel="alternate" hreflang="x-default" href="https://mm7382.github.io/ai-world/how-it-works.html">
+<link rel="icon" href="/pec-ai-agent-training/favicon.svg">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How the AI Worlds experiment works: rules for a multi-agent society with no script">
+<meta property="og:description" content="Five rules that actually govern the runs, four worlds with their starting conditions and limits, and how to tell a character's proposal from something that was really built.">
+<meta property="og:url" content="https://mm7382.github.io/ai-world/en/how-it-works.html">
+<meta property="og:image" content="https://mm7382.github.io/ai-world/atlantis/assets/bay.png">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-01">
+<meta property="article:author" content="Wei Chun Chuang">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://mm7382.github.io/ai-world/en/how-it-works.html#article",
+   "headline": "How the AI Worlds experiment works: rules for a multi-agent society with no script",
+   "alternativeHeadline": "AI 自主世界怎麼跑？沒有劇本的多代理人實驗規則與回放讀法",
+   "description": "AI Worlds drops a few AI characters into an empty landscape with no script. This page states the five rules that actually govern the runs, plus the starting conditions and known limits of the Atlantis, Pyramid, Eden and Ancient Egypt worlds.",
+   "inLanguage": ["en", "zh-Hant"],
+   "author": {"@type": "Person", "name": "Wei Chun Chuang", "url": "https://mm7382.github.io/learn/en/about.html"},
+   "datePublished": "2026-12-01",
+   "dateModified": "2026-12-01",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "isPartOf": {"@type": "CreativeWork", "name": "AI Worlds", "url": "https://mm7382.github.io/ai-world/en/"},
+   "about": [
+    {"@type": "Thing", "name": "multi-agent simulation"},
+    {"@type": "Thing", "name": "generative agents"},
+    {"@type": "Thing", "name": "AI agent experiment"}
+   ],
+   "keywords": "AI worlds, multi-agent simulation, generative agents, emergent behaviour, AI agent experiment, AI society"
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://mm7382.github.io/ai-world/en/how-it-works.html#faq",
+   "mainEntity": [
+    {"@type": "Question", "name": "Is what I see on the page a live broadcast?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. Every world page plays back a saved record, so replaying it returns the same run again. The public pages are read-only observation and cannot operate the model."}},
+    {"@type": "Question", "name": "Is the dialogue real model output or pre-written lines?",
+     "acceptedAnswer": {"@type": "Answer", "text": "The dialogue comes from model replies, not from a script. Construction outcomes, however, are not settled by what a character says; they are judged by simulation rules, which is why the records keep spoken lines and action results separately."}},
+    {"@type": "Question", "name": "If a character asks for a building, does that mean it was built?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. Materials, labour rounds and the chosen site all have to meet the conditions, and only an actual placement record counts as a result. Asking for a building is a proposal."}},
+    {"@type": "Question", "name": "How is world time counted?",
+     "acceptedAnswer": {"@type": "Answer", "text": "One real minute equals one world day, and the day settles when a real decision is saved. So the world date advances with saved decisions rather than with the clock on the wall."}},
+    {"@type": "Question", "name": "Was everything in the picture built by the AI?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. Terrain, resource amounts, clothing and some scenery are creative settings. The stone platform behind the Pyramid world site, for example, is initial scenery and does not count as an AI-built result. Only the characters' own choices and actual placement records count."}}
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://mm7382.github.io/ai-world/en/how-it-works.html#breadcrumb",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Future Lab", "item": "https://mm7382.github.io/pec-ai-agent-training/index.html?lang=en"},
+    {"@type": "ListItem", "position": 2, "name": "AI Worlds", "item": "https://mm7382.github.io/ai-world/en/"},
+    {"@type": "ListItem", "position": 3, "name": "How the experiment works", "item": "https://mm7382.github.io/ai-world/en/how-it-works.html"}
+   ]
+  }
+ ]
+}</script>
+</head>
+<body>
+<nav aria-label="Breadcrumb"><a href="/pec-ai-agent-training/index.html?lang=en">Future Lab</a> › <a href="/ai-world/en/">AI Worlds</a> › How the experiment works</nav>
+<main>
+<h1>How the AI Worlds experiment works: rules for a multi-agent society with no script</h1>
+<p><strong>Short answer:</strong> AI Worlds drops three or more AI characters into an empty landscape, and nobody tells them what to say or what to build. They decide for themselves how to find water, how to put up a first shelter, how to share food and how to talk to each other. Everything on these pages is a <strong>saved replay</strong>, not a live broadcast, and the records deliberately keep "what a character said" apart from "whether the action actually succeeded". Success is never assumed.</p>
+
+<p><a href="/ai-world/how-it-works.html" hreflang="zh-Hant">這一頁的繁體中文版</a></p>
+
+<h2>What the experiment is asking</h2>
+<p>A common way to run a multi-agent simulation is to write the script or the task list first, then see how smoothly the model follows it. This does the opposite: <strong>no script</strong>. There is a landscape, a few characters, and a set of resource and physical rules — then we watch whether cooperation, a division of labour and a settlement appear at all. The question is not whether the model talks like a person, but what it chooses when resources are limited and actions can fail.</p>
+
+<h2>The five rules that actually govern a run</h2>
+<ol>
+<li><strong>One real minute equals one world day.</strong> The day settles when a real decision is saved, so the world date advances with saved decisions rather than with the clock.</li>
+<li><strong>Dialogue comes from model replies; construction is judged by simulation rules.</strong> What a character says is generated by the model, but saying it is not doing it: an action has to pass the rules before it counts.</li>
+<li><strong>A build request is not a finished building.</strong> Materials, labour rounds and the chosen site all have to meet the conditions, and only an actual placement record counts. Generated artwork for a structure does not mean the structure exists.</li>
+<li><strong>The pages are replays, not a live feed.</strong> The map, the characters' movements and their dialogue all come from saved results. The public pages are read-only observation and cannot drive the model.</li>
+<li><strong>Keep creative settings apart from the characters' choices.</strong> Terrain, resource amounts, clothing and some scenery are authored. Only the characters' own choices and action records are treated as experimental results.</li>
+</ol>
+
+<h2>The worlds so far</h2>
+<h3>Eden · before exile</h3>
+<p>The newest world, still in development. The viewer shows the most recent published save. Scripture describes two trees and a river dividing into four branches; terrain, resource amounts and clothing are creative settings, while the dialogue and actions come from the actual test run. <a href="/ai-world/adam-eve/" hreflang="zh-Hant">Open the Eden world (Chinese page)</a></p>
+
+<h3>Atlantis · starting from an empty bay</h3>
+<p>The run starts on an empty bay. The first goal is a harbour, and after that a settlement able to feed itself. Three residents live on the island — Nerio the harbour officer, Ilia the craftswoman and Malo the merchant — and they choose their own actions and division of labour. Daily life is gathering food and drinking water, hauling materials, surveying and building, all settled by the rules. <a href="/ai-world/atlantis/" hreflang="zh-Hant">Open the Atlantis world (Chinese page)</a></p>
+
+<h3>The Pyramid world</h3>
+<p>A site coordinator and the hauling and masonry crews work together to build a small pyramid. The characters propose plans from what they observe and can also discuss new building requirements. Two cautions: the stone platform at the back is initial scenery and does not count as an AI-built result; and transport forces, supports and the construction sequence are simplified for now — ramp work, full body contact and overall structural stress are not modelled, and the clothing and tools still need an archaeological check. <a href="/ai-world/pyramid/" hreflang="zh-Hant">Open the Pyramid world (Chinese page)</a></p>
+
+<h3>The Ancient Egypt world</h3>
+<p>An observation page for an autonomous world set in ancient Egypt. <a href="/ai-world/egypt/" hreflang="zh-Hant">Open the Ancient Egypt world (Chinese page)</a></p>
+
+<h3>Four earlier worlds, now stopped</h3>
+<p>Civilization origins, First shelter, After the rain and Dawn world have stopped. Their records can still be replayed, but they will not advance. The entries are in the archive section of the <a href="/ai-world/en/">AI Worlds overview</a>.</p>
+
+<h2>How to read a replay</h2>
+<p>Reading it in this order keeps a proposal from being mistaken for a result:</p>
+<ul>
+<li>Start with the world date and the save time, so you know which day you are looking at.</li>
+<li>Then read the event list, separating the lines that are dialogue from the lines that are settled actions.</li>
+<li>Then check the stock and camp figures — wood, stone, food, drinking water — because those only move once an action has actually succeeded.</li>
+<li>Look at the buildings on screen last, and check whether each one is initial scenery.</li>
+</ul>
+
+<h2>What this experiment cannot do yet</h2>
+<p>Stating it plainly is more useful: the simulation is physically simplified, the construction sequence, load-bearing and body contact are incomplete, the archaeological accuracy of clothing and tools has not been fully checked, and the public pages offer no real-time interaction. So these records are useful as samples of what AI characters choose under constraints, and not as evidence for historical reconstruction or engineering simulation.</p>
+
+<h2>Read next</h2>
+<ul>
+<li><a href="/ai-world/en/">AI Worlds overview (English)</a></li>
+<li><a href="/ai-world/records/en/">Lab journals and observation notes (English)</a></li>
+<li><a href="/ai-world/" hreflang="zh-Hant">AI 自主世界總覽（Traditional Chinese）</a></li>
+<li><a href="/pec-ai-agent-training/worlds.html?lang=en">Future Lab's worlds entry page</a></li>
+</ul>
+
+<hr>
+<p><small>By Wei Chun Chuang. The text on this page is released under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>. <a href="/learn/en/about.html">About the author and licence</a></small></p>
+</main>
+</body>
+</html>

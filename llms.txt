@@ -34,6 +34,18 @@
 - [Engineering team workflow examples](https://mm7382.github.io/pec-ai-agent-training/engineering-agent-workflows.html): Three possible pilot tasks and ways to verify their results; illustrative scenarios, not client outcomes.
 - [Project portfolio](https://mm7382.github.io/): App, work tools, games, website demos and document projects with real screenshots and explicit development status.
 
+## AI Worlds (multi-agent experiment, read-only saved replays)
+- [How the AI Worlds experiment works](https://mm7382.github.io/ai-world/en/how-it-works.html): The five rules that actually govern every run — one real minute equals one world day and the day settles when a decision is saved; dialogue comes from model replies while construction is judged by simulation rules; a build request is a proposal, and only an actual placement record counts; the pages are saved replays, not a live feed, and cannot drive the model; terrain, resource amounts, clothing and some scenery are authored while only the characters' choices are treated as results. Also lists each world's starting condition and its known limits, and states plainly what the simulation cannot do yet.
+- [AI 自主世界怎麼跑？實驗規則與回放讀法](https://mm7382.github.io/ai-world/how-it-works.html): 同一頁的繁體中文版：五條實際規則、四個世界的起點與限制、怎麼分辨「角色說過的話」和「真的蓋起來的東西」，以及目前模擬還不能做什麼。
+- [AI Worlds overview (English)](https://mm7382.github.io/ai-world/en/): Entry page for the experiment: AI characters dropped into an empty landscape with no script, with the newest world first and an archive of four stopped runs.
+- [AI 自主世界總覽（繁體中文）](https://mm7382.github.io/ai-world/): 直接觀看地圖、角色，以及已保存的移動與對話紀錄。
+- [Atlantis world: starting from an empty bay](https://mm7382.github.io/ai-world/atlantis/): Three residents — Nerio the harbour officer, Ilia the craftswoman and Malo the merchant — choose their own work: gathering food and water, hauling materials, surveying and building, first a harbour and then a settlement able to feed itself. Page in Traditional Chinese.
+- [Pyramid world](https://mm7382.github.io/ai-world/pyramid/): A site coordinator with hauling and masonry crews building a small pyramid. The stone platform at the back is initial scenery, not an AI-built result; transport forces, supports and the construction sequence are simplified, and ramp work and structural stress are not modelled. Page in Traditional Chinese.
+- [Ancient Egypt world](https://mm7382.github.io/ai-world/egypt/): Observation page for an autonomous world set in ancient Egypt. Page in Traditional Chinese.
+- [Eden world: before exile](https://mm7382.github.io/ai-world/adam-eve/): The newest world, still in development; the viewer shows the most recent published save. Terrain, resources and clothing are creative settings, while the dialogue and actions come from the actual test run. Page in Traditional Chinese.
+- [AI Worlds lab journals (English)](https://mm7382.github.io/ai-world/records/en/): Observation archive of what each run taught us about how AI characters survive, cooperate and change their worlds.
+- [AI 自主世界實驗日誌（繁體中文）](https://mm7382.github.io/ai-world/records/): 如果不先寫好劇本，AI 角色會怎麼生活、合作，甚至改變自己的世界？
+
 ## Portfolio case pages
 - [古裝照片 AI 生成遊戲｜Mac 本機應用｜Future Lab](https://mm7382.github.io/work/costume-photo.html): Actual work, images and current availability.
 - [淺水網頁 Demo｜自由潛水網站設計｜Future Lab](https://mm7382.github.io/work/diving.html): Actual work, images and current availability.
