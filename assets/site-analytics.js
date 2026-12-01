@@ -13,8 +13,18 @@
  session=read(sessionKey);if(!session?.id||now-session.lastSeen>=idle){let ref='';try{const u=new URL(document.referrer);if(u.hostname!=='mm7382.github.io')ref=u.origin}catch{}session={id:crypto.randomUUID(),lastSeen:now,referrer:ref}}
  session.lastSeen=now;write(sessionKey,session);
  let viewedAt=new Date().toISOString();
+
+ function guideAttribution(){
+  if(location.pathname!=='/pec-ai-agent-training/ziwei-app.html'||!document.referrer)return;
+  try{
+   const from=new URL(document.referrer);
+   if(from.origin===location.origin&&['/learn/how-to-choose-ziwei-app.html','/learn/en/how-to-choose-ziwei-app.html'].includes(from.pathname)){
+    return {source:'future_lab',medium:'internal',campaign:'ziwei_guide'};
+   }
+  }catch{}
+ }
  function flush(){if(sent||blocked())return;sent=true;session.lastSeen=Date.now();write(sessionKey,session);
-  const payload={type:'page_summary',occurredAt:viewedAt,page:{path:window.location.pathname,title:window.location.pathname},detail:{visitorId:visitor.id,sessionId:session.id,referrer:session.referrer,contentType:'other'},userAgent:navigator.userAgent,language:navigator.language};
+  const payload={type:'page_summary',occurredAt:viewedAt,page:{path:window.location.pathname,title:window.location.pathname},detail:{visitorId:visitor.id,sessionId:session.id,referrer:session.referrer,utm:guideAttribution(),contentType:'other'},userAgent:navigator.userAgent,language:navigator.language};
   try{fetch(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(payload),keepalive:true}).catch(()=>{})}catch{}
  }
  window.addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});
