@@ -23,8 +23,18 @@
    }
   }catch{}
  }
+ function trafficAttribution(){
+  const path=location.pathname;
+  if(['/pec-ai-agent-training/eden-ai-agents-shelter-water.html','/pec-ai-agent-training/journal-ai-world-lab-civilization-test.html'].includes(path)){
+   const params=new URLSearchParams(location.search);
+   if(params.get('utm_source')==='reader_share'&&params.get('utm_campaign')==='eden_field_notes'){
+    return {source:'reader_share',medium:'referral',campaign:'eden_field_notes'};
+   }
+  }
+  return guideAttribution();
+ }
  function flush(){if(sent||blocked())return;sent=true;session.lastSeen=Date.now();write(sessionKey,session);
-  const payload={type:'page_summary',occurredAt:viewedAt,page:{path:window.location.pathname,title:window.location.pathname},detail:{visitorId:visitor.id,sessionId:session.id,referrer:session.referrer,utm:guideAttribution(),contentType:'other'},userAgent:navigator.userAgent,language:navigator.language};
+  const payload={type:'page_summary',occurredAt:viewedAt,page:{path:window.location.pathname,title:window.location.pathname},detail:{visitorId:visitor.id,sessionId:session.id,referrer:session.referrer,utm:trafficAttribution(),contentType:'other'},userAgent:navigator.userAgent,language:navigator.language};
   try{fetch(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(payload),keepalive:true}).catch(()=>{})}catch{}
  }
  window.addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});
