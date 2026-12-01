@@ -1001,5 +1001,64 @@ $('garden-perspective').onclick=()=>{
   }
 })();
 </script>
+
+<script>
+(() => {
+  const stage=$('pov-media'),photo=$('pov-photo'),next=$('pov-next-photo'),prev=$('pov-prev-photo'),count=$('pov-photo-count');
+  const launch=document.createElement('button'), poster=document.createElement('img'), label=document.createElement('span');
+  launch.hidden=true; launch.type='button'; launch.id='art-film-launch'; launch.setAttribute('aria-label','播放｜雨停在畫紙上');
+  poster.alt='Lucy 坐在藝術房間，聽著雨聲落筆'; label.textContent='▶ 雨停在畫紙上'; launch.append(poster,label); stage.append(launch);
+  let player=null,open=false;
+  const active=()=>activeViewpoint==='Art'&&mediaLens==='third'&&!stage.hidden;
+  const total=()=>scenePhotos(sceneAsset(activeViewpoint,mediaLens)).length;
+  const end=()=>active()&&total()>0&&activePovPhoto===total()-1;
+  const css=document.createElement('style');
+  css.textContent='#art-film-launch[hidden]{display:none!important}#art-film-launch,#art-inline-player{position:absolute;inset:0;width:100%;height:100%;z-index:3;background:#141713;border:0;padding:0}#art-film-launch{cursor:pointer;color:#fff7e6}#art-film-launch img{width:100%;height:100%;object-fit:contain;opacity:.84}#art-film-launch span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:.65em 1em;background:#16201de8;border-radius:6px;font:600 clamp(13px,3.8vw,21px)/1.35 system-ui;max-width:75%}';
+  document.head.append(css);
+  const stop=()=>{if(player){player.remove();player=null;} if(open)launch.hidden=false;};
+  const refresh=()=>{
+    if(open){if(!active()||!end())close(false);return;}
+    if(end()){next.disabled=false;next.textContent='下一格：影片 ›';setPhotoAction(photo,'前往影片｜雨停在畫紙上');}
+    else if(next.textContent!=='下一張 ›')next.textContent='下一張 ›';
+  };
+  const close=(restore=true)=>{
+    if(!open)return;
+    open=false; stop(); launch.hidden=true;
+    if(restore&&active()){renderPhoto(sceneAsset(activeViewpoint,mediaLens));refresh();photo.focus({preventScroll:true});}
+  };
+  const show=()=>{
+    if(!end()||open)return;
+    open=true; poster.src='https://i.ytimg.com/vi/aNTbm2Q0bU4/hqdefault.jpg';photo.hidden=true;launch.hidden=false;
+    next.disabled=true;next.textContent='影片';prev.disabled=false;count.textContent=(total()+1)+' / '+(total()+1);
+    launch.focus({preventScroll:true});
+  };
+  let linked=false;
+  const sync=()=>{
+    refresh();
+    if(!linked&&active()&&location.hash==='#art-room'&&new URLSearchParams(location.search).get('clip')==='1'){
+      linked=true;
+      reading().index=total()-1;reading().detail=false;showReading();show();
+    }
+  };
+  const take=(e,fn)=>{e.preventDefault();e.stopImmediatePropagation();fn();};
+  [next,photo].forEach(el=>el.addEventListener('click',e=>{if(end()&&!open)take(e,show);},true));
+  prev.addEventListener('click',e=>{if(open)take(e,close);},true);
+  launch.addEventListener('click',()=>{
+    if(!open||player)return;
+    player=document.createElement('iframe');player.id='art-inline-player';player.title='雨停在畫紙上';
+    player.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';player.allowFullscreen=true;
+    player.referrerPolicy='strict-origin-when-cross-origin';
+    player.src='https://www.youtube-nocookie.com/embed/aNTbm2Q0bU4?autoplay=1&playsinline=1&rel=0';
+    stage.append(player);launch.hidden=true;player.focus();
+  });
+  const observer=new MutationObserver(sync);
+  observer.observe(count,{childList:true,characterData:true,subtree:true});
+  observer.observe(stage,{attributes:true,attributeFilter:['hidden']});
+  document.addEventListener('study-view-changing',()=>close(false));
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+  document.addEventListener('keydown',e=>{if(open&&e.key==='Escape')close();});
+  sync();
+})();
+</script>
 </body></html>
 
