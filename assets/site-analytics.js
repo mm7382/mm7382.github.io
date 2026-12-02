@@ -2,6 +2,14 @@
 (()=>{'use strict';
  if(window.__malSiteAnalytics)return;window.__malSiteAnalytics=true;
  const labPage=location.pathname.startsWith('/pec-ai-agent-training/');
+ if(labPage&&!document.getElementById('future-lab-typography')){
+  const typography=document.createElement('link');
+  typography.id='future-lab-typography';
+  typography.rel='stylesheet';
+  typography.href='/assets/future-lab-c2.css?v=20261202';
+  typography.referrerPolicy='no-referrer';
+  document.head.append(typography);
+ }
  const afterDocument=(callback)=>{
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',callback,{once:true});
   else callback();
