@@ -28,7 +28,7 @@
       {
         "name": "帕伊",
         "age": 31,
-        "site": "field",
+        "site": "bank",
         "bag": {
           "water": 0,
           "food": 2,
@@ -36,7 +36,7 @@
           "stone": 0,
           "block": 0
         },
-        "energy": 2,
+        "energy": 0,
         "research": 3,
         "survey": [
           "terrace",
@@ -560,7 +560,7 @@
         "purpose": "提議在農田興建灌溉泵站，並視合作結果協助施工。"
       }
     },
-    "turn": 16308,
+    "turn": 16311,
     "deficits": 10442,
     "autonomy": {
       "0": {
@@ -248436,6 +248436,45 @@
       "site": "quarry",
       "ok": true,
       "message": "等候"
+    },
+    {
+      "id": 16309,
+      "eventSeq": 18530,
+      "name": "梅莉",
+      "actor": 0,
+      "day": 1290,
+      "say": "",
+      "action": "wait",
+      "kind": "",
+      "site": "field",
+      "ok": true,
+      "message": "等候"
+    },
+    {
+      "id": 16310,
+      "eventSeq": 18531,
+      "name": "帕伊",
+      "actor": 1,
+      "day": 1290,
+      "say": "",
+      "action": "move",
+      "kind": "",
+      "site": "bank",
+      "ok": true,
+      "message": "已抵達蘆葦河岸"
+    },
+    {
+      "id": 16311,
+      "eventSeq": 18532,
+      "name": "納赫特",
+      "actor": 2,
+      "day": 1290,
+      "say": "",
+      "action": "wait",
+      "kind": "",
+      "site": "quarry",
+      "ok": true,
+      "message": "等候"
     }
   ],
   "needs": [
@@ -249160,10 +249199,10 @@
   ],
   "status": {
     "phase": "waiting",
-    "updated": 1796202026.450688,
+    "updated": 1796202077.973421,
     "reason": ""
   },
-  "seconds": 77348.24979553756,
+  "seconds": 77350.39562167125,
   "council": {
     "food": 339,
     "water": 32,
@@ -249190,7 +249229,7 @@
     "researchOptions": {}
   },
   "season": "乾季",
-  "snapshotAt": 1796202034.886484,
+  "snapshotAt": 1796202085.872563,
   "recipes": {
     "茅舍": {
       "sites": [
