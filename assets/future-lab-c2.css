@@ -1,0 +1,17 @@
+@import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..600&family=Inter:wght@400..700&family=Noto+Sans+TC:wght@300..700&display=swap");
+
+:root {
+  --future-lab-body: "Inter", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --future-lab-display: "Didot", "Bodoni Moda", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+}
+
+html body,
+html body :not(:where(svg, svg *, pre, pre *, code, code *, kbd, kbd *, samp, samp *, .material-icons, .material-symbols-outlined)) {
+  font-family: var(--future-lab-body) !important;
+}
+
+html body :is(h1, h2, h3, h4, h5, h6, .lab-brand, .journal-press-title, .journal-bilingual-title),
+html body :is(h1, h2, h3, h4, h5, h6, .lab-brand, .journal-press-title, .journal-bilingual-title) :where(a, span, strong, small, em) {
+  font-family: var(--future-lab-display) !important;
+  font-weight: 300 !important;
+}
