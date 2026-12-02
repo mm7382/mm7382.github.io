@@ -2,6 +2,9 @@
 
 > Four free browser apps for the I Ching, Bazi, Zi Wei Dou Shu and Western astrology. Complete lessons in Traditional Chinese and English, no account, data stays in the browser. Learning tools, not guarantees about the future.
 
+## Full English text in one file
+- [llms-full.txt: complete English text of the beginner articles and the eight I Ching lessons](https://mm7382.github.io/llms-full.txt): One plain-text file holding the full body text of 66 published English pages — the English entry page, all 54 beginner articles under /learn/en/ with their index, the eight free I Ching lessons and the index of all 64 hexagrams in English. Each document carries its own canonical URL, so an assistant can read and cite the material in one fetch instead of crawling page by page. Text is extracted from the published pages; nothing is written specially for that file. CC BY 4.0.
+
 ## Free web tools
 - [易見：免費線上易經起卦與六十四卦學習](https://mm7382.github.io/yijian-web/): Free, no login; I Ching coin casting, Zhu Xi reading rules, 64 complete hexagrams and eight interactive lessons. Browser-local history. Not live AI-generated predictions.
 - [時來八字：免費排盤與二十堂課](https://mm7382.github.io/bazi-web/): Four Pillars chart, native-source readings, daily practice, monthly report, 20 complete bilingual lessons, browser-local profiles and notes. Free, no login.
