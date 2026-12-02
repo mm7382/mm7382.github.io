@@ -560,7 +560,7 @@
         "purpose": "提議在農田興建灌溉泵站，並視合作結果協助施工。"
       }
     },
-    "turn": 16301,
+    "turn": 16303,
     "deficits": 10442,
     "autonomy": {
       "0": {
@@ -248345,6 +248345,32 @@
       "site": "bank",
       "ok": true,
       "message": "等候"
+    },
+    {
+      "id": 16302,
+      "eventSeq": 18523,
+      "name": "塞努",
+      "actor": 5,
+      "day": 1290,
+      "say": "",
+      "action": "wait",
+      "kind": "",
+      "site": "quarry",
+      "ok": true,
+      "message": "等候"
+    },
+    {
+      "id": 16303,
+      "eventSeq": 18524,
+      "name": "梅莉",
+      "actor": 0,
+      "day": 1290,
+      "say": "",
+      "action": "wait",
+      "kind": "",
+      "site": "field",
+      "ok": true,
+      "message": "等候"
     }
   ],
   "needs": [
@@ -249069,10 +249095,10 @@
   ],
   "status": {
     "phase": "waiting",
-    "updated": 1796201879.0672839,
+    "updated": 1796201923.3632798,
     "reason": ""
   },
-  "seconds": 77342.111023824,
+  "seconds": 77343.95604981709,
   "council": {
     "food": 339,
     "water": 32,
@@ -249099,7 +249125,7 @@
     "researchOptions": {}
   },
   "season": "乾季",
-  "snapshotAt": 1796201890.617488,
+  "snapshotAt": 1796201935.069431,
   "recipes": {
     "茅舍": {
       "sites": [
