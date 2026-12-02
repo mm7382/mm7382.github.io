@@ -30,13 +30,13 @@
         "age": 31,
         "site": "bank",
         "bag": {
-          "water": 0,
+          "water": 2,
           "food": 2,
           "reed": 0,
           "stone": 0,
           "block": 0
         },
-        "energy": 0,
+        "energy": 3,
         "research": 3,
         "survey": [
           "terrace",
@@ -150,7 +150,7 @@
           "terrace"
         ],
         "source": {
-          "water": 160,
+          "water": 158,
           "reed": 48,
           "food": 22
         },
@@ -560,7 +560,7 @@
         "purpose": "提議在農田興建灌溉泵站，並視合作結果協助施工。"
       }
     },
-    "turn": 16314,
+    "turn": 16329,
     "deficits": 10442,
     "autonomy": {
       "0": {
@@ -248514,6 +248514,201 @@
       "site": "quarry",
       "ok": true,
       "message": "等候"
+    },
+    {
+      "id": 16315,
+      "eventSeq": 18536,
+      "name": "梅莉",
+      "actor": 0,
+      "day": 1290,
+      "say": "",
+      "action": "wait",
+      "kind": "",
+      "site": "field",
+      "ok": true,
+      "message": "等候"
+    },
+    {
+      "id": 16316,
+      "eventSeq": 18537,
+      "name": "帕伊",
+      "actor": 1,
+      "day": 1290,
+      "say": "",
+      "action": "rest",
+      "kind": "",
+      "site": "bank",
+      "ok": true,
+      "message": "已休息"
+    },
+    {
+      "id": 16317,
+      "eventSeq": 18538,
+      "name": "納赫特",
+      "actor": 2,
+      "day": 1290,
+      "say": "",
+      "action": "wait",
+      "kind": "",
+      "site": "quarry",
+      "ok": true,
+      "message": "等候"
+    },
+    {
+      "id": 16318,
+      "eventSeq": 18539,
+      "name": "蒂雅",
+      "actor": 3,
+      "day": 1290,
+      "say": "",
+      "action": "wait",
+      "kind": "",
+      "site": "field",
+      "ok": true,
+      "message": "等候"
+    },
+    {
+      "id": 16319,
+      "eventSeq": 18540,
+      "name": "胡伊",
+      "actor": 4,
+      "day": 1290,
+      "say": "",
+      "action": "wait",
+      "kind": "",
+      "site": "bank",
+      "ok": true,
+      "message": "等候"
+    },
+    {
+      "id": 16320,
+      "eventSeq": 18541,
+      "name": "塞努",
+      "actor": 5,
+      "day": 1290,
+      "say": "",
+      "action": "wait",
+      "kind": "",
+      "site": "quarry",
+      "ok": true,
+      "message": "等候"
+    },
+    {
+      "id": 16321,
+      "eventSeq": 18542,
+      "name": "梅莉",
+      "actor": 0,
+      "day": 1290,
+      "say": "",
+      "action": "wait",
+      "kind": "",
+      "site": "field",
+      "ok": true,
+      "message": "等候"
+    },
+    {
+      "id": 16322,
+      "eventSeq": 18543,
+      "name": "帕伊",
+      "actor": 1,
+      "day": 1290,
+      "say": "",
+      "action": "gather",
+      "kind": "",
+      "site": "bank",
+      "ok": true,
+      "message": "已移轉 2 water"
+    },
+    {
+      "id": 16323,
+      "eventSeq": 18544,
+      "name": "納赫特",
+      "actor": 2,
+      "day": 1290,
+      "say": "",
+      "action": "wait",
+      "kind": "",
+      "site": "quarry",
+      "ok": true,
+      "message": "等候"
+    },
+    {
+      "id": 16324,
+      "eventSeq": 18545,
+      "name": "蒂雅",
+      "actor": 3,
+      "day": 1290,
+      "say": "",
+      "action": "wait",
+      "kind": "",
+      "site": "field",
+      "ok": true,
+      "message": "等候"
+    },
+    {
+      "id": 16325,
+      "eventSeq": 18546,
+      "name": "胡伊",
+      "actor": 4,
+      "day": 1290,
+      "say": "",
+      "action": "wait",
+      "kind": "",
+      "site": "bank",
+      "ok": true,
+      "message": "等候"
+    },
+    {
+      "id": 16326,
+      "eventSeq": 18547,
+      "name": "塞努",
+      "actor": 5,
+      "day": 1290,
+      "say": "",
+      "action": "wait",
+      "kind": "",
+      "site": "quarry",
+      "ok": true,
+      "message": "等候"
+    },
+    {
+      "id": 16327,
+      "eventSeq": 18548,
+      "name": "梅莉",
+      "actor": 0,
+      "day": 1290,
+      "say": "",
+      "action": "wait",
+      "kind": "",
+      "site": "field",
+      "ok": true,
+      "message": "等候"
+    },
+    {
+      "id": 16328,
+      "eventSeq": 18549,
+      "name": "帕伊",
+      "actor": 1,
+      "day": 1290,
+      "say": "",
+      "action": "wait",
+      "kind": "",
+      "site": "bank",
+      "ok": true,
+      "message": "等候"
+    },
+    {
+      "id": 16329,
+      "eventSeq": 18550,
+      "name": "納赫特",
+      "actor": 2,
+      "day": 1290,
+      "say": "",
+      "action": "wait",
+      "kind": "",
+      "site": "quarry",
+      "ok": true,
+      "message": "等候"
     }
   ],
   "needs": [
@@ -249238,13 +249433,13 @@
   ],
   "status": {
     "phase": "waiting",
-    "updated": 1796202123.8389099,
+    "updated": 1796202414.8832,
     "reason": ""
   },
-  "seconds": 77352.30566206189,
+  "seconds": 77364.4091591192,
   "council": {
     "food": 339,
-    "water": 32,
+    "water": 34,
     "shelter": true,
     "ready": true
   },
@@ -249268,7 +249463,7 @@
     "researchOptions": {}
   },
   "season": "乾季",
-  "snapshotAt": 1796202133.203607,
+  "snapshotAt": 1796202426.389059,
   "recipes": {
     "茅舍": {
       "sites": [
