@@ -58,7 +58,133 @@
    .then(response=>response.ok?response.json():null)
    .then(data=>{if(data?.ok){totals=data;renderFooter()}},()=>{});
  }
- if(labPage)afterDocument(addLabFooter);
+ function addLabNavigation(){
+  const header=document.querySelector('header.lab-header');
+  const previous=header?.querySelector(':scope > nav:not([data-language-control])');
+  if(!previous||header.classList.contains('future-lab-header'))return;
+  const base='/pec-ai-agent-training/';
+  const pagePath=location.pathname;
+  const page=pagePath.slice(base.length)||'index.html';
+  const groups=[{"title":["作品","Works"],"pages":["works.html","worlds.html","yijian-app.html","ziwei-app.html","costume.html"],"items":[["全部作品","All works","works.html"],["AI 世界","AI Worlds","worlds.html"],["回來以後","Upon Returning","https://mm7382.github.io/future-world/",null,"2026-11-30"],["易見・2027 年度指南","YiJian · 2027 annual guide","yijian-app.html"],["時來・紫微","Shilai Zi Wei","ziwei-app.html"],["時來・紫微 2027 年度指南","Shilai Zi Wei · 2027 annual guide","https://mm7382.github.io/learn/2027-ziwei-year-guide.html","https://mm7382.github.io/learn/en/2027-ziwei-year-guide.html"],["古裝留影","Period Costume Portraits","costume.html"]]},{"title":["學習資源","Learning Resources"],"pages":["learning.html","tutorial-library.html"],"items":[["資源總覽","Learning overview","learning.html"],["最新教材","Latest lessons","learning.html#reading-latest"],["教材目錄","Lesson catalog","learning.html#reading-catalog"],["AI 學習雷達","AI Learning Radar","learning.html#learningRadar",null,"2026-12-02","ai-agent-daily.json"]]},{"title":["學習日誌","Learning Journal"],"pages":["journal.html"],"items":[["日誌總覽","Journal overview","journal.html"],["全部紀錄","All entries","journal.html#recent-notes",null,"2026-11-30","journal.html"],["AI Agent 實作與學習","AI agent practice and learning","journal.html#journal-path-ai"],["工程思維與工作方法","Engineering and work methods","journal.html#journal-path-engineering"],["近期工具實驗","Recent tool experiments","journal.html#tool-experiments"],["個人反思","Personal reflections","journal.html#reflections"]]},{"title":["關於本站","About this site"],"pages":["about.html","privacy.html"],"items":[["本站介紹","About Future Lab","about.html"],["隱私說明","Privacy","privacy.html"]]},{"title":["技術合作","Technical Collaboration"],"pages":["services.html"],"items":[["合作介紹","Collaboration overview","services.html"],["聯絡方式","Contact","services.html#project-contact"]]}];
+  const activeLink=previous.querySelector('a[aria-current]');
+  const activePage=activeLink ? new URL(activeLink.href).pathname.slice(base.length) : page;
+  const style=document.createElement('style');
+  style.textContent=".lab-header.future-lab-header {\n  position:relative; z-index:3; isolation:isolate; display:grid;\n  grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:.75rem 1rem;\n  padding:1rem 4vw; background:#0c141f !important; color:#f6e9d5 !important;\n  border-bottom:1px solid #755b38 !important; overflow:visible;\n}\n.future-lab-header > .lab-brand {grid-column:1;grid-row:1;color:inherit;text-decoration:none;}\n.future-lab-header > .site-language-bar {\n  grid-column:2;grid-row:1;justify-self:end;color:inherit;background:transparent;\n}\n.future-lab-header > .site-language-bar button[aria-pressed=true] {background:#ead5ac;color:#0c141f;}\n.future-lab-header > .lab-main-nav {\n  grid-column:1/-1;grid-row:2;position:relative;display:flex;align-items:center;\n  flex-wrap:wrap;min-width:0;gap:.25rem 1.35rem;\n}\n.future-lab-header .lab-main-nav :is(a,summary) {\n  color:inherit;font-size:.96rem;font-weight:600;line-height:1.5;text-decoration:none;\n}\n.future-lab-header .lab-main-nav :is(a,summary):is(:hover,[aria-current]) {\n  color:#ecc989;text-decoration:underline;text-underline-offset:.25em;\n}\n.future-lab-header .lab-nav-dropdown {position:relative;}\n.future-lab-header .lab-nav-dropdown summary {\n  display:flex;align-items:center;gap:.35rem;min-height:36px;cursor:pointer;list-style:none;\n}\n.future-lab-header .lab-nav-dropdown summary::-webkit-details-marker {display:none;}\n.future-lab-header .lab-nav-dropdown[open] summary {color:#ecc989;}\n.future-lab-header .lab-nav-options {\n  position:absolute;inset-block-start:100%;inset-inline-start:0;z-index:1;\n  width:max-content;min-width:12rem;max-width:min(19rem, 90vw);margin:0;padding:.35rem;\n  list-style:none;background:#0c141f;border:1px solid #a58b5d;border-radius:.45rem;\n  box-shadow:0 .5rem 1.25rem #0007;\n}\n.future-lab-header .lab-nav-dropdown:last-child .lab-nav-options {inset-inline:auto 0;}\n.future-lab-header .lab-nav-options a {\n  display:flex;align-items:center;gap:.4rem;min-height:40px;padding:.2rem .65rem;border-radius:.25rem;\n}\n.future-lab-header .lab-nav-options a:is(:hover,:focus-visible) {background:#1d2a39;}\n.future-lab-header :is(a,summary,button):focus-visible {outline:2px solid #ecc989;outline-offset:2px;}\n.future-lab-header .lab-work-update {color:#ff8f91;font-size:.55rem;font-weight:700;white-space:nowrap;}\n.future-lab-header summary .lab-work-update {align-self:flex-start;}\nbody.journal-page:has(.future-lab-header) :is(.journal-press-index,.journal-contents > h2,.journal-contents > details:not([open])) {display:none;}\n@media(max-width:900px){\n  .future-lab-header .lab-nav-dropdown {position:static;}\n  .future-lab-header .lab-nav-dropdown .lab-nav-options {inset-inline-start:0;inset-inline-end:auto;}\n}\n@media(max-width:620px){\n  .lab-header.future-lab-header {padding:.65rem .85rem;gap:.45rem .65rem;}\n  .future-lab-header > .lab-main-nav {gap:.15rem .75rem;}\n  .future-lab-header .lab-main-nav :is(a,summary) {font-size:.86rem;}\n  .future-lab-header .lab-nav-dropdown .lab-nav-options {width:auto;max-width:none;inset-inline:0;}\n  .future-lab-header .lab-nav-dropdown summary,.future-lab-header .lab-nav-options a {min-height:44px;}\n}";
+  document.head.append(style);
+  const nav=document.createElement('nav');
+  nav.className='lab-main-nav';
+  nav.dataset.userContent='';
+  const home=document.createElement('a');
+  nav.append(home);
+  if(activePage==='index.html')home.setAttribute('aria-current','page');
+  const texts=[];
+  const links=[];
+  const badges=[];
+  function addBadge(parent){
+   const badge=document.createElement('span');
+   badge.className='lab-work-update';
+   badge.hidden=true;
+   parent.append(badge);
+   badges.push(badge);
+   return badge;
+  }
+  function registerLink(link,zh,en,path,englishPath){
+   const label=document.createElement('span');
+   link.append(label);
+   texts.push([label,zh,en]);
+   links.push([link,path,englishPath]);
+   link.href=new URL(path,new URL(base,location.origin)).href;
+  }
+  registerLink(home,'首頁','Home','index.html');
+  const now=Date.now();
+  const isRecent=(date)=>{
+   if(!date)return false;
+   const age=now-Date.parse(date.length===10?date+'T00:00:00+08:00':date);
+   return age>=0&&age<30*86400000;
+  };
+  for(const group of groups){
+   const details=document.createElement('details');
+   details.className='lab-nav-dropdown';
+   const summary=document.createElement('summary');
+   const label=document.createElement('span');
+   summary.append(label);
+   texts.push([label,...group.title]);
+   const sectionBadge=addBadge(summary);
+   if(group.pages.includes(activePage)||group.pages.includes(page)||group.pages[0]==='journal.html'&&page.startsWith('journal-')){
+    summary.setAttribute('aria-current','location');
+   }
+   const list=document.createElement('ul');
+   list.className='lab-nav-options';
+   details.append(summary,list);
+   nav.append(details);
+   for(const [zh,en,path,englishPath,date,feed] of group.items){
+    const option=document.createElement('li');
+    const link=document.createElement('a');
+    registerLink(link,zh,en,path,englishPath);
+    if(zh==='回來以後')link.dataset.returningLink='';
+    if(path===page)link.setAttribute('aria-current','page');
+    option.append(link);
+    list.append(option);
+    if(!date)continue;
+    const badge=addBadge(link);
+    const showUpdate=()=>{sectionBadge.hidden=false;badge.hidden=false;};
+    if(isRecent(date)){showUpdate();continue;}
+    if(!feed)continue;
+    fetch(base+feed).then(response=>{
+     if(!response.ok)return;
+     if(feed.endsWith('.json'))return response.json().then(data=>{
+      if(isRecent(data.updatedAt)||isRecent(data.generatedAt))showUpdate();
+     });
+     return response.text().then(html=>{
+      const entries=new DOMParser().parseFromString(html,'text/html').querySelectorAll('main time[datetime]');
+      if([...entries].some(entry=>isRecent(entry.dateTime)))showUpdate();
+     });
+    }).catch(()=>{});
+   }
+  }
+  function renderLanguage(){
+   const language=window.SiteLanguage?.language||new URLSearchParams(location.search).get('lang')||document.documentElement.lang;
+   const english=/^en/i.test(language);
+   nav.setAttribute('aria-label',english?'Main navigation':'主要分頁');
+   for(const [element,zh,en] of texts)element.textContent=english?en:zh;
+   for(const badge of badges){
+    badge.textContent=english?'N':'新';
+    badge.title=english?'Updated in the past 30 days':'近 30 天有更新';
+   }
+   for(const [link,path,englishPath] of links){
+    const url=new URL(english&&englishPath?englishPath:path,new URL(base,location.origin));
+    if(url.origin===location.origin&&url.pathname.startsWith(base))url.searchParams.set('lang',english?'en':'zh-Hant');
+    if(link.href!==url.href)link.href=url.href;
+   }
+  }
+  const closeMenus=(keep)=>{
+   for(const menu of nav.querySelectorAll('details[open]'))if(menu!==keep)menu.open=false;
+  };
+  nav.addEventListener('toggle',event=>{
+   if(event.target.matches('details[open]'))closeMenus(event.target);
+  },true);
+  nav.addEventListener('keydown',event=>{
+   if(event.key!=='Escape')return;
+   const menu=event.target.closest('details[open]');
+   if(!menu)return;
+   closeMenus();
+   menu.querySelector('summary').focus();
+  });
+  document.addEventListener('click',event=>{
+   if(!nav.contains(event.target)||event.target.closest('a'))closeMenus();
+  });
+  document.addEventListener('focusin',event=>{
+   closeMenus(nav.contains(event.target)?event.target.closest('details'):null);
+  });
+  renderLanguage();
+  previous.replaceWith(nav);
+  header.classList.add('future-lab-header');
+  document.addEventListener('site-language-change',renderLanguage);
+ }
+ if(labPage)afterDocument(()=>{
+  addLabNavigation();
+  addLabFooter();
+ });
  const endpoint='https://pec-training-events.cl3kx7.workers.dev';
  const excludedKey='mal.analyticsExcluded.v1',visitorKey='mal.siteVisitor.v2',sessionKey='mal.siteSession.v2';
  const lifetime=90*86400000,idle=30*60000;let sent=false,visitor,session;
