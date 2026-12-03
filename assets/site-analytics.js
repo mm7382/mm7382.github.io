@@ -224,6 +224,12 @@
  }
  function trafficAttribution(){
   const path=location.pathname;
+  if(/^\/pec-ai-agent-training\/christmas-letter\/(?:index\.html)?$/.test(path)){
+   const params=new URLSearchParams(location.search);
+   if(params.get('utm_source')==='line'&&params.get('utm_campaign')==='christmas_prologue'){
+    return {source:'line',medium:'messaging',campaign:'christmas_prologue'};
+   }
+  }
   const nileStory=nileStoryAttribution(path);
   if(nileStory)return nileStory;
   if(['/pec-ai-agent-training/eden-ai-agents-shelter-water.html','/pec-ai-agent-training/journal-ai-world-lab-civilization-test.html','/pec-ai-agent-training/eden-decision-replay.html','/pec-ai-agent-training/eden-decision-replay-en.html'].includes(path)){
