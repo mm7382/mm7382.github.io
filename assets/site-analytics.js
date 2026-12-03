@@ -207,8 +207,25 @@
    }
   }catch{}
  }
+ function nileStoryAttribution(path){
+  const story=/^\/ai-world\/egypt-story\/(?:en\/)?(?:index\.html)?$/.test(path);
+  const world=/^\/ai-world\/egypt(?:\/(?:index\.html)?)?$/.test(path);
+  if(!story&&!world)return;
+  const params=new URLSearchParams(location.search);
+  const source=params.get('utm_source');
+  const campaign=params.get('utm_campaign');
+  if(world&&source==='future_lab'&&campaign==='nile_enter'){
+   return {source,medium:'internal',campaign};
+  }
+  const media=new Map([['threads','social'],['line','messaging'],['reader_share','referral']]);
+  const medium=media.get(source);
+  const allowedCampaigns=story?['nile_story_a','nile_story_b']:['nile_enter_a','nile_enter_b'];
+  if(medium&&allowedCampaigns.includes(campaign))return {source,medium,campaign};
+ }
  function trafficAttribution(){
   const path=location.pathname;
+  const nileStory=nileStoryAttribution(path);
+  if(nileStory)return nileStory;
   if(['/pec-ai-agent-training/eden-ai-agents-shelter-water.html','/pec-ai-agent-training/journal-ai-world-lab-civilization-test.html','/pec-ai-agent-training/eden-decision-replay.html','/pec-ai-agent-training/eden-decision-replay-en.html'].includes(path)){
    const params=new URLSearchParams(location.search);
    if(params.get('utm_source')==='reader_share'&&params.get('utm_campaign')==='eden_field_notes'){
