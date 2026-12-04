@@ -229,6 +229,9 @@
    if(params.get('utm_source')==='line'&&params.get('utm_campaign')==='christmas_prologue'){
     return {source:'line',medium:'messaging',campaign:'christmas_prologue'};
    }
+   if(params.get('utm_source')==='short_video'&&params.get('utm_campaign')==='christmas_prologue'){
+    return {source:'short_video',medium:'social',campaign:'christmas_prologue'};
+   }
   }
   const nileStory=nileStoryAttribution(path);
   if(nileStory)return nileStory;
