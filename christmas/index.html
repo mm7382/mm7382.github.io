@@ -11,6 +11,15 @@
   <meta property="og:image" content="https://mm7382.github.io/pec-ai-agent-training/christmas-letter/cover.webp">
   <meta property="og:url" content="https://mm7382.github.io/pec-ai-agent-training/christmas-letter/">
   <meta name="twitter:card" content="summary_large_image">
+  <script>
+    (() => {
+      const preferred = new URLSearchParams(location.search).get('lang');
+      const lang = preferred === 'en' || preferred === 'zh-Hant' ? preferred : (navigator.language.toLowerCase().startsWith('zh') ? 'zh-Hant' : 'en');
+      const target = new URL('/pec-ai-agent-training/christmas-letter/', location.origin);
+      target.search = new URLSearchParams({lang, utm_source: 'short_video', utm_medium: 'social', utm_campaign: 'christmas_prologue'});
+      location.replace(target);
+    })();
+  </script>
   <meta http-equiv="refresh" content="0;url=https://mm7382.github.io/pec-ai-agent-training/christmas-letter/?utm_source=short_video&amp;utm_medium=social&amp;utm_campaign=christmas_prologue">
 </head>
 <body>
