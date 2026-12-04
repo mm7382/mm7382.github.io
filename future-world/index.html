@@ -199,7 +199,41 @@ body.media-reading #book-reading .reading-nav {margin-top:0}
   body.media-reading .book-page:has(.hud:not([hidden])) #room-nav {grid-column:2;grid-row:1}
 }
 body[data-viewpoint="Meet"] #book-reading :is(.reading-count,.reading-nav button:disabled) {display:none}
-</style></head>
+</style><style>body.chapter-illustrated:not(.scene-film-open) main {grid-template-rows:min(56.25vw,69dvh) auto auto}
+html:has(body.reading-steady) {overflow-anchor:none;scrollbar-gutter:stable}
+html:has(body.reading-steady) .book-page {min-block-size:0;align-items:start;row-gap:2px;padding-block:8px max(9px,env(safe-area-inset-bottom))}
+body.reading-steady .book-page h1 {font-size:clamp(19px,2.6vw,31px);white-space:nowrap}
+body.reading-steady .book-page:has(.hud:not([hidden])) {grid-template-columns:minmax(0,1fr) auto}
+body.reading-steady .book-page:has(.hud:not([hidden])) .book-title {grid-column:1}
+body.reading-steady .book-page:has(.hud:not([hidden])) #book-reading {grid-column:1/-1;grid-row:2}
+body.reading-steady .book-page:has(.hud:not([hidden])) .book-nav {grid-column:2;grid-row:1;justify-self:end}
+body.reading-steady #book-reading .hud:not([hidden]) {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px}
+body.reading-steady #book-reading :is(.reading-count,.reading-content) {grid-column:1/-1}
+body.reading-steady #book-reading .reading-content {
+  font-size:clamp(16px,1.2vw,20px);
+  line-height:1.65;
+  block-size:4lh;
+  max-block-size:none;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-gutter:stable;
+  padding-inline-end:8px;
+}
+body.reading-steady #book-reading .hud :is(#reading-text,#reading-detail) {font:inherit;min-block-size:0;max-inline-size:none}
+body.reading-steady #book-reading .reading-nav {margin:0}
+body.reading-steady .book-page :is(.story-speaker,.reading-count) {margin-block:.1rem}
+body.reading-steady .book-page::after {display:none}
+body.chapter-reading :is(.book-nav,#return-bridge) {display:none}
+body.chapter-reading .book-page:has(.hud:not([hidden])) #room-nav {grid-row:1;grid-column:2;justify-self:end;margin:0}
+body.chapter-reading #pov-controls {display:none}
+body[data-viewpoint="Michael"].reading-steady:not(.scene-film-open) main {grid-template-rows:min(49vw,56dvh) auto auto}
+@media(max-width:600px) {
+  body.reading-steady #book-reading .reading-content {block-size:5lh}
+  body.reading-steady .book-page:has(.hud:not([hidden])) .book-nav {grid-row:3;grid-column:1/-1;justify-self:start}
+  body.chapter-reading .book-page:has(.hud:not([hidden])) #room-nav {grid-row:1;grid-column:2;max-inline-size:12rem}
+}
+</style>
+</head>
 <body data-viewpoint="Michael"><header><nav class="site-nav" aria-label="網站導覽">
 <button type="button" id="open-space-map" aria-haspopup="dialog" aria-controls="space-map">空間地圖</button>
 </nav><div class="site-exit"><a id="home" href="https://mm7382.github.io/pec-ai-agent-training/index.html?lang=zh-Hant">回首頁</a><details class="more-site"><summary aria-label="其他網站分頁"></summary><nav class="lab-world-nav" aria-label="主要分頁"><a href="/pec-ai-agent-training/index.html?lang=zh-Hant">首頁</a><a href="/pec-ai-agent-training/worlds.html?lang=zh-Hant">AI 世界</a><a href="/pec-ai-agent-training/works.html?lang=zh-Hant">作品</a><a href="/pec-ai-agent-training/learning.html?lang=zh-Hant">學習資源</a><a href="/pec-ai-agent-training/journal.html?lang=zh-Hant">學習日誌</a><a href="/pec-ai-agent-training/about.html?lang=zh-Hant">關於本站</a><a href="/pec-ai-agent-training/services.html?lang=zh-Hant">合作服務</a></nav></details></div></header>
@@ -310,59 +344,32 @@ body[data-viewpoint="Meet"] #book-reading :is(.reading-count,.reading-nav button
   </div>
   <section class="space-map-later" aria-labelledby="space-map-later-title">
     <h3 id="space-map-later-title">後續故事 · 劇本順序</h3>
-    <div class="space-map-open" data-chapter-list="Dining Sensory" aria-labelledby="space-map-later-title"></div>
-    <h3 id="space-map-unplaced-title" class="space-map-unplaced-title">待定位</h3>
-    <div class="space-map-open" data-chapter-list="Repair Zero Handling" aria-labelledby="space-map-unplaced-title"></div>
+    <div class="space-map-open" data-chapter-list="Dining Sensory Repair Zero Handling" aria-labelledby="space-map-later-title"></div>
     <h3 id="space-map-ending-title" class="space-map-unplaced-title">故事結尾</h3>
     <p id="space-map-ending-note">建議看完其他故事後，再觀賞地球結尾。</p>
     <div class="space-map-open" data-chapter-list="Home Earth" aria-labelledby="space-map-ending-title" aria-describedby="space-map-ending-note"></div>
   </section>
 </dialog>
-<dialog id="project-dialog" aria-labelledby="project-title" aria-describedby="project-summary"><button class="close" data-close aria-label="關閉展示說明">×</button><p class="eyebrow">回來以後 · <time datetime="2026-11-10">2026.11.10</time></p><h2 id="project-title">Coming soon</h2><p id="project-summary">更多故事與空間，Coming soon。你可以先體驗目前開放的片段。</p><dl class="release-scope"><dt>目前可體驗</dt><dd>Michael 的空橋場景與文字閱讀；Lucy 的畫桌短片、房間靜態畫面與獨立敘事。兩人相遇、藝術房間、工作室、輕重庭園和無名花園也可從空間地圖進入。</dd><dt>Coming soon</dt><dd>後續房間、完整人物動畫與連續城市探索。</dd></dl><p class="note">目前可體驗的片段保留原有閱讀與互動。</p><button class="primary" data-close>返回展示</button></dialog><script src="narrative.js?v=20261103-dual2b"></script><script src="study-sequence.js?v=20261130-study5"></script><script src="later-stories.js?v=20261130"></script><script>
+<dialog id="project-dialog" aria-labelledby="project-title" aria-describedby="project-summary"><button class="close" data-close aria-label="關閉展示說明">×</button><p class="eyebrow">回來以後 · <time datetime="2026-11-10">2026.11.10</time></p><h2 id="project-title">Coming soon</h2><p id="project-summary">更多故事與空間，Coming soon。你可以先體驗目前開放的片段。</p><dl class="release-scope"><dt>目前可體驗</dt><dd>Michael 的空橋場景與文字閱讀；Lucy 的畫桌短片、房間靜態畫面與獨立敘事。兩人相遇、藝術房間、工作室、輕重庭園和無名花園也可從空間地圖進入。</dd><dt>Coming soon</dt><dd>後續房間、完整人物動畫與連續城市探索。</dd></dl><p class="note">目前可體驗的片段保留原有閱讀與互動。</p><button class="primary" data-close>返回展示</button></dialog><script src="narrative.js?v=20261103-dual2b"></script><script src="study-sequence.js?v=20261130-study5"></script><script src="later-stories.js?v=20261204"></script><script>
 const $=id=>document.getElementById(id),room=$('lucy-room'),artScene=$('art-scene'),workshopScene=$('workshop-scene');
 const lenses={michael:'Michael',lucy:'Lucy',third:'第三人稱'};
 const laterStories=window.FW_LATER;
-const mainChapterOrder=['Garden','Dining','Sensory','Home','Earth'];
+const mainChapterOrder=['Garden','Dining','Sensory','Repair','Zero','Handling','Home','Earth'];
 const validLens=value=>Object.hasOwn(lenses,value)?value:null;
 let mediaLens=validLens(new URL(location.href).searchParams.get('pov'))
   ?? (['','#michael'].includes(location.hash.toLowerCase())?'michael':null);
-const illustratedScene=(prefix,descriptions)=> {
+const illustratedScene=(prefix,descriptions,version='20261130b')=> {
   const [first,...extraPhotos]=descriptions.map((alt,index)=>({
-    src:`assets/scene-sequences/${prefix}-${String(index+1).padStart(2,'0')}.webp?v=20261130b`,alt
+    src:`assets/scene-sequences/${prefix}-${String(index+1).padStart(2,'0')}.webp?v=${version}`,alt
   }));
   return {photo:first.src,alt:first.alt,extraPhotos};
 };
 const povAssets={
-  Dining:{
-    michael:illustratedScene('dining-michael',["Lucy 和桌上熟悉的溫熱食物", "看著 Lucy 品嚐分給她的一口", "從座位望向 Lucy 和留有少量食物的桌面"]),
-    lucy:illustratedScene('dining-lucy',["Michael 在桌對面嚐第一口溫熱的食物", "Michael 把一小份溫熱食物留在桌中央", "Michael 在用餐尾聲輕觸白石"]),
-    third:illustratedScene('dining-third',["兩人在窗邊桌前坐下，選了溫熱食物與透光薄片", "兩人把各自選的食物分一小份給對方", "Michael 碰了碰白石，Lucy 面前仍是原來的薄片"]),
-  },
-  Sensory:{
-    michael:illustratedScene('sensory-michael',["Lucy 說明如何暫停感官體驗", "從座位感受先後傳來的震動", "暫停後轉向 Lucy，在原位分享感受"]),
-    lucy:illustratedScene('sensory-lucy',["從座位看 Michael 確認如何停止體驗", "震動的間隙裡，Michael 留意另一側的方向", "從座位看 Michael 自己選擇較短的一段"]),
-    third:illustratedScene('sensory-third',["Lucy 向 Michael 說明開始與停止的位置", "兩人坐穩，各自留意震動來向與間隔", "體驗結束，兩人留在座位上交換感受"]),
-  },
-  Home:{
-    michael:illustratedScene('home-michael',["從居所內看向窗邊的藍色暮光與 Lucy", "在沙發旁看向安靜陪伴的 Lucy", "手指放下白石，Lucy 往房內走"]),
-    lucy:illustratedScene('home-lucy',["Michael 在沙發上慢慢眨眼，窗外天色已暗", "陪在 Michael 身旁，見他慢慢放鬆", "看著 Michael 放下白石旁的手"]),
-    third:illustratedScene('home-third',["Michael 和 Lucy 回到共同居所，窗外是晚霞", "Lucy 留在 Michael 身旁，兩人在暖光下安靜坐著", "Michael 放下手準備休息，Lucy 起身往房內走"]),
-  },
-  Repair:{
-    michael:illustratedScene('repair-michael',["從躺椅旁查看訊號支持模組的說明與透明構件"]),
-    lucy:illustratedScene('repair-lucy',["Lucy 望向正在讀說明的 Michael 和靜置的座椅"]),
-    third:illustratedScene('repair-third',["Michael 在躺椅旁查看說明，Lucy 在一旁等候"]),
-  },
-  Zero:{
-    michael:illustratedScene('zero-michael',["從入口望進無重力室，扶把與軟墊圍出活動空間"]),
-    lucy:illustratedScene('zero-lucy',["從另一側望進無重力室，近處有扶把和固定點"]),
-    third:illustratedScene('zero-third',["旁觀鏡頭看無重力室的整體空間"]),
-  },
-  Handling:{
-    michael:illustratedScene('handling-michael',["看向減載區的導引軌與支撐裝置"]),
-    lucy:illustratedScene('handling-lucy',["近看承托、定位和制動裝置"]),
-    third:illustratedScene('handling-third',["從側面看搬運區、定位與備援承載設備"]),
-  },
+  ...Object.fromEntries(Object.entries(laterStories).map(([key,chapter])=>[
+    key,Object.fromEntries(Object.entries(lenses).map(([lens,name])=>[
+      lens,illustratedScene(chapter.media+'-'+lens,chapter.pages[name].map(page=>page.title),'20261204')
+    ]))
+  ])),
   Michael:{
     michael:{photo:'lm-city.webp',alt:'從空橋望向 LM 城市',extraPhotos:[
     {src:'bridge-michael-step.webp',alt:'往前一步，透過同一座空橋的玻璃看見高低交錯的橋群與深谷'},
@@ -643,7 +650,15 @@ function renderPhoto(asset){
   const photos=galleryFrames(asset);
   const photo=$('pov-photo'),current=photos[activePovPhoto];
   photo.hidden=!current;
-  if(current){photo.src=current.src;photo.alt=current.alt;}
+  if(current){
+    photo.alt=current.alt;
+    if(photo.getAttribute('src')!==current.src)photo.src=current.src;
+    const next=photos[activePovPhoto+1];
+    if(next){
+      const preload=new Image();
+      preload.src=next.src;
+    }
+  }
   else photo.removeAttribute('src');
   let actionLabel=null;
   const posterFilm=posterFilmIndex();
@@ -658,7 +673,7 @@ function renderPhoto(asset){
   const filmGallery=isStudyFilmGallery();
   $('study-clip-title').hidden=!filmGallery||!current;
   if(filmGallery&&current)$('study-clip-title').firstElementChild.textContent='▶ '+current.alt;
-  $('pov-gallery').hidden=filmGallery||photos.length<2;
+  $('pov-gallery').hidden=filmGallery||photos.length<2||usesReadingGallery();
   $('pov-gallery').setAttribute('aria-label',filmGallery?'書房影片':'場景照片');
   $('pov-prev-photo').textContent=filmGallery?'‹ 上一支':'‹ 上一張';
   $('pov-next-photo').textContent=filmGallery?'下一支 ›':'下一張 ›';
@@ -694,6 +709,7 @@ function renderPovMedia(){
 function syncView(){const lucy=activeViewpoint==='Lucy', art=activeViewpoint==='Art', meet=activeViewpoint==='Meet', workshop=activeViewpoint==='Workshop', garden=activeViewpoint==='Garden', gravity=activeViewpoint==='Gravity', bridge=activeViewpoint==='Michael';document.body.dataset.viewpoint=activeViewpoint;
  const chapter=laterStories[activeViewpoint];
  document.body.classList.toggle('chapter-reading',!!chapter);
+ document.body.classList.toggle('reading-steady',!!mediaLens);
  document.body.classList.toggle('chapter-illustrated',!!chapter&&!!sceneAsset(activeViewpoint,mediaLens)?.photo);
  const gravityWide=gravity&&(!mediaLens||mediaLens==='third');
  document.body.classList.toggle('gravity-wide',gravityWide);
