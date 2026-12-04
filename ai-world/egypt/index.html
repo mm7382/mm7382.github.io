@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>古埃及 AI 自主世界 · AIWorldLab</title><script defer src="/assets/futurelab-section-strings.js?v=20261204b"></script><script defer src="/assets/site-languages.js?v=20261204-languages"></script><style>
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>古埃及 AI 自主世界 · AIWorldLab</title><script defer src="/assets/futurelab-section-strings.js?v=20261204b"></script><script defer src="/ai-world/egypt/english.js?v=20261204-records"></script><script defer src="/assets/world-english.js?v=20261204-records"></script><script defer src="/assets/site-languages.js?v=20261204-world-english"></script><style>
 :root{color-scheme:dark;--bg:#0d1814;--bar:#18281f;--card:#1b2d23;--edge:#4c6249;--text:#f3efdc;--muted:#becbb8}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,"PingFang TC",sans-serif}header,nav,main,footer{padding-inline:clamp(10px,1.8vw,36px)}main,footer{max-width:1580px;margin:auto}header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-block:12px;background:var(--bar);border-bottom:1px solid var(--edge)}header strong{font: bold clamp(28px,3vw,42px) Georgia,serif}header small{margin-left:12px}small,p,footer,label{color:var(--muted)}a{color:inherit}nav{padding-block:10px;border-bottom:1px solid var(--edge);font-weight:650}.actions,.tools,.controls{display:flex;align-items:center;gap:8px}.actions span,.badge{border:1px solid var(--edge);border-radius:12px;padding:6px 12px}.actions button{border-radius:99px;background:#d6e7b2;color:#19261c;font-weight:700}button,input,select,textarea{font:inherit;color:inherit;background:#15241c;border:1px solid var(--edge);border-radius:8px;padding:6px 12px}button,summary{cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #edf3ab}button:disabled{opacity:.5;cursor:default}.hero{display:flex;justify-content:space-between;gap:25px;padding-block:24px}.hero p{max-width:760px}.metrics{text-align:right;min-width:224px;color:var(--muted);display:grid;justify-items:end;gap:3px}.metrics b{font-size:clamp(22px,2.5vw,36px);color:var(--text);font-variant-numeric:tabular-nums}.badge{font-size:14px}h1,h2,p{margin:0 0 8px}h1{font:700 clamp(30px,3.4vw,48px) Georgia,"Songti TC",serif}h2{font-size:22px}h2 small{font-size:14px}
 #map{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:16/8.6;border-radius:17px;border:1px solid var(--edge);background:#36402e;touch-action:pan-y}#layer{position:absolute;inset:0;isolation:isolate;transform-origin:0 0}#layer>span,#layer>img{position:absolute;transform:translate(-50%,-100%)}.tag,.work{border-radius:5px;padding:1px 5px;color:#fff6e3;background:#283626ba;font-size:clamp(10px,1.1vw,15px)}.work{background:#624522db}#layer .speech{background:#f6ead1;color:#332a19;border:1px solid #ae9770;border-radius:12px;padding:8px 11px;width:clamp(122px,19%,250px);line-height:1.4;font-size:clamp(11px,1.05vw,15px);box-shadow:0 3px 12px #0004;z-index:2}.speech b{display:block;color:#72522c}.speech:after{content:'';position:absolute;top:100%;left:50%;border:7px solid transparent;border-top-color:#f6ead1}.tools{position:absolute;bottom:12px;right:12px;flex-direction:column;gap:0;border:1px solid var(--edge);border-radius:12px;overflow:hidden;background:#18291fee}.tools button{background:transparent;border:0;border-radius:0;font-weight:bold}.tools button:first-child,.tools button:nth-child(3){font-size:23px}article{background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:clamp(14px,2vw,26px);margin:22px 0}summary{font-weight:600;color:var(--muted)}.scroll{max-height:300px;overflow:auto;scrollbar-color:#65705e #1b2921}.row{padding:14px 0;border-bottom:1px solid #415144}.row small,.row strong,.row span{display:block}.row span{color:var(--muted)}.controls{flex-wrap:wrap;margin:8px 0}.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(154px,1fr));gap:12px}.person{display:grid;align-content:start;gap:3px;border:1px solid var(--edge);border-radius:13px;background:#26382b;padding:12px;text-align:left}.person img{width:100%;aspect-ratio:1;object-fit:contain;background:#dce6cf;border-radius:8px}.person span{color:var(--muted);font-size:14px}.person button{padding:0;border:0;background:none}.person button img{display:block}label,input,textarea{display:block}textarea{min-height:100px}fieldset{border:0;padding:0;margin:0}fieldset input,textarea{width:100%;margin:3px 0 12px}dialog{max-width:min(90vw,550px);background:var(--card);color:var(--text);border:1px solid var(--edge);border-radius:14px}dialog img{max-width:100%;max-height:65vh;display:block;margin:auto}dialog::backdrop{background:#061009cb}footer{padding-block:12px;font-size:13px}@media(max-width:720px){.hero{display:block}.metrics{text-align:left;justify-items:start;margin-top:12px}.actions{flex-wrap:wrap}header small{display:none}#map{aspect-ratio:1.3}.tools button{padding:2px 9px}.speech{max-height:80px;overflow:auto}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -175,9 +175,26 @@ el('pause').onclick=()=>{
 };
 const voices=['#f2ce91','#95d4e8','#c7afea','#ace2a9','#f5ab9e','#f0bad5'];
 const ink=['#71501c','#225c70','#624080','#365d32','#843e36','#793952'];
+function englishMessage(h){
+ const transfer=h.message?.match(/^已移轉 (\d+) (stone|block|reed|food|water)$/);
+ if(transfer){
+  const [,quantity,material]=transfer;
+  const verbs={gather:'Gathered',take:'Retrieved',drop:'Stored'};
+  const supplies={stone:'stone',block:'stone blocks',reed:'reeds',food:'food',water:'water'};
+  return (verbs[h.action]||'Moved')+' '+quantity+' × '+supplies[material];
+ }
+ return window.WorldEnglish.text(h.message);
+}
+function englishRecord(h){
+ const t=text=>window.WorldEnglish.text(text);
+ return ['Settlement · Day '+h.day+' · #'+h.id,t(h.name)+(h.say?': '+t(h.say):''),(h.ok?'Action: ':'Incomplete: ')+englishMessage(h)];
+}
 function recordRow(h){
  const row=node('div');row.className='row';
- row.append(node('small','聚落 · 第 '+h.day+' 天 · #'+h.id),node('strong',h.name+(h.say?'　'+h.say:'')),node('span',(h.ok?'行動：':'未完成：')+actionMessage(h)));
+ if(window.WorldEnglish?.enabled){
+  const [meta,speech,narration]=englishRecord(h);
+  row.append(node('small',meta),node('strong',speech),node('span',narration));
+ }else{row.append(node('small','聚落 · 第 '+h.day+' 天 · #'+h.id),node('strong',h.name+(h.say?'　'+h.say:'')),node('span',(h.ok?'行動：':'未完成：')+actionMessage(h)));}
  const line=row.children[1];
  line.style.color=voices[h.actor%voices.length];
  line.style.cssText='--voice-night:'+voices[h.actor%voices.length]+';--voice-day:'+ink[h.actor%ink.length]+';color:'+voices[h.actor%voices.length];
@@ -225,7 +242,19 @@ function galleryCard(title,description,src,plots=1){
  card.append(node('b',title),node('span',description));return card;
 }
 
-function history(){if(!data)return;const rows=data.history.filter(h=>(!el('actor').value||el('actor').value===h.name)&&(!el('outcome').value||String(h.ok)===el('outcome').value)&&line(h).includes(el('search').value));el('recordCount').textContent=rows.length+' 則紀錄';listRecords('history',rows.slice().reverse(),'沒有符合條件的紀錄')}
+let egyptVisible=200;
+function history(){
+ if(!data)return;
+ const query=el('search').value.trim().toLowerCase();
+ const rows=data.history.filter(h=>(!el('actor').value||el('actor').value===h.name)&&(!el('outcome').value||String(h.ok)===el('outcome').value)&&
+  (!query||(window.WorldEnglish?.enabled?englishRecord(h).join(' '):line(h)).toLowerCase().includes(query)));
+ el('recordCount').textContent=rows.length+' 則紀錄';
+ listRecords('history',rows.slice(-egyptVisible).reverse(),'沒有符合條件的紀錄');
+ if(rows.length>egyptVisible){
+  const list=el('history'),more=document.createElement('button');more.type='button';more.textContent=window.WorldEnglish?.enabled?'Show 200 older records':'載入前 200 筆紀錄';
+  more.onclick=()=>{egyptVisible+=200;history();list.querySelector('button')?.focus()};list.append(more);
+ }
+}
 function render(){const s=data.state;el('population').textContent='聚落居民 '+s.actors.length+' 位';layer.replaceChildren();el('people').replaceChildren();const selected=el('actor').value;el('actor').replaceChildren(new Option('全部居民',''));
  for(const [key,loc] of Object.entries(s.sites)){
  const n=node('button');n.className='site-marker';n.type='button';n.ariaLabel=loc.name;n.ariaExpanded=String(selectedSite===key);
@@ -315,8 +344,9 @@ function scenePeriod(seconds){
 function clock(){if(!data)return;const now=Date.now()/1000,shown=paused?pausedAt:now,age=shown-data.status.updated,active=['deciding','waiting','offline'].includes(data.status.phase),fresh=age<90;el('phase').textContent=paused?'觀看已暫停':active?(fresh?(data.status.phase==='offline'?'接續已核准工程 · 等待 AI 連線':'最近回報運行中'):'更新中斷，顯示快照'):({attention:'居民決策已暫停',reconnecting:'居民服務重新連線中',ready:'已就緒',idle:'已暫停',stopped:'已停止'}[data.status.phase]||data.status.phase);const sec=data.seconds+(active&&fresh?Math.max(0,shown-data.snapshotAt)*60/(data.realSecondsPerDay||60):0);el('timeRate').textContent='現實 '+((data.realSecondsPerDay||60)/60)+' 分鐘＝世界 1 天';map.className=scenePeriod(sec);el('daylight').textContent=periodNames[map.className];el('worldTime').textContent=worldDate(sec);el('river').textContent='尼羅河 · '+({'退水':'洪水消退期','乾季':'乾季','洪水':'氾濫期'}[data.season]||data.season);el('real').textContent='台灣 '+ts(now)}
 el('actor').onchange=el('outcome').onchange=el('search').oninput=history;
 function acceptSnapshot(snapshot){
- if(!data || (!paused && snapshot.snapshotAt>=data.snapshotAt)){data=snapshot;render()}
+ if(!data || (!paused && snapshot.snapshotAt>=data.snapshotAt)){window.WorldEnglish?.merge(snapshot.english);data=snapshot;render()}
 }
+document.addEventListener('site-language-change',()=>{if(data){window.WorldEnglish?.merge(data.english);render()}});
 function showLocalWorld(snapshot){
  acceptSnapshot(snapshot);
 }

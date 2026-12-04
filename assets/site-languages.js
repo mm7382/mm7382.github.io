@@ -158,6 +158,9 @@ function translated(original){
   const found=translatedRaw(previous);
   if(found!==previous)value=found;
  }
+ if(current==='en'&&typeof value==='string'&&window.WorldEnglish){
+  value=window.WorldEnglish.display(original,value);
+ }
  return typeof value==='string'?value.replace(legacy,current==='en'?'Future Lab':'未來實驗室'):value;
 }
 function translatedRaw(original){const s=normalize(original);if(current==='en'){if(domain.has(s))return domain.get(s);if(domainOnly?.test(s)&&domainRE)return s.replace(domainRE,m=>domain.get(m));const m=s.match(/^第\s*(\d+)\s*卦[・·]\s*(.+)$/);if(m)return 'Hexagram '+m[1]+' · '+captureText(m[2]);}const p=pairs.get(s);if(p)return current==='en'?p.en:p.zh;
