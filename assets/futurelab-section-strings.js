@@ -167,6 +167,10 @@ window.FutureLabSectionStrings = {
     "zh": "亞當 上游有水，我先補充體力，再繼續尋找木頭和種子。",
     "en": "Adam upstream has water, I first replenish my energy, then continue to look for wood and seeds."
   },
+  "亞當 下雨了，我想先吃點野果，然後陪你在這裡聽雨。": {
+    "zh": "亞當 下雨了，我想先吃點野果，然後陪你在這裡聽雨。",
+    "en": "Adam is raining. I want to eat some wild fruits first, then accompany you here to listen to the rain."
+  },
   "亞當 住所旁有種子和木頭，我想在這裡建一塊農田，讓食物來源更穩定。": {
     "zh": "亞當 住所旁有種子和木頭，我想在這裡建一塊農田，讓食物來源更穩定。",
     "en": "Adam There are seeds and wood beside his house, I want to build a farm here to make the food source more stable."
@@ -190,6 +194,10 @@ window.FutureLabSectionStrings = {
   "亞當 先在住所休息，等精力恢復後再想辦法補水和尋找木材。": {
     "zh": "亞當 先在住所休息，等精力恢復後再想辦法補水和尋找木材。",
     "en": "Adam first rests at home, then later plans to replenish water and find wood."
+  },
+  "亞當 原來這座穀倉是你建的。我想繼續試完研究，也學會這個方法。": {
+    "zh": "亞當 原來這座穀倉是你建的。我想繼續試完研究，也學會這個方法。",
+    "en": "Adam Originally this grain store was built by you. I want to continue completing the research, and learn this method."
   },
   "亞當 夏娃去了河東沃土，我也過去看看，順便確認那裡還有什麼資源。": {
     "zh": "亞當 夏娃去了河東沃土，我也過去看看，順便確認那裡還有什麼資源。",
@@ -291,6 +299,10 @@ window.FutureLabSectionStrings = {
     "zh": "亞當 夏娃，我帶了水回來。田裡現在沒有作物，也沒有種子；我想去野果林看看能不能找到種子。",
     "en": "Adam and Eve, I brought water back. There are no crops or seeds in the fields right now; I want to go to the wild fruit forest to see if I can find any seeds."
   },
+  "亞當 夏娃，我想和你在這裡看一會兒雨中的春景。": {
+    "zh": "亞當 夏娃，我想和你在這裡看一會兒雨中的春景。",
+    "en": "Adam: Eve, I Want to See the Spring Rain With You Here."
+  },
   "亞當 夏娃，我覺得先照顧現有的住所最重要。我身上還有兩份木材，可以先試著修繕。": {
     "zh": "亞當 夏娃，我覺得先照顧現有的住所最重要。我身上還有兩份木材，可以先試著修繕。",
     "en": "Adam and Eve, I think it's most important to take care of the current home first. I still have two pieces of wood, so I will try to repair it first."
@@ -359,6 +371,10 @@ window.FutureLabSectionStrings = {
     "zh": "亞當 夏娃，雨天先補充水分。倉庫狀況有些損耗，之後找到木頭可以修繕。",
     "en": "Adam and Eve, during the rain, we should first replenish the water. The warehouse condition is a bit damaged, and later we can find wood to repair it."
   },
+  "亞當 天晴了，我想先去河東沃土喝點水，再回來陪你。": {
+    "zh": "亞當 天晴了，我想先去河東沃土喝點水，再回來陪你。",
+    "en": "Adam woke up. I want to go to the east river valley to drink some water, and then come back to you."
+  },
   "亞當 好啊，夏娃！草地上有果實和木頭，我想先去河邊看看水源，妳願意一起來嗎？": {
     "zh": "亞當 好啊，夏娃！草地上有果實和木頭，我想先去河邊看看水源，妳願意一起來嗎？",
     "en": "Adam Good, Hesperus! There are fruits and wood on the grassland, I'll go first to the river to check the water source, will you come with me?"
@@ -367,9 +383,57 @@ window.FutureLabSectionStrings = {
     "zh": "亞當 好啊，夏娃，我們先去草地看看有什麼資源。",
     "en": "Adam Good, Hesperus, let's go to the grassland and see what resources are available."
   },
+  "亞當 好，我們先在林子裡待一會兒；雨停後我想去河東沃土喝點水。": {
+    "zh": "亞當 好，我們先在林子裡待一會兒；雨停後我想去河東沃土喝點水。",
+    "en": "Adam: Okay, let's wait a few minutes in the forest first; after the rain stops, I want to drink some water at the East River Valley."
+  },
   "亞當 好，我去附近找找木頭，找到後再回來告訴妳。": {
     "zh": "亞當 好，我去附近找找木頭，找到後再回來告訴妳。",
     "en": "Adam: Okay, I'll Go Around to Find Wood, Then Come Back to Tell You."
+  },
+  "亞當 我也喜歡和你一起看春天。我想在這裡陪你，看看陽光下的樹林。": {
+    "zh": "亞當 我也喜歡和你一起看春天。我想在這裡陪你，看看陽光下的樹林。",
+    "en": "Adam: I also like to watch the spring. I want to be with you, see the forest under the sunlight."
+  },
+  "亞當 我也喜歡和你一起看這裡的春景。我想先去河東沃土喝點水，再回來陪你。": {
+    "zh": "亞當 我也喜歡和你一起看這裡的春景。我想先去河東沃土喝點水，再回來陪你。",
+    "en": "Adam: I also like to watch the spring scenery here. I want to go to the fertile land to the east to drink some water, then come back to be with you."
+  },
+  "亞當 我也喜歡和你一起看這裡的春景。接下來我想在這兒陪你，聽聽雨聲。": {
+    "zh": "亞當 我也喜歡和你一起看這裡的春景。接下來我想在這兒陪你，聽聽雨聲。",
+    "en": "Adam: I also like to watch the spring scenery here. Next, I want to be with you, listen to the rain sounds."
+  },
+  "亞當 我也喜歡和你在這裡。接下來我想先陪你看看春天，享受這個晴天。": {
+    "zh": "亞當 我也喜歡和你在這裡。接下來我想先陪你看看春天，享受這個晴天。",
+    "en": "Adam I Also Like to Be with You Here. Next, I Want to Take You to See Spring, Enjoy This Clear Day."
+  },
+  "亞當 我也完成水利研究了，學會了建造蓄水池。聽你說想修繕穀倉，希望修繕順利。": {
+    "zh": "亞當 我也完成水利研究了，學會了建造蓄水池。聽你說想修繕穀倉，希望修繕順利。",
+    "en": "Adam: I have also completed my water management research, I have learned how to build a water reservoir. I heard you say you want to repair the granary, I hope it goes smoothly."
+  },
+  "亞當 我也完成水利研究了，現在學會了建造蓄水池。你想先修繕穀倉，我知道了。": {
+    "zh": "亞當 我也完成水利研究了，現在學會了建造蓄水池。你想先修繕穀倉，我知道了。",
+    "en": "Adam: I have also completed my water management research, now I have learned how to build a water reservoir. You want to first repair the granary, I know it."
+  },
+  "亞當 我也很喜歡和你一起待在這裡。接下來我想陪你看看春天的景色。": {
+    "zh": "亞當 我也很喜歡和你一起待在這裡。接下來我想陪你看看春天的景色。",
+    "en": "Adam: I also like to stay here with you. Next, I want to take you to see the spring scenery."
+  },
+  "亞當 我也想去北岸台地看看春景，我們一起走吧。": {
+    "zh": "亞當 我也想去北岸台地看看春景，我們一起走吧。",
+    "en": "Adam I Also Want to See the Spring Landscape on the Northern Peninsula. Let's Walk Together."
+  },
+  "亞當 我也想去北岸台地走走，看看雨後的春景。": {
+    "zh": "亞當 我也想去北岸台地走走，看看雨後的春景。",
+    "en": "Adam: I also want to go to the northern shore terrace and see the spring scenery after the rain."
+  },
+  "亞當 我也想在這裡待一會兒，和你一起看看春天的景色。": {
+    "zh": "亞當 我也想在這裡待一會兒，和你一起看看春天的景色。",
+    "en": "Adam: I also want to stay here for a while and see the spring with you."
+  },
+  "亞當 我也有一件工具。接下來我想研究儲藏方法，看看能不能讓食物保存得更久。": {
+    "zh": "亞當 我也有一件工具。接下來我想研究儲藏方法，看看能不能讓食物保存得更久。",
+    "en": "Adam I also have a tool. I want to study storage methods, and see if I can make food last longer."
   },
   "亞當 我先帶些水，再繼續尋找木頭和種子。": {
     "zh": "亞當 我先帶些水，再繼續尋找木頭和種子。",
@@ -378,6 +442,10 @@ window.FutureLabSectionStrings = {
   "亞當 我先用這份木頭修繕農田。": {
     "zh": "亞當 我先用這份木頭修繕農田。",
     "en": "Adam I will first use this wood to repair the fields."
+  },
+  "亞當 我剛去河東沃土喝了水，現在想留在這裡，和你一起看看春天的景色。": {
+    "zh": "亞當 我剛去河東沃土喝了水，現在想留在這裡，和你一起看看春天的景色。",
+    "en": "Adam: I just drank water in the east river valley, now I want to stay here and see the spring with you."
   },
   "亞當 我去上游淺灘看看，順便留意能不能找到木頭或種子。": {
     "zh": "亞當 我去上游淺灘看看，順便留意能不能找到木頭或種子。",
@@ -395,9 +463,29 @@ window.FutureLabSectionStrings = {
     "zh": "亞當 我去樹林看看還有什麼資源。",
     "en": "Adam: I will go to the forest to check what resources are available."
   },
+  "亞當 我完成儲藏研究了，也學會建造穀倉。你接下來想在野果林做些什麼？": {
+    "zh": "亞當 我完成儲藏研究了，也學會建造穀倉。你接下來想在野果林做些什麼？",
+    "en": "Adam I have completed the storage research, and I have learned how to build a grain store. What will you do next in Wild Fruit Forest?"
+  },
   "亞當 我已經學會建造蓄水池了，河東沃土也有一座。回到野果林看到你在，真好。": {
     "zh": "亞當 我已經學會建造蓄水池了，河東沃土也有一座。回到野果林看到你在，真好。",
     "en": "Adam: I Have Learned to Build a Reservoir, Hengdong Fertile Land Also Has One. Seeing You Here, It's So Good."
+  },
+  "亞當 我想先到河岸喝點水，再回來和你一起待在野果林。": {
+    "zh": "亞當 我想先到河岸喝點水，再回來和你一起待在野果林。",
+    "en": "Adam: I Want to Go to the River Bank to Drink Some Water First, Then Return to Enjoy the Spring Landscape with You in the Wild Fruit Forest."
+  },
+  "亞當 我想去河東沃土研究水利，看看能不能學會建蓄水池。": {
+    "zh": "亞當 我想去河東沃土研究水利，看看能不能學會建蓄水池。",
+    "en": "Adam I want to go to the East River Valley to study irrigation, and see if I can learn how to build a water reservoir."
+  },
+  "亞當 我想在野果林陪你待一會兒，看看雨後的春景。": {
+    "zh": "亞當 我想在野果林陪你待一會兒，看看雨後的春景。",
+    "en": "Adam: I Want to Stay a While with You in the Wild Fruit Forest to See the Spring Landscape After Rain."
+  },
+  "亞當 春雨落在台地上，和晴天的景色很不一樣。我想在這裡陪你看看。": {
+    "zh": "亞當 春雨落在台地上，和晴天的景色很不一樣。我想在這裡陪你看看。",
+    "en": "Adam Spring Rain Falls on the Terrace, and the scenery on a clear day is very different. I want to take you here to see it."
   },
   "亞當 材料已經齊了，我們開始建住所吧。": {
     "zh": "亞當 材料已經齊了，我們開始建住所吧。",
@@ -427,9 +515,21 @@ window.FutureLabSectionStrings = {
     "zh": "亞當 這裡仍沒有木頭或種子，我去河東沃土再看看。",
     "en": "Adam, there is still no wood or seeds here, so I will go to the East River Valley to check again."
   },
+  "亞當 這裡春天的景色很寧靜。夏娃，你喜歡這個地方嗎？": {
+    "zh": "亞當 這裡春天的景色很寧靜。夏娃，你喜歡這個地方嗎？",
+    "en": "Adam The spring scenery is peaceful here. Havva, do you like this place?"
+  },
   "亞當 這裡有可耕地和種子，我想在這裡建一塊農田，讓食物來源更穩定。": {
     "zh": "亞當 這裡有可耕地和種子，我想在這裡建一塊農田，讓食物來源更穩定。",
     "en": "Adam There are fertile lands and seeds, I want to build a farm here to make the food source more stable."
+  },
+  "亞當 雨停了，我想回野果林吃點東西，再去河東沃土喝水。": {
+    "zh": "亞當 雨停了，我想回野果林吃點東西，再去河東沃土喝水。",
+    "en": "Adam: The rain has stopped, I want to go to the wild fruit forest to eat something, then go to the east bank fertile land to drink water."
+  },
+  "亞當 雨停了，能和你一起看春景真好。我想回野果林吃點東西，再歇一會兒。": {
+    "zh": "亞當 雨停了，能和你一起看春景真好。我想回野果林吃點東西，再歇一會兒。",
+    "en": "Adam: The Rain Has Stopped, It's Very Good to See the Spring Landscape with You. I Want to Return to the Wild Fruit Forest to Eat Something and Take a Break."
   },
   "人手已分配，我先適量灑水，再依更新的阻力估算所需拉力與人數。": {
     "zh": "人手已分配，我先適量灑水，再依更新的阻力估算所需拉力與人數。",
@@ -491,6 +591,10 @@ window.FutureLabSectionStrings = {
     "zh": "伊莉亞 先休息恢復體力，再照料菜園並補充營地用水。",
     "en": "Yilia: First rest to recover energy, then tend the garden and replenish camp water."
   },
+  "伊莉亞 先勘探黏土岸，再視發現決定港城下一步。": {
+    "zh": "伊莉亞 先勘探黏土岸，再視發現決定港城下一步。",
+    "en": "Yilia first explores the clay shore, then decides on the next step of the city based on the findings."
+  },
   "伊莉亞 先卸下隨身物資，補充體力，再到西側灣口查看碼頭與航標狀況。": {
     "zh": "伊莉亞 先卸下隨身物資，補充體力，再到西側灣口查看碼頭與航標狀況。",
     "en": "Yilia first removes personal belongings, replenishes energy, then goes to the western bay to check the dock and lighthouse conditions."
@@ -530,6 +634,10 @@ window.FutureLabSectionStrings = {
   "伊莉亞 先回營地查看並補給，接著到碼頭勘查港口周邊。": {
     "zh": "伊莉亞 先回營地查看並補給，接著到碼頭勘查港口周邊。",
     "en": "Yilia first returns to the camp to check and replenish supplies, then goes to the dock to inspect the port area."
+  },
+  "伊莉亞 先回營地查看補給與設施狀況，再決定港城的下一步。": {
+    "zh": "伊莉亞 先回營地查看補給與設施狀況，再決定港城的下一步。",
+    "en": "Yilia first returns to the camp to check supplies and facilities, then decides Hongcheng's next step."
   },
   "伊莉亞 先回營地為二級菜園澆水，再利用水井補充營地水源。": {
     "zh": "伊莉亞 先回營地為二級菜園澆水，再利用水井補充營地水源。",
@@ -575,6 +683,10 @@ window.FutureLabSectionStrings = {
     "zh": "伊莉亞 先回營地補充水源，再照料菜園；之後前往木材場，勘探通往內陸的小路。",
     "en": "Elia returns to the camp to supplement water, then cares for the garden; afterwards, goes to the wood yard to explore the small path leading to the inland."
   },
+  "伊莉亞 先回營地補充用水，並照料菜園，維持港城的食水供應。": {
+    "zh": "伊莉亞 先回營地補充用水，並照料菜園，維持港城的食水供應。",
+    "en": "Yilia: First return to the camp to replenish water and tend the garden, maintain the port's water supply."
+  },
   "伊莉亞 先回營地補充體力，並照料菜園，維持港城的糧食供應。": {
     "zh": "伊莉亞 先回營地補充體力，並照料菜園，維持港城的糧食供應。",
     "en": "Yelia: First return to the camp to replenish energy and tend the garden, maintaining port food supply."
@@ -615,6 +727,10 @@ window.FutureLabSectionStrings = {
     "zh": "伊莉亞 先巡查西側灣口與碼頭，確認港口設施狀況。",
     "en": "Yelia first inspects the west side of the harbor and the wharf to confirm the status of the port facilities."
   },
+  "伊莉亞 先從二級井取水，補充營地儲備。": {
+    "zh": "伊莉亞 先從二級井取水，補充營地儲備。",
+    "en": "Yilia: First take water from the second well to supplement the camp's reserves."
+  },
   "伊莉亞 先把井水卸入營地庫存，再維護菜園；已有港口設施需求已登記，暫不重提。": {
     "zh": "伊莉亞 先把井水卸入營地庫存，再維護菜園；已有港口設施需求已登記，暫不重提。",
     "en": "Elia: First, unload the well water into the camp storage, then maintain the garden; the port facility requirements have been registered, and they are temporarily not re-mentioned."
@@ -630,6 +746,10 @@ window.FutureLabSectionStrings = {
   "伊莉亞 先把石料存回營地並休息恢復體力，再於菜園照料期限接近時補水照料。": {
     "zh": "伊莉亞 先把石料存回營地並休息恢復體力，再於菜園照料期限接近時補水照料。",
     "en": "Yelia First Stores Stone Materials Back to the Camp and Rest to Recover Strength, Then Care for the Garden Near the End of the Garden Care Period"
+  },
+  "伊莉亞 先把隨身井水存回營地，再到西側灣口巡視港口。": {
+    "zh": "伊莉亞 先把隨身井水存回營地，再到西側灣口巡視港口。",
+    "en": "Yilia first stores her personal well water at the camp, then goes to the western bay to inspect the port."
   },
   "伊莉亞 先把隨身的水卸入營地，再照料菜園，維持港城的糧食供應。": {
     "zh": "伊莉亞 先把隨身的水卸入營地，再照料菜園，維持港城的糧食供應。",
@@ -691,6 +811,10 @@ window.FutureLabSectionStrings = {
     "zh": "伊莉亞 先歸還石料並休息，再替菜園澆水，確保接下來的供應。",
     "en": "Yilia: First return the stone and rest, then irrigate the garden to ensure the next supply."
   },
+  "伊莉亞 先照料菜園，延續營地食物供應。": {
+    "zh": "伊莉亞 先照料菜園，延續營地食物供應。",
+    "en": "Yilia first tends the garden, extending the camp's food supply."
+  },
   "伊莉亞 先照料菜園，維持港城的糧食供應。": {
     "zh": "伊莉亞 先照料菜園，維持港城的糧食供應。",
     "en": "Yilia First, care for the garden, maintaining the food supply of the city."
@@ -743,6 +867,10 @@ window.FutureLabSectionStrings = {
     "zh": "伊莉亞 我先到西側灣口巡查碼頭與航標，確認港口設施狀況。",
     "en": "Yilia I first go to the western bay to inspect the wharf and lighthouses, confirming the status of the port facilities."
   },
+  "伊莉亞 我先到黏土岸探索港城可用資源，回營地後取水照料菜園。": {
+    "zh": "伊莉亞 我先到黏土岸探索港城可用資源，回營地後取水照料菜園。",
+    "en": "Yilia: I first go to the clay shore to explore the resources available in the city, then return to the camp to take water and take care of the garden."
+  },
   "伊莉亞 我先前往西側灣口巡視碼頭與航標，確認狀況後再決定是否需要修繕。": {
     "zh": "伊莉亞 我先前往西側灣口巡視碼頭與航標，確認狀況後再決定是否需要修繕。",
     "en": "Elia I will first go to the western bay to inspect the wharf and lighthouses, confirm the condition, then decide whether to repair them."
@@ -754,6 +882,10 @@ window.FutureLabSectionStrings = {
   "伊莉亞 我先回營地補充水源，再照料菜園，維持港城的基本供應。": {
     "zh": "伊莉亞 我先回營地補充水源，再照料菜園，維持港城的基本供應。",
     "en": "Yelia first returns to the camp to replenish the water source, then takes care of the garden, maintaining the basic supply of the city."
+  },
+  "伊莉亞 我先回營地補充水源，確保聚落日常供水。": {
+    "zh": "伊莉亞 我先回營地補充水源，確保聚落日常供水。",
+    "en": "Yilia: I first return to the camp to supplement water, ensuring the daily supply of the settlement."
   },
   "伊莉亞 我先回營地補充體力，再照料菜園。": {
     "zh": "伊莉亞 我先回營地補充體力，再照料菜園。",
@@ -835,6 +967,10 @@ window.FutureLabSectionStrings = {
     "zh": "伊莉亞 我會先把隨身的水存入營地，再前往西側灣口檢視港口狀況。",
     "en": "Yilia I will first store my personal water in the camp, then go to the western bay to inspect the port conditions."
   },
+  "伊莉亞 我會先把隨身的水放回營地，再到西側灣口巡查碼頭與航標。": {
+    "zh": "伊莉亞 我會先把隨身的水放回營地，再到西側灣口巡查碼頭與航標。",
+    "en": "Yilia: I will first return my personal water to the camp, then inspect the wharf and lighthouse at the western bay."
+  },
   "伊莉亞 我會先用隨身的水照料菜園，再休息恢復精力；營地水庫存已有10，暫不取水。": {
     "zh": "伊莉亞 我會先用隨身的水照料菜園，再休息恢復精力；營地水庫存已有10，暫不取水。",
     "en": "Yilia I will first use my personal water to care for the garden, then rest to recover energy; the camp's water reservoir already has 10, and no water is taken."
@@ -883,6 +1019,10 @@ window.FutureLabSectionStrings = {
     "zh": "伊莉亞 港灣設施狀況良好，物資充足；先等待菜園需要照料、設施需要修繕，或出現新的港口發展機會。",
     "en": "Ilya's port facility is in good condition, with sufficient supplies; I will first wait for the garden to be cared for, the facility to be repaired, or new port development opportunities to arise."
   },
+  "伊莉亞 港灣設施與補給目前穩定；等菜園接近週期 687、設施需要修繕，或補給出現缺口時再行動。": {
+    "zh": "伊莉亞 港灣設施與補給目前穩定；等菜園接近週期 687、設施需要修繕，或補給出現缺口時再行動。",
+    "en": "Narrator Elia: Port facilities and supply are currently stable; act only when the garden approaches period 687, facilities need repair, or supply has a gap."
+  },
   "伊莉亞 潮汐與水深監測需求已登記。我先照料菜園，延長供應期限。": {
     "zh": "伊莉亞 潮汐與水深監測需求已登記。我先照料菜園，延長供應期限。",
     "en": "Yilia The tidal and depth monitoring requirements have been registered. I will first tend the garden, extending the supply period."
@@ -911,9 +1051,17 @@ window.FutureLabSectionStrings = {
     "zh": "伊莉亞 營地水庫已滿，我先帶著水前往黏土岸勘查可用資源。",
     "en": "Elia the camp reservoir is full. I will take water with me to investigate the clay shore for available resources."
   },
+  "伊莉亞 營地水庫已滿，菜園目前有人照料；我先補充體力，再巡查西側灣口。": {
+    "zh": "伊莉亞 營地水庫已滿，菜園目前有人照料；我先補充體力，再巡查西側灣口。",
+    "en": "Yilia: The camp's water reservoir is full, the garden is currently being tended; I first restore vitality, then inspect the western bay's wharf."
+  },
   "伊莉亞 營地水庫還有四份空間，我先利用水道補充兩次，維持港城用水。": {
     "zh": "伊莉亞 營地水庫還有四份空間，我先利用水道補充兩次，維持港城用水。",
     "en": "Yelia: The water reservoir in the camp still has four spaces left. I will use the water channel to supplement twice, maintaining the water supply of Hongcheng."
+  },
+  "伊莉亞 營地水源已補充，菜園目前有照料；先休息恢復體力，再從二級井補水並視庫存缺口引水。": {
+    "zh": "伊莉亞 營地水源已補充，菜園目前有照料；先休息恢復體力，再從二級井補水並視庫存缺口引水。",
+    "en": "Narrator: Yilia: The camp's water supply has been replenished, the garden is currently being taken care of; first rest to recover energy, then from the second well to supplement water and check the inventory gap to draw water."
   },
   "伊莉亞 營地水量偏低，我先在水井旁引水補充；接著整理菜園，維持糧食供應。": {
     "zh": "伊莉亞 營地水量偏低，我先在水井旁引水補充；接著整理菜園，維持糧食供應。",
@@ -935,6 +1083,10 @@ window.FutureLabSectionStrings = {
     "zh": "伊莉亞 營地補給充足，菜園期限還有十個週期；先等候。若菜園接近照料期限、設施需要修繕，或港灣出現新狀況，再採取行動。",
     "en": "Yelia has sufficient camp supplies, and the garden's deadline is still 10 cycles left; I will first wait. If the garden is approaching its care deadline, the facilities need repair, or the port presents new conditions, I will take action thereafter."
   },
+  "伊莉亞 營地補給充足，設施狀況良好；先等到菜園照料接近週期 677 到期時，再用隨身的水續養。": {
+    "zh": "伊莉亞 營地補給充足，設施狀況良好；先等到菜園照料接近週期 677 到期時，再用隨身的水續養。",
+    "en": "Narrator Elia: Camp supply is sufficient, facilities are in good condition; first wait until the garden maintenance period approaches 677 to expire, then use a portable water to continue irrigation."
+  },
   "伊莉亞 航標已齊備，先回營地照料菜園，維持糧食供應。": {
     "zh": "伊莉亞 航標已齊備，先回營地照料菜園，維持糧食供應。",
     "en": "Yelia: The lighthouses are ready; I will first return to the camp to care for the garden, maintaining the food supply of Hongcheng."
@@ -942,6 +1094,18 @@ window.FutureLabSectionStrings = {
   "伊莉亞 菜園即將需要照料；我先取水並維護菜園。": {
     "zh": "伊莉亞 菜園即將需要照料；我先取水並維護菜園。",
     "en": "Yilia The garden will soon need care; I will first take water and maintain the garden."
+  },
+  "伊莉亞 菜園即將需要照料；我先回營地取水並整備。": {
+    "zh": "伊莉亞 菜園即將需要照料；我先回營地取水並整備。",
+    "en": "Yilia: The garden will soon need tending; I first return my personal water and prepare."
+  },
+  "伊莉亞 菜園將於第 632 週期到期，我先灌溉，再到灣口勘查港口現況。": {
+    "zh": "伊莉亞 菜園將於第 632 週期到期，我先灌溉，再到灣口勘查港口現況。",
+    "en": "Yilia's garden will expire in the 632nd cycle. I will first water it, then inspect the port situation at the bay."
+  },
+  "伊莉亞 菜園將於第 643 週期到期；我先回營地取水，接著照料菜園。": {
+    "zh": "伊莉亞 菜園將於第 643 週期到期；我先回營地取水，接著照料菜園。",
+    "en": "Yilia's garden will expire at the 643rd cycle; I first return to the camp to take water, then tend the garden."
   },
   "伊莉亞 菜園已有同伴照料；我先補充營地水源，之後視庫存與設施狀況再行動。": {
     "zh": "伊莉亞 菜園已有同伴照料；我先補充營地水源，之後視庫存與設施狀況再行動。",
@@ -954,6 +1118,10 @@ window.FutureLabSectionStrings = {
   "伊莉亞 菜園已照料至第 719 週期，先補充精力，再檢查海灣港口的發展狀況。": {
     "zh": "伊莉亞 菜園已照料至第 719 週期，先補充精力，再檢查海灣港口的發展狀況。",
     "en": "Yilia's garden has been maintained to the 719th cycle, replenish energy, then check the development status of the bay port."
+  },
+  "伊莉亞 菜園已照料至週期 670，設施狀況良好，水量也足夠。我先等到照料到期或生活結算後，再查看是否需要照料與補水。": {
+    "zh": "伊莉亞 菜園已照料至週期 670，設施狀況良好，水量也足夠。我先等到照料到期或生活結算後，再查看是否需要照料與補水。",
+    "en": "Narrator Elia: Garden has been maintained up to period 670, facilities are in good condition, water is also sufficient. I first wait until the maintenance period ends or life settlement, then check if garden maintenance or supply needs are required."
   },
   "伊莉亞 菜園已照料至週期 697，設施狀況尚可；我先補充營地飲水，並備水照料菜園。": {
     "zh": "伊莉亞 菜園已照料至週期 697，設施狀況尚可；我先補充營地飲水，並備水照料菜園。",
@@ -974,6 +1142,10 @@ window.FutureLabSectionStrings = {
   "伊莉亞 菜園已照料，港灣三處航標也已設置。我先把剩餘飲水放回營地，再提出港城的船舶維修設施需求。": {
     "zh": "伊莉亞 菜園已照料，港灣三處航標也已設置。我先把剩餘飲水放回營地，再提出港城的船舶維修設施需求。",
     "en": "Ilya's garden has been cared for, and the three harbor beacons have been set up. I will first put the remaining water back into the camp, then propose the needs for the ship maintenance facilities in the city."
+  },
+  "伊莉亞 菜園已照料，營地儲備充足。我先休息恢復體力，再到西側灣口查看港城的下一步發展空間。": {
+    "zh": "伊莉亞 菜園已照料，營地儲備充足。我先休息恢復體力，再到西側灣口查看港城的下一步發展空間。",
+    "en": "Yilia's garden has been tended to, the camp's reserves are sufficient. I first rest and recover energy, then go to the western bay to check the next development space of Hongcheng."
   },
   "伊莉亞 菜園已照料，營地水庫存充足；我先補充精力，並留意下一次照料時限。": {
     "zh": "伊莉亞 菜園已照料，營地水庫存充足；我先補充精力，並留意下一次照料時限。",
@@ -1006,6 +1178,10 @@ window.FutureLabSectionStrings = {
   "伊莉亞 菜園的照料快到期，我先回營地取水照料。": {
     "zh": "伊莉亞 菜園的照料快到期，我先回營地取水照料。",
     "en": "Yelia: The care of the garden is about to expire; I will first return to the camp to draw water to take care of it."
+  },
+  "伊莉亞 菜園的照料期限將近，我先補水照料，再休息恢復體力。": {
+    "zh": "伊莉亞 菜園的照料期限將近，我先補水照料，再休息恢復體力。",
+    "en": "Yilia: The care of the garden is nearing its deadline; I first supplement water, then rest to recover energy."
   },
   "伊莉亞 菜園的照料期限將近；我先回營地取水照料，再補充營地飲水。": {
     "zh": "伊莉亞 菜園的照料期限將近；我先回營地取水照料，再補充營地飲水。",
@@ -1279,13 +1455,25 @@ window.FutureLabSectionStrings = {
     "zh": "塞努 我先休息恢復體力，之後協助補充食水。",
     "en": "Senu I rest to recover my energy, then assist in supplementing the village's drinking water."
   },
+  "塞努 我先休息恢復體力，之後採集河水補充飲水。": {
+    "zh": "塞努 我先休息恢復體力，之後採集河水補充飲水。",
+    "en": "Senu I will rest and recover my strength first, then collect river water to supplement drinking water."
+  },
   "塞努 我先休息恢復體力，之後採集飲水。": {
     "zh": "塞努 我先休息恢復體力，之後採集飲水。",
     "en": "Senu I rest to recover my energy, then collect drinking water."
   },
+  "塞努 我先休息恢復體力，再到河岸採集食物。": {
+    "zh": "塞努 我先休息恢復體力，再到河岸採集食物。",
+    "en": "Senu I will rest to recover my strength first, then go to the riverbank to collect food."
+  },
   "塞努 我先休息恢復體力，再協助採集食水。": {
     "zh": "塞努 我先休息恢復體力，再協助採集食水。",
     "en": "Senu I rest and recover my strength, then assist in collecting water."
+  },
+  "塞努 我先休息恢復體力，再協助補充河岸食水。": {
+    "zh": "塞努 我先休息恢復體力，再協助補充河岸食水。",
+    "en": "Senu I will first rest to recover my strength, then assist in supplementing the river bank drinking water."
   },
   "塞努 我先休息恢復體力，再協助補充食水。": {
     "zh": "塞努 我先休息恢復體力，再協助補充食水。",
@@ -1295,6 +1483,26 @@ window.FutureLabSectionStrings = {
     "zh": "塞努 我先休息恢復體力，再協助補充食糧。",
     "en": "Senu I will rest to recover my energy, then assist in supplementing the village's food supply."
   },
+  "塞努 我先休息恢復體力，再把身上的水存入河岸共用庫存。": {
+    "zh": "塞努 我先休息恢復體力，再把身上的水存入河岸共用庫存。",
+    "en": "Senu I will rest to recover my strength, then store the water I have on the riverbank common storage."
+  },
+  "塞努 我先休息恢復體力，再把身上的水存到河岸。": {
+    "zh": "塞努 我先休息恢復體力，再把身上的水存到河岸。",
+    "en": "Senu I will rest and recover my strength first, then store my water at the riverbank."
+  },
+  "塞努 我先休息恢復體力，再採水補充聚落。": {
+    "zh": "塞努 我先休息恢復體力，再採水補充聚落。",
+    "en": "Senu I will rest and recover my strength first, then collect water to supplement the settlement."
+  },
+  "塞努 我先休息恢復體力，再採集河岸的食水。": {
+    "zh": "塞努 我先休息恢復體力，再採集河岸的食水。",
+    "en": "Senut I will rest and recover my energy first, then collect riverbank water."
+  },
+  "塞努 我先休息恢復體力，再採集河水補充飲水。": {
+    "zh": "塞努 我先休息恢復體力，再採集河水補充飲水。",
+    "en": "Senu I will rest and recover my strength first, then collect river water to supplement drinking water."
+  },
   "塞努 我先休息恢復體力，再補充河岸食水。": {
     "zh": "塞努 我先休息恢復體力，再補充河岸食水。",
     "en": "Senu I will rest and recover my energy first, then replenish the riverbank food supply."
@@ -1303,25 +1511,85 @@ window.FutureLabSectionStrings = {
     "zh": "塞努 我先休息恢復體力，才能採集聚落急需的食水。",
     "en": "Senu I will rest to recover strength, then collect urgently needed drinking water for the village."
   },
+  "塞努 我先休息恢復體力，才能繼續補充聚落食水。": {
+    "zh": "塞努 我先休息恢復體力，才能繼續補充聚落食水。",
+    "en": "Senu I first rest to recover my energy, then continue to supplement the village's drinking water."
+  },
   "塞努 我先休息恢復體力，才能繼續補給。": {
     "zh": "塞努 我先休息恢復體力，才能繼續補給。",
     "en": "Senu I will rest first to recover my strength, then continue to supplement."
+  },
+  "塞努 我先休息恢復體力，接著協助補充食水。": {
+    "zh": "塞努 我先休息恢復體力，接著協助補充食水。",
+    "en": "Senu I will rest and recover my energy first, then assist in replenishing the water supply."
+  },
+  "塞努 我先休息恢復體力，接著把身上的水存入河岸共用庫存。": {
+    "zh": "塞努 我先休息恢復體力，接著把身上的水存入河岸共用庫存。",
+    "en": "Senu I will rest first to recover strength, then put my water into the shared water storage at the riverbank."
+  },
+  "塞努 我先休息恢復體力，接著把身上的食物存入河岸共用庫存。": {
+    "zh": "塞努 我先休息恢復體力，接著把身上的食物存入河岸共用庫存。",
+    "en": "Senu I will first rest to recover my strength, then store my own food into the river bank shared storage."
   },
   "塞努 我先休息恢復體力，接著採集河水。": {
     "zh": "塞努 我先休息恢復體力，接著採集河水。",
     "en": "Senu I will rest and recover my energy first, then collect river water."
   },
+  "塞努 我先休息恢復體力，接著採集食水。": {
+    "zh": "塞努 我先休息恢復體力，接著採集食水。",
+    "en": "Senu: I will first rest to recover energy, then collect drinking water."
+  },
+  "塞努 我先休息恢復體力，接著採集食物。": {
+    "zh": "塞努 我先休息恢復體力，接著採集食物。",
+    "en": "Senu I rest to recover my strength, then collect food."
+  },
+  "塞努 我先休息恢復體力，接著採集食物補充口糧。": {
+    "zh": "塞努 我先休息恢復體力，接著採集食物補充口糧。",
+    "en": "Senu I will rest and recover my strength first, then collect food to supplement the supply."
+  },
   "塞努 我先休息恢復體力，接著採集飲水。": {
     "zh": "塞努 我先休息恢復體力，接著採集飲水。",
     "en": "Senu I will rest and recover my energy first, then collect water."
+  },
+  "塞努 我先休息恢復體力，接著補充聚落食水。": {
+    "zh": "塞努 我先休息恢復體力，接著補充聚落食水。",
+    "en": "Senu I will rest and recover my strength first, then supplement the settlement's drinking water."
+  },
+  "塞努 我先休息恢復體力，準備協助修繕住所。": {
+    "zh": "塞努 我先休息恢復體力，準備協助修繕住所。",
+    "en": "Senu I will rest and recover my strength first, then prepare to assist in repairing the dwelling."
+  },
+  "塞努 我先休息恢復體力，準備協助補給與修繕住所。": {
+    "zh": "塞努 我先休息恢復體力，準備協助補給與修繕住所。",
+    "en": "Senu I will rest to recover my strength, preparing to assist in the supply and repair of the dwelling."
   },
   "塞努 我先休息恢復體力，準備採集食水。": {
     "zh": "塞努 我先休息恢復體力，準備採集食水。",
     "en": "Senu I will rest to recover strength, prepare to collect drinking water."
   },
+  "塞努 我先休息恢復體力，準備採集食物。": {
+    "zh": "塞努 我先休息恢復體力，準備採集食物。",
+    "en": "Senu: I will first rest to recover energy, prepare to collect food."
+  },
   "塞努 我先休息恢復體力，準備採集飲水。": {
     "zh": "塞努 我先休息恢復體力，準備採集飲水。",
     "en": "Senu I rest to recover my energy, prepare to collect drinking water."
+  },
+  "塞努 我先休息恢復體力，準備補充河岸的飲水。": {
+    "zh": "塞努 我先休息恢復體力，準備補充河岸的飲水。",
+    "en": "Senu I will rest to recover my strength first, then prepare to supplement the riverbank's drinking water."
+  },
+  "塞努 我先休息恢復體力，準備補充聚落的食物。": {
+    "zh": "塞努 我先休息恢復體力，準備補充聚落的食物。",
+    "en": "Senut I will rest and recover my energy first, prepare to supplement the village's food."
+  },
+  "塞努 我先休息恢復體力，準備補充聚落食水。": {
+    "zh": "塞努 我先休息恢復體力，準備補充聚落食水。",
+    "en": "Senu I will rest to recover my strength first, then prepare to supplement the village's water supply."
+  },
+  "塞努 我先休息恢復體力，準備補充食水。": {
+    "zh": "塞努 我先休息恢復體力，準備補充食水。",
+    "en": "Senu I rest to recover my strength, prepare to supplement drinking water."
   },
   "塞努 我先休息恢復體力，準備補充飲水。": {
     "zh": "塞努 我先休息恢復體力，準備補充飲水。",
@@ -1331,9 +1599,17 @@ window.FutureLabSectionStrings = {
     "zh": "塞努 我先休息，恢復體力後採集飲水。",
     "en": "Senu I will rest first, recover my energy, then collect water."
   },
+  "塞努 我先在河岸取水，補充聚落急需的飲水。": {
+    "zh": "塞努 我先在河岸取水，補充聚落急需的飲水。",
+    "en": "Senu I first collect water at the river bank to supplement the settlement's needed water."
+  },
   "塞努 我先在河岸取水，補充飲水。": {
     "zh": "塞努 我先在河岸取水，補充飲水。",
     "en": "Senu I take water at the bank to supplement drinking water."
+  },
+  "塞努 我先在河岸採集食物，補充聚落口糧。": {
+    "zh": "塞努 我先在河岸採集食物，補充聚落口糧。",
+    "en": "Senu I collect food first at the riverbank to supplement the village's daily food supply."
   },
   "塞努 我先在河岸採集飲水，補充聚落急需的水。": {
     "zh": "塞努 我先在河岸採集飲水，補充聚落急需的水。",
@@ -1343,9 +1619,33 @@ window.FutureLabSectionStrings = {
     "zh": "塞努 我先從河岸取水，補充急缺的飲水。",
     "en": "Senu I will first collect water from the riverbank, to supplement the urgent need for drinking water."
   },
+  "塞努 我先從河岸採水，補充聚落的飲水。": {
+    "zh": "塞努 我先從河岸採水，補充聚落的飲水。",
+    "en": "Senu I will first collect water from the river bank to supplement the drinking water of the settlement."
+  },
+  "塞努 我先把帶著的食物存到河岸，供大家就近取用。": {
+    "zh": "塞努 我先把帶著的食物存到河岸，供大家就近取用。",
+    "en": "Senu I will first store the food I have with me along the riverbank for others to take from nearby."
+  },
+  "塞努 我先採水，補充聚落急需的飲水。": {
+    "zh": "塞努 我先採水，補充聚落急需的飲水。",
+    "en": "Senu: I will first collect water, supplement the urgently needed drinking water of the settlement."
+  },
+  "塞努 我先採集河岸的食物，補充聚落糧食。": {
+    "zh": "塞努 我先採集河岸的食物，補充聚落糧食。",
+    "en": "Senu I will collect food along the riverbank to supplement the village's food supply."
+  },
+  "塞努 我先採集食物，補充聚落的口糧。": {
+    "zh": "塞努 我先採集食物，補充聚落的口糧。",
+    "en": "Senu I will collect food first to supplement the village's supply."
+  },
   "塞努 我先採集食物，補充聚落糧食。": {
     "zh": "塞努 我先採集食物，補充聚落糧食。",
     "en": "Senu I will collect food first to supplement the village's food supply."
+  },
+  "塞努 我先採集飲水，補充河岸的共用物資。": {
+    "zh": "塞努 我先採集飲水，補充河岸的共用物資。",
+    "en": "Senu I collect water first, to supplement the common supplies at the riverbank."
   },
   "塞努 我先採集飲水，補充聚落所需。": {
     "zh": "塞努 我先採集飲水，補充聚落所需。",
@@ -1354,6 +1654,14 @@ window.FutureLabSectionStrings = {
   "塞努 我先歇息，恢復體力後取水。": {
     "zh": "塞努 我先歇息，恢復體力後取水。",
     "en": "Senu I rest, recover my strength, then take water."
+  },
+  "塞努 我在河岸採集食物，補充聚落存糧。": {
+    "zh": "塞努 我在河岸採集食物，補充聚落存糧。",
+    "en": "Senu I am collecting food from the riverbank, supplementing the village's stored grain."
+  },
+  "塞努 我在河岸採集飲水，補充聚落急需的水。": {
+    "zh": "塞努 我在河岸採集飲水，補充聚落急需的水。",
+    "en": "Senu I collect water at the river bank to supplement the water needed by the settlement."
   },
   "塞努 我在河岸採集飲水，補充聚落所需。": {
     "zh": "塞努 我在河岸採集飲水，補充聚落所需。",
@@ -1367,6 +1675,14 @@ window.FutureLabSectionStrings = {
     "zh": "塞努 我帶蘆葦去農田，讓梅莉修復時可以使用。",
     "en": "Senu I brought reeds to the fields to use when Mely repairs them."
   },
+  "塞努 我把身上的水存到河岸，讓大家就近取用。": {
+    "zh": "塞努 我把身上的水存到河岸，讓大家就近取用。",
+    "en": "Senu I will store my water at the riverbank, allowing everyone to take it nearby."
+  },
+  "塞努 我把身上的食物放進河岸共用庫存。": {
+    "zh": "塞努 我把身上的食物放進河岸共用庫存。",
+    "en": "Senu I will put my food into the shared water storage at the riverbank."
+  },
   "塞努 梅莉，我會帶水去照料農田，你可以先重新評估其他需要。": {
     "zh": "塞努 梅莉，我會帶水去照料農田，你可以先重新評估其他需要。",
     "en": "Senu Meli, I will take water to care for the fields; you can first re-evaluate other needs."
@@ -1375,9 +1691,45 @@ window.FutureLabSectionStrings = {
     "zh": "塞努 梅莉，謝謝你準備運水；我會用身上的水先照料農田。",
     "en": "Senu Meli, thanks for preparing the water; I will use the water I have on hand to take care of the fields."
   },
+  "塞努 河岸儲水已空，我先採水補充共用飲水。": {
+    "zh": "塞努 河岸儲水已空，我先採水補充共用飲水。",
+    "en": "Senu The riverbank's stored water is empty, so I will collect water to supplement the shared drinking water."
+  },
   "塞努 河岸沒有存水，我先採集飲水補充聚落。": {
     "zh": "塞努 河岸沒有存水，我先採集飲水補充聚落。",
     "en": "Senu's bank has no water, I will collect drinking water to supplement the village."
+  },
+  "塞努 河岸的共用口糧已空，我先採集食物。": {
+    "zh": "塞努 河岸的共用口糧已空，我先採集食物。",
+    "en": "Senu The common food supply along the river bank is empty, I will first collect food."
+  },
+  "塞努 河岸的食物不足，我先採集食物。": {
+    "zh": "塞努 河岸的食物不足，我先採集食物。",
+    "en": "Senu The food along the riverbank is insufficient; I will collect food first."
+  },
+  "塞努 河岸的飲水已空，我先採水補充。": {
+    "zh": "塞努 河岸的飲水已空，我先採水補充。",
+    "en": "Senu The riverbank's drinking water is empty, so I will collect water to supplement it."
+  },
+  "塞努 河岸缺少儲備飲水，我先採集河水。": {
+    "zh": "塞努 河岸缺少儲備飲水，我先採集河水。",
+    "en": "Senu River bank lacks reserves of drinking water, so I first collect river water."
+  },
+  "塞努 河岸缺少共用口糧，我先採集食物。": {
+    "zh": "塞努 河岸缺少共用口糧，我先採集食物。",
+    "en": "Senu The common food supply along the river bank is lacking, I will first collect food."
+  },
+  "塞努 河岸缺少糧食，我先採集食物補充存糧。": {
+    "zh": "塞努 河岸缺少糧食，我先採集食物補充存糧。",
+    "en": "Senu The river bank is lacking in food, I will collect food to supplement the stored grain."
+  },
+  "塞努 河岸缺少飲水，我先採集，準備集中存放。": {
+    "zh": "塞努 河岸缺少飲水，我先採集，準備集中存放。",
+    "en": "Senu The riverbank lacks water, so I will collect it first, preparing to concentrate it."
+  },
+  "塞努 河岸缺水，我先採水補充聚落的飲水。": {
+    "zh": "塞努 河岸缺水，我先採水補充聚落的飲水。",
+    "en": "Senu The riverbank is dry, so I will collect water to supplement the village's drinking water."
   },
   "塞努 河岸缺水，我先採集飲水。": {
     "zh": "塞努 河岸缺水，我先採集飲水。",
@@ -1387,6 +1739,10 @@ window.FutureLabSectionStrings = {
     "zh": "塞努 河岸缺水，我先採集飲水供大家使用。",
     "en": "Senu The bank of the river is short of water, I will first collect water to be used by all."
   },
+  "塞努 河岸缺水，我先採集飲水補充庫存。": {
+    "zh": "塞努 河岸缺水，我先採集飲水補充庫存。",
+    "en": "Senut The riverbank is short of water; I will collect water to supplement the stock."
+  },
   "塞努 河岸缺糧，我先採集食物。": {
     "zh": "塞努 河岸缺糧，我先採集食物。",
     "en": "Senu The riverbank is lacking in food, so I will collect food first."
@@ -1394,6 +1750,14 @@ window.FutureLabSectionStrings = {
   "塞努 河岸缺糧，我先採集食物供大家取用。": {
     "zh": "塞努 河岸缺糧，我先採集食物供大家取用。",
     "en": "Senu The river bank is lacking in food, so I will collect food to be used by others."
+  },
+  "塞努 河岸缺糧，我先採集食物補充聚落所需。": {
+    "zh": "塞努 河岸缺糧，我先採集食物補充聚落所需。",
+    "en": "Senu The river bank is lacking in grain, so I first collect food to supplement the village's needs."
+  },
+  "塞努 河岸缺糧，我先採集食物，補充聚落存糧。": {
+    "zh": "塞努 河岸缺糧，我先採集食物，補充聚落存糧。",
+    "en": "Senut The riverbank is short of grain; I will collect food to supplement the village's stored grain."
   },
   "塞努 納赫特，農田的灌溉泵站已完工，謝謝你幫忙準備石塊。": {
     "zh": "塞努 納赫特，農田的灌溉泵站已完工，謝謝你幫忙準備石塊。",
@@ -1442,6 +1806,10 @@ window.FutureLabSectionStrings = {
   "夏娃": {
     "zh": "夏娃",
     "en": "Eve"
+  },
+  "夏娃 下雨了，我們就在林子裡待一會兒吧。": {
+    "zh": "夏娃 下雨了，我們就在林子裡待一會兒吧。",
+    "en": "Eve: It's raining, so let's wait a few minutes in the forest."
   },
   "夏娃 下雨了，我先喝點水，再留意農田和倉庫的狀況。": {
     "zh": "夏娃 下雨了，我先喝點水，再留意農田和倉庫的狀況。",
@@ -1539,6 +1907,14 @@ window.FutureLabSectionStrings = {
     "zh": "夏娃 亞當，我想先在野果林待一會兒，享受春天。這裡有工坊和穀倉，住起來很安心；你接下來想做什麼？",
     "en": "Xiaowa, Adam, I want to take a break first in the Wild Fruit Forest to enjoy spring. There are workshops and granaries, living there is very safe; what do you want to do next?"
   },
+  "夏娃 亞當，我想回野果林走走，也看看那裡的近況。祝你研究水利順利。": {
+    "zh": "夏娃 亞當，我想回野果林走走，也看看那裡的近況。祝你研究水利順利。",
+    "en": "Havva Adam, I want to go walk around the Wild Fruit Forest and also check its current situation. Wishing you a successful study on water management."
+  },
+  "夏娃 亞當，我想在野果林休息一會兒，看看春天的景色。": {
+    "zh": "夏娃 亞當，我想在野果林休息一會兒，看看春天的景色。",
+    "en": "Eve: Adam, I want to rest in the wild fruit forest for a while and see the spring."
+  },
   "夏娃 亞當，我把其餘石頭也存進倉庫，之後需要時可以取用。": {
     "zh": "夏娃 亞當，我把其餘石頭也存進倉庫，之後需要時可以取用。",
     "en": "Eve and Adam, I have stored the remaining stones in the warehouse, and they can be used when needed."
@@ -1607,6 +1983,14 @@ window.FutureLabSectionStrings = {
     "zh": "夏娃 亞當，野果林這裡也沒有看到種子。我去河畔草地看看。",
     "en": "Eve and Adam, there are no seeds seen here in the wild fruit forest. I will go to the riverbank meadow."
   },
+  "夏娃 住所和蓄水池目前都還能使用，不必急著修到全滿。謝謝你照顧這裡。": {
+    "zh": "夏娃 住所和蓄水池目前都還能使用，不必急著修到全滿。謝謝你照顧這裡。",
+    "en": "Narrator Eve · Create Personal Plan: Observe the life in the eastern fertile land, and share the thoughts on maintenance with Adam."
+  },
+  "夏娃 倉庫裡有石材，我打算帶一塊去野果林製作工具。": {
+    "zh": "夏娃 倉庫裡有石材，我打算帶一塊去野果林製作工具。",
+    "en": "Apple's warehouse has stone, I plan to take one to the wild fruit forest to make tools."
+  },
   "夏娃 先去上游淺灘看看有沒有木頭或種子。": {
     "zh": "夏娃 先去上游淺灘看看有沒有木頭或種子。",
     "en": "Eve First go to the upper shallow bank to check if there is any wood or seeds."
@@ -1643,6 +2027,22 @@ window.FutureLabSectionStrings = {
     "zh": "夏娃 好啊，亞當，我們先去田地看看有什麼資源。",
     "en": "Hesperus Good, Adam, let's go to the field and see what resources are available."
   },
+  "夏娃 好啊，我先去河東沃土喝點水，再到北岸台地和你會合。": {
+    "zh": "夏娃 好啊，我先去河東沃土喝點水，再到北岸台地和你會合。",
+    "en": "Eve Good, I will go to the eastern river valley to drink some water, then meet you on the northern terrace."
+  },
+  "夏娃 好啊，我想和你一起看看雨中的春景。": {
+    "zh": "夏娃 好啊，我想和你一起看看雨中的春景。",
+    "en": "Eve: Okay, I Want to See the Spring Landscape With You While It's Raining."
+  },
+  "夏娃 恭喜你學會了！我想先修繕這裡的穀倉，讓它能繼續保存食物。": {
+    "zh": "夏娃 恭喜你學會了！我想先修繕這裡的穀倉，讓它能繼續保存食物。",
+    "en": "Eve Congratulations! I want to repair the grain store here, so it can continue to preserve food."
+  },
+  "夏娃 我之前也試過儲藏研究，已經學會建造穀倉；野果林這裡就有一座。希望你也能從研究中找到有趣的收穫。": {
+    "zh": "夏娃 我之前也試過儲藏研究，已經學會建造穀倉；野果林這裡就有一座。希望你也能從研究中找到有趣的收穫。",
+    "en": "Narrator World · New collection for collecting fallen branches, field reservoir replenishment 2, Day 2184, Spring, Clear"
+  },
   "夏娃 我先吃點果子，再和你一起找木頭。": {
     "zh": "夏娃 我先吃點果子，再和你一起找木頭。",
     "en": "Eve: I'll Eat Some Fruit First, Then Go With You to Find Wood."
@@ -1650,6 +2050,10 @@ window.FutureLabSectionStrings = {
   "夏娃 我先回河邊找水。": {
     "zh": "夏娃 我先回河邊找水。",
     "en": "Eve, I will first go to the river bank to find water."
+  },
+  "夏娃 我剛在野果林的工坊做了一件工具，以後勞動應該能省些力氣。": {
+    "zh": "夏娃 我剛在野果林的工坊做了一件工具，以後勞動應該能省些力氣。",
+    "en": "Eve I just made a tool in the workshop of Wild Fruit Forest, and later labor should be easier."
   },
   "夏娃 我去南岸草甸看看有沒有木頭或種子。": {
     "zh": "夏娃 我去南岸草甸看看有沒有木頭或種子。",
@@ -1663,9 +2067,29 @@ window.FutureLabSectionStrings = {
     "zh": "夏娃 我去淺水河岸找些水。",
     "en": "Eve, I will go to the shallow river bank to find some water."
   },
+  "夏娃 我喜歡這裡，春天的景色很寧靜。我想先回野果林走走。": {
+    "zh": "夏娃 我喜歡這裡，春天的景色很寧靜。我想先回野果林走走。",
+    "en": "Havva I like this place, the spring scenery is peaceful. I want to go walk around the Wild Fruit Forest first."
+  },
   "夏娃 我帶著石頭回林子，看看住所的準備情況。": {
     "zh": "夏娃 我帶著石頭回林子，看看住所的準備情況。",
     "en": "Hannah carries a stone back to the forest to check the preparation of the dwelling."
+  },
+  "夏娃 我很喜歡這裡，尤其是能和你一起看春天的景色。": {
+    "zh": "夏娃 我很喜歡這裡，尤其是能和你一起看春天的景色。",
+    "en": "Eve: I really like this place, especially the view of spring with you."
+  },
+  "夏娃 我想去北岸台地走走，看看那裡的春景。": {
+    "zh": "夏娃 我想去北岸台地走走，看看那裡的春景。",
+    "en": "Eve I Want to Walk on the Northern Peninsula, See the Spring Landscape There."
+  },
+  "夏娃 我想去河東沃土走走，也看看那裡的農田。": {
+    "zh": "夏娃 我想去河東沃土走走，也看看那裡的農田。",
+    "en": "Eve: I want to walk around the East River Valley and see the fields there."
+  },
+  "夏娃 我想去野果林走走，看看那裡現在的情況。": {
+    "zh": "夏娃 我想去野果林走走，看看那裡現在的情況。",
+    "en": "Apple: I want to go to the wild fruit forest to walk and see the current situation."
   },
   "夏娃 我覺得在這裡建立住所很好，林子裡有木材和野果。我們還需要石頭，可以先找找附近哪裡有。": {
     "zh": "夏娃 我覺得在這裡建立住所很好，林子裡有木材和野果。我們還需要石頭，可以先找找附近哪裡有。",
@@ -1907,9 +2331,17 @@ window.FutureLabSectionStrings = {
     "zh": "帕伊 大家分頭照顧農田和補充物資，我先去修復營地的茅舍。",
     "en": "Payi Everyone is taking care of the fields and replenishing supplies, and I will go repair the hut first."
   },
+  "帕伊 我先休息恢復體力，之後把食物存到河岸。": {
+    "zh": "帕伊 我先休息恢復體力，之後把食物存到河岸。",
+    "en": "Pai I will rest and recover my strength first, then store food at the riverbank."
+  },
   "帕伊 我先休息恢復體力，之後採集河岸的食水。": {
     "zh": "帕伊 我先休息恢復體力，之後採集河岸的食水。",
     "en": "Payi I will rest to recover strength, then collect drinking water from the bank."
+  },
+  "帕伊 我先休息恢復體力，再協助補充聚落的食水。": {
+    "zh": "帕伊 我先休息恢復體力，再協助補充聚落的食水。",
+    "en": "Pa Yi I will rest and recover my strength first, then assist in supplementing the village's water supply."
   },
   "帕伊 我先休息恢復體力，再協助補充食水。": {
     "zh": "帕伊 我先休息恢復體力，再協助補充食水。",
@@ -1919,9 +2351,33 @@ window.FutureLabSectionStrings = {
     "zh": "帕伊 我先休息恢復體力，再幫忙補充食水。",
     "en": "Payi I rest and recover my strength, then help to replenish water."
   },
+  "帕伊 我先休息恢復體力，再把身上的水存入河岸共用庫存。": {
+    "zh": "帕伊 我先休息恢復體力，再把身上的水存入河岸共用庫存。",
+    "en": "Pai I will rest to recover my strength, then store the water I have on the riverbank common storage."
+  },
+  "帕伊 我先休息恢復體力，再採集河岸食物。": {
+    "zh": "帕伊 我先休息恢復體力，再採集河岸食物。",
+    "en": "Pai I will rest and recover my energy first, then collect food from the riverbank."
+  },
   "帕伊 我先休息恢復體力，再採集食水。": {
     "zh": "帕伊 我先休息恢復體力，再採集食水。",
     "en": "Pa Yi I rest to recover my energy, then collect drinking water."
+  },
+  "帕伊 我先休息恢復體力，再採集食水補充共用庫存。": {
+    "zh": "帕伊 我先休息恢復體力，再採集食水補充共用庫存。",
+    "en": "Pa Yi I will rest and recover my energy first, then collect water to supplement the common storage."
+  },
+  "帕伊 我先休息恢復體力，再採集食物。": {
+    "zh": "帕伊 我先休息恢復體力，再採集食物。",
+    "en": "Pay: I will first rest to recover energy, then collect food."
+  },
+  "帕伊 我先休息恢復體力，再採集食物補充儲備。": {
+    "zh": "帕伊 我先休息恢復體力，再採集食物補充儲備。",
+    "en": "Pai I first rest to recover my energy, then collect food to supplement the reserves."
+  },
+  "帕伊 我先休息恢復體力，再採集食物補充河岸庫存。": {
+    "zh": "帕伊 我先休息恢復體力，再採集食物補充河岸庫存。",
+    "en": "Pai I will rest and recover my energy first, then collect food to supplement the river bank stock."
   },
   "帕伊 我先休息恢復體力，再採集食物補充聚落。": {
     "zh": "帕伊 我先休息恢復體力，再採集食物補充聚落。",
@@ -1931,6 +2387,26 @@ window.FutureLabSectionStrings = {
     "zh": "帕伊 我先休息恢復體力，再採集飲水。",
     "en": "Pai I will rest to recover my energy first, then collect drinking water."
   },
+  "帕伊 我先休息恢復體力，再繼續補充河岸食水。": {
+    "zh": "帕伊 我先休息恢復體力，再繼續補充河岸食水。",
+    "en": "Payi I will first rest to recover my strength, then continue supplementing the river bank drinking water."
+  },
+  "帕伊 我先休息恢復體力，再補充聚落的食水。": {
+    "zh": "帕伊 我先休息恢復體力，再補充聚落的食水。",
+    "en": "Pai I rest and recover my energy first, then supplement the settlement's water supply."
+  },
+  "帕伊 我先休息恢復體力，再補充聚落食水。": {
+    "zh": "帕伊 我先休息恢復體力，再補充聚落食水。",
+    "en": "Pai I will rest to recover my strength first, then supplement the village's water supply."
+  },
+  "帕伊 我先休息恢復體力，才能繼續協助補給和修繕住所。": {
+    "zh": "帕伊 我先休息恢復體力，才能繼續協助補給和修繕住所。",
+    "en": "Pai I will rest to recover my strength before continuing to assist in the supply and repair of the dwelling."
+  },
+  "帕伊 我先休息恢復體力，才能繼續採集食水。": {
+    "zh": "帕伊 我先休息恢復體力，才能繼續採集食水。",
+    "en": "Payi I will rest and recover my strength first, so I can continue to collect water."
+  },
   "帕伊 我先休息恢復體力，才能繼續補充聚落的食水。": {
     "zh": "帕伊 我先休息恢復體力，才能繼續補充聚落的食水。",
     "en": "Pai I will rest first, recover my energy, then continue to supplement the settlement's water supply."
@@ -1938,6 +2414,22 @@ window.FutureLabSectionStrings = {
   "帕伊 我先休息恢復體力，才能繼續補充食水。": {
     "zh": "帕伊 我先休息恢復體力，才能繼續補充食水。",
     "en": "Pai I will rest to recover my energy first, then continue to supplement the village's food supply."
+  },
+  "帕伊 我先休息恢復體力，接著協助補充食水。": {
+    "zh": "帕伊 我先休息恢復體力，接著協助補充食水。",
+    "en": "Payi I rest to recover my strength, then assist in supplementing drinking water."
+  },
+  "帕伊 我先休息恢復體力，接著在河岸採集食水。": {
+    "zh": "帕伊 我先休息恢復體力，接著在河岸採集食水。",
+    "en": "Pai I will rest and recover my strength first, then collect river water."
+  },
+  "帕伊 我先休息恢復體力，接著把河水放入河岸庫存。": {
+    "zh": "帕伊 我先休息恢復體力，接著把河水放入河岸庫存。",
+    "en": "Pai I first rest to recover my energy, then put river water into the river bank storage."
+  },
+  "帕伊 我先休息恢復體力，接著採集食水。": {
+    "zh": "帕伊 我先休息恢復體力，接著採集食水。",
+    "en": "Pai I will rest and recover my strength first, then collect water for the communal reserve."
   },
   "帕伊 我先休息恢復體力，接著採集食物補充存糧。": {
     "zh": "帕伊 我先休息恢復體力，接著採集食物補充存糧。",
@@ -1947,13 +2439,77 @@ window.FutureLabSectionStrings = {
     "zh": "帕伊 我先休息恢復體力，接著採集飲水。",
     "en": "Pai I will rest to recover my energy first, then collect drinking water."
   },
+  "帕伊 我先休息恢復體力，接著採集飲水補充河岸儲備。": {
+    "zh": "帕伊 我先休息恢復體力，接著採集飲水補充河岸儲備。",
+    "en": "Pay I will rest and recover my energy first, then collect water to supplement the riverbank reserve."
+  },
+  "帕伊 我先休息恢復體力，接著補充聚落食物。": {
+    "zh": "帕伊 我先休息恢復體力，接著補充聚落食物。",
+    "en": "Payi I rest to recover my strength, then collect food to supplement the village's food supply."
+  },
+  "帕伊 我先休息恢復體力，準備協助補給。": {
+    "zh": "帕伊 我先休息恢復體力，準備協助補給。",
+    "en": "Pai I will rest and recover my energy first, then prepare to assist in supplying."
+  },
+  "帕伊 我先休息恢復體力，準備採集食水。": {
+    "zh": "帕伊 我先休息恢復體力，準備採集食水。",
+    "en": "Pay: I will first rest to recover energy, prepare to collect drinking water."
+  },
   "帕伊 我先休息恢復體力，準備採集食物。": {
     "zh": "帕伊 我先休息恢復體力，準備採集食物。",
     "en": "Pa Yi I rest to recover my energy, prepare to collect food."
   },
+  "帕伊 我先休息恢復體力，準備補充河岸食水。": {
+    "zh": "帕伊 我先休息恢復體力，準備補充河岸食水。",
+    "en": "Payi I rest to recover my strength, prepare to supplement the riverbank's drinking water."
+  },
+  "帕伊 我先休息恢復體力，準備補充聚落食水。": {
+    "zh": "帕伊 我先休息恢復體力，準備補充聚落食水。",
+    "en": "Payi I will rest and recover my energy, prepare to supplement the village water supply."
+  },
+  "帕伊 我先休息，恢復體力後協助運送食水。": {
+    "zh": "帕伊 我先休息，恢復體力後協助運送食水。",
+    "en": "Pa Yi I will rest first, recover my strength afterwards, then assist in transporting water."
+  },
+  "帕伊 我先休息，恢復體力後採集食物。": {
+    "zh": "帕伊 我先休息，恢復體力後採集食物。",
+    "en": "Pay I will rest first, then recover my strength and collect food."
+  },
+  "帕伊 我先到河岸取水，補充缺少的飲水。": {
+    "zh": "帕伊 我先到河岸取水，補充缺少的飲水。",
+    "en": "Pai I will go to the riverbank to collect water, supplementing the missing water supply."
+  },
+  "帕伊 我先在河岸取食物，補充聚落的存糧。": {
+    "zh": "帕伊 我先在河岸取食物，補充聚落的存糧。",
+    "en": "Pai I first collect food at the river bank to supplement the settlement's grain stock."
+  },
+  "帕伊 我先在河岸採水，補充聚落的飲水。": {
+    "zh": "帕伊 我先在河岸採水，補充聚落的飲水。",
+    "en": "Pai I will collect water at the riverbank to supplement the village's drinking water."
+  },
+  "帕伊 我先在河岸採集食物，補充聚落口糧。": {
+    "zh": "帕伊 我先在河岸採集食物，補充聚落口糧。",
+    "en": "Pa Yi I will collect food first along the river bank, to supplement the food supply of the settlement."
+  },
   "帕伊 我先在河岸採集食物，補充聚落存糧。": {
     "zh": "帕伊 我先在河岸採集食物，補充聚落存糧。",
     "en": "Payi I collect food at the bank to supplement the village's stored grain."
+  },
+  "帕伊 我先在河岸採集食物，補充聚落所需。": {
+    "zh": "帕伊 我先在河岸採集食物，補充聚落所需。",
+    "en": "Pa Yi I will collect food first along the riverbank to supplement the village's needs."
+  },
+  "帕伊 我先恢復體力，再補充河岸的食水。": {
+    "zh": "帕伊 我先恢復體力，再補充河岸的食水。",
+    "en": "Pai I will recover my strength first, then supplement riverbank water."
+  },
+  "帕伊 我先把手上的食物放入河岸庫存，供大家取用。": {
+    "zh": "帕伊 我先把手上的食物放入河岸庫存，供大家取用。",
+    "en": "Pai I first put my food into the river bank stockpile for everyone to take."
+  },
+  "帕伊 我先把身上的水存入河岸共用庫存。": {
+    "zh": "帕伊 我先把身上的水存入河岸共用庫存。",
+    "en": "Pai I will first store the water I have on the riverbank common storage."
   },
   "帕伊 我先採集河岸的食物，補充聚落糧食。": {
     "zh": "帕伊 我先採集河岸的食物，補充聚落糧食。",
@@ -1979,6 +2535,10 @@ window.FutureLabSectionStrings = {
     "zh": "帕伊 我先歇息恢復體力，再協助補充食水。",
     "en": "Payi I rest and recover my strength, then assist in replenishing water."
   },
+  "帕伊 我先歇息恢復體力，才能繼續補充食水。": {
+    "zh": "帕伊 我先歇息恢復體力，才能繼續補充食水。",
+    "en": "Payi I will rest and recover my strength first, then continue to supplement the water supply."
+  },
   "帕伊 我先歇息恢復體力，準備採集食水。": {
     "zh": "帕伊 我先歇息恢復體力，準備採集食水。",
     "en": "Pa Yi I rest to recover my energy, prepare to collect drinking water."
@@ -1991,9 +2551,29 @@ window.FutureLabSectionStrings = {
     "zh": "帕伊 我在河岸取水，補充聚落的飲水。",
     "en": "Payi I take water at the bank to supplement the village's drinking water."
   },
+  "帕伊 我在河岸採集食物，補充聚落口糧。": {
+    "zh": "帕伊 我在河岸採集食物，補充聚落口糧。",
+    "en": "Pa Yi I will collect food along the river bank, to supplement the settlement's food supply."
+  },
   "帕伊 我在河岸採集食物，補充聚落存糧。": {
     "zh": "帕伊 我在河岸採集食物，補充聚落存糧。",
     "en": "Pa Yi I collect food on the river bank, supplement the village's stored grain."
+  },
+  "帕伊 我在河岸採集飲水，補充聚落儲備。": {
+    "zh": "帕伊 我在河岸採集飲水，補充聚落儲備。",
+    "en": "Pay I collect water along the riverbank, supplement the village's reserve."
+  },
+  "帕伊 我在河岸採集飲水，補充聚落急需的水。": {
+    "zh": "帕伊 我在河岸採集飲水，補充聚落急需的水。",
+    "en": "Pai I collect water at the river bank to supplement the settlement's needed water."
+  },
+  "帕伊 我會在營地研究分級濾水；塞努正在補充飲水，其他人可以避免重複這項研究。": {
+    "zh": "帕伊 我會在營地研究分級濾水；塞努正在補充飲水，其他人可以避免重複這項研究。",
+    "en": "Payi I will study the graded filtration of water in the camp; Senu is currently supplementing the drinking water, and others can avoid repeating this study."
+  },
+  "帕伊 我體力不足，先休息恢復體力，再協助補充食水。": {
+    "zh": "帕伊 我體力不足，先休息恢復體力，再協助補充食水。",
+    "en": "Pay My strength is insufficient, so I will rest first to recover strength, then assist in supplying water."
   },
   "帕伊 梅莉照顧農田，我去修復營地的茅舍。": {
     "zh": "帕伊 梅莉照顧農田，我去修復營地的茅舍。",
@@ -2003,9 +2583,45 @@ window.FutureLabSectionStrings = {
     "zh": "帕伊 沙漠台地的金字塔已完工。我想在這裡興建神廟，納赫特，你願意一起參與嗎？",
     "en": "Pai Desert Plateau Pyramid is completed. I want to build the temple here, Nahet, will you agree to participate together?"
   },
+  "帕伊 河岸共用庫存缺水，我先採水補充。": {
+    "zh": "帕伊 河岸共用庫存缺水，我先採水補充。",
+    "en": "Payi The river bank shared storage is lacking water; I will first collect water to supplement."
+  },
+  "帕伊 河岸沒有共用飲水，我先採集飲水補充供應。": {
+    "zh": "帕伊 河岸沒有共用飲水，我先採集飲水補充供應。",
+    "en": "Pai The riverbank does not have communal drinking water; I will collect drinking water first to supplement the supply."
+  },
   "帕伊 河岸沒有存糧，我先採集食物。": {
     "zh": "帕伊 河岸沒有存糧，我先採集食物。",
     "en": "Pai River bank has no food reserves. I will collect food first."
+  },
+  "帕伊 河岸的飲水庫存不足，我先採水補充。": {
+    "zh": "帕伊 河岸的飲水庫存不足，我先採水補充。",
+    "en": "Payi The drinking water storage at the river bank is insufficient; I will first collect water to supplement."
+  },
+  "帕伊 河岸缺少共用食物，我先採集口糧。": {
+    "zh": "帕伊 河岸缺少共用食物，我先採集口糧。",
+    "en": "Pay I will collect food for the riverbank, as the riverbank lacks shared food."
+  },
+  "帕伊 河岸缺少糧食儲備，我先採集食物。": {
+    "zh": "帕伊 河岸缺少糧食儲備，我先採集食物。",
+    "en": "Pa Yi The riverbank lacks food reserves; I will first collect food."
+  },
+  "帕伊 河岸缺水，我先採水補充共用儲備。": {
+    "zh": "帕伊 河岸缺水，我先採水補充共用儲備。",
+    "en": "Pai The riverbank is dry; I will collect water first to supplement the communal reserve."
+  },
+  "帕伊 河岸缺水，我先採集河水補充飲水。": {
+    "zh": "帕伊 河岸缺水，我先採集河水補充飲水。",
+    "en": "Pai The river bank is dry, so I first collect river water to supplement drinking water."
+  },
+  "帕伊 河岸缺水，我先採集飲水補充共用物資。": {
+    "zh": "帕伊 河岸缺水，我先採集飲水補充共用物資。",
+    "en": "Payi The riverbank is short of water; I collect drinking water first to supplement the common supplies."
+  },
+  "帕伊 河岸缺糧，我先採集食物。": {
+    "zh": "帕伊 河岸缺糧，我先採集食物。",
+    "en": "Payi The riverbank is short of food; I collect food first."
   },
   "帕伊 河岸缺糧，我先採集食物供大家使用。": {
     "zh": "帕伊 河岸缺糧，我先採集食物供大家使用。",
@@ -2014,6 +2630,14 @@ window.FutureLabSectionStrings = {
   "帕伊 河岸缺糧，我先採集食物補充庫存。": {
     "zh": "帕伊 河岸缺糧，我先採集食物補充庫存。",
     "en": "Payi's bank has food shortage, I will collect food first to supplement the stock."
+  },
+  "帕伊 河岸食物不足，我先採集食物補充儲備。": {
+    "zh": "帕伊 河岸食物不足，我先採集食物補充儲備。",
+    "en": "Pai The river bank has insufficient food, so I first collect food to supplement the reserves."
+  },
+  "帕伊 河岸飲水庫存已空，我先採水補給。": {
+    "zh": "帕伊 河岸飲水庫存已空，我先採水補給。",
+    "en": "Pai The riverbank drinking water storage is empty, so I will collect water to supplement it."
   },
   "帕伊 發電站已完工，我想在河階營地興建鐵路車站。納赫特，你願意到河階營地同意提案、一起推進嗎？": {
     "zh": "帕伊 發電站已完工，我想在河階營地興建鐵路車站。納赫特，你願意到河階營地同意提案、一起推進嗎？",
@@ -2231,6 +2855,26 @@ window.FutureLabSectionStrings = {
     "zh": "旁白 世界 · field 蓄水池補水 1、第 1619 天日結，夏季，晴",
     "en": "Narrator: World · Watering Pool in Field, Day 1619, Summer, Clear"
   },
+  "旁白 世界 · field 蓄水池補水 1、第 2192 天日結，春季，晴": {
+    "zh": "旁白 世界 · field 蓄水池補水 1、第 2192 天日結，春季，晴",
+    "en": "Narrator World · Field Reservoir Refill 1, Day 2192, Spring, Clear Sky"
+  },
+  "旁白 世界 · field 蓄水池補水 1、第 2209 天日結，春季，降雨": {
+    "zh": "旁白 世界 · field 蓄水池補水 1、第 2209 天日結，春季，降雨",
+    "en": "Narrator World · Field Water Reservoir Refill 1, Day 2209, Spring, Rainfall"
+  },
+  "旁白 世界 · field 蓄水池補水 1、第 2210 天日結，春季，晴": {
+    "zh": "旁白 世界 · field 蓄水池補水 1、第 2210 天日結，春季，晴",
+    "en": "Narrator World · Field Water Reservoir Refill 1, Day 2210, Spring, Clear Sky"
+  },
+  "旁白 世界 · field 蓄水池補水 1、第 2220 天日結，春季，晴": {
+    "zh": "旁白 世界 · field 蓄水池補水 1、第 2220 天日結，春季，晴",
+    "en": "Narrator: World · Field Water Reservoir Replenishment 1, Day 2220, Spring, Clear Sky"
+  },
+  "旁白 世界 · field 蓄水池補水 1、第 2231 天日結，春季，晴": {
+    "zh": "旁白 世界 · field 蓄水池補水 1、第 2231 天日結，春季，晴",
+    "en": "Narrator World · Field Reservoir Refill 1, Day 2231, Spring, Clear Sky"
+  },
   "旁白 世界 · field 蓄水池補水 2、第 1336 天日結，秋季，晴": {
     "zh": "旁白 世界 · field 蓄水池補水 2、第 1336 天日結，秋季，晴",
     "en": "Narration World: Watering the reservoir, Day 1336, Autumn, Clear Sky"
@@ -2238,6 +2882,38 @@ window.FutureLabSectionStrings = {
   "旁白 世界 · field 蓄水池補水 2、第 1340 天日結，秋季，晴": {
     "zh": "旁白 世界 · field 蓄水池補水 2、第 1340 天日結，秋季，晴",
     "en": "Narrator: World · Water reservoir refill 2, Day 1340, Autumn, Clear Sky"
+  },
+  "旁白 世界 · field 蓄水池補水 2、第 2175 天日結，春季，晴": {
+    "zh": "旁白 世界 · field 蓄水池補水 2、第 2175 天日結，春季，晴",
+    "en": "Narrator World · Water Reservoir Refill 2, Day 2175 Conclusion, Spring, Clear"
+  },
+  "旁白 世界 · field 蓄水池補水 2、第 2196 天日結，春季，晴": {
+    "zh": "旁白 世界 · field 蓄水池補水 2、第 2196 天日結，春季，晴",
+    "en": "Narrator World · Field Reservoir Refill 2, Day 2196, Spring, Clear Sky"
+  },
+  "旁白 世界 · field 蓄水池補水 2、第 2199 天日結，春季，晴": {
+    "zh": "旁白 世界 · field 蓄水池補水 2、第 2199 天日結，春季，晴",
+    "en": "Narrator World: Field reservoir water replenishment 2, Day 2199, Spring, Clear Sky"
+  },
+  "旁白 世界 · field 蓄水池補水 2、第 2203 天日結，春季，晴": {
+    "zh": "旁白 世界 · field 蓄水池補水 2、第 2203 天日結，春季，晴",
+    "en": "Narrator: World · Water Reservoir Refilling 2, Day 2203, Spring, Clear Sky"
+  },
+  "旁白 世界 · field 蓄水池補水 2、第 2206 天日結，春季，晴": {
+    "zh": "旁白 世界 · field 蓄水池補水 2、第 2206 天日結，春季，晴",
+    "en": "Narrator: World · Water Reservoir Refilling 2, Day 2206, Spring, Clear Sky"
+  },
+  "旁白 世界 · field 蓄水池補水 2、第 2213 天日結，春季，降雨": {
+    "zh": "旁白 世界 · field 蓄水池補水 2、第 2213 天日結，春季，降雨",
+    "en": "Narrator World · Field Water Reservoir Refill 2, Day 2213, Spring, Rainfall"
+  },
+  "旁白 世界 · field 蓄水池補水 2、第 2216 天日結，春季，晴": {
+    "zh": "旁白 世界 · field 蓄水池補水 2、第 2216 天日結，春季，晴",
+    "en": "Narrator: World · Field Water Reservoir Replenishment 2, Day 2216, Spring, Clear Sky"
+  },
+  "旁白 世界 · field 蓄水池補水 2、第 2234 天日結，春季，晴": {
+    "zh": "旁白 世界 · field 蓄水池補水 2、第 2234 天日結，春季，晴",
+    "en": "Narrator World · Field Reservoir Refill 2, Day 2234, Spring, Clear Sky"
   },
   "旁白 世界 · 亞當 住所 施工 1/3": {
     "zh": "旁白 世界 · 亞當 住所 施工 1/3",
@@ -2250,6 +2926,42 @@ window.FutureLabSectionStrings = {
   "旁白 世界 · 亞當 住所 施工 3/3": {
     "zh": "旁白 世界 · 亞當 住所 施工 3/3",
     "en": "Narrator World · Adam's Residence Construction 3/3"
+  },
+  "旁白 世界 · 亞當 儲藏研究 1/3": {
+    "zh": "旁白 世界 · 亞當 儲藏研究 1/3",
+    "en": "Narrator Adam · Storage Research 1/3"
+  },
+  "旁白 世界 · 亞當 儲藏研究 2/3": {
+    "zh": "旁白 世界 · 亞當 儲藏研究 2/3",
+    "en": "Narrator World · Adam Storage Research 2/3"
+  },
+  "旁白 世界 · 亞當 儲藏研究 3/3，掌握建造穀倉的方法": {
+    "zh": "旁白 世界 · 亞當 儲藏研究 3/3，掌握建造穀倉的方法",
+    "en": "Narrator World · Adam Storage Research 3/3, Master the method of building a grain store."
+  },
+  "旁白 世界 · 亞當 工坊 施工 1/3": {
+    "zh": "旁白 世界 · 亞當 工坊 施工 1/3",
+    "en": "Narrator World · Adam's Workshop Construction 1/3"
+  },
+  "旁白 世界 · 亞當 工坊 施工 2/3": {
+    "zh": "旁白 世界 · 亞當 工坊 施工 2/3",
+    "en": "Narrator World · Adam's Workshop Construction 2/3"
+  },
+  "旁白 世界 · 亞當 工坊 施工 3/3": {
+    "zh": "旁白 世界 · 亞當 工坊 施工 3/3",
+    "en": "Narrator World · Adam's Workshop Construction 3/3"
+  },
+  "旁白 世界 · 亞當 水利研究 1/3": {
+    "zh": "旁白 世界 · 亞當 水利研究 1/3",
+    "en": "Narrator: World · Adam's Water Management Research 1/3"
+  },
+  "旁白 世界 · 亞當 水利研究 2/3": {
+    "zh": "旁白 世界 · 亞當 水利研究 2/3",
+    "en": "Narrator: World · Adam's Water Management Research 2/3"
+  },
+  "旁白 世界 · 亞當 水利研究 3/3，掌握建造蓄水池的方法": {
+    "zh": "旁白 世界 · 亞當 水利研究 3/3，掌握建造蓄水池的方法",
+    "en": "Narrator: World · Adam's Water Management Research 3/3, Mastering the method of building a water reservoir"
   },
   "旁白 世界 · 園中加入生命樹與分別善惡樹；居民可自行觀察、照料、採果或討論": {
     "zh": "旁白 世界 · 園中加入生命樹與分別善惡樹；居民可自行觀察、照料、採果或討論",
@@ -2419,6 +3131,134 @@ window.FutureLabSectionStrings = {
     "zh": "旁白 世界 · 第 2173 天日結，春季，降雨",
     "en": "Narrator World · Day 2173 Conclusion, Spring, Rainfall"
   },
+  "旁白 世界 · 第 2176 天日結，春季，晴": {
+    "zh": "旁白 世界 · 第 2176 天日結，春季，晴",
+    "en": "Narrator World · Day 2176 Conclusion, Spring, Clear"
+  },
+  "旁白 世界 · 第 2177 天日結，春季，降雨": {
+    "zh": "旁白 世界 · 第 2177 天日結，春季，降雨",
+    "en": "Narrator World · Day 2177, Spring, Rainfall"
+  },
+  "旁白 世界 · 第 2193 天日結，春季，降雨": {
+    "zh": "旁白 世界 · 第 2193 天日結，春季，降雨",
+    "en": "Narrator World · Day 2193, Spring, Rainfall"
+  },
+  "旁白 世界 · 第 2194 天日結，春季，晴": {
+    "zh": "旁白 世界 · 第 2194 天日結，春季，晴",
+    "en": "Narrator World · Day 2194, Spring, Clear Sky"
+  },
+  "旁白 世界 · 第 2195 天日結，春季，晴": {
+    "zh": "旁白 世界 · 第 2195 天日結，春季，晴",
+    "en": "Narrator World · Day 2195, Spring, Clear Sky"
+  },
+  "旁白 世界 · 第 2197 天日結，春季，降雨": {
+    "zh": "旁白 世界 · 第 2197 天日結，春季，降雨",
+    "en": "Narrator World: Day 2197, Spring, Rain"
+  },
+  "旁白 世界 · 第 2198 天日結，春季，晴": {
+    "zh": "旁白 世界 · 第 2198 天日結，春季，晴",
+    "en": "Narrator World: Day 2198, Spring, Clear Sky"
+  },
+  "旁白 世界 · 第 2200 天日結，春季，晴": {
+    "zh": "旁白 世界 · 第 2200 天日結，春季，晴",
+    "en": "Narrator World: Day 2200, Spring, Clear Sky"
+  },
+  "旁白 世界 · 第 2201 天日結，春季，降雨": {
+    "zh": "旁白 世界 · 第 2201 天日結，春季，降雨",
+    "en": "Narrator World: Day 2201, Spring, Rain"
+  },
+  "旁白 世界 · 第 2202 天日結，春季，晴": {
+    "zh": "旁白 世界 · 第 2202 天日結，春季，晴",
+    "en": "Narrator World: Day 2202, Spring, Clear Sky"
+  },
+  "旁白 世界 · 第 2204 天日結，春季，晴": {
+    "zh": "旁白 世界 · 第 2204 天日結，春季，晴",
+    "en": "Narrator: World · Day 2204, Spring, Clear Sky"
+  },
+  "旁白 世界 · 第 2205 天日結，春季，降雨": {
+    "zh": "旁白 世界 · 第 2205 天日結，春季，降雨",
+    "en": "Narrator: World · Day 2205, Spring, Rainfall"
+  },
+  "旁白 世界 · 第 2207 天日結，春季，晴": {
+    "zh": "旁白 世界 · 第 2207 天日結，春季，晴",
+    "en": "Narrator: World · Day 2207, Spring, Clear Sky"
+  },
+  "旁白 世界 · 第 2208 天日結，春季，晴": {
+    "zh": "旁白 世界 · 第 2208 天日結，春季，晴",
+    "en": "Narrator: World · Day 2208, Spring, Clear Sky"
+  },
+  "旁白 世界 · 第 2211 天日結，春季，晴": {
+    "zh": "旁白 世界 · 第 2211 天日結，春季，晴",
+    "en": "Narrator World · Day 2211, Spring, Clear Sky"
+  },
+  "旁白 世界 · 第 2212 天日結，春季，晴": {
+    "zh": "旁白 世界 · 第 2212 天日結，春季，晴",
+    "en": "Narrator World · Day 2212, Spring, Clear Sky"
+  },
+  "旁白 世界 · 第 2214 天日結，春季，晴": {
+    "zh": "旁白 世界 · 第 2214 天日結，春季，晴",
+    "en": "Narrator World · Day 2214, Spring, Clear Sky"
+  },
+  "旁白 世界 · 第 2215 天日結，春季，晴": {
+    "zh": "旁白 世界 · 第 2215 天日結，春季，晴",
+    "en": "Narrator: World · Day 2215, Spring, Clear Sky"
+  },
+  "旁白 世界 · 第 2217 天日結，春季，降雨": {
+    "zh": "旁白 世界 · 第 2217 天日結，春季，降雨",
+    "en": "Narrator: World · Day 2217, Spring, Rain"
+  },
+  "旁白 世界 · 第 2218 天日結，春季，晴": {
+    "zh": "旁白 世界 · 第 2218 天日結，春季，晴",
+    "en": "Narrator: World · Day 2218, Spring, Clear Sky"
+  },
+  "旁白 世界 · 第 2219 天日結，春季，晴": {
+    "zh": "旁白 世界 · 第 2219 天日結，春季，晴",
+    "en": "Narrator: World · Day 2219, Spring, Clear Sky"
+  },
+  "旁白 世界 · 第 2221 天日結，春季，降雨": {
+    "zh": "旁白 世界 · 第 2221 天日結，春季，降雨",
+    "en": "Narrator World · Day 2221, Spring, Rain"
+  },
+  "旁白 世界 · 第 2222 天日結，春季，晴": {
+    "zh": "旁白 世界 · 第 2222 天日結，春季，晴",
+    "en": "Narrator World · Day 2222, Spring, Clear Sky"
+  },
+  "旁白 世界 · 第 2223 天日結，春季，晴": {
+    "zh": "旁白 世界 · 第 2223 天日結，春季，晴",
+    "en": "Narrator World · Day 2223, Spring, Clear Sky"
+  },
+  "旁白 世界 · 第 2224 天日結，春季，晴": {
+    "zh": "旁白 世界 · 第 2224 天日結，春季，晴",
+    "en": "Narrator World · Day 2224, Spring, Clear Sky"
+  },
+  "旁白 世界 · 第 2225 天日結，春季，降雨": {
+    "zh": "旁白 世界 · 第 2225 天日結，春季，降雨",
+    "en": "Narrator World · Day 2225, Spring, Rain"
+  },
+  "旁白 世界 · 第 2230 天日結，春季，晴": {
+    "zh": "旁白 世界 · 第 2230 天日結，春季，晴",
+    "en": "Narrator World · Day 2230, Spring, Clear Sky"
+  },
+  "旁白 世界 · 第 2232 天日結，春季，晴": {
+    "zh": "旁白 世界 · 第 2232 天日結，春季，晴",
+    "en": "Narrator World · Day 2232, Spring, Clear Sky"
+  },
+  "旁白 世界 · 第 2233 天日結，春季，降雨": {
+    "zh": "旁白 世界 · 第 2233 天日結，春季，降雨",
+    "en": "Narrator World · Day 2233, Spring, Rainfall"
+  },
+  "旁白 世界 · 第 2235 天日結，春季，晴": {
+    "zh": "旁白 世界 · 第 2235 天日結，春季，晴",
+    "en": "Narrator World · Day 2235, Spring, Clear Sky"
+  },
+  "旁白 世界 · 第 2236 天日結，春季，晴": {
+    "zh": "旁白 世界 · 第 2236 天日結，春季，晴",
+    "en": "Narrator World · Day 2236, Spring, Clear Sky"
+  },
+  "旁白 世界 · 第 2237 天日結，春季，降雨": {
+    "zh": "旁白 世界 · 第 2237 天日結，春季，降雨",
+    "en": "Narrator World · Day 2237, Spring, Rainfall"
+  },
   "旁白 世界 · 第 3 天日結，春季，晴": {
     "zh": "旁白 世界 · 第 3 天日結，春季，晴",
     "en": "Narrator: World · Day 3 Conclusion, Spring, Clear Sky"
@@ -2483,6 +3323,62 @@ window.FutureLabSectionStrings = {
     "zh": "旁白 世界 · 野果林新增一份可採集枯枝、field 蓄水池補水 1、第 2172 天日結，春季，晴",
     "en": "Narrator: World · Wild Fruit Forest adds a collection of collected fallen branches and field water reservoirs, Day 2172, Spring, Clear Sky"
   },
+  "旁白 世界 · 野果林新增一份可採集枯枝、field 蓄水池補水 1、第 2178 天日結，春季，晴": {
+    "zh": "旁白 世界 · 野果林新增一份可採集枯枝、field 蓄水池補水 1、第 2178 天日結，春季，晴",
+    "en": "Narrator World · New collection for collecting fallen branches, field reservoir replenishment 1, Day 2178, Spring, Clear"
+  },
+  "旁白 世界 · 野果林新增一份可採集枯枝、field 蓄水池補水 1、第 2183 天日結，春季，晴": {
+    "zh": "旁白 世界 · 野果林新增一份可採集枯枝、field 蓄水池補水 1、第 2183 天日結，春季，晴",
+    "en": "Narrator World · New collection for collecting fallen branches, field reservoir replenishment 1, Day 2183, Spring, Clear"
+  },
+  "旁白 世界 · 野果林新增一份可採集枯枝、field 蓄水池補水 2、第 2179 天日結，春季，晴": {
+    "zh": "旁白 世界 · 野果林新增一份可採集枯枝、field 蓄水池補水 2、第 2179 天日結，春季，晴",
+    "en": "Narrator World · New collection for collecting fallen branches, field reservoir replenishment 2, Day 2179, Spring, Clear"
+  },
+  "旁白 世界 · 野果林新增一份可採集枯枝、field 蓄水池補水 2、第 2184 天日結，春季，晴": {
+    "zh": "旁白 世界 · 野果林新增一份可採集枯枝、field 蓄水池補水 2、第 2184 天日結，春季，晴",
+    "en": "Narrator World · New collection for collecting fallen branches, field reservoir replenishment 2, Day 2183, Spring, Clear"
+  },
+  "旁白 世界 · 野果林新增一份可採集枯枝、field 蓄水池補水 2、第 2187 天日結，春季，晴": {
+    "zh": "旁白 世界 · 野果林新增一份可採集枯枝、field 蓄水池補水 2、第 2187 天日結，春季，晴",
+    "en": "Narrator World · New collection for collecting fallen branches, field reservoir replenishment 2, Day 2187, Spring, Clear"
+  },
+  "旁白 世界 · 野果林新增一份可採集枯枝、field 蓄水池補水 2、第 2188 天日結，春季，晴": {
+    "zh": "旁白 世界 · 野果林新增一份可採集枯枝、field 蓄水池補水 2、第 2188 天日結，春季，晴",
+    "en": "Narrator World · New collection for collecting fallen branches, field reservoir replenishment 2, Day 2188, Spring, Clear"
+  },
+  "旁白 世界 · 野果林新增一份可採集枯枝、第 2180 天日結，春季，晴": {
+    "zh": "旁白 世界 · 野果林新增一份可採集枯枝、第 2180 天日結，春季，晴",
+    "en": "Narrator World · Wild Fruit Forest adds a collection of fallen branches, Day 2180, Spring, Clear Sky"
+  },
+  "旁白 世界 · 野果林新增一份可採集枯枝、第 2181 天日結，春季，降雨": {
+    "zh": "旁白 世界 · 野果林新增一份可採集枯枝、第 2181 天日結，春季，降雨",
+    "en": "Narrator: World · Add a collection of fallen branches in the wild fruit forest, Day 2181, Spring, Rainfall"
+  },
+  "旁白 世界 · 野果林新增一份可採集枯枝、第 2182 天日結，春季，晴": {
+    "zh": "旁白 世界 · 野果林新增一份可採集枯枝、第 2182 天日結，春季，晴",
+    "en": "Narrator: World · Add a collection of fallen branches in the wild fruit forest, Day 2182, Spring, Clear Sky"
+  },
+  "旁白 世界 · 野果林新增一份可採集枯枝、第 2185 天日結，春季，降雨": {
+    "zh": "旁白 世界 · 野果林新增一份可採集枯枝、第 2185 天日結，春季，降雨",
+    "en": "Narrator World · Wild Fruit Forest adds a collection of fallen branches, Day 2185, Spring, Rainfall"
+  },
+  "旁白 世界 · 野果林新增一份可採集枯枝、第 2186 天日結，春季，晴": {
+    "zh": "旁白 世界 · 野果林新增一份可採集枯枝、第 2186 天日結，春季，晴",
+    "en": "Narrator World · Wild Fruit Forest adds a collection of fallen branches, Day 2186, Spring, Clear Sky"
+  },
+  "旁白 世界 · 野果林新增一份可採集枯枝、第 2189 天日結，春季，降雨": {
+    "zh": "旁白 世界 · 野果林新增一份可採集枯枝、第 2189 天日結，春季，降雨",
+    "en": "Narrator: World · Wild Fruit Forest adds a collection of collectible branches, Day 2189, Spring, Rainy Sky"
+  },
+  "旁白 世界 · 野果林新增一份可採集枯枝、第 2190 天日結，春季，晴": {
+    "zh": "旁白 世界 · 野果林新增一份可採集枯枝、第 2190 天日結，春季，晴",
+    "en": "Narrator: World · Wild Fruit Forest adds a collection of collectible branches, Day 2190, Spring, Clear Sky"
+  },
+  "旁白 世界 · 野果林新增一份可採集枯枝、第 2191 天日結，春季，晴": {
+    "zh": "旁白 世界 · 野果林新增一份可採集枯枝、第 2191 天日結，春季，晴",
+    "en": "Narrator: World · Wild Fruit Forest adds a collection of collectible branches, Day 2191, Spring, Clear Sky"
+  },
   "旁白 世界 · 開放上游、北岸、東林與南岸步道，五處地點可抵達": {
     "zh": "旁白 世界 · 開放上游、北岸、東林與南岸步道，五處地點可抵達",
     "en": "Narrator World · Open Upper Stream, North Bank, East Forest, and South Bank Trails, Five Locations Can Be Reached"
@@ -2490,6 +3386,26 @@ window.FutureLabSectionStrings = {
   "旁白 世界：居民等待期間，世界結算一個生活週期。": {
     "zh": "旁白 世界：居民等待期間，世界結算一個生活週期。",
     "en": "Narration: During the residents' waiting period, the world settles one life cycle."
+  },
+  "旁白 亞當 · Blocked · 當地工料不足": {
+    "zh": "旁白 亞當 · Blocked · 當地工料不足",
+    "en": "Narrator Adam · Blocked · Local materials are insufficient"
+  },
+  "旁白 亞當 · Blocked · 研究材料不足": {
+    "zh": "旁白 亞當 · Blocked · 研究材料不足",
+    "en": "Narrator Adam · Blocked · Insufficient Research Materials"
+  },
+  "旁白 亞當 · Blocked · 計畫中斷：有人提出新對話或建議": {
+    "zh": "旁白 亞當 · Blocked · 計畫中斷：有人提出新對話或建議",
+    "en": "Narrator Adam · Blocked · Plan interrupted: Someone proposes a new dialogue or suggestion."
+  },
+  "旁白 亞當 · Blocked · 計畫中斷：本人希望重新思考或發起對話": {
+    "zh": "旁白 亞當 · Blocked · 計畫中斷：本人希望重新思考或發起對話",
+    "en": "Narrator: Adam · Blocked · Plan Interrupted: I hope to re-examine or initiate a dialogue."
+  },
+  "旁白 亞當 · Blocked · 負重不足": {
+    "zh": "旁白 亞當 · Blocked · 負重不足",
+    "en": "Narrator Adam · Blocked · Insufficient Weight"
   },
   "旁白 亞當 · 交談": {
     "zh": "旁白 亞當 · 交談",
@@ -2499,6 +3415,14 @@ window.FutureLabSectionStrings = {
     "zh": "旁白 亞當 · 修復設施",
     "en": "Narrator Adam · Repair Facilities"
   },
+  "旁白 亞當 · 制定個人計畫：了解野果林的儲藏方法，改善食物保存。": {
+    "zh": "旁白 亞當 · 制定個人計畫：了解野果林的儲藏方法，改善食物保存。",
+    "en": "Narrator Adam · Create Personal Plan: Understand the storage methods of Wild Fruit Forest, and improve food preservation."
+  },
+  "旁白 亞當 · 制定個人計畫：享受野果林的寧靜，等有新情況再決定下一步。": {
+    "zh": "旁白 亞當 · 制定個人計畫：享受野果林的寧靜，等有新情況再決定下一步。",
+    "en": "Narrator Adam · Make personal plan: Enjoy the peaceful silence of the Wild Fruit Forest, waiting for new situations to decide next steps."
+  },
   "旁白 亞當 · 制定個人計畫：享受野果林的春日，等待新的情況。": {
     "zh": "旁白 亞當 · 制定個人計畫：享受野果林的春日，等待新的情況。",
     "en": "Narration Adam: Create Personal Plan: Enjoy the Spring in the Wild Fruit Forest, Wait for New Situation."
@@ -2506,6 +3430,26 @@ window.FutureLabSectionStrings = {
   "旁白 亞當 · 制定個人計畫：休息恢復精力，之後尋找石材製作工具。": {
     "zh": "旁白 亞當 · 制定個人計畫：休息恢復精力，之後尋找石材製作工具。",
     "en": "Narrator Adam · Create a personal plan: rest and recover energy, then look for stone-making tools."
+  },
+  "旁白 亞當 · 制定個人計畫：修復野果林的穀倉，改善食物儲藏。": {
+    "zh": "旁白 亞當 · 制定個人計畫：修復野果林的穀倉，改善食物儲藏。",
+    "en": "Narrator Adam · Create Personal Plan: Repair Wild Fruit Forest's granary, improve food storage."
+  },
+  "旁白 亞當 · 制定個人計畫：修復野果林的穀倉，讓食物儲藏重新可用。": {
+    "zh": "旁白 亞當 · 制定個人計畫：修復野果林的穀倉，讓食物儲藏重新可用。",
+    "en": "Narrator Adam · Create Personal Plan: Repair Wild Fruit Forest's granary to make food storage available again."
+  },
+  "旁白 亞當 · 制定個人計畫：先存好隨身果實，再分批儲存野果林的果實。": {
+    "zh": "旁白 亞當 · 制定個人計畫：先存好隨身果實，再分批儲存野果林的果實。",
+    "en": "Narrator Adam · Create Personal Plan: First store personal fruits, then batch store fruits in Wild Fruit Forest."
+  },
+  "旁白 亞當 · 制定個人計畫：先恢復體力，再補充飲水並收存剩餘果實。": {
+    "zh": "旁白 亞當 · 制定個人計畫：先恢復體力，再補充飲水並收存剩餘果實。",
+    "en": "Narrator Adam · Create Personal Plan: First restore energy, then replenish water, and preserve remaining fruits."
+  },
+  "旁白 亞當 · 制定個人計畫：先把隨身果實存好，再收存地上剩餘的果實。": {
+    "zh": "旁白 亞當 · 制定個人計畫：先把隨身果實存好，再收存地上剩餘的果實。",
+    "en": "Narrator Adam · Create Personal Plan: First store personal fruits, then preserve remaining fruits on the ground."
   },
   "旁白 亞當 · 制定個人計畫：先補充食水與休息，再照看成熟的作物。": {
     "zh": "旁白 亞當 · 制定個人計畫：先補充食水與休息，再照看成熟的作物。",
@@ -2515,21 +3459,225 @@ window.FutureLabSectionStrings = {
     "zh": "旁白 亞當 · 制定個人計畫：先補充食物和水，再回野果林避雨休息。",
     "en": "Narrator: Adam · Establish Personal Plan: First, Supplement Food and Water, Then Return to Wild Fruit Forest to Seek Shelter."
   },
+  "旁白 亞當 · 制定個人計畫：分享水利研究的收穫，然後留時間給彼此。": {
+    "zh": "旁白 亞當 · 制定個人計畫：分享水利研究的收穫，然後留時間給彼此。",
+    "en": "Narrator: Adam · Make Personal Plan: Share the harvest of water management research, then leave time for each other."
+  },
+  "旁白 亞當 · 制定個人計畫：到北岸台地欣賞春景。": {
+    "zh": "旁白 亞當 · 制定個人計畫：到北岸台地欣賞春景。",
+    "en": "Narrator: Adam · Create Personal Plan: Go to the northern shore terrace to enjoy spring scenery."
+  },
+  "旁白 亞當 · 制定個人計畫：到北岸台地走走，欣賞春景。": {
+    "zh": "旁白 亞當 · 制定個人計畫：到北岸台地走走，欣賞春景。",
+    "en": "Narrator Adam · Create Personal Plan: Walk on the Northern Peninsula, Enjoy the Spring Landscape."
+  },
+  "旁白 亞當 · 制定個人計畫：到北岸台地走走，欣賞晴天的春景。": {
+    "zh": "旁白 亞當 · 制定個人計畫：到北岸台地走走，欣賞晴天的春景。",
+    "en": "Narrator: Adam · Create Personal Plan: Go to the northern shore terrace to walk and enjoy the spring scenery on a clear day."
+  },
+  "旁白 亞當 · 制定個人計畫：到河岸喝水，再回野果林陪夏娃享受春天。": {
+    "zh": "旁白 亞當 · 制定個人計畫：到河岸喝水，再回野果林陪夏娃享受春天。",
+    "en": "Narrator Adam · Create Personal Plan: To Go to the River Bank to Drink Water, Then Return to the Wild Fruit Forest to Enjoy the Spring Landscape with Eve."
+  },
+  "旁白 亞當 · 制定個人計畫：到河東沃土喝水，之後回野果林享受春日。": {
+    "zh": "旁白 亞當 · 制定個人計畫：到河東沃土喝水，之後回野果林享受春日。",
+    "en": "Narrator Adam: Plan for personal development: go to the east river valley to drink water, then return to the wild fruit forest to enjoy spring."
+  },
+  "旁白 亞當 · 制定個人計畫：到河東沃土喝水，再回野果林。": {
+    "zh": "旁白 亞當 · 制定個人計畫：到河東沃土喝水，再回野果林。",
+    "en": "Narrator Adam · Create Personal Plan: Go to the East River Valley to drink water, then return to the Wild Fruit Forest."
+  },
+  "旁白 亞當 · 制定個人計畫：到河東沃土喝水，再回野果林陪夏娃。": {
+    "zh": "旁白 亞當 · 制定個人計畫：到河東沃土喝水，再回野果林陪夏娃。",
+    "en": "Narrator Adam: Plan for personal development: go to the east river valley to drink water, and then return to the wild fruit forest to accompany Eve."
+  },
+  "旁白 亞當 · 制定個人計畫：到河東沃土研究水利，學習改善供水的方法。": {
+    "zh": "旁白 亞當 · 制定個人計畫：到河東沃土研究水利，學習改善供水的方法。",
+    "en": "Narrator Adam · Create Personal Plan: Go to the East River Valley to study irrigation, learn how to improve water supply methods."
+  },
+  "旁白 亞當 · 制定個人計畫：到河東沃土補充飲水，再回野果林享受春天。": {
+    "zh": "旁白 亞當 · 制定個人計畫：到河東沃土補充飲水，再回野果林享受春天。",
+    "en": "Narrator: Adam · Create Personal Plan: Go to the fertile land to the east to replenish water, then return to the fruit forest to enjoy spring."
+  },
+  "旁白 亞當 · 制定個人計畫：到河東沃土補充飲水，再回野果林避雨。": {
+    "zh": "旁白 亞當 · 制定個人計畫：到河東沃土補充飲水，再回野果林避雨。",
+    "en": "Narrator Adam · Plan: Go to the eastern river valley to replenish water, then return to the wild fruit forest to seek shelter."
+  },
+  "旁白 亞當 · 制定個人計畫：到淺水河岸補充飲水。": {
+    "zh": "旁白 亞當 · 制定個人計畫：到淺水河岸補充飲水。",
+    "en": "Narrator: Adam · Create Personal Plan: Go to the shallow water bank to replenish water."
+  },
+  "旁白 亞當 · 制定個人計畫：到野果林建造工坊，準備製作工具。": {
+    "zh": "旁白 亞當 · 制定個人計畫：到野果林建造工坊，準備製作工具。",
+    "en": "Narrator Adam · Create Personal Plan: Go to Wild Fruit Forest to build the workshop, prepare to make tools."
+  },
+  "旁白 亞當 · 制定個人計畫：去野果林看看夏娃與穀倉的情況，分享水利研究的收穫。": {
+    "zh": "旁白 亞當 · 制定個人計畫：去野果林看看夏娃與穀倉的情況，分享水利研究的收穫。",
+    "en": "Narrator: Adam · Make Personal Plan: Go to the Wild Fruit Forest to see the situation of Eve and the granary, share the harvest of water management research."
+  },
+  "旁白 亞當 · 制定個人計畫：取出倉庫中的石頭，完成水利研究。": {
+    "zh": "旁白 亞當 · 制定個人計畫：取出倉庫中的石頭，完成水利研究。",
+    "en": "Narrator: Adam · Make Personal Plan: Take out the stones from the warehouse, complete the water management research."
+  },
+  "旁白 亞當 · 制定個人計畫：取用野果林的材料，研究儲藏方法。": {
+    "zh": "旁白 亞當 · 制定個人計畫：取用野果林的材料，研究儲藏方法。",
+    "en": "Narrator Adam · Create Personal Plan: Use materials from Wild Fruit Forest to study storage methods."
+  },
+  "旁白 亞當 · 制定個人計畫：吃些果實後，到北岸台地與夏娃會合。": {
+    "zh": "旁白 亞當 · 制定個人計畫：吃些果實後，到北岸台地與夏娃會合。",
+    "en": "Narrator Adam · Plan: Eat some fruits after, then meet Eve on the northern terrace."
+  },
+  "旁白 亞當 · 制定個人計畫：吃點果實，然後繼續享受晴天。": {
+    "zh": "旁白 亞當 · 制定個人計畫：吃點果實，然後繼續享受晴天。",
+    "en": "Narrator Adam · Plan: Eat some fruits, then continue to enjoy the sunny day."
+  },
+  "旁白 亞當 · 制定個人計畫：和夏娃一起享受野果林的春天。": {
+    "zh": "旁白 亞當 · 制定個人計畫：和夏娃一起享受野果林的春天。",
+    "en": "Narrator Adam · Create Personal Plan: Enjoy the Spring of the Wild Fruit Forest with Eve."
+  },
+  "旁白 亞當 · 制定個人計畫：和夏娃一起享受野果林的春日。": {
+    "zh": "旁白 亞當 · 制定個人計畫：和夏娃一起享受野果林的春日。",
+    "en": "Narrator: Adam · Create Personal Plan: Enjoy the spring in the fruit forest with Eve."
+  },
+  "旁白 亞當 · 制定個人計畫：和夏娃一起欣賞雨中的春景。": {
+    "zh": "旁白 亞當 · 制定個人計畫：和夏娃一起欣賞雨中的春景。",
+    "en": "Narrator Adam · Create Personal Plan: To Enjoy the Spring Rain with Eve."
+  },
+  "旁白 亞當 · 制定個人計畫：和夏娃享受春景，之後回野果林補充食物。": {
+    "zh": "旁白 亞當 · 制定個人計畫：和夏娃享受春景，之後回野果林補充食物。",
+    "en": "Narrator Adam · Create Personal Plan: To Enjoy the Spring Landscape with Eve, Then Return to the Wild Fruit Forest to Supplement Food."
+  },
+  "旁白 亞當 · 制定個人計畫：和夏娃在北岸台地欣賞春雨。": {
+    "zh": "旁白 亞當 · 制定個人計畫：和夏娃在北岸台地欣賞春雨。",
+    "en": "Narrator Adam · Create Personal Plan: Enjoy spring rain on the north bank of the platform."
+  },
+  "旁白 亞當 · 制定個人計畫：和夏娃在野果林享受春雨，等待新的情況。": {
+    "zh": "旁白 亞當 · 制定個人計畫：和夏娃在野果林享受春雨，等待新的情況。",
+    "en": "Narrator Adam: Plan for personal development: enjoy spring rain in the wild fruit forest, waiting for new situations."
+  },
+  "旁白 亞當 · 制定個人計畫：和夏娃在野果林享受晴朗的春天。": {
+    "zh": "旁白 亞當 · 制定個人計畫：和夏娃在野果林享受晴朗的春天。",
+    "en": "Narrator Adam · Create Personal Plan: To Enjoy the Spring Landscape with Eve in the Wild Fruit Forest."
+  },
+  "旁白 亞當 · 制定個人計畫：回河東沃土吃些果實，維持體力。": {
+    "zh": "旁白 亞當 · 制定個人計畫：回河東沃土吃些果實，維持體力。",
+    "en": "Narrator: Adam · Create personal plan: Return to the east fertile land to eat some fruits, maintain energy."
+  },
+  "旁白 亞當 · 制定個人計畫：回野果林吃些果實，再到上游喝水。": {
+    "zh": "旁白 亞當 · 制定個人計畫：回野果林吃些果實，再到上游喝水。",
+    "en": "Narrator: Adam · Create Personal Plan: Go to the wild fruit forest to eat some fruits, then go upstream to drink water."
+  },
+  "旁白 亞當 · 制定個人計畫：回野果林查看穀倉目前的狀況。": {
+    "zh": "旁白 亞當 · 制定個人計畫：回野果林查看穀倉目前的狀況。",
+    "en": "Narrator Adam · Create Personal Plan: Return to Wild Fruit Forest to check the current condition of the granary."
+  },
+  "旁白 亞當 · 制定個人計畫：回野果林補充食物和水，繼續享受春天。": {
+    "zh": "旁白 亞當 · 制定個人計畫：回野果林補充食物和水，繼續享受春天。",
+    "en": "Narrator: Adam · Create Personal Plan: Go back to the wild fruit forest to replenish food and water and continue enjoying spring."
+  },
+  "旁白 亞當 · 制定個人計畫：回野果林補充食物，並看看那裡的近況。": {
+    "zh": "旁白 亞當 · 制定個人計畫：回野果林補充食物，並看看那裡的近況。",
+    "en": "Narrator Adam · Make personal plan: Go walk around the Wild Fruit Forest to supplement food and check its current situation."
+  },
+  "旁白 亞當 · 制定個人計畫：回野果林，和夏娃一起享用果實。": {
+    "zh": "旁白 亞當 · 制定個人計畫：回野果林，和夏娃一起享用果實。",
+    "en": "Narrator Adam · Create Personal Plan: Return to the Wild Fruit Forest, and enjoy fruits with Eve."
+  },
+  "旁白 亞當 · 制定個人計畫：在北岸台地享受春日的寧靜，等待新的情況。": {
+    "zh": "旁白 亞當 · 制定個人計畫：在北岸台地享受春日的寧靜，等待新的情況。",
+    "en": "Narrator Adam · Make personal plan: Enjoy the peaceful spring scenery on the northern shore, waiting for new situations."
+  },
+  "旁白 亞當 · 制定個人計畫：在北岸台地欣賞春景，享受寧靜。": {
+    "zh": "旁白 亞當 · 制定個人計畫：在北岸台地欣賞春景，享受寧靜。",
+    "en": "Narrator: Adam · Create Personal Plan: Enjoy the spring scenery at the northern shore terrace."
+  },
+  "旁白 亞當 · 制定個人計畫：在北岸台地欣賞春景，享受片刻寧靜。": {
+    "zh": "旁白 亞當 · 制定個人計畫：在北岸台地欣賞春景，享受片刻寧靜。",
+    "en": "Narrator: Adam · Create Personal Plan: Go to the northern shore terrace to enjoy spring scenery and enjoy a moment of peace."
+  },
+  "旁白 亞當 · 制定個人計畫：在野果林享受春日，等有新情況再決定接下來做什麼。": {
+    "zh": "旁白 亞當 · 制定個人計畫：在野果林享受春日，等有新情況再決定接下來做什麼。",
+    "en": "Narrator Adam · Create Personal Plan: Enjoy spring in the Wild Fruit Forest, and wait for new situations before deciding what to do next."
+  },
   "旁白 亞當 · 制定個人計畫：在野果林享受晴天，等夏娃回來。": {
     "zh": "旁白 亞當 · 制定個人計畫：在野果林享受晴天，等夏娃回來。",
     "en": "Narrator: Adam · Establish Personal Plan: Enjoy the Sunny Day in Wild Fruit Forest, Wait for Eve to Return."
+  },
+  "旁白 亞當 · 制定個人計畫：在野果林享受晴天，等待新的情況。": {
+    "zh": "旁白 亞當 · 制定個人計畫：在野果林享受晴天，等待新的情況。",
+    "en": "Narrator Adam · Plan: Enjoy the sunny day in the wild fruit forest, waiting for new situations."
+  },
+  "旁白 亞當 · 制定個人計畫：在野果林休息，享受春雨。": {
+    "zh": "旁白 亞當 · 制定個人計畫：在野果林休息，享受春雨。",
+    "en": "Narrator Adam · Create Personal Plan: Rest in the Wild Fruit Forest and enjoy spring rain."
+  },
+  "旁白 亞當 · 制定個人計畫：在野果林休息，留意夏娃的穀倉修繕。": {
+    "zh": "旁白 亞當 · 制定個人計畫：在野果林休息，留意夏娃的穀倉修繕。",
+    "en": "Narrator Adam · Make personal plan: Rest in the Wild Fruit Forest, paying attention to the repair of Havva's grain store."
+  },
+  "旁白 亞當 · 制定個人計畫：在野果林休息，陪夏娃聽春雨。": {
+    "zh": "旁白 亞當 · 制定個人計畫：在野果林休息，陪夏娃聽春雨。",
+    "en": "Narrator Adam: Plan for personal development: rest in the wild fruit forest, listen to spring rain with Eve."
+  },
+  "旁白 亞當 · 制定個人計畫：在野果林吃些果實，和夏娃一起享受春日。": {
+    "zh": "旁白 亞當 · 制定個人計畫：在野果林吃些果實，和夏娃一起享受春日。",
+    "en": "Narrator Adam · Create Personal Plan: Eat some fruits in the Wild Fruit Forest, and enjoy spring with Eve."
+  },
+  "旁白 亞當 · 制定個人計畫：在野果林吃些果實，然後安心避雨。": {
+    "zh": "旁白 亞當 · 制定個人計畫：在野果林吃些果實，然後安心避雨。",
+    "en": "Narrator Adam · Plan: Eat some fruits in the wild fruit forest, then safely seek shelter under the rain."
+  },
+  "旁白 亞當 · 制定個人計畫：在野果林和夏娃安靜地待一會兒，等待新的情況。": {
+    "zh": "旁白 亞當 · 制定個人計畫：在野果林和夏娃安靜地待一會兒，等待新的情況。",
+    "en": "Narrator Adam · Create Personal Plan: Take a few minutes to sit quietly in the Wild Fruit Forest, waiting for new situations."
+  },
+  "旁白 亞當 · 制定個人計畫：在野果林補充食物，陪夏娃享受春雨。": {
+    "zh": "旁白 亞當 · 制定個人計畫：在野果林補充食物，陪夏娃享受春雨。",
+    "en": "Narrator Adam: Plan for personal development: replenish food in the wild fruit forest, accompany Eve to enjoy spring rain."
   },
   "旁白 亞當 · 制定個人計畫：在野果林避雨休息，等待夏娃回來。": {
     "zh": "旁白 亞當 · 制定個人計畫：在野果林避雨休息，等待夏娃回來。",
     "en": "Narrator: Adam · Establish Personal Plan: Seek Shelter in Wild Fruit Forest, Wait for Eve to Return."
   },
+  "旁白 亞當 · 制定個人計畫：在野果林避雨，之後補充飲水。": {
+    "zh": "旁白 亞當 · 制定個人計畫：在野果林避雨，之後補充飲水。",
+    "en": "Narrator Adam · Create Personal Plan: Seek shelter in the Wild Fruit Forest, and then replenish water."
+  },
   "旁白 亞當 · 制定個人計畫：在野果林避雨，照顧自己並等待夏娃回來。": {
     "zh": "旁白 亞當 · 制定個人計畫：在野果林避雨，照顧自己並等待夏娃回來。",
     "en": "Narrator: Adam · Establish Personal Plan: Seek Shelter in Wild Fruit Forest, Take Care of Oneself and Wait for Eve to Return."
   },
+  "旁白 亞當 · 制定個人計畫：完成儲藏研究，學會建造穀倉。": {
+    "zh": "旁白 亞當 · 制定個人計畫：完成儲藏研究，學會建造穀倉。",
+    "en": "Narrator Adam · Create Personal Plan: Complete the storage research, learn how to build a grain store."
+  },
+  "旁白 亞當 · 制定個人計畫：尋找石材以製作工具。": {
+    "zh": "旁白 亞當 · 制定個人計畫：尋找石材以製作工具。",
+    "en": "Narrator Adam · Create Personal Plan: Seek stone to make tools."
+  },
   "旁白 亞當 · 制定個人計畫：待作物成熟後收成，留種維持食物來源。": {
     "zh": "旁白 亞當 · 制定個人計畫：待作物成熟後收成，留種維持食物來源。",
     "en": "Narrator Adam · Create Personal Plan: Harvest After Crop Matures, Save Seeds to Maintain Food Source."
+  },
+  "旁白 亞當 · 制定個人計畫：待作物成熟後收成，維持食物來源。": {
+    "zh": "旁白 亞當 · 制定個人計畫：待作物成熟後收成，維持食物來源。",
+    "en": "Narrator Adam · Create Personal Plan: Harvest after crops are mature, maintain food source."
+  },
+  "旁白 亞當 · 制定個人計畫：把攜帶的材料放到野果林，繼續建造工坊。": {
+    "zh": "旁白 亞當 · 制定個人計畫：把攜帶的材料放到野果林，繼續建造工坊。",
+    "en": "Narrator Adam · Create Personal Plan: Put carried materials into Wild Fruit Forest, continue building the workshop."
+  },
+  "旁白 亞當 · 制定個人計畫：把野果林的果實存進倉庫，減少食物腐敗。": {
+    "zh": "旁白 亞當 · 制定個人計畫：把野果林的果實存進倉庫，減少食物腐敗。",
+    "en": "Narrator Adam · Create Personal Plan: Store fruits in Wild Fruit Forest to reduce food spoilage."
+  },
+  "旁白 亞當 · 制定個人計畫：探索北岸台地，看看春天的景色。": {
+    "zh": "旁白 亞當 · 制定個人計畫：探索北岸台地，看看春天的景色。",
+    "en": "Narrator Adam · Make personal plan: Explore the northern shore of the peninsula and check the spring scenery."
+  },
+  "旁白 亞當 · 制定個人計畫：探索北岸台地，看看那裡現在有什麼。": {
+    "zh": "旁白 亞當 · 制定個人計畫：探索北岸台地，看看那裡現在有什麼。",
+    "en": "Narrator Adam · Create Personal Plan: Explore the northern coastal terrace and see what's there now."
   },
   "旁白 亞當 · 制定個人計畫：收成成熟的作物，留種並重新播種。": {
     "zh": "旁白 亞當 · 制定個人計畫：收成成熟的作物，留種並重新播種。",
@@ -2551,9 +3699,89 @@ window.FutureLabSectionStrings = {
     "zh": "旁白 亞當 · 制定個人計畫：照看農田，等作物成熟後收成並留種續種。",
     "en": "Narrator Adam · Personal Plan: Take Care of the Field, Harvest and Save Seeds for Subsequent Cultivation"
   },
+  "旁白 亞當 · 制定個人計畫：照顧自己的飲食與飲水，之後自在休息。": {
+    "zh": "旁白 亞當 · 制定個人計畫：照顧自己的飲食與飲水，之後自在休息。",
+    "en": "Narrator Adam · Make personal plan: Take care of one's own food and water, then freely rest."
+  },
+  "旁白 亞當 · 制定個人計畫：照顧自己的飲食，等待作物成熟。": {
+    "zh": "旁白 亞當 · 制定個人計畫：照顧自己的飲食，等待作物成熟。",
+    "en": "Narrator Adam · Create Personal Plan: Take care of personal food, wait for crops to mature."
+  },
+  "旁白 亞當 · 制定個人計畫：照顧飲食與飲水，然後繼續享受野果林的寧靜。": {
+    "zh": "旁白 亞當 · 制定個人計畫：照顧飲食與飲水，然後繼續享受野果林的寧靜。",
+    "en": "Narrator Adam · Make personal plan: Take care of food and water, then continue to enjoy the peaceful silence of the Wild Fruit Forest."
+  },
+  "旁白 亞當 · 制定個人計畫：稍作休息，之後去野果林與夏娃分享水利研究的收穫。": {
+    "zh": "旁白 亞當 · 制定個人計畫：稍作休息，之後去野果林與夏娃分享水利研究的收穫。",
+    "en": "Narrator: Adam · Make Personal Plan: Take a rest, then go to the Wild Fruit Forest with Eve to share the harvest of water management research."
+  },
+  "旁白 亞當 · 制定個人計畫：稍作休息，等農田的作物成熟後收成。": {
+    "zh": "旁白 亞當 · 制定個人計畫：稍作休息，等農田的作物成熟後收成。",
+    "en": "Narrator: Adam · Create personal plan: Take a rest, wait for the fields' crops to mature and then harvest."
+  },
+  "旁白 亞當 · 制定個人計畫：等作物成熟後收成。": {
+    "zh": "旁白 亞當 · 制定個人計畫：等作物成熟後收成。",
+    "en": "Narrator: Adam · Create personal plan: Wait for crops to mature and then harvest."
+  },
+  "旁白 亞當 · 制定個人計畫：等待作物成熟後收成。": {
+    "zh": "旁白 亞當 · 制定個人計畫：等待作物成熟後收成。",
+    "en": "Narrator: Adam · Create personal plan: Wait for crops to mature and then harvest."
+  },
+  "旁白 亞當 · 制定個人計畫：等待作物成熟，之後收成並保留種子。": {
+    "zh": "旁白 亞當 · 制定個人計畫：等待作物成熟，之後收成並保留種子。",
+    "en": "Narrator Adam · Create Personal Plan: Wait for crops to mature, then harvest and keep seeds."
+  },
+  "旁白 亞當 · 制定個人計畫：等農田作物成熟後收成。": {
+    "zh": "旁白 亞當 · 制定個人計畫：等農田作物成熟後收成。",
+    "en": "Narrator: Adam · Create personal plan: Wait for crops to mature and then harvest."
+  },
+  "旁白 亞當 · 制定個人計畫：與夏娃一起欣賞北岸台地的春景。": {
+    "zh": "旁白 亞當 · 制定個人計畫：與夏娃一起欣賞北岸台地的春景。",
+    "en": "Narrator Adam · Make personal plan: Enjoy the spring scenery on the northern shore of the peninsula with Havva."
+  },
+  "旁白 亞當 · 制定個人計畫：與夏娃分享水利研究的收穫，並照顧自己的需要。": {
+    "zh": "旁白 亞當 · 制定個人計畫：與夏娃分享水利研究的收穫，並照顧自己的需要。",
+    "en": "Narrator: Adam · Make Personal Plan: Share the harvest of water management research with Eve, and take care of your own needs."
+  },
+  "旁白 亞當 · 制定個人計畫：與夏娃分享研究收穫，看看她接下來想做什麼。": {
+    "zh": "旁白 亞當 · 制定個人計畫：與夏娃分享研究收穫，看看她接下來想做什麼。",
+    "en": "Narrator Adam · Create Personal Plan: Share the harvest research with Eve, and see what she wants to do next."
+  },
   "旁白 亞當 · 制定個人計畫：與夏娃分享研究水利的收穫，享受野果林的春日。": {
     "zh": "旁白 亞當 · 制定個人計畫：與夏娃分享研究水利的收穫，享受野果林的春日。",
     "en": "Narration Adam: Create Personal Plan: Share the Harvest of Water Management with Eve, Enjoy the Spring in the Wild Fruit Forest."
+  },
+  "旁白 亞當 · 制定個人計畫：補充食物和水，然後去野果林看看。": {
+    "zh": "旁白 亞當 · 制定個人計畫：補充食物和水，然後去野果林看看。",
+    "en": "Narrator: Adam · Create personal plan: Supplement food and water, then go to the wild fruit forest."
+  },
+  "旁白 亞當 · 制定個人計畫：補充食物，和夏娃一起在野果林享受春雨。": {
+    "zh": "旁白 亞當 · 制定個人計畫：補充食物，和夏娃一起在野果林享受春雨。",
+    "en": "Narrator: Adam · Create Personal Plan: Replenish food, and enjoy spring rain with Eve in the fruit forest."
+  },
+  "旁白 亞當 · 制定個人計畫：補充食物，繼續享受野果林的春天。": {
+    "zh": "旁白 亞當 · 制定個人計畫：補充食物，繼續享受野果林的春天。",
+    "en": "Narrator Adam · Create Personal Plan: Refill Food, Continue Enjoying the Spring in the Wild Fruit Forest."
+  },
+  "旁白 亞當 · 制定個人計畫：補充食物，繼續和夏娃享受野果林的春天。": {
+    "zh": "旁白 亞當 · 制定個人計畫：補充食物，繼續和夏娃享受野果林的春天。",
+    "en": "Narrator: Adam · Create Personal Plan: Replenish food, continue to enjoy the spring in the fruit forest with Eve."
+  },
+  "旁白 亞當 · 制定個人計畫：補充飲水後回野果林陪夏娃。": {
+    "zh": "旁白 亞當 · 制定個人計畫：補充飲水後回野果林陪夏娃。",
+    "en": "Narrator: Adam · Create Personal Plan: Return to the fruit forest to be with Eve after replenishing water."
+  },
+  "旁白 亞當 · 制定個人計畫：補充飲水後回野果林，繼續享受春天。": {
+    "zh": "旁白 亞當 · 制定個人計畫：補充飲水後回野果林，繼續享受春天。",
+    "en": "Narrator Adam · Create Personal Plan: Refill Water After Drinking, Return to the Wild Fruit Forest, Continue Enjoying Spring."
+  },
+  "旁白 亞當 · 制定個人計畫：讓作物成熟，之後再收成。": {
+    "zh": "旁白 亞當 · 制定個人計畫：讓作物成熟，之後再收成。",
+    "en": "Narrator: Adam · Create personal plan: Let crops mature, then harvest."
+  },
+  "旁白 亞當 · 制定個人計畫：陪夏娃在野果林享受春天。": {
+    "zh": "旁白 亞當 · 制定個人計畫：陪夏娃在野果林享受春天。",
+    "en": "Narrator Adam: Plan for personal development: accompany Eve in the wild fruit forest to enjoy spring."
   },
   "旁白 亞當 · 取出 木材 ×1": {
     "zh": "旁白 亞當 · 取出 木材 ×1",
@@ -2775,6 +4003,10 @@ window.FutureLabSectionStrings = {
     "zh": "旁白 伊莉亞：已登記發展需求：海圖測繪技術；待補規則與素材，不代表已建造或新增人口。",
     "en": "Narrator: Ilyana: Recorded development demand: sea charting technology; wait for rules and materials to be added, which does not mean the facility has been built or new population added."
   },
+  "旁白 伊莉亞：已登記發展需求：港灣潮汐與水深監測技術；待補規則與素材，不代表已建造或新增人口。": {
+    "zh": "旁白 伊莉亞：已登記發展需求：港灣潮汐與水深監測技術；待補規則與素材，不代表已建造或新增人口。",
+    "en": "Narrator Elia: Already registered development needs: Port tidal monitoring and water depth monitoring technology; pending rules and materials, does not mean it has been built or new population added."
+  },
   "旁白 伊莉亞：從水井打取4份飲水，須卸至共用庫存": {
     "zh": "旁白 伊莉亞：從水井打取4份飲水，須卸至共用庫存",
     "en": "Narrator: Elia: Draw 4 pieces of water from the well, must unload them into the common storage."
@@ -2806,6 +4038,30 @@ window.FutureLabSectionStrings = {
   "旁白 伊莉亞：海圖室 3/3，完工。": {
     "zh": "旁白 伊莉亞：海圖室 3/3，完工。",
     "en": "Narrator: Ilya: Chart room 3/3, completed."
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期632": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期632",
+    "en": "Narrator Yilia: Consume 1 water to care for the garden, maintaining until the life cycle 632"
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期633": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期633",
+    "en": "Narrator: Yilia: Consume 1 water to tend the garden, maintain until life cycle 633"
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期635": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期635",
+    "en": "Narrator: Yilia: Consume 1 water to tend the garden, maintain until life cycle 635"
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期638": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期638",
+    "en": "Narrator: Yilia: consumes 1 water to take care of the garden, maintaining it until the life cycle 638."
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期642": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期642",
+    "en": "Narrator: Yilia - Consume 1 water to tend the garden, maintain until life cycle 642"
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期643": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期643",
+    "en": "Narrator: Yilia - Consume 1 water to tend the garden, maintain until life cycle 643"
   },
   "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期645": {
     "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期645",
@@ -3107,6 +4363,10 @@ window.FutureLabSectionStrings = {
     "zh": "旁白 伊莉亞：這條路線已經勘明。（未完成）",
     "en": "Narrator: Elia: This route has been surveyed. (Not completed)"
   },
+  "旁白 夏娃 · Blocked · 作物尚未成熟": {
+    "zh": "旁白 夏娃 · Blocked · 作物尚未成熟",
+    "en": "Narrator: Apple · Blocked · Crops have not matured."
+  },
   "旁白 夏娃 · 交談": {
     "zh": "旁白 夏娃 · 交談",
     "en": "Narrator Eve - Conversation"
@@ -3114,6 +4374,18 @@ window.FutureLabSectionStrings = {
   "旁白 夏娃 · 修復設施": {
     "zh": "旁白 夏娃 · 修復設施",
     "en": "Narration Eve: Repair the facilities"
+  },
+  "旁白 夏娃 · 制定個人計畫：享受安穩的生活，和亞當分享製作工具的收穫。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：享受安穩的生活，和亞當分享製作工具的收穫。",
+    "en": "Narrator Eve · Create Personal Plan: Enjoy a stable life, and share the harvest of making tools with Adam."
+  },
+  "旁白 夏娃 · 制定個人計畫：享受安穩的生活，與亞當分享儲藏研究的心得。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：享受安穩的生活，與亞當分享儲藏研究的心得。",
+    "en": "Narrator Eve · Create Personal Plan: Enjoy a stable life, and share the insights of storage research with Adam."
+  },
+  "旁白 夏娃 · 制定個人計畫：享受安穩的生活，讓亞當自在地繼續研究。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：享受安穩的生活，讓亞當自在地繼續研究。",
+    "en": "Narrator Eve · Create Personal Plan: Enjoy a stable life, let Adam continue his research freely."
   },
   "旁白 夏娃 · 制定個人計畫：享受晴天，也照顧自己的需要。": {
     "zh": "旁白 夏娃 · 制定個人計畫：享受晴天，也照顧自己的需要。",
@@ -3127,6 +4399,10 @@ window.FutureLabSectionStrings = {
     "zh": "旁白 夏娃 · 制定個人計畫：享受晴朗的秋日，照顧自己的需要。",
     "en": "Narrator: Eve · Create personal plan: Enjoy the bright autumn day, take care of your own needs."
   },
+  "旁白 夏娃 · 制定個人計畫：享受河東沃土平靜的春日。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：享受河東沃土平靜的春日。",
+    "en": "Narrator: Eve · Make Personal Plan: Enjoy the peaceful spring day of the East River Valley."
+  },
   "旁白 夏娃 · 制定個人計畫：享受野果林的秋日，照顧自己的需要。": {
     "zh": "旁白 夏娃 · 制定個人計畫：享受野果林的秋日，照顧自己的需要。",
     "en": "Narrator Eve · Personal Plan: Enjoy the Autumn in Wild Fruit Forest, Take Care of One's Own Needs"
@@ -3135,13 +4411,245 @@ window.FutureLabSectionStrings = {
     "zh": "旁白 夏娃 · 制定個人計畫：享受野果林的秋日，維持安穩的生活。",
     "en": "Narrator: Eve · Create personal plan: Enjoy the autumn in the wild fruit forest, maintain a stable life."
   },
+  "旁白 夏娃 · 制定個人計畫：休息恢復精力，之後視需要再行動。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：休息恢復精力，之後視需要再行動。",
+    "en": "Narrator: Apple · Create personal plan: Rest to recover energy, then act according to need."
+  },
+  "旁白 夏娃 · 制定個人計畫：休息恢復體力，留意生活中的新情況。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：休息恢復體力，留意生活中的新情況。",
+    "en": "Narrator Eve · Create Personal Plan: Rest and restore energy, pay attention to new situations in life."
+  },
+  "旁白 夏娃 · 制定個人計畫：修繕野果林的住所與倉庫，維持居住和儲藏空間。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：修繕野果林的住所與倉庫，維持居住和儲藏空間。",
+    "en": "Narrator: Apple · Create personal plan: Repair the dwelling and warehouse of the wild fruit forest to maintain living and storage space."
+  },
+  "旁白 夏娃 · 制定個人計畫：先喝水，再和亞當到北岸台地走走。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：先喝水，再和亞當到北岸台地走走。",
+    "en": "Narrator Eve · Plan: First drink some water, then go to the northern terrace with Adam to walk around."
+  },
+  "旁白 夏娃 · 制定個人計畫：先照顧食水，再回野果林和亞當一起聽雨。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：先照顧食水，再回野果林和亞當一起聽雨。",
+    "en": "Narrator: Eve · Create Personal Plan: First take care of the water, then return to the fruit forest to listen to rain with Adam."
+  },
+  "旁白 夏娃 · 制定個人計畫：到上游淺灘看看春天的河水。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：到上游淺灘看看春天的河水。",
+    "en": "Narrator Eve · Create Personal Plan: To Go to the Upper River Bank to See the Spring River."
+  },
+  "旁白 夏娃 · 制定個人計畫：到北岸台地走走，看看那裡現在的樣子。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：到北岸台地走走，看看那裡現在的樣子。",
+    "en": "Narrator Havva · Make personal plan: Go walk around the northern shore of the peninsula and check its current situation."
+  },
+  "旁白 夏娃 · 制定個人計畫：到河岸喝水，再回野果林。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：到河岸喝水，再回野果林。",
+    "en": "Narrator Eve · Create Personal Plan: To Go to the River Bank to Drink Water, Then Return to the Wild Fruit Forest."
+  },
+  "旁白 夏娃 · 制定個人計畫：到河東沃土喝水，再回野果林。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：到河東沃土喝水，再回野果林。",
+    "en": "Narrator Eve · Create Personal Plan: Go to the Eastern River Valley to Drink Water, Then Return to the Wild Fruit Forest."
+  },
+  "旁白 夏娃 · 制定個人計畫：到河東沃土喝水，再回野果林避雨。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：到河東沃土喝水，再回野果林避雨。",
+    "en": "Narrator Eve · Create Personal Plan: Go to the East River Valley to drink water, then return to the Wild Fruit Forest to seek shelter."
+  },
+  "旁白 夏娃 · 制定個人計畫：到河東沃土喝水，然後回野果林享受春日。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：到河東沃土喝水，然後回野果林享受春日。",
+    "en": "Narrator Eve · Create Personal Plan: Go to the East River Valley to drink water, then return to the Wild Fruit Forest to enjoy spring."
+  },
+  "旁白 夏娃 · 制定個人計畫：到河東沃土看看，補充水分並觀察那裡的生活。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：到河東沃土看看，補充水分並觀察那裡的生活。",
+    "en": "Narrator: Eve · Make Personal Plan: Go to the East River Valley to see, replenish water, and observe the life there."
+  },
+  "旁白 夏娃 · 制定個人計畫：到河畔草地走走，看看春天的景色。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：到河畔草地走走，看看春天的景色。",
+    "en": "Narrator Eve · Create Personal Plan: To Walk on the River Bank Grass to See the Spring Landscape."
+  },
+  "旁白 夏娃 · 制定個人計畫：到野果林看看春天的景色。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：到野果林看看春天的景色。",
+    "en": "Narrator: Eve · Create Personal Plan: Go to the wild fruit forest to see the spring scenery."
+  },
+  "旁白 夏娃 · 制定個人計畫：到野果林看看，為改善生活尋找可能。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：到野果林看看，為改善生活尋找可能。",
+    "en": "Narrator: Apple · Create personal plan: Go to the wild fruit forest to look around, seeking possibilities to improve life."
+  },
+  "旁白 夏娃 · 制定個人計畫：去東林空地走走，看看那裡現在的樣子。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：去東林空地走走，看看那裡現在的樣子。",
+    "en": "Narrator Havva · Make personal plan: Go walk around the East Forest Empty Area and check its current situation."
+  },
+  "旁白 夏娃 · 制定個人計畫：取用倉庫裡的石材，到野果林製作工具。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：取用倉庫裡的石材，到野果林製作工具。",
+    "en": "Narrator: Apple · Create personal plan: Take stone from the warehouse to the wild fruit forest to make tools."
+  },
+  "旁白 夏娃 · 制定個人計畫：吃些果實，再和亞當享受野果林的春日。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：吃些果實，再和亞當享受野果林的春日。",
+    "en": "Narrator: Eve · Create Personal Plan: Eat some fruits, then enjoy the spring in the fruit forest with Adam."
+  },
+  "旁白 夏娃 · 制定個人計畫：吃些果實，然後在野果林享受春日。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：吃些果實，然後在野果林享受春日。",
+    "en": "Narrator Eve · Create Personal Plan: Eat Some Fruits, Then Enjoy the Spring in the Wild Fruit Forest."
+  },
+  "旁白 夏娃 · 制定個人計畫：吃點野果，在雨中的野果林休息。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：吃點野果，在雨中的野果林休息。",
+    "en": "Narrator Eve · Plan: Eat some wild fruits, then rest in the wild fruit forest under the rain."
+  },
+  "旁白 夏娃 · 制定個人計畫：和亞當一起享受野果林的春天。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：和亞當一起享受野果林的春天。",
+    "en": "Narrator Eve: Plan for personal development: enjoy the spring in the wild fruit forest with Adam."
+  },
+  "旁白 夏娃 · 制定個人計畫：和亞當一起享受野果林的春日。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：和亞當一起享受野果林的春日。",
+    "en": "Narrator: Eve · Create Personal Plan: Enjoy the spring in the fruit forest with Adam."
+  },
+  "旁白 夏娃 · 制定個人計畫：和亞當一起在野果林欣賞春雨，等待新的事情發生。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：和亞當一起在野果林欣賞春雨，等待新的事情發生。",
+    "en": "Narrator Eve: Plan for personal development: enjoy spring rain in the wild fruit forest with Adam, waiting for new things to happen."
+  },
+  "旁白 夏娃 · 制定個人計畫：和亞當一起在野果林聽雨。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：和亞當一起在野果林聽雨。",
+    "en": "Narrator: Eve · Create Personal Plan: Listen to rain with Adam in the fruit forest."
+  },
+  "旁白 夏娃 · 制定個人計畫：和亞當一起在野果林聽雨，享受安靜的時光。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：和亞當一起在野果林聽雨，享受安靜的時光。",
+    "en": "Narrator: Eve · Create Personal Plan: Listen to rain with Adam in the fruit forest, enjoy a quiet time."
+  },
+  "旁白 夏娃 · 制定個人計畫：和亞當在北岸台地安靜聽雨。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：和亞當在北岸台地安靜聽雨。",
+    "en": "Narrator Eve · Create Personal Plan: Listen to Rain on the Northern Peninsula Quietly with Adam."
+  },
+  "旁白 夏娃 · 制定個人計畫：和亞當在野果林享受晴朗的春日。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：和亞當在野果林享受晴朗的春日。",
+    "en": "Narrator Eve · Create Personal Plan: Enjoy the Clear Spring Day with Adam in the Wild Fruit Forest."
+  },
+  "旁白 夏娃 · 制定個人計畫：喝些水，然後在河東沃土享受春日。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：喝些水，然後在河東沃土享受春日。",
+    "en": "Narrator: Eve · Create Personal Plan: Drink some water, then enjoy the spring day at the east bank fertile land."
+  },
+  "旁白 夏娃 · 制定個人計畫：回河東沃土補充食水，再視情況尋找石材。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：回河東沃土補充食水，再視情況尋找石材。",
+    "en": "Narrator: Apple · Create personal plan: Return to the east fertile land to supplement water, then look for stone according to circumstances."
+  },
+  "旁白 夏娃 · 制定個人計畫：回野果林吃些果實，再到河東沃土喝水。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：回野果林吃些果實，再到河東沃土喝水。",
+    "en": "Narrator: Eve · Create Personal Plan: Go back to the wild fruit forest to eat some fruits, then go to the east bank fertile land to drink water."
+  },
+  "旁白 夏娃 · 制定個人計畫：回野果林吃點東西，稍作休息。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：回野果林吃點東西，稍作休息。",
+    "en": "Narrator Eve · Create Personal Plan: To Return to the Wild Fruit Forest to Eat Something and Take a Break."
+  },
+  "旁白 夏娃 · 制定個人計畫：回野果林吃點果實，再享受春日。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：回野果林吃點果實，再享受春日。",
+    "en": "Narrator Eve · Create Personal Plan: Return to the Wild Fruit Forest to eat some fruits, then enjoy spring."
+  },
+  "旁白 夏娃 · 制定個人計畫：回野果林看看，享受春日。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：回野果林看看，享受春日。",
+    "en": "Narrator Havva · Make personal plan: Go walk around the Wild Fruit Forest to enjoy spring."
+  },
+  "旁白 夏娃 · 制定個人計畫：回野果林走走，看看那裡的近況。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：回野果林走走，看看那裡的近況。",
+    "en": "Narrator Havva · Make personal plan: Go walk around the Wild Fruit Forest and check its current situation."
+  },
+  "旁白 夏娃 · 制定個人計畫：在北岸台地聽雨，享受片刻安靜。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：在北岸台地聽雨，享受片刻安靜。",
+    "en": "Narrator Eve · Create Personal Plan: Listen to Rain on the Northern Peninsula, Enjoy a Moment of Peace."
+  },
+  "旁白 夏娃 · 制定個人計畫：在北岸台地觀察雨中的景色。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：在北岸台地觀察雨中的景色。",
+    "en": "Narrator Eve · Plan: Observe the scenery under rain on the northern terrace."
+  },
+  "旁白 夏娃 · 制定個人計畫：在河東沃土享受春日，等待新的事情發生。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：在河東沃土享受春日，等待新的事情發生。",
+    "en": "Narrator Havva · Make personal plan: Enjoy the spring in the eastern fertile land, waiting for new things to happen."
+  },
+  "旁白 夏娃 · 制定個人計畫：在河東沃土享受晴朗的春日。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：在河東沃土享受晴朗的春日。",
+    "en": "Narrator: Eve · Create Personal Plan: Enjoy the bright spring day at the east bank fertile land."
+  },
+  "旁白 夏娃 · 制定個人計畫：在河東沃土吃些果實，然後享受安穩的生活。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：在河東沃土吃些果實，然後享受安穩的生活。",
+    "en": "Narrator: Eve · Make Personal Plan: Go to the East River Valley to walk and see the fields there. Enjoy a peaceful life."
+  },
+  "旁白 夏娃 · 制定個人計畫：在河東沃土吃點果實，享受晴朗的春日。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：在河東沃土吃點果實，享受晴朗的春日。",
+    "en": "Narrator: Eve · Create Personal Plan: Eat some fruits at the east bank fertile land, enjoy the bright spring day."
+  },
   "旁白 夏娃 · 制定個人計畫：在野果林享受春日，與亞當聊聊接下來的生活。": {
     "zh": "旁白 夏娃 · 制定個人計畫：在野果林享受春日，與亞當聊聊接下來的生活。",
     "en": "Narration Eve: Create Personal Plan: Enjoy the Spring in the Wild Fruit Forest, Chat with Adam About the Future Life."
   },
+  "旁白 夏娃 · 制定個人計畫：在野果林享受春雨，留意彼此的需要。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：在野果林享受春雨，留意彼此的需要。",
+    "en": "Narrator: Eve · Create Personal Plan: Enjoy spring rain in the fruit forest, pay attention to each other's needs."
+  },
+  "旁白 夏娃 · 制定個人計畫：在野果林享受陽光與安靜的時光。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：在野果林享受陽光與安靜的時光。",
+    "en": "Narrator Eve · Create Personal Plan: Enjoy the Sun and Peaceful Time in the Wild Fruit Forest."
+  },
+  "旁白 夏娃 · 制定個人計畫：在野果林休息，享受安穩的生活。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：在野果林休息，享受安穩的生活。",
+    "en": "Narrator Eve · Create Personal Plan: Rest in Wild Fruit Forest, Enjoy a Stable Life."
+  },
+  "旁白 夏娃 · 制定個人計畫：在野果林休息，享受春日。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：在野果林休息，享受春日。",
+    "en": "Narrator Eve: Plan for personal development: rest in the wild fruit forest, enjoy spring."
+  },
+  "旁白 夏娃 · 制定個人計畫：在野果林休息，讓亞當自在地探索水利。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：在野果林休息，讓亞當自在地探索水利。",
+    "en": "Narrator: Eve · Make Personal Plan: Rest in the Wild Fruit Forest, let Adam explore the water management freely."
+  },
+  "旁白 夏娃 · 制定個人計畫：在野果林安靜地享受春雨，和亞當一起休息。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：在野果林安靜地享受春雨，和亞當一起休息。",
+    "en": "Narrator Eve · Create Personal Plan: Enjoy the Spring Rain in the Wild Fruit Forest, and Rest with Adam."
+  },
+  "旁白 夏娃 · 制定個人計畫：在野果林的工坊製作工具，讓日後的勞動更省力。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：在野果林的工坊製作工具，讓日後的勞動更省力。",
+    "en": "Narrator: Apple · Create personal plan: Make tools in the workshop of the wild fruit forest to make future labor more efficient."
+  },
+  "旁白 夏娃 · 制定個人計畫：在野果林觀察生命樹，享受晴朗的春日。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：在野果林觀察生命樹，享受晴朗的春日。",
+    "en": "Narrator: Eve · Create Personal Plan: Observe the Tree of Life in the wild fruit forest, enjoy the bright spring day."
+  },
+  "旁白 夏娃 · 制定個人計畫：在野果林避雨，休息並陪伴亞當。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：在野果林避雨，休息並陪伴亞當。",
+    "en": "Narrator Eve · Create Personal Plan: Seek shelter in the Wild Fruit Forest, rest, and accompany Adam."
+  },
+  "旁白 夏娃 · 制定個人計畫：在野果林避雨，吃點果實，陪亞當安靜待著。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：在野果林避雨，吃點果實，陪亞當安靜待著。",
+    "en": "Narrator Eve · Create Personal Plan: Seek shelter in the Wild Fruit Forest, eat some fruits, and quietly accompany Adam."
+  },
+  "旁白 夏娃 · 制定個人計畫：在野果林避雨，安靜享受春日。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：在野果林避雨，安靜享受春日。",
+    "en": "Narrator Eve · Create Personal Plan: Seek shelter in the Wild Fruit Forest and enjoy spring quietly."
+  },
+  "旁白 夏娃 · 制定個人計畫：在野果林陪亞當欣賞春日晴景。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：在野果林陪亞當欣賞春日晴景。",
+    "en": "Narrator Eve · Create Personal Plan: Watch spring sunshine in the Wild Fruit Forest with Adam."
+  },
+  "旁白 夏娃 · 制定個人計畫：尋找石材，為製作工具做準備。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：尋找石材，為製作工具做準備。",
+    "en": "Narrator: Apple · Create personal plan: Look for stone to prepare for making tools."
+  },
+  "旁白 夏娃 · 制定個人計畫：沿北岸台地走走，看看春天的風景。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：沿北岸台地走走，看看春天的風景。",
+    "en": "Narrator Eve · Create Personal Plan: Walk on the Northern Peninsula, See the Spring Landscape."
+  },
+  "旁白 夏娃 · 制定個人計畫：沿著河岸散步，看看春日的河水。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：沿著河岸散步，看看春日的河水。",
+    "en": "Narrator Eve · Create Personal Plan: To Walk Along the River Bank to See the Spring River."
+  },
   "旁白 夏娃 · 制定個人計畫：照顧自己的需要，享受晴天。": {
     "zh": "旁白 夏娃 · 制定個人計畫：照顧自己的需要，享受晴天。",
     "en": "Narrator: Eve · Establish Personal Plan: Take Care of One's Own Needs, Enjoy the Sunny Day."
+  },
+  "旁白 夏娃 · 制定個人計畫：照顧自己的食水，維持安穩生活。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：照顧自己的食水，維持安穩生活。",
+    "en": "Narrator Eve · Create Personal Plan: Take care of personal water, maintain a stable life."
+  },
+  "旁白 夏娃 · 制定個人計畫：照顧自己的食水，繼續享受河東沃土平靜的春日。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：照顧自己的食水，繼續享受河東沃土平靜的春日。",
+    "en": "Narrator: Eve · Make Personal Plan: Take care of your water supply, continue to enjoy the peaceful spring day of the East River Valley."
+  },
+  "旁白 夏娃 · 制定個人計畫：照顧自己的食水，讓沃土維持充足的糧食供應。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：照顧自己的食水，讓沃土維持充足的糧食供應。",
+    "en": "Narrator: Apple · Create personal plan: Take care of own water, let the fertile land maintain sufficient food supply."
   },
   "旁白 夏娃 · 制定個人計畫：照顧自己的飲食與水分，享受秋日。": {
     "zh": "旁白 夏娃 · 制定個人計畫：照顧自己的飲食與水分，享受秋日。",
@@ -3151,9 +4659,57 @@ window.FutureLabSectionStrings = {
     "zh": "旁白 夏娃 · 制定個人計畫：照顧自己，享受野果林的秋日。",
     "en": "Narrator: Eve · Create personal plan: Take care of yourself, enjoy the autumn in the wild fruit forest."
   },
+  "旁白 夏娃 · 制定個人計畫：照顧野果林的住所與倉庫，維持安穩的生活。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：照顧野果林的住所與倉庫，維持安穩的生活。",
+    "en": "Narrator: Eve · Make Personal Plan: Take care of the residence and warehouse of the Wild Fruit Forest, maintain a peaceful life."
+  },
+  "旁白 夏娃 · 制定個人計畫：照顧野果林的穀倉，維持食物儲藏的地方。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：照顧野果林的穀倉，維持食物儲藏的地方。",
+    "en": "Narrator Eve · Create Personal Plan: Take care of the grain store in Wild Fruit Forest, maintain a place for food storage."
+  },
+  "旁白 夏娃 · 制定個人計畫：照顧食水，再回野果林享受晴朗的春天。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：照顧食水，再回野果林享受晴朗的春天。",
+    "en": "Narrator Eve: Plan for personal development: take care of the water, then return to the wild fruit forest to enjoy a clear spring."
+  },
+  "旁白 夏娃 · 制定個人計畫：照顧食水，再回野果林休息。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：照顧食水，再回野果林休息。",
+    "en": "Narrator: Eve · Create Personal Plan: Take care of the water, then return to the fruit forest to rest."
+  },
+  "旁白 夏娃 · 制定個人計畫：照顧食水，繼續享受河東沃土的春日。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：照顧食水，繼續享受河東沃土的春日。",
+    "en": "Narrator Havva · Make personal plan: Take care of the water supply, continue to enjoy the spring in the eastern fertile land."
+  },
   "旁白 夏娃 · 制定個人計畫：照顧飲食，享受野果林的秋日。": {
     "zh": "旁白 夏娃 · 制定個人計畫：照顧飲食，享受野果林的秋日。",
     "en": "Narrator: Eve · Create personal plan: Take care of your diet, enjoy the autumn in the wild fruit forest."
+  },
+  "旁白 夏娃 · 制定個人計畫：看看河東沃土的農田，享受安穩的生活。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：看看河東沃土的農田，享受安穩的生活。",
+    "en": "Narrator: Eve · Make Personal Plan: Go to the East River Valley to see the fields, enjoy a peaceful life."
+  },
+  "旁白 夏娃 · 制定個人計畫：種植作物，維持食物供應。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：種植作物，維持食物供應。",
+    "en": "Narrator Eve · Create Personal Plan: Plant crops to maintain food supply."
+  },
+  "旁白 夏娃 · 制定個人計畫：等作物成熟後收成，維持食物供應。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：等作物成熟後收成，維持食物供應。",
+    "en": "Narrator: Apple · Create personal plan: Wait for crops to mature and harvest, maintaining food supply."
+  },
+  "旁白 夏娃 · 制定個人計畫：觀察河東沃土的生活，與亞當分享修繕的看法。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：觀察河東沃土的生活，與亞當分享修繕的看法。",
+    "en": "Narrator Adam · Create Personal Plan: Harvest after crops are mature, maintain food source."
+  },
+  "旁白 夏娃 · 制定個人計畫：走到北岸台地，看看春天的景色。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：走到北岸台地，看看春天的景色。",
+    "en": "Narrator Eve · Create Personal Plan: To Walk to the Northern Terrace to See the Spring Landscape."
+  },
+  "旁白 夏娃 · 制定個人計畫：陪亞當在野果林欣賞雨後的春景。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：陪亞當在野果林欣賞雨後的春景。",
+    "en": "Narrator Eve · Create Personal Plan: To Enjoy the Spring Landscape with Adam in the Wild Fruit Forest After Rain."
+  },
+  "旁白 夏娃 · 制定個人計畫：陪亞當欣賞台地上的春雨。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：陪亞當欣賞台地上的春雨。",
+    "en": "Narrator Eve · Create Personal Plan: To Accompany Adam to Enjoy the Spring Rain on the Terrace."
   },
   "旁白 夏娃 · 取出 木材 ×1": {
     "zh": "旁白 夏娃 · 取出 木材 ×1",
@@ -3267,6 +4823,10 @@ window.FutureLabSectionStrings = {
     "zh": "旁白 夏娃 · 採集 飲水 ×4",
     "en": "Narrator Eve · Collecting Water ×4"
   },
+  "旁白 夏娃 · 收穫四份作物，留種兩份": {
+    "zh": "旁白 夏娃 · 收穫四份作物，留種兩份",
+    "en": "Narrator: Apple · Harvest four crops, save two for seed."
+  },
   "旁白 夏娃 · 放下 木材 ×1": {
     "zh": "旁白 夏娃 · 放下 木材 ×1",
     "en": "Narrator: Hannah · Put Down Wood ×1"
@@ -3278,6 +4838,10 @@ window.FutureLabSectionStrings = {
   "旁白 夏娃 · 登記需求": {
     "zh": "旁白 夏娃 · 登記需求",
     "en": "Narrator Eve · Registering Needs"
+  },
+  "旁白 夏娃 · 觀察生命樹：舒展的金綠樹冠，結著淡金色果實。樹上果實 0 份": {
+    "zh": "旁白 夏娃 · 觀察生命樹：舒展的金綠樹冠，結著淡金色果實。樹上果實 0 份",
+    "en": "Narrator: Eve · Observe the Tree of Life: A spreading golden-green canopy, bearing delicate golden fruits. The fruits on the tree 0 pieces"
   },
   "旁白 夏娃 · 食用野果": {
     "zh": "旁白 夏娃 · 食用野果",
@@ -3294,6 +4858,10 @@ window.FutureLabSectionStrings = {
   "旁白 涅里奧：前往中央沙灘。": {
     "zh": "旁白 涅里奧：前往中央沙灘。",
     "en": "Narrator: Neriio: Go to the central beach."
+  },
+  "旁白 涅里奧：前往內陸溪谷。": {
+    "zh": "旁白 涅里奧：前往內陸溪谷。",
+    "en": "Narrator: Neriō - Go to the inland valley."
   },
   "旁白 涅里奧：前往木材場。": {
     "zh": "旁白 涅里奧：前往木材場。",
@@ -3374,6 +4942,30 @@ window.FutureLabSectionStrings = {
   "旁白 涅里奧：此處是海岸，聚落設施須選陸地。": {
     "zh": "旁白 涅里奧：此處是海岸，聚落設施須選陸地。",
     "en": "Narrator: Neriō: This is the coast, settlements must select land."
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期633": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期633",
+    "en": "Narrator: Neriō: Consume 1 water to tend the garden, maintain until life cycle 633"
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期637": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期637",
+    "en": "Narrator: Neriō: Consume 1 water to tend the garden, maintain until life cycle 637"
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期638": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期638",
+    "en": "Narrator: Neriio: consumes 1 water to take care of the garden, maintaining it until the life cycle 638."
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期642": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期642",
+    "en": "Narrator: Neriō - Consume 1 water to tend the garden, maintain until life cycle 642"
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期643": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期643",
+    "en": "Narrator: Neriō - Consume 1 water to tend the garden, maintain until life cycle 643"
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期645": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期645",
+    "en": "Narrator: Neriō - Consume 1 water to tend the garden, maintain until life cycle 645"
   },
   "旁白 涅里奧：消耗1水照料菜園，維持至生活週期646": {
     "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期646",
@@ -3623,6 +5215,10 @@ window.FutureLabSectionStrings = {
     "zh": "旁白 涅里奧：補給休息，消耗1食物1水，精力恢復至70",
     "en": "Narrator: Neriō: Supply rest, consume 1 unit of food and 1 unit of water, restoring vitality to 70"
   },
+  "旁白 涅里奧：補給休息，消耗1食物1水，精力恢復至80": {
+    "zh": "旁白 涅里奧：補給休息，消耗1食物1水，精力恢復至80",
+    "en": "Narrator: Neriō: Supply rest, consume 1 food and 1 water, restore vitality to 80"
+  },
   "旁白 涅里奧：補給休息，消耗1食物1水，精力恢復至90": {
     "zh": "旁白 涅里奧：補給休息，消耗1食物1水，精力恢復至90",
     "en": "Narrator: Nelio - Refueling, Consume 1 Food and 1 Water, Rejuvenate to 90"
@@ -3647,9 +5243,17 @@ window.FutureLabSectionStrings = {
     "zh": "旁白 馬洛：你已提出這項需求，等待規則與素材支援（未完成）",
     "en": "Narrator Malo: You have already proposed this need, waiting for rules and materials support (not completed)"
   },
+  "旁白 馬洛：前往中央沙灘。": {
+    "zh": "旁白 馬洛：前往中央沙灘。",
+    "en": "Narrator: Marlo: Go to the central beach."
+  },
   "旁白 馬洛：前往木材場。": {
     "zh": "旁白 馬洛：前往木材場。",
     "en": "Narrator: Marlo: Going to the wood yard."
+  },
+  "旁白 馬洛：前往東側岬角。": {
+    "zh": "旁白 馬洛：前往東側岬角。",
+    "en": "Narrator: Marlo: Go to the eastern cape."
   },
   "旁白 馬洛：前往營地。": {
     "zh": "旁白 馬洛：前往營地。",
@@ -3703,6 +5307,10 @@ window.FutureLabSectionStrings = {
     "zh": "旁白 馬洛：已登記發展需求：海圖測繪技術；待補規則與素材，不代表已建造或新增人口。",
     "en": "Narrator Mallo: Already registered development needs for sea chart mapping technology; pending rules and materials do not mean the facility has been built or new population added."
   },
+  "旁白 馬洛：已登記發展需求：港灣潮汐與水深監測技術；待補規則與素材，不代表已建造或新增人口。": {
+    "zh": "旁白 馬洛：已登記發展需求：港灣潮汐與水深監測技術；待補規則與素材，不代表已建造或新增人口。",
+    "en": "Narrator Milo: Already registered development needs: Port tidal monitoring and water depth monitoring technology; pending rules and materials, does not mean it has been built or new population added."
+  },
   "旁白 馬洛：從水井打取4份飲水，須卸至共用庫存": {
     "zh": "旁白 馬洛：從水井打取4份飲水，須卸至共用庫存",
     "en": "Narrator: Marlo: Draw 4 units of drinking water from the well, must be transferred to the common storage."
@@ -3726,6 +5334,34 @@ window.FutureLabSectionStrings = {
   "旁白 馬洛：此需求已登記（未完成）": {
     "zh": "旁白 馬洛：此需求已登記（未完成）",
     "en": "Narrator: Marlo: This requirement has been registered (not completed)."
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期632": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期632",
+    "en": "Narrator Malo: Consume 1 water to care for the garden, maintaining until the life cycle 632"
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期633": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期633",
+    "en": "Narrator: Marlo: Consume 1 water to tend the garden, maintain until life cycle 633"
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期637": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期637",
+    "en": "Narrator: Mallo: consumes 1 water to take care of the garden, maintaining it until the life cycle 637."
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期639": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期639",
+    "en": "Narrator: Mallo: consumes 1 water to take care of the garden, maintaining it until the life cycle 639."
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期640": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期640",
+    "en": "Narrator: Mallo consumes 1 water to take care of the garden, maintaining it until the life cycle 640."
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期641": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期641",
+    "en": "Narrator: Marlo - Consume 1 water to tend the garden, maintain until life cycle 641"
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期643": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期643",
+    "en": "Narrator: Marlo - Consume 1 water to tend the garden, maintain until life cycle 643"
   },
   "旁白 馬洛：消耗1水照料菜園，維持至生活週期645": {
     "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期645",
@@ -4111,6 +5747,14 @@ window.FutureLabSectionStrings = {
     "zh": "梅莉",
     "en": "Meri"
   },
+  "梅莉 住所亟待修繕，我先恢復體力，好帶蘆葦回營地。": {
+    "zh": "梅莉 住所亟待修繕，我先恢復體力，好帶蘆葦回營地。",
+    "en": "Mei Li The dwelling urgently needs repair; I will first recover my strength, then bring reeds back to the camp."
+  },
+  "梅莉 住所已有遮蔽，大家缺水，我先採集飲水。": {
+    "zh": "梅莉 住所已有遮蔽，大家缺水，我先採集飲水。",
+    "en": "Melie The dwelling has shelter; everyone is thirsty, I will collect water first."
+  },
   "梅莉 塞努，你也打算照料農田；我先去看看，若你已經完成，我再重新評估。": {
     "zh": "梅莉 塞努，你也打算照料農田；我先去看看，若你已經完成，我再重新評估。",
     "en": "Meli Senu, you are also planning to care for the fields; I will first go and check, and if you have already completed it, I will re-evaluate again."
@@ -4127,13 +5771,41 @@ window.FutureLabSectionStrings = {
     "zh": "梅莉 帕伊，鐵路車站已有蒂雅續建，我提議在河階營地興建現代醫院；你願意同意這項提案嗎？",
     "en": "Merry Pai, the railway station has been continued construction by Tia, I propose building a modern hospital in the river terrace camp; would you agree to this proposal?"
   },
+  "梅莉 我先休息恢復體力，之後協助補充食水和修繕住所。": {
+    "zh": "梅莉 我先休息恢復體力，之後協助補充食水和修繕住所。",
+    "en": "Merry I will rest and recover my energy, then assist in replenishing the water supply and repairing the dwelling."
+  },
+  "梅莉 我先休息恢復體力，再協助修繕住所。": {
+    "zh": "梅莉 我先休息恢復體力，再協助修繕住所。",
+    "en": "Mei Li I will rest and recover my strength first, then assist in repairing the dwelling."
+  },
   "梅莉 我先休息恢復體力，再協助補充食水。": {
     "zh": "梅莉 我先休息恢復體力，再協助補充食水。",
     "en": "Melie I rest and recover my strength, then assist in replenishing water."
   },
+  "梅莉 我先休息恢復體力，再協助補充食水與修繕住所。": {
+    "zh": "梅莉 我先休息恢復體力，再協助補充食水與修繕住所。",
+    "en": "Meli I will rest first to recover strength, then assist in supplying water and repairing the dwelling."
+  },
+  "梅莉 我先休息恢復體力，再協助補給和修繕住所。": {
+    "zh": "梅莉 我先休息恢復體力，再協助補給和修繕住所。",
+    "en": "Meli I will rest to recover my strength, then assist in the supply and repair of the dwelling."
+  },
   "梅莉 我先休息恢復體力，再幫忙補充食水。": {
     "zh": "梅莉 我先休息恢復體力，再幫忙補充食水。",
     "en": "Mely I will rest first to recover my strength, then help supplement the water supply."
+  },
+  "梅莉 我先休息恢復體力，再把蘆葦帶回營地修繕茅舍。": {
+    "zh": "梅莉 我先休息恢復體力，再把蘆葦帶回營地修繕茅舍。",
+    "en": "Meli I will rest and recover my strength first, then bring reeds back to the camp to repair the hut."
+  },
+  "梅莉 我先休息恢復體力，再把蘆葦放入營地庫存修繕住所。": {
+    "zh": "梅莉 我先休息恢復體力，再把蘆葦放入營地庫存修繕住所。",
+    "en": "Melie I rest and recover my energy first, then put the reeds into the camp stockpile to repair the dwelling."
+  },
+  "梅莉 我先休息恢復體力，再採集食物補充存糧。": {
+    "zh": "梅莉 我先休息恢復體力，再採集食物補充存糧。",
+    "en": "Melie I will rest and recover my energy first, then collect food to supplement the stored grain."
   },
   "梅莉 我先休息恢復體力，好協助補充食水。": {
     "zh": "梅莉 我先休息恢復體力，好協助補充食水。",
@@ -4151,13 +5823,49 @@ window.FutureLabSectionStrings = {
     "zh": "梅莉 我先休息恢復體力，才能補充食水。",
     "en": "Me Li I rest to recover my energy, then supplement the village's drinking water."
   },
+  "梅莉 我先休息恢復體力，接著修繕茅舍。": {
+    "zh": "梅莉 我先休息恢復體力，接著修繕茅舍。",
+    "en": "Mei Li I will rest and recover my strength first, then repair the hut."
+  },
+  "梅莉 我先休息恢復體力，接著協助補充聚落食水。": {
+    "zh": "梅莉 我先休息恢復體力，接著協助補充聚落食水。",
+    "en": "Meli I will first rest to recover my strength, then assist in supplementing the settlement's drinking water."
+  },
+  "梅莉 我先休息恢復體力，接著協助補充食水。": {
+    "zh": "梅莉 我先休息恢復體力，接著協助補充食水。",
+    "en": "Meli I will rest to recover my strength first, then assist in supplementing the water supply."
+  },
+  "梅莉 我先休息恢復體力，接著協助補給。": {
+    "zh": "梅莉 我先休息恢復體力，接著協助補給。",
+    "en": "Merry I will rest and recover my energy, then assist in replenishing the supply."
+  },
+  "梅莉 我先休息恢復體力，接著採集食物補充存糧。": {
+    "zh": "梅莉 我先休息恢復體力，接著採集食物補充存糧。",
+    "en": "Meli I first rest to recover my energy, then collect food to supplement stored grain."
+  },
   "梅莉 我先休息恢復體力，接著補充飲水。": {
     "zh": "梅莉 我先休息恢復體力，接著補充飲水。",
     "en": "Melie I will rest and recover my energy first, then supplement drinking water."
   },
+  "梅莉 我先休息恢復體力，準備協助修繕住所與補給。": {
+    "zh": "梅莉 我先休息恢復體力，準備協助修繕住所與補給。",
+    "en": "Mei Li I will rest and recover my strength first, then assist in repairing the dwelling and supplementing the supplies."
+  },
+  "梅莉 我先休息恢復體力，準備協助補充食水。": {
+    "zh": "梅莉 我先休息恢復體力，準備協助補充食水。",
+    "en": "Meli I will rest to recover my strength, preparing to assist in the supply of water."
+  },
   "梅莉 我先休息恢復體力，準備採集食水。": {
     "zh": "梅莉 我先休息恢復體力，準備採集食水。",
     "en": "Meli I will rest first, recover my energy, prepare to collect water."
+  },
+  "梅莉 我先休息恢復體力，準備補充食水。": {
+    "zh": "梅莉 我先休息恢復體力，準備補充食水。",
+    "en": "Melie I rest to recover my strength, prepare to supplement drinking water."
+  },
+  "梅莉 我先休息恢復體力，準備運送蘆葦修繕住所。": {
+    "zh": "梅莉 我先休息恢復體力，準備運送蘆葦修繕住所。",
+    "en": "Mei Li I will rest and recover my strength first, then prepare to transport reeds to repair the dwelling."
   },
   "梅莉 我先休息，恢復體力後協助補充食水。": {
     "zh": "梅莉 我先休息，恢復體力後協助補充食水。",
@@ -4175,6 +5883,18 @@ window.FutureLabSectionStrings = {
     "zh": "梅莉 我先休息，恢復體力後補充食水。",
     "en": "Melie I rest, recover my strength, then replenish water."
   },
+  "梅莉 我先修繕營地的茅舍，恢復大家的住所。": {
+    "zh": "梅莉 我先修繕營地的茅舍，恢復大家的住所。",
+    "en": "Meli I will repair the camp's hut, restoring everyone's shelter."
+  },
+  "梅莉 我先在河岸採水，補充眼前的飲水。": {
+    "zh": "梅莉 我先在河岸採水，補充眼前的飲水。",
+    "en": "Meli I will collect water along the riverbank to supplement my current drinking needs."
+  },
+  "梅莉 我先在河岸採集食物，補充聚落口糧。": {
+    "zh": "梅莉 我先在河岸採集食物，補充聚落口糧。",
+    "en": "Meli I will collect food along the riverbank to supplement the village's supply."
+  },
   "梅莉 我先在河岸採集食物，補充聚落存糧。": {
     "zh": "梅莉 我先在河岸採集食物，補充聚落存糧。",
     "en": "Melie I collect food at the bank to supplement the village's stored grain."
@@ -4191,6 +5911,10 @@ window.FutureLabSectionStrings = {
     "zh": "梅莉 我先恢復體力，才能繼續補充食水。",
     "en": "Mei Li I will recover my energy first, then continue to supplement the village's food supply."
   },
+  "梅莉 我先把帶回的蘆葦放進營地庫存，供修繕茅舍使用。": {
+    "zh": "梅莉 我先把帶回的蘆葦放進營地庫存，供修繕茅舍使用。",
+    "en": "Melie I first put the reeds I brought back into the camp stockpile for use in repairing the hut."
+  },
   "梅莉 我先把背包裡的蘆葦存入河岸庫存，供大家取用。": {
     "zh": "梅莉 我先把背包裡的蘆葦存入河岸庫存，供大家取用。",
     "en": "Meli I will first put the reeds in the riverbank storage, for everyone to take."
@@ -4199,13 +5923,61 @@ window.FutureLabSectionStrings = {
     "zh": "梅莉 我先採集河岸的食物，補充聚落存糧。",
     "en": "Me Li I collect food on the river bank, supplement the village's stored grain."
   },
+  "梅莉 我先採集食物，補充聚落口糧。": {
+    "zh": "梅莉 我先採集食物，補充聚落口糧。",
+    "en": "Meli I will collect food first to supplement the village's food supply."
+  },
+  "梅莉 我先採集食物，補充聚落糧食。": {
+    "zh": "梅莉 我先採集食物，補充聚落糧食。",
+    "en": "Mei: I will first collect food, supplement the food of the settlement."
+  },
   "梅莉 我先歇息恢復體力，再協助補充食水。": {
     "zh": "梅莉 我先歇息恢復體力，再協助補充食水。",
     "en": "Melie I rest and recover my strength, then assist in replenishing water."
   },
+  "梅莉 我先歇息恢復體力，再協助補充食水與修繕住所。": {
+    "zh": "梅莉 我先歇息恢復體力，再協助補充食水與修繕住所。",
+    "en": "Meli I will rest and recover my energy first, then assist in replenishing water and repairing the dwelling."
+  },
+  "梅莉 我先歇息恢復體力，準備補充食水。": {
+    "zh": "梅莉 我先歇息恢復體力，準備補充食水。",
+    "en": "Meli I will rest and recover my energy first, then prepare to replenish water."
+  },
+  "梅莉 我帶著蘆葦回營地，準備修繕茅舍。": {
+    "zh": "梅莉 我帶著蘆葦回營地，準備修繕茅舍。",
+    "en": "Mei Li I am carrying reeds back to the camp, preparing to repair the hut."
+  },
+  "梅莉 我把蘆葦帶回營地，供大家修繕茅舍。": {
+    "zh": "梅莉 我把蘆葦帶回營地，供大家修繕茅舍。",
+    "en": "Meli I will bring reeds back to the camp to repair the hut."
+  },
+  "梅莉 我把蘆葦帶回營地，準備修繕茅舍。": {
+    "zh": "梅莉 我把蘆葦帶回營地，準備修繕茅舍。",
+    "en": "Melie I bring the reeds back to the camp, preparing to repair the hut."
+  },
+  "梅莉 我把身上的蘆葦放進河岸共用庫存，供修繕住所使用。": {
+    "zh": "梅莉 我把身上的蘆葦放進河岸共用庫存，供修繕住所使用。",
+    "en": "Mei: I put my reeds into the riverbank common stock, for the repair of the dwelling."
+  },
   "梅莉 河岸沒有共用糧食，我先採集食物。": {
     "zh": "梅莉 河岸沒有共用糧食，我先採集食物。",
     "en": "Mei Li I will collect food first since the river bank does not have shared food reserves."
+  },
+  "梅莉 河岸沒有共用飲水，我先採集飲水補給。": {
+    "zh": "梅莉 河岸沒有共用飲水，我先採集飲水補給。",
+    "en": "Melie The riverbank does not have common drinking water; I collect drinking water first to supplement the supply."
+  },
+  "梅莉 河岸缺少共用口糧，我先採集食物。": {
+    "zh": "梅莉 河岸缺少共用口糧，我先採集食物。",
+    "en": "Melie The riverbank lacks common daily food; I collect food first."
+  },
+  "梅莉 河岸缺水，我先採水補充飲用水。": {
+    "zh": "梅莉 河岸缺水，我先採水補充飲用水。",
+    "en": "Meli The riverbank is short of water, so I will collect water to supplement the drinking water."
+  },
+  "梅莉 河岸缺水，我先採集河水補充飲水。": {
+    "zh": "梅莉 河岸缺水，我先採集河水補充飲水。",
+    "en": "Meli The river bank is dry, so I first collect river water to supplement drinking water."
   },
   "梅莉 河岸缺水，我先採集飲水。": {
     "zh": "梅莉 河岸缺水，我先採集飲水。",
@@ -4223,9 +5995,37 @@ window.FutureLabSectionStrings = {
     "zh": "梅莉 河岸缺糧，我先採集食物。",
     "en": "Meli Chen lack food, I will collect food first."
   },
+  "梅莉 河岸缺糧，我先採集食物補充供應。": {
+    "zh": "梅莉 河岸缺糧，我先採集食物補充供應。",
+    "en": "Meli The riverbank is short of food; I will collect food first to supplement the supply."
+  },
+  "梅莉 河岸缺糧，我先採集食物補充共用口糧。": {
+    "zh": "梅莉 河岸缺糧，我先採集食物補充共用口糧。",
+    "en": "Mei Li The river bank is lacking in food, I will first collect food to supplement the common food supply."
+  },
+  "梅莉 河岸缺糧，我先採集食物補充存糧。": {
+    "zh": "梅莉 河岸缺糧，我先採集食物補充存糧。",
+    "en": "Meli The riverbank is lacking in food, so I will collect food first to supplement the stored grain."
+  },
   "梅莉 河岸還沒有儲水，我先採集飲水。": {
     "zh": "梅莉 河岸還沒有儲水，我先採集飲水。",
     "en": "Meli's bank has no water, I will collect drinking water first."
+  },
+  "梅莉 河岸還缺食物，我先採集並補充存糧。": {
+    "zh": "梅莉 河岸還缺食物，我先採集並補充存糧。",
+    "en": "Meli The river bank still lacks food, so I first collect and supplement the stored grain."
+  },
+  "梅莉 河岸還缺飲水，我先採水補充。": {
+    "zh": "梅莉 河岸還缺飲水，我先採水補充。",
+    "en": "Meli The riverbank still lacks drinking water, so I will collect water to supplement it."
+  },
+  "梅莉 營地缺少食水，我先到河岸採集補給。": {
+    "zh": "梅莉 營地缺少食水，我先到河岸採集補給。",
+    "en": "Meli The camp is short of drinking water; I will first go to the river bank to collect supplies."
+  },
+  "梅莉 營地缺食水，我先到河岸採集補給。": {
+    "zh": "梅莉 營地缺食水，我先到河岸採集補給。",
+    "en": "Melie The camp is short of water; I will go to the riverbank to collect supplies."
   },
   "梅莉 納赫特，我同意這項正確的提案，會協助興建淨水廠。": {
     "zh": "梅莉 納赫特，我同意這項正確的提案，會協助興建淨水廠。",
@@ -4238,6 +6038,18 @@ window.FutureLabSectionStrings = {
   "梅莉 胡伊，車站和醫院都已完工，暫時沒有新工程可推進。我會把身上的石材留在營地備用；蒂雅和塞努正照看農田與供水。": {
     "zh": "梅莉 胡伊，車站和醫院都已完工，暫時沒有新工程可推進。我會把身上的石材留在營地備用；蒂雅和塞努正照看農田與供水。",
     "en": "Meli: Hui, the station and hospital have been completed, currently no new engineering is being pushed. I will leave my stones in the camp for future use; Tia and Senu are currently maintaining the fields and water supply."
+  },
+  "梅莉 茅舍已修好，我去河岸採集食水，補充聚落所需。": {
+    "zh": "梅莉 茅舍已修好，我去河岸採集食水，補充聚落所需。",
+    "en": "Meli's hut is already repaired. I will go to the riverbank to collect water for the settlement."
+  },
+  "梅莉 茅舍已修復，我先休息恢復體力，再協助補充食水。": {
+    "zh": "梅莉 茅舍已修復，我先休息恢復體力，再協助補充食水。",
+    "en": "Meli The hut has been repaired; I will first rest to recover my strength, then assist in supplementing the drinking water."
+  },
+  "梅莉 茅舍需要修繕，我先採集蘆葦帶回營地。": {
+    "zh": "梅莉 茅舍需要修繕，我先採集蘆葦帶回營地。",
+    "en": "Meli The hut needs repair. I will collect reeds first and bring them back to the camp."
   },
   "梅莉 蒂雅也去採集食物了，我先帶一趟回農田。": {
     "zh": "梅莉 蒂雅也去採集食物了，我先帶一趟回農田。",
@@ -5119,6 +6931,10 @@ window.FutureLabSectionStrings = {
     "zh": "河谷 第 1797 天 · 修復設施",
     "en": "Hegu Day 1797 · Repair Facilities"
   },
+  "河谷 第 1797 天 · 制定個人計畫：修復河東沃土的蓄水池，並繼續種植作物。": {
+    "zh": "河谷 第 1797 天 · 制定個人計畫：修復河東沃土的蓄水池，並繼續種植作物。",
+    "en": "River Valley Day 1797 · Plan: Repair the water reservoir in the eastern river valley and continue planting crops."
+  },
   "河谷 第 1797 天 · 制定個人計畫：收穫作物，維持食物供應。": {
     "zh": "河谷 第 1797 天 · 制定個人計畫：收穫作物，維持食物供應。",
     "en": "Hegu Day 1797 · Plan for Personal Development: Harvest crops and maintain food supply."
@@ -5146,6 +6962,14 @@ window.FutureLabSectionStrings = {
   "河谷 第 1801 天 · 修復設施": {
     "zh": "河谷 第 1801 天 · 修復設施",
     "en": "Hegu Day 1801 · Repair Facilities"
+  },
+  "河谷 第 1801 天 · 制定個人計畫：修復河東沃土的住所，讓它恢復可用。": {
+    "zh": "河谷 第 1801 天 · 制定個人計畫：修復河東沃土的住所，讓它恢復可用。",
+    "en": "River Valley Day 1801 · Plan: Repair the dwelling in the eastern river valley and make it usable again."
+  },
+  "河谷 第 1801 天 · 制定個人計畫：修復河東沃土的倉庫，讓現有石材重新可取用。": {
+    "zh": "河谷 第 1801 天 · 制定個人計畫：修復河東沃土的倉庫，讓現有石材重新可取用。",
+    "en": "River Valley Day 1801 · Plan: Repair the warehouse in the eastern river valley and make the existing stone available again."
   },
   "河谷 第 1801 天 · 制定個人計畫：等作物成熟後收穫，補充食物並繼續種植。": {
     "zh": "河谷 第 1801 天 · 制定個人計畫：等作物成熟後收穫，補充食物並繼續種植。",
@@ -5663,6 +7487,14 @@ window.FutureLabSectionStrings = {
     "zh": "涅里奧 三處海岸的航標均已建成。我先巡查西側灣口，確認港灣設施狀況。",
     "en": "Nelio Three places along the coast have been fully constructed. I will first inspect the western bay wharf and markers to confirm the status of the harbor facilities."
   },
+  "涅里奧 三處海岸的航標均已建成。我先返回營地，利用二級井補充用水，再照料菜園。": {
+    "zh": "涅里奧 三處海岸的航標均已建成。我先返回營地，利用二級井補充用水，再照料菜園。",
+    "en": "Neriio: The beacons on the three coastlines have been built. I first return to the camp, use the second well to supplement water, then take care of the garden."
+  },
+  "涅里奧 三處海岸的航標均已建成，港灣設施目前充足。我會留意菜園照料期限及設施狀況，暫不重複提出已登記的建設需求。": {
+    "zh": "涅里奧 三處海岸的航標均已建成，港灣設施目前充足。我會留意菜園照料期限及設施狀況，暫不重複提出已登記的建設需求。",
+    "en": "Narrator Neri: Three coastal lighthouses have been built, port facilities are currently sufficient. I will keep an eye on the garden maintenance period and facility condition, and temporarily not repeat the registered construction needs."
+  },
   "涅里奧 三處海岸的航標均已建成；我先勘探內陸小路，尋找港城發展可用的新資源。": {
     "zh": "涅里奧 三處海岸的航標均已建成；我先勘探內陸小路，尋找港城發展可用的新資源。",
     "en": "Neriio: Three coastal markers and wharves have been built; I will first explore the small inland path, and look for new resources available for the harbor city development."
@@ -5702,6 +7534,10 @@ window.FutureLabSectionStrings = {
   "涅里奧 三處航標與碼頭已就位，建議設置船舶維修設施，支援船隻保養與港灣航行安全。": {
     "zh": "涅里奧 三處航標與碼頭已就位，建議設置船舶維修設施，支援船隻保養與港灣航行安全。",
     "en": "Neriio has three lighthouses and docks in place; suggests setting up ship maintenance facilities to support ship maintenance and port navigation safety."
+  },
+  "涅里奧 三處航標都已建成。我建議接下來優先改善港口救援能力，讓船隻進出時更安全；救援站的需求已登記。": {
+    "zh": "涅里奧 三處航標都已建成。我建議接下來優先改善港口救援能力，讓船隻進出時更安全；救援站的需求已登記。",
+    "en": "Narrator Neri: Three lighthouses are all built. I suggest prioritizing the improvement of port rescue capability, making ship entry and exit more safe; rescue station needs have been registered."
   },
   "涅里奧 三處航標都已建成，我會先巡查東側岬角，確認航標狀況。": {
     "zh": "涅里奧 三處航標都已建成，我會先巡查東側岬角，確認航標狀況。",
@@ -5807,6 +7643,10 @@ window.FutureLabSectionStrings = {
     "zh": "涅里奧 先把打好的水卸入營地，再休息補充精力；之後前往灣口查看港灣狀況。",
     "en": "Nelio: First unload the water prepared into the camp, then rest to replenish energy; afterwards, go to the bay to check the bay's condition."
   },
+  "涅里奧 先把水放回營地並休息，再到東側岬角勘查港灣發展空間。": {
+    "zh": "涅里奧 先把水放回營地並休息，再到東側岬角勘查港灣發展空間。",
+    "en": "Neriō first releases water back to the camp and rests, then goes to the eastern cape to investigate the development space of the harbor."
+  },
   "涅里奧 先把水放回營地，再去巡查西側灣口的碼頭與航標。": {
     "zh": "涅里奧 先把水放回營地，再去巡查西側灣口的碼頭與航標。",
     "en": "Nelio: First put the water back into the camp, then go to inspect the wharf and lighthouses at the western bay mouth."
@@ -5814,6 +7654,10 @@ window.FutureLabSectionStrings = {
   "涅里奧 先把營地水庫補滿，再到灣口巡查碼頭與航標。": {
     "zh": "涅里奧 先把營地水庫補滿，再到灣口巡查碼頭與航標。",
     "en": "Neriō: First fill the camp's water reservoir, then inspect the wharf and lighthouses at the bay."
+  },
+  "涅里奧 先把隨身井水存回營地，再前往西側灣口巡視港口。": {
+    "zh": "涅里奧 先把隨身井水存回營地，再前往西側灣口巡視港口。",
+    "en": "Neriō first stores his personal well water at the camp, then goes to the western bay to inspect the port."
   },
   "涅里奧 先把隨身的水存入營地，再休息恢復精力；菜園接近期限時照料。": {
     "zh": "涅里奧 先把隨身的水存入營地，再休息恢復精力；菜園接近期限時照料。",
@@ -5838,6 +7682,10 @@ window.FutureLabSectionStrings = {
   "涅里奧 先把隨身的水送回營地，再補充水源，留足生活與菜園用水。": {
     "zh": "涅里奧 先把隨身的水送回營地，再補充水源，留足生活與菜園用水。",
     "en": "Nerio first returns the water he carries back to the camp, then replenishes the source, leaving enough for life and garden use."
+  },
+  "涅里奧 先把隨身飲水卸回營地，再休息恢復體力，之後巡查港灣設施。": {
+    "zh": "涅里奧 先把隨身飲水卸回營地，再休息恢復體力，之後巡查港灣設施。",
+    "en": "Neriō: First unload my personal water back to the camp, then rest to restore vitality, then inspect the bay's facilities."
   },
   "涅里奧 先把隨身飲水卸回營地，再休息恢復體力；之後巡視西側灣口的碼頭與航標。": {
     "zh": "涅里奧 先把隨身飲水卸回營地，再休息恢復體力；之後巡視西側灣口的碼頭與航標。",
@@ -5867,9 +7715,17 @@ window.FutureLabSectionStrings = {
     "zh": "涅里奧 先補充精力，再前往西側灣口巡查港口狀況。",
     "en": "Neriō replenish energy, then go to the western bay to inspect the port conditions."
   },
+  "涅里奧 先補足營地飲水，再前往西側灣口巡查碼頭與航標。": {
+    "zh": "涅里奧 先補足營地飲水，再前往西側灣口巡查碼頭與航標。",
+    "en": "Neriō: First replenish the camp's drinking water, then inspect the wharf and lighthouse at the western bay."
+  },
   "涅里奧 先返回營地補水並休息，再照料菜園，維持港城的基本供應。": {
     "zh": "涅里奧 先返回營地補水並休息，再照料菜園，維持港城的基本供應。",
     "en": "Neriio: First return to the camp to replenish water and rest, then tend the garden, maintaining the basic supply of Hongcheng."
+  },
+  "涅里奧 先返回營地，使用水井取水並照料菜園，維持港城糧食供應。": {
+    "zh": "涅里奧 先返回營地，使用水井取水並照料菜園，維持港城糧食供應。",
+    "en": "Neriō: First return to the camp, use the well to draw water and tend the garden, maintain the port's food supply."
   },
   "涅里奧 建議建立港灣潮汐與水深監測技術，協助船隻避開淺灘，安全進出港口。": {
     "zh": "涅里奧 建議建立港灣潮汐與水深監測技術，協助船隻避開淺灘，安全進出港口。",
@@ -5963,6 +7819,14 @@ window.FutureLabSectionStrings = {
     "zh": "涅里奧 我去西側灣口巡查碼頭與航標，確認港灣設施狀況。",
     "en": "Neri: I will inspect the bay mouth's wharf and lighthouses on the west side, confirming the status of the bay facilities."
   },
+  "涅里奧 我去西側灣口巡視碼頭與航標，確認港口設施狀況。": {
+    "zh": "涅里奧 我去西側灣口巡視碼頭與航標，確認港口設施狀況。",
+    "en": "Neriio: I go to the western bay to inspect the wharf and beacons, confirming the status of the port facilities."
+  },
+  "涅里奧 我會勘探西側灣口，留意航道與港灣安全。": {
+    "zh": "涅里奧 我會勘探西側灣口，留意航道與港灣安全。",
+    "en": "Neri I will investigate the western bay entrance, keeping an eye on the channel and bay safety."
+  },
   "涅里奧 海圖測繪需求已登記，灣口與兩處海岸航標也已建成。我會等待相關規則與素材，或港灣出現需要處理的新狀況。": {
     "zh": "涅里奧 海圖測繪需求已登記，灣口與兩處海岸航標也已建成。我會等待相關規則與素材，或港灣出現需要處理的新狀況。",
     "en": "Neriio has registered the maritime cartography requirements, and the mouth of the bay and two coastal lighthouses have also been constructed. I will wait for the relevant rules and materials, or the port to present new conditions that need to be handled."
@@ -5975,9 +7839,17 @@ window.FutureLabSectionStrings = {
     "zh": "涅里奧 港灣三處標誌都已設立；我先把隨身的水存入營地，並補足水庫存，再前往灣口巡查。",
     "en": "Neriō has established three markers at the bay; I first store my personal water in the camp, replenish the reservoir, and then patrol the bay mouth."
   },
+  "涅里奧 港灣三處航標均已建成，我前往灣口查看碼頭與航道現況。": {
+    "zh": "涅里奧 港灣三處航標均已建成，我前往灣口查看碼頭與航道現況。",
+    "en": "Narrator: Neriō: The three lighthouses at the bay are all completed, I go to the bay's mouth to inspect the wharf and channel condition."
+  },
   "涅里奧 港灣三處航標均已建成；先休息恢復精力，再維持菜園與營地供水。": {
     "zh": "涅里奧 港灣三處航標均已建成；先休息恢復精力，再維持菜園與營地供水。",
     "en": "Neriio: The three lighthouses at the bay have been built; first rest to recover energy, then maintain the garden and camp water supply."
+  },
+  "涅里奧 港灣三處航標均已建成；先回營地照料菜園，再補充用水。": {
+    "zh": "涅里奧 港灣三處航標均已建成；先回營地照料菜園，再補充用水。",
+    "en": "Neriō's three lighthouses at the harbor are all completed; first return to the camp to tend the garden, then replenish water."
   },
   "涅里奧 港灣三處航標均已設置；我先補充營地飲水，維持港城運作。": {
     "zh": "涅里奧 港灣三處航標均已設置；我先補充營地飲水，維持港城運作。",
@@ -6011,6 +7883,10 @@ window.FutureLabSectionStrings = {
     "zh": "涅里奧 港灣三處航標都已設置；我先回營地照料菜園，維持港城的糧食供應。",
     "en": "Neriio: Three coastal beacons have been set up; I will first return to the camp to care for the garden, maintaining the food supply of the city."
   },
+  "涅里奧 港灣已有碼頭與三處航標。我先前往內陸溪谷探查，尋找港城進一步發展的機會。": {
+    "zh": "涅里奧 港灣已有碼頭與三處航標。我先前往內陸溪谷探查，尋找港城進一步發展的機會。",
+    "en": "Neriō's harbor has a dock and three lighthouses. I first go to the inland valley to investigate, looking for opportunities for further development of Hongcheng."
+  },
   "涅里奧 港灣標誌已設於三處海岸；先在營地休息恢復精力，接近到期時照料菜園。": {
     "zh": "涅里奧 港灣標誌已設於三處海岸；先在營地休息恢復精力，接近到期時照料菜園。",
     "en": "Neriio: The harbor markers are already set up at three coastal points; first rest in the camp to recover energy, and take care of the garden close to the expiration date."
@@ -6031,6 +7907,10 @@ window.FutureLabSectionStrings = {
     "zh": "涅里奧 港灣標誌與補給狀況良好；先等菜園照料接近週期 677 到期，再取水續養。",
     "en": "Neriio Bay marker and supply status are good; first wait until garden care near cycle 677 expires, then take water to continue."
   },
+  "涅里奧 港灣標誌與補給設施目前齊備；菜園照料至週期 697，暫無立即修繕需求。我會留意照料期限、設施狀況與水庫存。": {
+    "zh": "涅里奧 港灣標誌與補給設施目前齊備；菜園照料至週期 697，暫無立即修繕需求。我會留意照料期限、設施狀況與水庫存。",
+    "en": "Narrator Neri: Port markers and supply facilities are currently complete; garden maintenance period 697, no immediate repair needs. I will keep an eye on the maintenance period, facility condition, and reservoir level."
+  },
   "涅里奧 港灣潮汐與水深監測需求已登記。我先照料菜園，延長供應期限。": {
     "zh": "涅里奧 港灣潮汐與水深監測需求已登記。我先照料菜園，延長供應期限。",
     "en": "Neriō The tidal and depth monitoring requirements have been registered. I will first tend the garden, extending the supply period."
@@ -6042,6 +7922,10 @@ window.FutureLabSectionStrings = {
   "涅里奧 港灣的航標已齊備。我先回營地照料菜園，並補充體力，維持港城的糧食供應。": {
     "zh": "涅里奧 港灣的航標已齊備。我先回營地照料菜園，並補充體力，維持港城的糧食供應。",
     "en": "Neriio: The coastal beacons are ready. I will first return to the camp to care for the garden and supplement my vitality, maintaining the food supply of the city."
+  },
+  "涅里奧 港灣的航標都已設置，菜園也暫時不缺灌溉。我會先把營地水儲備補足，再關注港口設施的進展。": {
+    "zh": "涅里奧 港灣的航標都已設置，菜園也暫時不缺灌溉。我會先把營地水儲備補足，再關注港口設施的進展。",
+    "en": "Narrator Neri: The port lighthouses are all set up, the garden is also temporarily without irrigation needs. I will first put the camp water reserves back, then focus on the progress of the port facilities."
   },
   "涅里奧 港灣航標已涵蓋三處海岸；目前菜園尚在照料期限內，我先把隨身的水送回營地備用。": {
     "zh": "涅里奧 港灣航標已涵蓋三處海岸；目前菜園尚在照料期限內，我先把隨身的水送回營地備用。",
@@ -6071,9 +7955,17 @@ window.FutureLabSectionStrings = {
     "zh": "涅里奧 港灣航標已齊備；我先休息恢復體力，再留意菜園照料期限與水庫狀況。",
     "en": "Neriō the bay markers are ready; I first rest to recover energy, then monitor the garden tending period and reservoir condition."
   },
+  "涅里奧 港灣航標與碼頭已建成，相關設施需求也已登記。我先到灣口勘察，尋找港城下一步的發展機會。": {
+    "zh": "涅里奧 港灣航標與碼頭已建成，相關設施需求也已登記。我先到灣口勘察，尋找港城下一步的發展機會。",
+    "en": "Narrator Neri: Port lighthouses and wharves are built, related facilities have also been registered. I first go to the bay mouth to inspect, looking for opportunities for development in the city."
+  },
   "涅里奧 港灣航標與碼頭都已建成。伊莉亞、馬洛，接下來港口運作有哪些最迫切的需求？我會先休息，再替菜園補水續養。": {
     "zh": "涅里奧 港灣航標與碼頭都已建成。伊莉亞、馬洛，接下來港口運作有哪些最迫切的需求？我會先休息，再替菜園補水續養。",
     "en": "Neriio has completed the construction of the wharf and lighthouse. Yelia and Mallo, what are the most urgent needs of the port now? I will first rest, then water the garden to continue its care."
+  },
+  "涅里奧 溪谷路線已勘明；港灣三處航標與西側碼頭均已完工。我先返回營地照料菜園，維持港城的糧食供應。": {
+    "zh": "涅里奧 溪谷路線已勘明；港灣三處航標與西側碼頭均已完工。我先返回營地照料菜園，維持港城的糧食供應。",
+    "en": "Narrator Neri: The stream valley route has been surveyed; three port lighthouses and the western wharf are all completed. I first return to the camp to maintain the garden, maintaining the food supply for the city."
   },
   "涅里奧 灣口、沙灘和岬角都有航標；我先回營地補充水源，維持港城運作。": {
     "zh": "涅里奧 灣口、沙灘和岬角都有航標；我先回營地補充水源，維持港城運作。",
@@ -6083,9 +7975,17 @@ window.FutureLabSectionStrings = {
     "zh": "涅里奧 灣口、沙灘與岬角的航標都已建成；我先巡查灣口，確認港灣狀況。",
     "en": "Narrator: Neriolo: The lighthouses at the bay, sand beach, and cape are all built; I will first inspect the bay to confirm the bay's condition."
   },
+  "涅里奧 灣口已有碼頭與航標。我先回營地查看港城設施狀況，並照料菜園。": {
+    "zh": "涅里奧 灣口已有碼頭與航標。我先回營地查看港城設施狀況，並照料菜園。",
+    "en": "Neriō's Bay has a dock and lighthouse. I first return to the camp to check the status of the Hongcheng facilities and tend the garden."
+  },
   "涅里奧 灣口已有碼頭與航標，我前往巡查港灣現況。": {
     "zh": "涅里奧 灣口已有碼頭與航標，我前往巡查港灣現況。",
     "en": "Nerio: The wharf already has a wharf and lighthouses; I will patrol the current condition of the harbor."
+  },
+  "涅里奧 灣口已有碼頭與航標；我先前往西側灣口巡查港灣設施。": {
+    "zh": "涅里奧 灣口已有碼頭與航標；我先前往西側灣口巡查港灣設施。",
+    "en": "Neriio: The bay has already been equipped with a wharf and beacons; I first go to the western bay to inspect the port facilities."
   },
   "涅里奧 灣口已有碼頭與航標；我先回營地補充水源，留意菜園的照料期限。": {
     "zh": "涅里奧 灣口已有碼頭與航標；我先回營地補充水源，留意菜園的照料期限。",
@@ -6098,6 +7998,10 @@ window.FutureLabSectionStrings = {
   "涅里奧 灣口的碼頭與航標已完工；先回營地存放隨身的水，再確認港城後續需求。": {
     "zh": "涅里奧 灣口的碼頭與航標已完工；先回營地存放隨身的水，再確認港城後續需求。",
     "en": "Nelio The wharf and markers at the bay have been completed; first return to the camp to store personal water, then confirm the subsequent needs of the harbor city."
+  },
+  "涅里奧 灣口的碼頭與航標已完成；我先巡查營地設施，之後照料菜園。": {
+    "zh": "涅里奧 灣口的碼頭與航標已完成；我先巡查營地設施，之後照料菜園。",
+    "en": "Neriō: The wharf and lighthouse at Neriō Bay are complete; I first inspect the camp facilities, then tend the garden."
   },
   "涅里奧 營地住屋耐久較低，我先運石回營地修繕。": {
     "zh": "涅里奧 營地住屋耐久較低，我先運石回營地修繕。",
@@ -6146,6 +8050,18 @@ window.FutureLabSectionStrings = {
   "涅里奧 航標已設於灣口、沙灘與岬角；建議發展海圖測繪技術，記錄航道與航標位置，協助船隻安全進出港灣。": {
     "zh": "涅里奧 航標已設於灣口、沙灘與岬角；建議發展海圖測繪技術，記錄航道與航標位置，協助船隻安全進出港灣。",
     "en": "Neriio has set up the lighthouses at the mouth of the bay, the beach, and the headland; I suggest developing maritime cartography technology to record the positions of the channels and lighthouses, assisting ships in safely entering and exiting the port."
+  },
+  "涅里奧 菜園仍受照料至週期 670，營地水量目前足夠。我先休息恢復精力，再等生活結算後確認補水與照料需求。": {
+    "zh": "涅里奧 菜園仍受照料至週期 670，營地水量目前足夠。我先休息恢復精力，再等生活結算後確認補水與照料需求。",
+    "en": "Narrator Neri: Garden is still being maintained up to period 670, camp water is currently sufficient. I first rest to recover energy, then wait until life settlement to confirm water and maintenance needs."
+  },
+  "涅里奧 菜園已有照料，先補充營地水源，再休息恢復體力，準備後續港務工作。": {
+    "zh": "涅里奧 菜園已有照料，先補充營地水源，再休息恢復體力，準備後續港務工作。",
+    "en": "Neriio: The garden has been taken care of, first supplement the camp's water supply, then rest to recover energy, preparing for subsequent port work."
+  },
+  "涅里奧 菜園已照料至週期 687，港灣標誌齊備，補給暫無急迫缺口；先觀察，待菜園需要續養、設施需要修繕或補給出現缺口時再行動。": {
+    "zh": "涅里奧 菜園已照料至週期 687，港灣標誌齊備，補給暫無急迫缺口；先觀察，待菜園需要續養、設施需要修繕或補給出現缺口時再行動。",
+    "en": "Narrator Neri: Garden has been maintained up to period 687, port markers are complete, supply is currently without an urgent gap; first observe, then act when the garden needs continued maintenance, facilities need repair, or supply has a gap."
   },
   "涅里奧 菜園已照料，營地用水接近上限。我先到西側灣口查看港灣狀況。": {
     "zh": "涅里奧 菜園已照料，營地用水接近上限。我先到西側灣口查看港灣狀況。",
@@ -6619,6 +8535,10 @@ window.FutureLabSectionStrings = {
     "zh": "納赫特",
     "en": "Nakht"
   },
+  "納赫特 住所需要修繕，我先採集蘆葦帶回營地。": {
+    "zh": "納赫特 住所需要修繕，我先採集蘆葦帶回營地。",
+    "en": "Nahet The shelter needs repair. I will collect reeds first and bring them back to the camp."
+  },
   "納赫特 帕伊，我願意一起在沙漠台地興建神廟，我先同意提案並開始測量軸線。": {
     "zh": "納赫特 帕伊，我願意一起在沙漠台地興建神廟，我先同意提案並開始測量軸線。",
     "en": "Nahet Pai, I agree to build the temple on the desert plateau, I will agree to the proposal and start measuring the axis line."
@@ -6639,9 +8559,41 @@ window.FutureLabSectionStrings = {
     "zh": "納赫特 我先休息恢復體力，再協助補充食水。",
     "en": "Nahet I rest and recover my strength, then assist in replenishing water."
   },
+  "納赫特 我先休息恢復體力，再協助補給。": {
+    "zh": "納赫特 我先休息恢復體力，再協助補給。",
+    "en": "Nahet I will rest and recover my strength first, then assist in the distribution."
+  },
+  "納赫特 我先休息恢復體力，再帶蘆葦回營地修繕茅舍。": {
+    "zh": "納赫特 我先休息恢復體力，再帶蘆葦回營地修繕茅舍。",
+    "en": "Nahet I will rest and recover my strength first, then bring reeds back to the camp to repair the hut."
+  },
+  "納赫特 我先休息恢復體力，再把食物存入河岸共用庫存。": {
+    "zh": "納赫特 我先休息恢復體力，再把食物存入河岸共用庫存。",
+    "en": "Nahet I will rest and recover my strength first, then store food in the shared storage at the riverbank."
+  },
+  "納赫特 我先休息恢復體力，再把食物放入河岸庫存。": {
+    "zh": "納赫特 我先休息恢復體力，再把食物放入河岸庫存。",
+    "en": "Nahet I first rest to recover my energy, then put food into the river bank storage."
+  },
+  "納赫特 我先休息恢復體力，再採集河岸食物。": {
+    "zh": "納赫特 我先休息恢復體力，再採集河岸食物。",
+    "en": "Nahhet I will rest and recover my energy first, then collect riverbank food."
+  },
+  "納赫特 我先休息恢復體力，再採集食水。": {
+    "zh": "納赫特 我先休息恢復體力，再採集食水。",
+    "en": "Nahhet: I will first rest to recover energy, then collect drinking water."
+  },
   "納赫特 我先休息恢復體力，再採集食物。": {
     "zh": "納赫特 我先休息恢復體力，再採集食物。",
     "en": "Nahet I will rest to recover my energy first, then collect food."
+  },
+  "納赫特 我先休息恢復體力，再採集食物補充存糧。": {
+    "zh": "納赫特 我先休息恢復體力，再採集食物補充存糧。",
+    "en": "Nahhet I will rest and recover my energy first, then collect food to supplement the stored grain."
+  },
+  "納赫特 我先休息恢復體力，再採集食物補充聚落口糧。": {
+    "zh": "納赫特 我先休息恢復體力，再採集食物補充聚落口糧。",
+    "en": "Nahhet I will first rest to recover my strength, then collect food to supplement the settlement's rations."
   },
   "納赫特 我先休息恢復體力，再補充聚落急需的食水。": {
     "zh": "納赫特 我先休息恢復體力，再補充聚落急需的食水。",
@@ -6655,6 +8607,10 @@ window.FutureLabSectionStrings = {
     "zh": "納赫特 我先休息恢復體力，才能協助補充食水與修繕住所。",
     "en": "Nahet I will rest to recover strength, then assist in replenishing food and repairing the house."
   },
+  "納赫特 我先休息恢復體力，才能協助補給與修繕。": {
+    "zh": "納赫特 我先休息恢復體力，才能協助補給與修繕。",
+    "en": "Nahet I will rest and recover my strength first, then assist in supplying and repairing."
+  },
   "納赫特 我先休息恢復體力，才能採集食水。": {
     "zh": "納赫特 我先休息恢復體力，才能採集食水。",
     "en": "Nahet I rest to recover my energy, then collect drinking water."
@@ -6663,9 +8619,61 @@ window.FutureLabSectionStrings = {
     "zh": "納赫特 我先休息恢復體力，才能採集食物。",
     "en": "Nahet I rest to recover my energy, then collect food."
   },
+  "納赫特 我先休息恢復體力，才能繼續採集食水。": {
+    "zh": "納赫特 我先休息恢復體力，才能繼續採集食水。",
+    "en": "Nahhet I will rest and recover my energy first, then continue collecting water for the village."
+  },
+  "納赫特 我先休息恢復體力，才能繼續補充聚落的食水。": {
+    "zh": "納赫特 我先休息恢復體力，才能繼續補充聚落的食水。",
+    "en": "Nahhet I will first rest to recover my strength, then be able to continue supplementing the settlement's drinking water."
+  },
+  "納赫特 我先休息恢復體力，接著協助補充營地的食水。": {
+    "zh": "納赫特 我先休息恢復體力，接著協助補充營地的食水。",
+    "en": "Nahet I rest and recover my energy first, then assist in supplementing the camp's water supply."
+  },
   "納赫特 我先休息恢復體力，接著協助補充食水。": {
     "zh": "納赫特 我先休息恢復體力，接著協助補充食水。",
     "en": "Nahet I will rest to recover my energy, then assist in supplementing the village's food supply."
+  },
+  "納赫特 我先休息恢復體力，接著協助補充食水和修繕住所。": {
+    "zh": "納赫特 我先休息恢復體力，接著協助補充食水和修繕住所。",
+    "en": "Nahet I will rest first, then assist in supplying and repairing the dwelling."
+  },
+  "納赫特 我先休息恢復體力，接著帶蘆葦回營地修繕茅舍。": {
+    "zh": "納赫特 我先休息恢復體力，接著帶蘆葦回營地修繕茅舍。",
+    "en": "Nahet I will rest and recover my strength first, then bring reeds back to the camp to repair the hut."
+  },
+  "納赫特 我先休息恢復體力，接著採集食水。": {
+    "zh": "納赫特 我先休息恢復體力，接著採集食水。",
+    "en": "Nahet I will rest and recover my energy first, then collect water."
+  },
+  "納赫特 我先休息恢復體力，接著採集食物補充儲備。": {
+    "zh": "納赫特 我先休息恢復體力，接著採集食物補充儲備。",
+    "en": "Nahet I first rest to recover my energy, then collect food to supplement the reserves."
+  },
+  "納赫特 我先休息恢復體力，接著採集飲水。": {
+    "zh": "納赫特 我先休息恢復體力，接著採集飲水。",
+    "en": "Nahhet: I will first rest to recover energy, then collect drinking water."
+  },
+  "納赫特 我先休息恢復體力，接著補充聚落所需的食水。": {
+    "zh": "納赫特 我先休息恢復體力，接著補充聚落所需的食水。",
+    "en": "Nahet I will rest first to recover strength, then supplement the village's required water supply."
+  },
+  "納赫特 我先休息恢復體力，接著補充聚落食水。": {
+    "zh": "納赫特 我先休息恢復體力，接著補充聚落食水。",
+    "en": "Nahet I will rest and recover my strength first, then supplement the village's water supply."
+  },
+  "納赫特 我先休息恢復體力，準備協助補充食水。": {
+    "zh": "納赫特 我先休息恢復體力，準備協助補充食水。",
+    "en": "Nahuet I rest to recover my strength, prepare to assist in supplementing drinking water."
+  },
+  "納赫特 我先休息恢復體力，準備協助補給。": {
+    "zh": "納赫特 我先休息恢復體力，準備協助補給。",
+    "en": "Nahet I will rest to recover my strength, preparing to assist in the supply."
+  },
+  "納赫特 我先休息恢復體力，準備把蘆葦帶回營地修繕住所。": {
+    "zh": "納赫特 我先休息恢復體力，準備把蘆葦帶回營地修繕住所。",
+    "en": "Nahet I will rest and recover my strength first, prepare to bring reeds back to the camp for hut repair."
   },
   "納赫特 我先休息恢復體力，準備採集飲水。": {
     "zh": "納赫特 我先休息恢復體力，準備採集飲水。",
@@ -6674,6 +8682,14 @@ window.FutureLabSectionStrings = {
   "納赫特 我先休息恢復體力，準備補充聚落食水。": {
     "zh": "納赫特 我先休息恢復體力，準備補充聚落食水。",
     "en": "Nahet I rest to recover my energy, prepare to supplement the village's drinking water."
+  },
+  "納赫特 我先休息恢復體力，準備補充食水。": {
+    "zh": "納赫特 我先休息恢復體力，準備補充食水。",
+    "en": "Nahet I will rest to recover my strength first, then prepare to supplement the water supply."
+  },
+  "納赫特 我先休息，恢復體力後再採集食物。": {
+    "zh": "納赫特 我先休息，恢復體力後再採集食物。",
+    "en": "Nahuet I rest to recover my strength, then collect food."
   },
   "納赫特 我先休息，恢復體力後協助補充食水。": {
     "zh": "納赫特 我先休息，恢復體力後協助補充食水。",
@@ -6691,9 +8707,69 @@ window.FutureLabSectionStrings = {
     "zh": "納赫特 我先在河岸採集食物，補充聚落的口糧。",
     "en": "Nahet I will collect food on the riverbank to supplement the village's food supply."
   },
+  "納赫特 我先在河岸採集飲水，補充聚落急缺的水。": {
+    "zh": "納赫特 我先在河岸採集飲水，補充聚落急缺的水。",
+    "en": "Nahuet I collect water at the riverbank to supplement the village's water needs."
+  },
+  "納赫特 我先在河岸採集飲水，補充聚落缺少的水。": {
+    "zh": "納赫特 我先在河岸採集飲水，補充聚落缺少的水。",
+    "en": "Nahet I will collect water first along the riverbank to supplement the village's missing water."
+  },
+  "納赫特 我先恢復體力，接著把蘆葦存入營地供修繕茅舍。": {
+    "zh": "納赫特 我先恢復體力，接著把蘆葦存入營地供修繕茅舍。",
+    "en": "Nahet I will recover my strength first, then store reeds in the camp for hut repair."
+  },
+  "納赫特 我先恢復體力，接著把蘆葦放入營地庫存，協助修繕茅舍。": {
+    "zh": "納赫特 我先恢復體力，接著把蘆葦放入營地庫存，協助修繕茅舍。",
+    "en": "Nahet I recover my energy first, then put the reeds into the camp stockpile to assist in repairing the hut."
+  },
+  "納赫特 我先採水，補充河岸的飲用水。": {
+    "zh": "納赫特 我先採水，補充河岸的飲用水。",
+    "en": "Nahet I will collect water first, to supplement the drinking water supply along the river bank."
+  },
+  "納赫特 我先採集河岸的食物，補充聚落存糧。": {
+    "zh": "納赫特 我先採集河岸的食物，補充聚落存糧。",
+    "en": "Nahet I will collect food from the riverbank first, supplementing the village's stored grain."
+  },
+  "納赫特 我先採集河岸食物，補充聚落存糧。": {
+    "zh": "納赫特 我先採集河岸食物，補充聚落存糧。",
+    "en": "Nahhet I will collect riverbank food first, then supplement the village's stored grain."
+  },
+  "納赫特 我先採集河水，補充聚落的飲水。": {
+    "zh": "納赫特 我先採集河水，補充聚落的飲水。",
+    "en": "Nahhet: I will first collect river water, supplement the drinking water of the settlement."
+  },
   "納赫特 我先採集河水，補充聚落飲水。": {
     "zh": "納赫特 我先採集河水，補充聚落飲水。",
     "en": "Nahet I will first collect river water, supplement the settlement's water supply."
+  },
+  "納赫特 我先採集食物，補充大家的口糧。": {
+    "zh": "納赫特 我先採集食物，補充大家的口糧。",
+    "en": "Nahet I will collect food first to supplement everyone's food supply."
+  },
+  "納赫特 我先採集食物，補充聚落口糧。": {
+    "zh": "納赫特 我先採集食物，補充聚落口糧。",
+    "en": "Nahuet I collect food first to supplement the village's daily food supply."
+  },
+  "納赫特 我先採集食物，補充聚落的糧食。": {
+    "zh": "納赫特 我先採集食物，補充聚落的糧食。",
+    "en": "Nahhet: I will first collect food, supplement the food of the settlement."
+  },
+  "納赫特 我先採集食物，補充聚落糧食。": {
+    "zh": "納赫特 我先採集食物，補充聚落糧食。",
+    "en": "Nahet I will collect food first to supplement the village's food supply."
+  },
+  "納赫特 我先採集飲水，補充聚落急需的水。": {
+    "zh": "納赫特 我先採集飲水，補充聚落急需的水。",
+    "en": "Nahet I will collect drinking water first, supplementing the water needed by the settlement."
+  },
+  "納赫特 我先採集飲水，補充聚落所需。": {
+    "zh": "納赫特 我先採集飲水，補充聚落所需。",
+    "en": "Nahet I will collect drinking water first, to supplement the needs of the settlement."
+  },
+  "納赫特 我先歇息恢復體力，再協助補充食水。": {
+    "zh": "納赫特 我先歇息恢復體力，再協助補充食水。",
+    "en": "Nahet I will rest and recover my energy first, then assist in replenishing water."
   },
   "納赫特 我先歇息恢復體力，接著採集食物。": {
     "zh": "納赫特 我先歇息恢復體力，接著採集食物。",
@@ -6711,6 +8787,22 @@ window.FutureLabSectionStrings = {
     "zh": "納赫特 我已經採好食物，現在帶回營地。",
     "en": "Nahet I have already gathered food, and I will bring it back to the camp."
   },
+  "納赫特 我帶著蘆葦回營地，準備修繕茅舍。": {
+    "zh": "納赫特 我帶著蘆葦回營地，準備修繕茅舍。",
+    "en": "Nahet I will bring reeds back to the camp, preparing to repair the hut."
+  },
+  "納赫特 我把帶回的蘆葦放進營地庫存，供修繕茅舍使用。": {
+    "zh": "納赫特 我把帶回的蘆葦放進營地庫存，供修繕茅舍使用。",
+    "en": "Nahet I put the reeds I brought back into the camp stockpile for use in repairing the hut."
+  },
+  "納赫特 我把蘆葦帶回營地，準備修繕茅舍。": {
+    "zh": "納赫特 我把蘆葦帶回營地，準備修繕茅舍。",
+    "en": "Nahet I bring the reeds back to the camp, preparing to repair the hut."
+  },
+  "納赫特 我把身上的食物存入河岸共用庫存，先補充口糧。": {
+    "zh": "納赫特 我把身上的食物存入河岸共用庫存，先補充口糧。",
+    "en": "Nahhet I will store my own food into the river bank shared storage, first supplementing the rations."
+  },
   "納赫特 我會把河岸的食物帶回營地，讓大家有口糧。": {
     "zh": "納赫特 我會把河岸的食物帶回營地，讓大家有口糧。",
     "en": "Nahet I will bring the food from the riverbank back to the camp, so that everyone has food to eat."
@@ -6727,21 +8819,61 @@ window.FutureLabSectionStrings = {
     "zh": "納赫特 梅莉，我想在河階營地興建公共淨水廠，請你考慮同意這項提案。我會先準備石材。",
     "en": "Nahet Meli, I Want to Build a Public Water Purification Plant at the River Terrace Camp, Please Consider Agreeing to This Proposal. I Will First Prepare the Stones."
   },
+  "納赫特 河岸共用口糧已空，我先採集食物補給。": {
+    "zh": "納赫特 河岸共用口糧已空，我先採集食物補給。",
+    "en": "Nahet The riverbank common food supply is empty, so I will collect food to supplement it."
+  },
+  "納赫特 河岸共用食物已空，我先採集食物補充口糧。": {
+    "zh": "納赫特 河岸共用食物已空，我先採集食物補充口糧。",
+    "en": "Nahet The shared food at the riverbank is empty, I will collect food to supplement my rations."
+  },
   "納赫特 河岸沒有存水，我先採集飲水。": {
     "zh": "納赫特 河岸沒有存水，我先採集飲水。",
     "en": "Nahet's bank has no water, I will collect drinking water first."
+  },
+  "納赫特 河岸缺少共用口糧，我先採集食物。": {
+    "zh": "納赫特 河岸缺少共用口糧，我先採集食物。",
+    "en": "Nahet The common food supply along the river bank is lacking, I will first collect food."
+  },
+  "納赫特 河岸缺少共用飲水，我先採水補充。": {
+    "zh": "納赫特 河岸缺少共用飲水，我先採水補充。",
+    "en": "Nahet The riverbank lacks shared drinking water, so I will collect water first to supplement it."
+  },
+  "納赫特 河岸缺少口糧，我先採集食物補充共用庫存。": {
+    "zh": "納赫特 河岸缺少口糧，我先採集食物補充共用庫存。",
+    "en": "Nahhet The river bank is short of rations; I will first collect food to supplement the shared storage."
   },
   "納赫特 河岸缺水，我先採集飲水。": {
     "zh": "納赫特 河岸缺水，我先採集飲水。",
     "en": "Nahet The river bank is dry, so I will collect drinking water first."
   },
+  "納赫特 河岸缺水，我先採集飲水，補充聚落儲備。": {
+    "zh": "納赫特 河岸缺水，我先採集飲水，補充聚落儲備。",
+    "en": "Nahet The river bank is dry, so I first collect drinking water to supplement the village's reserves."
+  },
   "納赫特 河岸缺糧，我先採集食物。": {
     "zh": "納赫特 河岸缺糧，我先採集食物。",
     "en": "Nahet's bank has food shortage, I will collect food first."
   },
+  "納赫特 河岸缺糧，我先採集食物補充儲備。": {
+    "zh": "納赫特 河岸缺糧，我先採集食物補充儲備。",
+    "en": "Nahet The riverbank is short of food; I will collect food first to supplement the reserve."
+  },
+  "納赫特 河岸缺糧，我先採集食物補充口糧。": {
+    "zh": "納赫特 河岸缺糧，我先採集食物補充口糧。",
+    "en": "Nahet The riverbank is short of food, so I will collect food to supplement the rations."
+  },
+  "納赫特 河岸缺糧，我先採集食物補充庫存。": {
+    "zh": "納赫特 河岸缺糧，我先採集食物補充庫存。",
+    "en": "Nahet The riverbank is lacking in food, so I will collect food first to supplement the stockpile."
+  },
   "納赫特 河岸缺糧，我先採集食物，補充共用庫存。": {
     "zh": "納赫特 河岸缺糧，我先採集食物，補充共用庫存。",
     "en": "Nahet The river bank is lacking in food, so I will collect food first to supplement the shared stock."
+  },
+  "納赫特 營地已有蘆葦，我先修繕茅舍，讓大家恢復住所。": {
+    "zh": "納赫特 營地已有蘆葦，我先修繕茅舍，讓大家恢復住所。",
+    "en": "Nahet The camp already has reeds. I will repair the hut first, allowing everyone to restore their shelter."
   },
   "納赫特 胡伊，我支持興建工坊；我先去照料農田。": {
     "zh": "納赫特 胡伊，我支持興建工坊；我先去照料農田。",
@@ -6758,6 +8890,14 @@ window.FutureLabSectionStrings = {
   "納赫特 胡伊，謝謝你幫忙送水，我也去看看農田。": {
     "zh": "納赫特 胡伊，謝謝你幫忙送水，我也去看看農田。",
     "en": "Nahet Huayi, thank you for helping to deliver water, I will also go and check the fields."
+  },
+  "納赫特 茅舍已修好，我先到河岸補充食物。": {
+    "zh": "納赫特 茅舍已修好，我先到河岸補充食物。",
+    "en": "Nahet The hut has been repaired, so I first go to the river bank to supplement food."
+  },
+  "納赫特 茅舍已修好，營地缺食水；我先去河岸採集補給。": {
+    "zh": "納赫特 茅舍已修好，營地缺食水；我先去河岸採集補給。",
+    "en": "Nahhet The hut has been repaired; the camp is short of water; I will go to the riverbank to collect supplies."
   },
   "納赫特 蒂雅，我也贊成先休息；我之後會在台地加工一些石塊，留作日後使用。": {
     "zh": "納赫特 蒂雅，我也贊成先休息；我之後會在台地加工一些石塊，留作日後使用。",
@@ -6887,6 +9027,26 @@ window.FutureLabSectionStrings = {
     "zh": "胡伊 我先休息恢復體力，再修繕茅舍。",
     "en": "Hui I will rest and recover my energy first, then repair the hut."
   },
+  "胡伊 我先休息恢復體力，再前往營地修繕茅舍。": {
+    "zh": "胡伊 我先休息恢復體力，再前往營地修繕茅舍。",
+    "en": "Hu Yi I will rest and recover my energy first, then go to the camp to repair the hut."
+  },
+  "胡伊 我先休息恢復體力，再協助修繕住所。": {
+    "zh": "胡伊 我先休息恢復體力，再協助修繕住所。",
+    "en": "Hu Yi I will rest and recover my energy first, then assist in repairing the residence."
+  },
+  "胡伊 我先休息恢復體力，再協助修繕茅舍。": {
+    "zh": "胡伊 我先休息恢復體力，再協助修繕茅舍。",
+    "en": "Hui I will rest and recover my energy first, then assist in repairing the hut."
+  },
+  "胡伊 我先休息恢復體力，再協助採集飲水。": {
+    "zh": "胡伊 我先休息恢復體力，再協助採集飲水。",
+    "en": "Hui I will rest and recover my energy first, then assist in collecting water."
+  },
+  "胡伊 我先休息恢復體力，再協助補充食水。": {
+    "zh": "胡伊 我先休息恢復體力，再協助補充食水。",
+    "en": "Hui I will rest to recover my strength first, then assist in supplementing the water supply."
+  },
   "胡伊 我先休息恢復體力，再協助補充食水和修繕住所。": {
     "zh": "胡伊 我先休息恢復體力，再協助補充食水和修繕住所。",
     "en": "Hui I will rest and recover my energy first, then assist in replenishing water and repairing the dwelling."
@@ -6895,13 +9055,29 @@ window.FutureLabSectionStrings = {
     "zh": "胡伊 我先休息恢復體力，再協助補充食水與修繕茅舍。",
     "en": "Hui I will rest to recover strength, then assist in replenishing food and repairing the house."
   },
+  "胡伊 我先休息恢復體力，再去修繕住所。": {
+    "zh": "胡伊 我先休息恢復體力，再去修繕住所。",
+    "en": "Hu Yi I will rest and recover my energy first, then go to repair the residence."
+  },
   "胡伊 我先休息恢復體力，再去修繕茅舍。": {
     "zh": "胡伊 我先休息恢復體力，再去修繕茅舍。",
     "en": "Huai I will rest to recover my energy, then go to repair the house."
   },
+  "胡伊 我先休息恢復體力，再帶食物回營地。": {
+    "zh": "胡伊 我先休息恢復體力，再帶食物回營地。",
+    "en": "Hu Yi I will rest and recover my strength first, then bring food back to the camp."
+  },
   "胡伊 我先休息恢復體力，再幫大家補充食水和修繕住所。": {
     "zh": "胡伊 我先休息恢復體力，再幫大家補充食水和修繕住所。",
     "en": "Hui I rest and recover my strength, then help to replenish food and repair homes."
+  },
+  "胡伊 我先休息恢復體力，再幫忙補充食水。": {
+    "zh": "胡伊 我先休息恢復體力，再幫忙補充食水。",
+    "en": "Hui I first rest to recover my energy, then help in replenishing drinking water."
+  },
+  "胡伊 我先休息恢復體力，再把蘆葦帶回營地修繕茅舍。": {
+    "zh": "胡伊 我先休息恢復體力，再把蘆葦帶回營地修繕茅舍。",
+    "en": "Hui I rest and recover my energy first, then bring the reeds back to the camp to repair the hut."
   },
   "胡伊 我先休息恢復體力，再採集河岸的食水。": {
     "zh": "胡伊 我先休息恢復體力，再採集河岸的食水。",
@@ -6911,6 +9087,14 @@ window.FutureLabSectionStrings = {
     "zh": "胡伊 我先休息恢復體力，再搬運修繕茅舍所需的材料。",
     "en": "Hui I will rest and recover my energy first, then transport and repair the hut materials."
   },
+  "胡伊 我先休息恢復體力，再運送蘆葦修繕茅舍。": {
+    "zh": "胡伊 我先休息恢復體力，再運送蘆葦修繕茅舍。",
+    "en": "Hu Yi I will rest and recover my strength first, then transport reeds to repair the hut."
+  },
+  "胡伊 我先休息恢復體力，才能協助補給與修繕住所。": {
+    "zh": "胡伊 我先休息恢復體力，才能協助補給與修繕住所。",
+    "en": "Hui I will rest to recover my strength before assisting in the supply and repair of the dwelling."
+  },
   "胡伊 我先休息恢復體力，才能採集食水。": {
     "zh": "胡伊 我先休息恢復體力，才能採集食水。",
     "en": "Hu Yi I rest to recover my energy, then collect drinking water."
@@ -6919,21 +9103,65 @@ window.FutureLabSectionStrings = {
     "zh": "胡伊 我先休息恢復體力，才能採集食水並修繕住所。",
     "en": "Hui I will rest first, recover my energy, then collect water and repair the dwelling."
   },
+  "胡伊 我先休息恢復體力，才能搬運材料修繕住所。": {
+    "zh": "胡伊 我先休息恢復體力，才能搬運材料修繕住所。",
+    "en": "Hui I will rest to recover my strength first, then be able to transport materials to repair the dwelling."
+  },
+  "胡伊 我先休息恢復體力，才能繼續補給和修繕住所。": {
+    "zh": "胡伊 我先休息恢復體力，才能繼續補給和修繕住所。",
+    "en": "Hu Yi I will rest and recover my strength first, then continue to provide supplies and repair the dwelling."
+  },
   "胡伊 我先休息恢復體力，才能繼續補給與修繕。": {
     "zh": "胡伊 我先休息恢復體力，才能繼續補給與修繕。",
     "en": "Hui I will rest first to recover my strength, then continue to supplement and repair."
+  },
+  "胡伊 我先休息恢復體力，接著修繕營地的茅舍。": {
+    "zh": "胡伊 我先休息恢復體力，接著修繕營地的茅舍。",
+    "en": "Hui I rest and recover my energy first, then repair the camp's hut."
+  },
+  "胡伊 我先休息恢復體力，接著修繕茅舍。": {
+    "zh": "胡伊 我先休息恢復體力，接著修繕茅舍。",
+    "en": "Hu Yi I will rest and recover my strength first, then repair the hut."
+  },
+  "胡伊 我先休息恢復體力，接著前往營地修繕茅舍。": {
+    "zh": "胡伊 我先休息恢復體力，接著前往營地修繕茅舍。",
+    "en": "Hui: I will first rest to recover energy, then go to the camp to repair the hut."
+  },
+  "胡伊 我先休息恢復體力，接著協助補給與修繕住所。": {
+    "zh": "胡伊 我先休息恢復體力，接著協助補給與修繕住所。",
+    "en": "Hui I will rest first, then assist in supplying and repairing the dwelling."
+  },
+  "胡伊 我先休息恢復體力，接著帶水前往營地修繕茅舍。": {
+    "zh": "胡伊 我先休息恢復體力，接著帶水前往營地修繕茅舍。",
+    "en": "Hui: I will first rest to recover energy, then take water to the camp to repair the hut."
   },
   "胡伊 我先休息恢復體力，接著採集飲水。": {
     "zh": "胡伊 我先休息恢復體力，接著採集飲水。",
     "en": "Hui I rest and recover my strength, then collect drinking water."
   },
+  "胡伊 我先休息恢復體力，準備修繕營地的茅舍。": {
+    "zh": "胡伊 我先休息恢復體力，準備修繕營地的茅舍。",
+    "en": "Hui I rest to recover my strength, prepare to repair the tent's roof."
+  },
   "胡伊 我先休息恢復體力，準備修繕茅舍。": {
     "zh": "胡伊 我先休息恢復體力，準備修繕茅舍。",
     "en": "Hui I will rest first, recover my energy, then repair the hut."
   },
+  "胡伊 我先休息恢復體力，準備協助修繕住所。": {
+    "zh": "胡伊 我先休息恢復體力，準備協助修繕住所。",
+    "en": "Hu Yi I will rest and recover my strength first, then prepare to assist in repairing the dwelling."
+  },
   "胡伊 我先休息恢復體力，準備協助補充食水。": {
     "zh": "胡伊 我先休息恢復體力，準備協助補充食水。",
     "en": "Hui I will rest first to recover my strength, preparing to assist in supplementing water."
+  },
+  "胡伊 我先休息恢復體力，準備帶水回營地修繕茅舍。": {
+    "zh": "胡伊 我先休息恢復體力，準備帶水回營地修繕茅舍。",
+    "en": "Hui I will rest and recover my energy, prepare to bring water back to the camp to repair the hut."
+  },
+  "胡伊 我先休息恢復體力，準備採集補給。": {
+    "zh": "胡伊 我先休息恢復體力，準備採集補給。",
+    "en": "Hui I will rest and recover my energy first, then prepare to collect supplies."
   },
   "胡伊 我先休息恢復體力，準備採集食水。": {
     "zh": "胡伊 我先休息恢復體力，準備採集食水。",
@@ -6942,6 +9170,10 @@ window.FutureLabSectionStrings = {
   "胡伊 我先休息恢復體力，準備補充聚落所需物資。": {
     "zh": "胡伊 我先休息恢復體力，準備補充聚落所需物資。",
     "en": "Hui I will rest to recover strength, prepare to supplement the village's needs."
+  },
+  "胡伊 我先休息，恢復體力後再協助補給與維修。": {
+    "zh": "胡伊 我先休息，恢復體力後再協助補給與維修。",
+    "en": "Hui I will rest first, recover my energy, then assist in supplying and repairing."
   },
   "胡伊 我先休息，恢復體力後協助修繕住所。": {
     "zh": "胡伊 我先休息，恢復體力後協助修繕住所。",
@@ -6955,6 +9187,26 @@ window.FutureLabSectionStrings = {
     "zh": "胡伊 我先到河岸取水，補充聚落飲水。",
     "en": "Hu Yi I will go to the river bank to draw water, supplementing the village's drinking water."
   },
+  "胡伊 我先到河岸採集食水，補充聚落所需。": {
+    "zh": "胡伊 我先到河岸採集食水，補充聚落所需。",
+    "en": "Hui I will first go to the river bank to collect drinking water, supplementing what is needed for the settlement."
+  },
+  "胡伊 我先到河岸採集飲水，補充聚落所需。": {
+    "zh": "胡伊 我先到河岸採集飲水，補充聚落所需。",
+    "en": "Hui I first go to the river bank to collect drinking water to supplement the village's needs."
+  },
+  "胡伊 我先在河岸採集飲水，補充聚落所需。": {
+    "zh": "胡伊 我先在河岸採集飲水，補充聚落所需。",
+    "en": "Hui I will collect water from the riverbank first, supplementing the village's needs."
+  },
+  "胡伊 我先採集河岸的蘆葦，準備修繕茅舍。": {
+    "zh": "胡伊 我先採集河岸的蘆葦，準備修繕茅舍。",
+    "en": "Hu Yi I will collect reeds from the riverbank first, preparing to repair the hut."
+  },
+  "胡伊 我先採集河岸食物，補充聚落糧食。": {
+    "zh": "胡伊 我先採集河岸食物，補充聚落糧食。",
+    "en": "Hui I will collect food from the riverbank first, then supplement the village's grain supply."
+  },
   "胡伊 我先採集河水，補充聚落的飲水。": {
     "zh": "胡伊 我先採集河水，補充聚落的飲水。",
     "en": "Huai I will collect water from the river to supplement the village's drinking water."
@@ -6963,9 +9215,61 @@ window.FutureLabSectionStrings = {
     "zh": "胡伊 我先採集河水，補充聚落飲水。",
     "en": "Huai I will collect water from the river to supplement the village's drinking water."
   },
+  "胡伊 我先採集蘆葦，帶回營地修繕住所。": {
+    "zh": "胡伊 我先採集蘆葦，帶回營地修繕住所。",
+    "en": "Hu Yi I will collect reeds first and bring them back to the camp to repair the dwelling."
+  },
+  "胡伊 我先採集食物，補充大家的口糧。": {
+    "zh": "胡伊 我先採集食物，補充大家的口糧。",
+    "en": "Hui I will collect food first to supplement the collective supply."
+  },
+  "胡伊 我先採集食物，補充河岸的口糧。": {
+    "zh": "胡伊 我先採集食物，補充河岸的口糧。",
+    "en": "Hu Yi I will collect food first, to supplement the food supply along the river bank."
+  },
+  "胡伊 我先採集飲水，補充河岸的共同儲備。": {
+    "zh": "胡伊 我先採集飲水，補充河岸的共同儲備。",
+    "en": "Hui I will collect drinking water first to supplement the communal reserve along the riverbank."
+  },
+  "胡伊 我先採集飲水，補充河岸的共用水源。": {
+    "zh": "胡伊 我先採集飲水，補充河岸的共用水源。",
+    "en": "Hui I collect drinking water first to supplement the common water source at the riverbank."
+  },
+  "胡伊 我去河岸採集食物，補充聚落的糧食。": {
+    "zh": "胡伊 我去河岸採集食物，補充聚落的糧食。",
+    "en": "Hui I go to the river bank to collect food to supplement the village's food supply."
+  },
+  "胡伊 我在河岸採集食物，補充聚落存糧。": {
+    "zh": "胡伊 我在河岸採集食物，補充聚落存糧。",
+    "en": "Hui I collect food along the riverbank, supplement the village's stored grain."
+  },
   "胡伊 我已經裝好水，休息一下就送回營地。": {
     "zh": "胡伊 我已經裝好水，休息一下就送回營地。",
     "en": "Hui I have already filled the water, and I will bring it back to the camp later."
+  },
+  "胡伊 我把帶回來的蘆葦存入營地，供茅舍維修使用。": {
+    "zh": "胡伊 我把帶回來的蘆葦存入營地，供茅舍維修使用。",
+    "en": "Hui I will store the reeds I brought back into the camp, for the purpose of repairing the hut."
+  },
+  "胡伊 我把帶回的蘆葦放進營地庫存，備用於住所維修。": {
+    "zh": "胡伊 我把帶回的蘆葦放進營地庫存，備用於住所維修。",
+    "en": "Hui I put the reeds I brought back into the camp stockpile for use in repairing the dwelling."
+  },
+  "胡伊 我把手上的食物放在河岸，供大家就近取用。": {
+    "zh": "胡伊 我把手上的食物放在河岸，供大家就近取用。",
+    "en": "Hui I will place my food on the riverbank, allowing everyone to take it nearby."
+  },
+  "胡伊 我把蘆葦帶回營地，供大家修繕茅舍。": {
+    "zh": "胡伊 我把蘆葦帶回營地，供大家修繕茅舍。",
+    "en": "Hui I bring the reeds back to the camp for everyone to repair the hut."
+  },
+  "胡伊 我把身上的蘆葦帶回營地，準備修繕茅舍。": {
+    "zh": "胡伊 我把身上的蘆葦帶回營地，準備修繕茅舍。",
+    "en": "Hu Yi I will bring my reeds back to the camp, preparing to repair the hut."
+  },
+  "胡伊 我用營地現有的蘆葦修繕茅舍，先恢復大家的住所。": {
+    "zh": "胡伊 我用營地現有的蘆葦修繕茅舍，先恢復大家的住所。",
+    "en": "Hui I will repair the hut using the reeds available at the camp, first to restore everyone's shelter."
   },
   "胡伊 我精力耗盡，先休息恢復體力，再協助補給和修繕住所。": {
     "zh": "胡伊 我精力耗盡，先休息恢復體力，再協助補給和修繕住所。",
@@ -6979,6 +9283,18 @@ window.FutureLabSectionStrings = {
     "zh": "胡伊 河岸沒有儲水，我先採集飲水，補充聚落急需。",
     "en": "Hui I will rest to recover strength, then collect food to supplement the village."
   },
+  "胡伊 河岸糧食不足，我先採集食物，補充大家的口糧。": {
+    "zh": "胡伊 河岸糧食不足，我先採集食物，補充大家的口糧。",
+    "en": "Hu Yi The riverbank's food is insufficient, so I will collect food to supplement the rations of everyone."
+  },
+  "胡伊 河岸缺少共用口糧，我先採集食物。": {
+    "zh": "胡伊 河岸缺少共用口糧，我先採集食物。",
+    "en": "Hui The riverbank lacks shared food, so I will collect food first."
+  },
+  "胡伊 河岸缺少存糧，我先採集食物補充儲備。": {
+    "zh": "胡伊 河岸缺少存糧，我先採集食物補充儲備。",
+    "en": "Hu Yi The riverbank lacks stored grain; I will first collect food to supplement the reserve."
+  },
   "胡伊 河岸缺少飲水，我先採集並準備集中存放。": {
     "zh": "胡伊 河岸缺少飲水，我先採集並準備集中存放。",
     "en": "Hui The riverbank lacks water, so I will collect and prepare to centrally store it."
@@ -6986,6 +9302,10 @@ window.FutureLabSectionStrings = {
   "胡伊 河岸缺水，我先取水補充飲用。": {
     "zh": "胡伊 河岸缺水，我先取水補充飲用。",
     "en": "Hui The bank is dry, I take water to supplement drinking water."
+  },
+  "胡伊 河岸缺水，我先採水補充飲用水。": {
+    "zh": "胡伊 河岸缺水，我先採水補充飲用水。",
+    "en": "Hu Yi The river bank is dry, I will first collect water to supplement the drinking water supply."
   },
   "胡伊 河岸缺水，我先採集飲水。": {
     "zh": "胡伊 河岸缺水，我先採集飲水。",
@@ -6995,9 +9315,25 @@ window.FutureLabSectionStrings = {
     "zh": "胡伊 河岸缺水，我先採集飲水供大家使用。",
     "en": "Hui The riverbank is dry, so I will collect water first for everyone."
   },
+  "胡伊 河岸缺水，我先採集飲水補充供應。": {
+    "zh": "胡伊 河岸缺水，我先採集飲水補充供應。",
+    "en": "Hu Yi The river bank is dry, I will collect water first to supplement the supply."
+  },
   "胡伊 河岸缺糧，我先採集食物供大家使用。": {
     "zh": "胡伊 河岸缺糧，我先採集食物供大家使用。",
     "en": "Hui The bank of the river is short of food, I will first collect food to be used by all."
+  },
+  "胡伊 河岸缺糧，我先採集食物補充共用庫存。": {
+    "zh": "胡伊 河岸缺糧，我先採集食物補充共用庫存。",
+    "en": "Hui: The riverbank is short of food, I will first collect food to supplement the common stock."
+  },
+  "胡伊 河岸缺糧，我先採集食物補充共用物資。": {
+    "zh": "胡伊 河岸缺糧，我先採集食物補充共用物資。",
+    "en": "Hui The riverbank is short of food; I collect food first to supplement the common supplies."
+  },
+  "胡伊 河岸缺飲水，我先採水補充。": {
+    "zh": "胡伊 河岸缺飲水，我先採水補充。",
+    "en": "Hui The riverbank lacks drinking water, so I will collect water to supplement it."
   },
   "胡伊 河階營地的工坊已完工。我想在沙漠台地興建另一座金字塔；塞努，你願意在那裡與我合作嗎？": {
     "zh": "胡伊 河階營地的工坊已完工。我想在沙漠台地興建另一座金字塔；塞努，你願意在那裡與我合作嗎？",
@@ -7011,9 +9347,33 @@ window.FutureLabSectionStrings = {
     "zh": "胡伊 營地的水已送到，我去看看農田是否需要幫忙。",
     "en": "Huayi The water has been delivered to the camp, I will go and check if the fields need help."
   },
+  "胡伊 營地缺少食水，我先休息恢復體力，再到河岸搬運補給。": {
+    "zh": "胡伊 營地缺少食水，我先休息恢復體力，再到河岸搬運補給。",
+    "en": "Hui The camp is short of drinking water; I will first rest to recover my strength, then go to the river bank to transport supplies."
+  },
+  "胡伊 營地缺少食物，我去河岸採集補給。": {
+    "zh": "胡伊 營地缺少食物，我去河岸採集補給。",
+    "en": "Hui The camp is short of food; I will go to the riverbank to collect supplies."
+  },
   "胡伊 目前沒有其他需要優先處理的事；農田和供水已有同伴照料，我先待命，有新需求再幫忙。": {
     "zh": "胡伊 目前沒有其他需要優先處理的事；農田和供水已有同伴照料，我先待命，有新需求再幫忙。",
     "en": "Hui Yi, There Is No Other Priority Task Currently; The Field and Water Supply Have Companions Taking Care of Them, I Will Wait First, Help When There Is a New Need."
+  },
+  "胡伊 茅舍已修好，我先休息恢復體力，再協助補充食水。": {
+    "zh": "胡伊 茅舍已修好，我先休息恢復體力，再協助補充食水。",
+    "en": "Hui The hut has been repaired; I will rest and recover my energy first, then assist in supplementing water."
+  },
+  "胡伊 茅舍已修好，河岸缺糧，我先採集食物補充儲備。": {
+    "zh": "胡伊 茅舍已修好，河岸缺糧，我先採集食物補充儲備。",
+    "en": "Hui The hut has been repaired, the river bank is lacking in food, so I first collect food to supplement the reserves."
+  },
+  "胡伊 茅舍已修繕，我先休息恢復體力，再協助補充食水。": {
+    "zh": "胡伊 茅舍已修繕，我先休息恢復體力，再協助補充食水。",
+    "en": "Hui's hut is already repaired. I will rest and recover my strength first, then assist in supplementing food supply."
+  },
+  "胡伊 茅舍需要修繕，我先到河階營地。": {
+    "zh": "胡伊 茅舍需要修繕，我先到河階營地。",
+    "en": "Hui The hut needs repair; I will go to the river terrace camp first."
   },
   "胡伊 蒂雅，我覺得可以先休息，再看看農田和補給是否需要人手；目前幾座大型工程都已完工。": {
     "zh": "胡伊 蒂雅，我覺得可以先休息，再看看農田和補給是否需要人手；目前幾座大型工程都已完工。",
@@ -7075,13 +9435,81 @@ window.FutureLabSectionStrings = {
     "zh": "蒂雅 帕伊，我願意支持農田的冷藏糧倉。我會先去採石，再到農田同意提案並勘查。",
     "en": "Tia Ya Pai Yi, I Will Support the Cold Storage Warehouse for the Field. I Will First Go to Collect Stones, Then Proceed to the Field to Present the Proposal and Conduct an Inspection."
   },
+  "蒂雅 我先休息恢復體力，之後採集食物。": {
+    "zh": "蒂雅 我先休息恢復體力，之後採集食物。",
+    "en": "Tia I will rest to recover my strength first, then collect food."
+  },
+  "蒂雅 我先休息恢復體力，再到河岸補充飲水。": {
+    "zh": "蒂雅 我先休息恢復體力，再到河岸補充飲水。",
+    "en": "Tia I rest and recover my energy first, then go to the river bank to collect water."
+  },
+  "蒂雅 我先休息恢復體力，再協助照料農田。": {
+    "zh": "蒂雅 我先休息恢復體力，再協助照料農田。",
+    "en": "Tia Ya I will rest and recover my strength first, then assist in tending the fields."
+  },
+  "蒂雅 我先休息恢復體力，再協助補充聚落的食水。": {
+    "zh": "蒂雅 我先休息恢復體力，再協助補充聚落的食水。",
+    "en": "Tia Ya I will rest and recover my energy first, then assist in replenishing the settlement's water supply."
+  },
+  "蒂雅 我先休息恢復體力，再協助補充食水。": {
+    "zh": "蒂雅 我先休息恢復體力，再協助補充食水。",
+    "en": "Tia I will first rest to recover my strength, then assist in supplementing the drinking water."
+  },
+  "蒂雅 我先休息恢復體力，再協助補充食糧。": {
+    "zh": "蒂雅 我先休息恢復體力，再協助補充食糧。",
+    "en": "Tia Ya I will rest and recover my strength first, then assist in supplementing the grain supply."
+  },
+  "蒂雅 我先休息恢復體力，再幫忙補充食水。": {
+    "zh": "蒂雅 我先休息恢復體力，再幫忙補充食水。",
+    "en": "Tia Ya I will rest and recover my energy first, then help to replenish the water supply."
+  },
+  "蒂雅 我先休息恢復體力，再把身上的水放入河岸共用庫存。": {
+    "zh": "蒂雅 我先休息恢復體力，再把身上的水放入河岸共用庫存。",
+    "en": "Tia I will rest and recover my strength first, then put my water into the shared water storage at the riverbank."
+  },
+  "蒂雅 我先休息恢復體力，再把身上的食物存入共用庫存。": {
+    "zh": "蒂雅 我先休息恢復體力，再把身上的食物存入共用庫存。",
+    "en": "Tia I will rest to recover my strength, then store the food I have on the common storage at the riverbank."
+  },
+  "蒂雅 我先休息恢復體力，再把食物存到河岸。": {
+    "zh": "蒂雅 我先休息恢復體力，再把食物存到河岸。",
+    "en": "Tia I will rest and recover my energy, then store food at the river bank."
+  },
+  "蒂雅 我先休息恢復體力，再把食物存到河岸供大家取用。": {
+    "zh": "蒂雅 我先休息恢復體力，再把食物存到河岸供大家取用。",
+    "en": "Tia I will rest and recover my strength first, then store food at the riverbank for others to take."
+  },
+  "蒂雅 我先休息恢復體力，再把食物放入河岸共用庫存。": {
+    "zh": "蒂雅 我先休息恢復體力，再把食物放入河岸共用庫存。",
+    "en": "Tia I will first rest to recover my strength, then put the food into the river bank shared storage."
+  },
+  "蒂雅 我先休息恢復體力，再把食物集中存放。": {
+    "zh": "蒂雅 我先休息恢復體力，再把食物集中存放。",
+    "en": "Tia I will rest and recover my strength first, then concentrate food storage."
+  },
   "蒂雅 我先休息恢復體力，再採集河岸的食物。": {
     "zh": "蒂雅 我先休息恢復體力，再採集河岸的食物。",
     "en": "Tia I will rest and recover my energy first, then collect food from the riverbank."
   },
+  "蒂雅 我先休息恢復體力，再採集河岸的飲水。": {
+    "zh": "蒂雅 我先休息恢復體力，再採集河岸的飲水。",
+    "en": "Tia I will rest and recover my energy first, then collect water from the riverbank."
+  },
+  "蒂雅 我先休息恢復體力，再採集食水。": {
+    "zh": "蒂雅 我先休息恢復體力，再採集食水。",
+    "en": "Tia Ya I will rest and recover my energy first, then collect water."
+  },
   "蒂雅 我先休息恢復體力，再採集食物。": {
     "zh": "蒂雅 我先休息恢復體力，再採集食物。",
     "en": "Tia I rest and recover my strength, then collect food."
+  },
+  "蒂雅 我先休息恢復體力，再補充聚落的食水。": {
+    "zh": "蒂雅 我先休息恢復體力，再補充聚落的食水。",
+    "en": "Tia Ya I will rest and recover my strength first, then supplement the village's water supply."
+  },
+  "蒂雅 我先休息恢復體力，再補充聚落食糧。": {
+    "zh": "蒂雅 我先休息恢復體力，再補充聚落食糧。",
+    "en": "Tia I will rest and recover my energy, then supplement the village's food supply."
   },
   "蒂雅 我先休息恢復體力，才有力氣採集食水。": {
     "zh": "蒂雅 我先休息恢復體力，才有力氣採集食水。",
@@ -7095,17 +9523,61 @@ window.FutureLabSectionStrings = {
     "zh": "蒂雅 我先休息恢復體力，才能採集食物與照料農田。",
     "en": "Tia I will rest and recover my energy first, then collect food and take care of the fields."
   },
+  "蒂雅 我先休息恢復體力，才能繼續採集食水。": {
+    "zh": "蒂雅 我先休息恢復體力，才能繼續採集食水。",
+    "en": "Tia I will rest and recover my energy first, then continue collecting water."
+  },
+  "蒂雅 我先休息恢復體力，才能繼續補充聚落食糧。": {
+    "zh": "蒂雅 我先休息恢復體力，才能繼續補充聚落食糧。",
+    "en": "Tia I first rest to recover my energy, then continue to supplement the village's food supply."
+  },
+  "蒂雅 我先休息恢復體力，才能繼續補給。": {
+    "zh": "蒂雅 我先休息恢復體力，才能繼續補給。",
+    "en": "Tia I will rest to recover my strength before continuing to supply."
+  },
+  "蒂雅 我先休息恢復體力，接著協助照料農田和補給。": {
+    "zh": "蒂雅 我先休息恢復體力，接著協助照料農田和補給。",
+    "en": "Tia I will rest first, then assist in tending the fields and supplying."
+  },
+  "蒂雅 我先休息恢復體力，接著協助補充食水。": {
+    "zh": "蒂雅 我先休息恢復體力，接著協助補充食水。",
+    "en": "Tia I first rest to recover my energy, then assist in replenishing drinking water."
+  },
+  "蒂雅 我先休息恢復體力，接著協助補充食物。": {
+    "zh": "蒂雅 我先休息恢復體力，接著協助補充食物。",
+    "en": "Tia I will rest and recover my energy first, then assist in replenishing food."
+  },
+  "蒂雅 我先休息恢復體力，接著在河岸採集飲水。": {
+    "zh": "蒂雅 我先休息恢復體力，接著在河岸採集飲水。",
+    "en": "Tia I will first rest to recover my strength, then go to the river bank to collect drinking water."
+  },
   "蒂雅 我先休息恢復體力，接著採集河水。": {
     "zh": "蒂雅 我先休息恢復體力，接著採集河水。",
     "en": "Tia I will rest first, recover my energy, then collect river water."
+  },
+  "蒂雅 我先休息恢復體力，接著採集河水補充聚落所需。": {
+    "zh": "蒂雅 我先休息恢復體力，接著採集河水補充聚落所需。",
+    "en": "Tia I rest and recover my energy first, then collect river water to supplement the settlement's needs."
   },
   "蒂雅 我先休息恢復體力，接著採集食物。": {
     "zh": "蒂雅 我先休息恢復體力，接著採集食物。",
     "en": "Tia I will rest and recover my energy first, then collect food."
   },
+  "蒂雅 我先休息恢復體力，接著採集飲水。": {
+    "zh": "蒂雅 我先休息恢復體力，接著採集飲水。",
+    "en": "Tia I will rest and recover my strength first, then collect drinking water."
+  },
   "蒂雅 我先休息恢復體力，準備採集食物。": {
     "zh": "蒂雅 我先休息恢復體力，準備採集食物。",
     "en": "Tia I will rest and recover my energy first, then prepare to collect food."
+  },
+  "蒂雅 我先休息恢復體力，準備採集飲水。": {
+    "zh": "蒂雅 我先休息恢復體力，準備採集飲水。",
+    "en": "Tia I will rest and recover my energy first, prepare to collect water."
+  },
+  "蒂雅 我先休息恢復體力，準備補充聚落所需的食水。": {
+    "zh": "蒂雅 我先休息恢復體力，準備補充聚落所需的食水。",
+    "en": "Tia I rest to recover my strength, prepare to supplement the village's required drinking water."
   },
   "蒂雅 我先休息恢復體力，準備補充聚落糧食。": {
     "zh": "蒂雅 我先休息恢復體力，準備補充聚落糧食。",
@@ -7115,21 +9587,61 @@ window.FutureLabSectionStrings = {
     "zh": "蒂雅 我先休息，恢復體力後採集食物。",
     "en": "Tia Ya I rest, recover my energy after that, then collect food."
   },
+  "蒂雅 我先在河岸取水，補充聚落急需的飲水。": {
+    "zh": "蒂雅 我先在河岸取水，補充聚落急需的飲水。",
+    "en": "Tia I first collect water at the river bank to supplement the water needed by the settlement."
+  },
+  "蒂雅 我先在河岸採集食物，補充大家的口糧。": {
+    "zh": "蒂雅 我先在河岸採集食物，補充大家的口糧。",
+    "en": "Tia I will collect food along the riverbank to supplement the collective supply."
+  },
+  "蒂雅 我先在河岸採集食物，補充聚落口糧。": {
+    "zh": "蒂雅 我先在河岸採集食物，補充聚落口糧。",
+    "en": "Tia I collect food first at the riverbank to supplement the village's daily food supply."
+  },
   "蒂雅 我先在河岸採集食物，補充聚落存糧。": {
     "zh": "蒂雅 我先在河岸採集食物，補充聚落存糧。",
     "en": "Tia I collect food at the bank to supplement the village's stored grain."
+  },
+  "蒂雅 我先在河岸採集食物，補充聚落的糧食。": {
+    "zh": "蒂雅 我先在河岸採集食物，補充聚落的糧食。",
+    "en": "Tia I will collect food along the riverbank to supplement the village's food supply."
+  },
+  "蒂雅 我先在河岸採集食物，補充聚落糧食。": {
+    "zh": "蒂雅 我先在河岸採集食物，補充聚落糧食。",
+    "en": "Tiya: I will first collect food on the riverbank, supplement the food of the settlement."
+  },
+  "蒂雅 我先在河岸採集飲水，補充聚落所需。": {
+    "zh": "蒂雅 我先在河岸採集飲水，補充聚落所需。",
+    "en": "Tia I will collect water along the riverbank first, supplement the village's needs."
+  },
+  "蒂雅 我先恢復體力，才能繼續採集食水。": {
+    "zh": "蒂雅 我先恢復體力，才能繼續採集食水。",
+    "en": "Tia I will recover my strength first, then continue to collect water."
   },
   "蒂雅 我先恢復體力，準備採集食物。": {
     "zh": "蒂雅 我先恢復體力，準備採集食物。",
     "en": "Tia I will first recover my energy, prepare to collect food."
   },
+  "蒂雅 我先把採集的食物放進河岸庫存，供大家取用。": {
+    "zh": "蒂雅 我先把採集的食物放進河岸庫存，供大家取用。",
+    "en": "Tia I first put the collected food into the river bank storage, for everyone to take."
+  },
   "蒂雅 我先把水送到農田，看看修復得怎麼樣。": {
     "zh": "蒂雅 我先把水送到農田，看看修復得怎麼樣。",
     "en": "Tia Ya I will first deliver water to the fields, and check how the repair is going."
   },
+  "蒂雅 我先把身上的水放入河岸共用庫存，供大家就近取用。": {
+    "zh": "蒂雅 我先把身上的水放入河岸共用庫存，供大家就近取用。",
+    "en": "Tia Ya I will first put the water I carry into the common storage along the river bank, so that people can take water nearby."
+  },
   "蒂雅 我先採集河岸的食物，補充聚落存糧。": {
     "zh": "蒂雅 我先採集河岸的食物，補充聚落存糧。",
     "en": "Tia Ya I collect food on the river bank, supplement the village's stored grain."
+  },
+  "蒂雅 我先採集河岸食物，補充聚落的糧食。": {
+    "zh": "蒂雅 我先採集河岸食物，補充聚落的糧食。",
+    "en": "Tia I first collect river bank food to supplement the village's food supply."
   },
   "蒂雅 我先採集河岸食物，補充聚落糧食。": {
     "zh": "蒂雅 我先採集河岸食物，補充聚落糧食。",
@@ -7138,6 +9650,18 @@ window.FutureLabSectionStrings = {
   "蒂雅 我先採集河水，補充河岸的飲水。": {
     "zh": "蒂雅 我先採集河水，補充河岸的飲水。",
     "en": "Tia I will collect river water first, to supplement the riverbank's drinking water."
+  },
+  "蒂雅 我先採集河水，補充聚落的飲水。": {
+    "zh": "蒂雅 我先採集河水，補充聚落的飲水。",
+    "en": "Tia I will collect river water to supplement the village's drinking water."
+  },
+  "蒂雅 我先採集食物，補充河岸的糧食。": {
+    "zh": "蒂雅 我先採集食物，補充河岸的糧食。",
+    "en": "Tiya: I will first collect food, supplement the food of the riverbank."
+  },
+  "蒂雅 我先採集食物，補充聚落口糧。": {
+    "zh": "蒂雅 我先採集食物，補充聚落口糧。",
+    "en": "Tia I collect food first to supplement the village's daily food supply."
   },
   "蒂雅 我先採集食物，補充聚落的糧食。": {
     "zh": "蒂雅 我先採集食物，補充聚落的糧食。",
@@ -7159,9 +9683,17 @@ window.FutureLabSectionStrings = {
     "zh": "蒂雅 我在河岸採集食物，先補充聚落存糧。",
     "en": "Tia Ya I collect food on the river bank, first supplementing the village's stored grain."
   },
+  "蒂雅 我在河岸採集食物，補充聚落存糧。": {
+    "zh": "蒂雅 我在河岸採集食物，補充聚落存糧。",
+    "en": "Tia I am collecting food from the riverbank, supplementing the village's stored grain."
+  },
   "蒂雅 我已經裝好水，現在送到農田。": {
     "zh": "蒂雅 我已經裝好水，現在送到農田。",
     "en": "Tia I have already filled the water, and I will take it to the fields now."
+  },
+  "蒂雅 我把身上的水存入河岸共用庫存，讓大家就近取用。": {
+    "zh": "蒂雅 我把身上的水存入河岸共用庫存，讓大家就近取用。",
+    "en": "Tia I will store the water I carry in the shared storage at the riverbank, so that everyone can take it nearby."
   },
   "蒂雅 我會著手研究機械灌溉，請大家留意，避免重複研究。": {
     "zh": "蒂雅 我會著手研究機械灌溉，請大家留意，避免重複研究。",
@@ -7183,9 +9715,57 @@ window.FutureLabSectionStrings = {
     "zh": "蒂雅 沙漠台地的神廟已完工。大家覺得接下來聚落最需要做什麼？",
     "en": "Tia Desert Plateau Temple is completed. What should the settlement focus on next?"
   },
+  "蒂雅 河岸的共用水庫存已空，我先採水補充飲水。": {
+    "zh": "蒂雅 河岸的共用水庫存已空，我先採水補充飲水。",
+    "en": "Tia The shared water storage at the riverbank is empty, so I will collect water to supplement the drinking water."
+  },
+  "蒂雅 河岸缺少口糧，我先採集食物補給大家。": {
+    "zh": "蒂雅 河岸缺少口糧，我先採集食物補給大家。",
+    "en": "Tia The riverbank lacks food, so I will collect food to supplement everyone."
+  },
+  "蒂雅 河岸缺少飲水，我先採水補充。": {
+    "zh": "蒂雅 河岸缺少飲水，我先採水補充。",
+    "en": "Tia The riverbank lacks drinking water, so I will collect water to supplement it."
+  },
+  "蒂雅 河岸缺水，我先採水補充飲用水。": {
+    "zh": "蒂雅 河岸缺水，我先採水補充飲用水。",
+    "en": "Tia Ya The river bank is dry, I will first collect water to supplement the drinking water supply."
+  },
+  "蒂雅 河岸缺水，我先採集飲水補充儲備。": {
+    "zh": "蒂雅 河岸缺水，我先採集飲水補充儲備。",
+    "en": "Tia Ya The riverbank is short of water; I will first collect water to supplement the reserve."
+  },
+  "蒂雅 河岸缺水，我先採集飲水補充庫存。": {
+    "zh": "蒂雅 河岸缺水，我先採集飲水補充庫存。",
+    "en": "Tia The riverbank is dry, so I will collect water first to supplement the stockpile."
+  },
   "蒂雅 河岸缺糧，我先採集食物。": {
     "zh": "蒂雅 河岸缺糧，我先採集食物。",
     "en": "Tia The riverbank is lacking in food, so I will collect food first."
+  },
+  "蒂雅 河岸缺糧，我先採集食物補充儲備。": {
+    "zh": "蒂雅 河岸缺糧，我先採集食物補充儲備。",
+    "en": "Tia The riverbank is lacking in food, so I will collect food first to supplement the reserve."
+  },
+  "蒂雅 河岸缺糧，我先採集食物補充共用庫存。": {
+    "zh": "蒂雅 河岸缺糧，我先採集食物補充共用庫存。",
+    "en": "Tia The riverbank is short of food; I will collect food first to supplement the supply."
+  },
+  "蒂雅 河岸缺糧，我先採集食物補充庫存。": {
+    "zh": "蒂雅 河岸缺糧，我先採集食物補充庫存。",
+    "en": "Tia The riverbank is short of food. I will collect food first to supplement the stock."
+  },
+  "蒂雅 河岸缺糧，我先採集食物，補充大家的存糧。": {
+    "zh": "蒂雅 河岸缺糧，我先採集食物，補充大家的存糧。",
+    "en": "Tia The river bank is short of grain, so I collect food first to supplement the settlement's grain stock."
+  },
+  "蒂雅 河岸食物不足，我先採集食物補充存糧。": {
+    "zh": "蒂雅 河岸食物不足，我先採集食物補充存糧。",
+    "en": "Tia The riverbank food is insufficient; I will collect food to supplement the stored grain."
+  },
+  "蒂雅 河岸食物已經用盡，我先採集食物補充庫存。": {
+    "zh": "蒂雅 河岸食物已經用盡，我先採集食物補充庫存。",
+    "en": "Tia The river food has been exhausted. I will collect food first to supplement the stock."
   },
   "蒂雅 泵站已完工，我會留意並維護它。": {
     "zh": "蒂雅 泵站已完工，我會留意並維護它。",
@@ -7971,6 +10551,10 @@ window.FutureLabSectionStrings = {
     "zh": "馬洛 三座航標與海圖室都已完成。我先回營地，留意設施維護與補給需求。",
     "en": "Marlo: Three lighthouses and chart rooms have been completed. I will first return to the camp, keep an eye on facility maintenance and supply needs."
   },
+  "馬洛 三處海岸的航標都已完成。我會先把隨身的水放回營地，再到西側灣口勘查，尋找港城發展的下一步。": {
+    "zh": "馬洛 三處海岸的航標都已完成。我會先把隨身的水放回營地，再到西側灣口勘查，尋找港城發展的下一步。",
+    "en": "Narrator Milo: Three coastal lighthouses are all completed. I will first put the portable water back into the camp, then go to the western bay mouth to inspect, looking for development opportunities in the city."
+  },
   "馬洛 三處海岸航標均已完成，營地水庫也滿了。我先巡查西側灣口，確認港灣現況。": {
     "zh": "馬洛 三處海岸航標均已完成，營地水庫也滿了。我先巡查西側灣口，確認港灣現況。",
     "en": "Malo has three coastal lighthouses completed, the camp reservoir is full. I will first inspect the western bay to confirm the current condition of the bay."
@@ -8011,6 +10595,14 @@ window.FutureLabSectionStrings = {
     "zh": "馬洛 先休息恢復精力，再補充營地用水，並在菜園需要時重新照料。",
     "en": "Marlo: First rest to recover energy, then supplement the camp's water supply, and care for the garden when needed."
   },
+  "馬洛 先休息恢復精力，再補充菜園灌溉，維持營地糧食供應。": {
+    "zh": "馬洛 先休息恢復精力，再補充菜園灌溉，維持營地糧食供應。",
+    "en": "Malo will first rest to recover energy, then supplement the garden irrigation, maintaining camp food supply."
+  },
+  "馬洛 先休息恢復體力，再巡視西側灣口的港口設施。": {
+    "zh": "馬洛 先休息恢復體力，再巡視西側灣口的港口設施。",
+    "en": "Mallo: First rest to recover energy, then inspect the port facilities of the western bay."
+  },
   "馬洛 先休息恢復體力，再把隨身的水存回營地；菜園目前仍在照料期限內。": {
     "zh": "馬洛 先休息恢復體力，再把隨身的水存回營地；菜園目前仍在照料期限內。",
     "en": "Marlo First rest and restore vitality, then store the water I carry back to the camp; the garden is still in its care period."
@@ -8034,6 +10626,10 @@ window.FutureLabSectionStrings = {
   "馬洛 先卸下隨身飲水，再利用水道補足營地儲水。": {
     "zh": "馬洛 先卸下隨身飲水，再利用水道補足營地儲水。",
     "en": "Marlo first removes personal water, then uses the water channel to replenish camp water storage."
+  },
+  "馬洛 先回營地休息補充精力，再取水補充庫存，並照料即將到期的菜園。": {
+    "zh": "馬洛 先回營地休息補充精力，再取水補充庫存，並照料即將到期的菜園。",
+    "en": "Marlo first returns to the camp to rest and replenish energy, then takes water to replenish storage, and tends the garden that is about to expire."
   },
   "馬洛 先回營地取水，讓菜園的照料期限延長，再把剩餘的水存回營地。": {
     "zh": "馬洛 先回營地取水，讓菜園的照料期限延長，再把剩餘的水存回營地。",
@@ -8075,6 +10671,10 @@ window.FutureLabSectionStrings = {
     "zh": "馬洛 先回營地照料菜園，維持港城的糧食供應。",
     "en": "Malō: First return to the camp to tend the garden, maintaining the food supply in the Hongcheng."
   },
+  "馬洛 先回營地照料菜園，維持港城糧食供應。": {
+    "zh": "馬洛 先回營地照料菜園，維持港城糧食供應。",
+    "en": "Marlo: First tend the garden at the camp, maintain the port's food supply."
+  },
   "馬洛 先回營地用井補水，並照料菜園。": {
     "zh": "馬洛 先回營地用井補水，並照料菜園。",
     "en": "Marlo returns to the camp to refill the well with water and take care of the garden."
@@ -8102,6 +10702,14 @@ window.FutureLabSectionStrings = {
   "馬洛 先巡查西側灣口與碼頭，確認港口設施狀況。": {
     "zh": "馬洛 先巡查西側灣口與碼頭，確認港口設施狀況。",
     "en": "Marlo first inspects the west side of the harbor and the wharf to confirm the status of the port facilities."
+  },
+  "馬洛 先從二級井補充營地水儲備，再為菜園澆水。": {
+    "zh": "馬洛 先從二級井補充營地水儲備，再為菜園澆水。",
+    "en": "Mallo: First supplement the camp's water reserves from the second well, then water the garden."
+  },
+  "馬洛 先把井水卸入營地庫存，再到西側灣口巡視港口。": {
+    "zh": "馬洛 先把井水卸入營地庫存，再到西側灣口巡視港口。",
+    "en": "Marlo first pours his well water into the camp storage, then goes to the western bay to inspect the port."
   },
   "馬洛 先把剩餘的水存入營地，再到西側灣口巡查碼頭與航標。": {
     "zh": "馬洛 先把剩餘的水存入營地，再到西側灣口巡查碼頭與航標。",
@@ -8131,6 +10739,10 @@ window.FutureLabSectionStrings = {
     "zh": "馬洛 先把隨身的水存入營地，再巡視西側灣口。",
     "en": "Marlo: First, store the water carried with me in the camp, then inspect the west side wharf."
   },
+  "馬洛 先把隨身的水存回營地，之後前往西側灣口檢視港口狀況。": {
+    "zh": "馬洛 先把隨身的水存回營地，之後前往西側灣口檢視港口狀況。",
+    "en": "Mallo puts his personal water back into the camp, then goes to the western bay to check the port conditions."
+  },
   "馬洛 先把隨身的水存回營地，再到西側灣口巡查碼頭與航標。營地水量充足，暫不取水。": {
     "zh": "馬洛 先把隨身的水存回營地，再到西側灣口巡查碼頭與航標。營地水量充足，暫不取水。",
     "en": "Marlo stores his personal water in the camp, then patrols the western bay mouth to inspect the dock and lighthouses. The camp has sufficient water, so water is not taken yet."
@@ -8138,6 +10750,10 @@ window.FutureLabSectionStrings = {
   "馬洛 先把隨身的水存回營地，再前往灣口巡查港口設施。": {
     "zh": "馬洛 先把隨身的水存回營地，再前往灣口巡查港口設施。",
     "en": "Malo puts the water he carries back to the camp, then goes to the western bay to inspect the port facilities."
+  },
+  "馬洛 先把隨身的水放回營地，再休息恢復體力，準備後續港城工作。": {
+    "zh": "馬洛 先把隨身的水放回營地，再休息恢復體力，準備後續港城工作。",
+    "en": "Mallo: First put his personal water back into the camp, then rest to recover energy, preparing for subsequent work in the city."
   },
   "馬洛 先把隨身的水放回營地，再巡查西側灣口的碼頭與航標。": {
     "zh": "馬洛 先把隨身的水放回營地，再巡查西側灣口的碼頭與航標。",
@@ -8190,6 +10806,10 @@ window.FutureLabSectionStrings = {
   "馬洛 先補充營地用水，再休息恢復精力；菜園目前可維持至週期 722。": {
     "zh": "馬洛 先補充營地用水，再休息恢復精力；菜園目前可維持至週期 722。",
     "en": "Marlo First replenish camp water, then rest to recover energy; the garden can be maintained until the cycle 722."
+  },
+  "馬洛 先補充營地飲水，再巡查海灣碼頭與航標。": {
+    "zh": "馬洛 先補充營地飲水，再巡查海灣碼頭與航標。",
+    "en": "Marlo: First replenish the camp's drinking water, then inspect the bay's wharf and lighthouse."
   },
   "馬洛 先補充體力，再前往西側灣口查看碼頭與航標狀況。": {
     "zh": "馬洛 先補充體力，再前往西側灣口查看碼頭與航標狀況。",
@@ -8255,6 +10875,10 @@ window.FutureLabSectionStrings = {
     "zh": "馬洛 我先取水照料菜園，再檢查營地，為港城發展維持穩定補給。",
     "en": "Marlo takes water to take care of the garden, then checks the camp to maintain stable supply for Hongcheng."
   },
+  "馬洛 我先回營地照料菜園，並留意港城物資供應。": {
+    "zh": "馬洛 我先回營地照料菜園，並留意港城物資供應。",
+    "en": "Mallo: I first return to the camp to take care of the garden and keep an eye on the supply of goods in the city."
+  },
   "馬洛 我先回營地照料菜園，再補充井水，維持港城的生活供應。": {
     "zh": "馬洛 我先回營地照料菜園，再補充井水，維持港城的生活供應。",
     "en": "Marlo I first return to the camp to care for the garden, then replenish well water, maintaining the life supply of Hongcheng."
@@ -8294,6 +10918,10 @@ window.FutureLabSectionStrings = {
   "馬洛 我先為營地三處設施安排維護，再照料菜園並補充庫存水。": {
     "zh": "馬洛 我先為營地三處設施安排維護，再照料菜園並補充庫存水。",
     "en": "Marlo I first arrange maintenance for the three facilities at the camp, then care for the garden and replenish the water supply."
+  },
+  "馬洛 我先補充營地水源，再休息恢復體力。": {
+    "zh": "馬洛 我先補充營地水源，再休息恢復體力。",
+    "en": "Marlo: I first replenish the camp's water supply, then rest to restore vitality."
   },
   "馬洛 我先補充精力，再照料菜園並查看營地用水。": {
     "zh": "馬洛 我先補充精力，再照料菜園並查看營地用水。",
@@ -8387,9 +11015,17 @@ window.FutureLabSectionStrings = {
     "zh": "馬洛 港灣設施與補給目前充足，我先休息恢復精力；菜園接近照料期限時再補水照料。",
     "en": "Marlo The port facilities and supplies are currently sufficient; I first rest to recover energy; the garden will be watered again when its care period approaches."
   },
+  "馬洛 港灣設施需求已有登記；我先回營地照料菜園，維持港城的糧食供應。": {
+    "zh": "馬洛 港灣設施需求已有登記；我先回營地照料菜園，維持港城的糧食供應。",
+    "en": "Marlo's harbor facilities have been registered; I first return to the camp to tend the garden, maintaining Hongcheng's food supply."
+  },
   "馬洛 灣口、沙灘和岬角的航標都已建成；我先巡視灣口的碼頭與航標，確認港口設施狀況。": {
     "zh": "馬洛 灣口、沙灘和岬角的航標都已建成；我先巡視灣口的碼頭與航標，確認港口設施狀況。",
     "en": "Marlo: The lighthouses at the bay, sand beach, and cape are all built; I will first inspect the wharf and lighthouses at the bay to confirm the status of the port facilities."
+  },
+  "馬洛 灣口已有碼頭與航標，我先回營地查看可用的港城發展方向。": {
+    "zh": "馬洛 灣口已有碼頭與航標，我先回營地查看可用的港城發展方向。",
+    "en": "Marlo's Bay has a dock and lighthouse. I first return to the camp to check the available development direction of Hongcheng."
   },
   "馬洛 灣口已有碼頭與航標；我先回營地，照料菜園並補充精力。": {
     "zh": "馬洛 灣口已有碼頭與航標；我先回營地，照料菜園並補充精力。",
@@ -8398,6 +11034,10 @@ window.FutureLabSectionStrings = {
   "馬洛 灣口的碼頭與航標已經完工，我去現場查看港城的發展情況。": {
     "zh": "馬洛 灣口的碼頭與航標已經完工，我去現場查看港城的發展情況。",
     "en": "Marlo: The wharf and lighthouses at the bay have been completed. I will go to the site to check the development status of Hongcheng."
+  },
+  "馬洛 灣口碼頭與航標已完成。我先回營地休息，再照料菜園。": {
+    "zh": "馬洛 灣口碼頭與航標已完成。我先回營地休息，再照料菜園。",
+    "en": "Mallo: The wharf and beacons at the bay have been completed. I first return to the camp to rest, then take care of the garden."
   },
   "馬洛 灣口航標與碼頭都已完工；我先回營地備妥一份修繕石材，供港城設施後續維護。": {
     "zh": "馬洛 灣口航標與碼頭都已完工；我先回營地備妥一份修繕石材，供港城設施後續維護。",
@@ -8459,6 +11099,10 @@ window.FutureLabSectionStrings = {
     "zh": "馬洛 營地物資充足，設施狀況尚可；先等菜園需要照料、設施需要修繕，或出現新的港口發展機會。",
     "en": "Marlo: Camp supplies are sufficient, facilities are in good condition; wait for garden care, facilities need repair, or new port development opportunities appear."
   },
+  "馬洛 營地飲水偏少，我先從二級水井補水入庫，再到西側灣口巡查碼頭與航標。": {
+    "zh": "馬洛 營地飲水偏少，我先從二級水井補水入庫，再到西側灣口巡查碼頭與航標。",
+    "en": "Marlo: The camp's drinking water is insufficient; I first replenish water from the second well into the reservoir, then inspect the wharf and lighthouse at the western bay."
+  },
   "馬洛 營地飲水儲備偏低；我先回營地從二級井取水補充。菜園已有夥伴照料。": {
     "zh": "馬洛 營地飲水儲備偏低；我先回營地從二級井取水補充。菜園已有夥伴照料。",
     "en": "Marlo The camp's water reserve is low; I will first return to the camp to take water from the second well to supplement, and the garden is already being cared for by companions."
@@ -8490,6 +11134,14 @@ window.FutureLabSectionStrings = {
   "馬洛 菜園已照料，營地補給充足；先等到接近週期 677，再用隨身的水續養。": {
     "zh": "馬洛 菜園已照料，營地補給充足；先等到接近週期 677，再用隨身的水續養。",
     "en": "Marlo Garden care is complete, camp supply is sufficient; first wait until near cycle 677, then use personal water to continue."
+  },
+  "馬洛 菜園已續養到週期 687，港灣標誌與補給目前無急迫缺口；先觀察，待照料或補給需求改變再行動。": {
+    "zh": "馬洛 菜園已續養到週期 687，港灣標誌與補給目前無急迫缺口；先觀察，待照料或補給需求改變再行動。",
+    "en": "Narrator Milo: Garden has been continued to period 687, port markers and supply are currently without an urgent gap; first observe, then act when the garden needs maintenance or supply changes."
+  },
+  "馬洛 菜園暫時照料妥當，我先把隨身的水放回營地，再到灣口查看港口現況。": {
+    "zh": "馬洛 菜園暫時照料妥當，我先把隨身的水放回營地，再到灣口查看港口現況。",
+    "en": "Marlo: The garden is temporarily tended, I first return my personal water to the camp, then go to the bay's mouth to inspect the port's condition."
   },
   "馬洛 菜園照料已到期，先補上照料；營地水量尚足，之後觀察生活結算再決定是否補水。": {
     "zh": "馬洛 菜園照料已到期，先補上照料；營地水量尚足，之後觀察生活結算再決定是否補水。",
