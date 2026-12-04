@@ -150,7 +150,7 @@ function translated(original){
  const legacy=/(?:Michael|Micro)[ _-]+(?:AI[ _-]+)?Agent[ _-]+Lab|未來實驗室|Future Lab/gi;
  let value=translatedRaw(original);
  if(current==='en'&&location.pathname.startsWith('/ai-world/')&&/[㐀-鿿]/.test(value)){
-  value=value.split(/( · )/).map(part=>part===' · '?part:translatedRaw(part)).join('');
+  value=value.split(/( · |、)/).map(part=>part==='、'?', ':part===' · '?part:translatedRaw(part)).join('');
   value=value.replace(/(上午|下午)(\s*\d{1,2}:\d{2}(?::\d{2})?)/g,(_,period,time)=>time.trim()+(period==='上午'?' AM':' PM'));
  }
  if(value===original&&typeof original==='string'&&/未來實驗室|Future Lab/.test(original)){

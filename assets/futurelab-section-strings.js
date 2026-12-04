@@ -465,27 +465,259 @@ window.FutureLabSectionStrings = {
   },
   "伊莉亞": {
     "zh": "伊莉亞",
-    "en": "Elia"
+    "en": "Ilia"
   },
   "伊莉亞 三座航標都已建成；我會先回營地試作海圖，再到岬角查驗，成功後興建海圖室。": {
     "zh": "伊莉亞 三座航標都已建成；我會先回營地試作海圖，再到岬角查驗，成功後興建海圖室。",
     "en": "Ilya: All three lighthouses have been built; I will first return to the camp to trial a sea chart, then go to the cape for inspection, succeed, then build a chart room."
   },
+  "伊莉亞 三處航標都已設立；我先回營地確認補給，再留意港城下一步需求。": {
+    "zh": "伊莉亞 三處航標都已設立；我先回營地確認補給，再留意港城下一步需求。",
+    "en": "Yilia Three markers are all set up; first return to camp to confirm supply, then watch the next step of the city."
+  },
+  "伊莉亞 先休息恢復精力，再把隨身的水存回營地；之後巡視西側灣口。": {
+    "zh": "伊莉亞 先休息恢復精力，再把隨身的水存回營地；之後巡視西側灣口。",
+    "en": "Yilia: First, rest and recover energy, then store the water carried with me back to the camp; afterwards, inspect the west side wharf."
+  },
+  "伊莉亞 先休息恢復精力，再補充營地用水，並為菜園澆水。": {
+    "zh": "伊莉亞 先休息恢復精力，再補充營地用水，並為菜園澆水。",
+    "en": "Yilia: First rest to replenish energy, then replenish camp water, and water the garden."
+  },
+  "伊莉亞 先休息恢復體力，再去西側灣口查看碼頭與航標狀況。": {
+    "zh": "伊莉亞 先休息恢復體力，再去西側灣口查看碼頭與航標狀況。",
+    "en": "Yelia: First rest to recover energy, then go to the western bay mouth to check the wharf and lighthouses."
+  },
+  "伊莉亞 先休息恢復體力，再照料菜園並補充營地用水。": {
+    "zh": "伊莉亞 先休息恢復體力，再照料菜園並補充營地用水。",
+    "en": "Yilia: First rest to recover energy, then tend the garden and replenish camp water."
+  },
+  "伊莉亞 先卸下隨身物資，補充體力，再到西側灣口查看碼頭與航標狀況。": {
+    "zh": "伊莉亞 先卸下隨身物資，補充體力，再到西側灣口查看碼頭與航標狀況。",
+    "en": "Yilia first removes personal belongings, replenishes energy, then goes to the western bay to check the dock and lighthouse conditions."
+  },
+  "伊莉亞 先卸下隨身的水並休息，接著替菜園澆水，維持營地糧食供應。": {
+    "zh": "伊莉亞 先卸下隨身的水並休息，接著替菜園澆水，維持營地糧食供應。",
+    "en": "Yilia: First, remove the water carried with me and rest, then water the garden, maintain the camp's food supply."
+  },
+  "伊莉亞 先卸下飲水並休息，再前往灣口勘查港灣狀況。": {
+    "zh": "伊莉亞 先卸下飲水並休息，再前往灣口勘查港灣狀況。",
+    "en": "Yilia: First unload the water and rest, then go to the bay to check the bay's condition."
+  },
+  "伊莉亞 先回營地休息恢復體力，再取水照料菜園，維持港城的食物供應。": {
+    "zh": "伊莉亞 先回營地休息恢復體力，再取水照料菜園，維持港城的食物供應。",
+    "en": "Elia: First, return to the camp to rest and recover energy, then take water to care for the garden, maintaining the food supply in the harbor city."
+  },
+  "伊莉亞 先回營地保養二級菜園，延長供應期限。": {
+    "zh": "伊莉亞 先回營地保養二級菜園，延長供應期限。",
+    "en": "Yilia First return to camp to maintain the second garden, extending the supply period."
+  },
+  "伊莉亞 先回營地取水並照料菜園，維持港城供應。": {
+    "zh": "伊莉亞 先回營地取水並照料菜園，維持港城供應。",
+    "en": "Yelia: First return to the camp to fetch water and tend the garden, maintaining port supply."
+  },
+  "伊莉亞 先回營地取水並照料菜園，維持港城的基本供應。": {
+    "zh": "伊莉亞 先回營地取水並照料菜園，維持港城的基本供應。",
+    "en": "Yelia: First return to the camp to fetch water and tend the garden, maintaining the basic supply of Hongcheng."
+  },
+  "伊莉亞 先回營地取水照料菜園，維持港城的糧食供應。": {
+    "zh": "伊莉亞 先回營地取水照料菜園，維持港城的糧食供應。",
+    "en": "Elia First go to the camp to collect water to take care of the garden, maintaining the food supply of the city."
+  },
+  "伊莉亞 先回營地取水照料菜園，維持糧食供應。": {
+    "zh": "伊莉亞 先回營地取水照料菜園，維持糧食供應。",
+    "en": "Yilia first returns to the camp to take water and tend the garden, maintaining food supply."
+  },
+  "伊莉亞 先回營地查看並補給，接著到碼頭勘查港口周邊。": {
+    "zh": "伊莉亞 先回營地查看並補給，接著到碼頭勘查港口周邊。",
+    "en": "Yilia first returns to the camp to check and replenish supplies, then goes to the dock to inspect the port area."
+  },
+  "伊莉亞 先回營地為二級菜園澆水，再利用水井補充營地水源。": {
+    "zh": "伊莉亞 先回營地為二級菜園澆水，再利用水井補充營地水源。",
+    "en": "Elia returns to the camp to water the second-level garden, then uses the well to replenish the camp water source."
+  },
+  "伊莉亞 先回營地為菜園澆水，維持港城的糧食供應。": {
+    "zh": "伊莉亞 先回營地為菜園澆水，維持港城的糧食供應。",
+    "en": "Yilia: First return to the camp to water the garden, maintaining the food supply in the Hongcheng."
+  },
+  "伊莉亞 先回營地照料菜園，並從二級井補水，維持港城的糧水供應。": {
+    "zh": "伊莉亞 先回營地照料菜園，並從二級井補水，維持港城的糧水供應。",
+    "en": "Yelia First Maintains the Garden and Supplements Water from the Secondary Well, Maintaining the Port City Water Supply"
+  },
+  "伊莉亞 先回營地照料菜園，再從水井補充用水。": {
+    "zh": "伊莉亞 先回營地照料菜園，再從水井補充用水。",
+    "en": "Yelia returns to the camp to tend the garden, then supplements water from the well."
+  },
+  "伊莉亞 先回營地照料菜園，再檢查水井與存水狀況。": {
+    "zh": "伊莉亞 先回營地照料菜園，再檢查水井與存水狀況。",
+    "en": "Yelia first returns to the camp to take care of the garden, then inspects the well and stored water conditions."
+  },
+  "伊莉亞 先回營地照料菜園，延長供應服務。": {
+    "zh": "伊莉亞 先回營地照料菜園，延長供應服務。",
+    "en": "Yilia goes back to the camp to tend the garden, extending supply services."
+  },
+  "伊莉亞 先回營地照料菜園，延長食物供應。": {
+    "zh": "伊莉亞 先回營地照料菜園，延長食物供應。",
+    "en": "Elia First go to the camp to take care of the garden, to extend food supply."
+  },
+  "伊莉亞 先回營地照料菜園，維持港城的糧食供應。": {
+    "zh": "伊莉亞 先回營地照料菜園，維持港城的糧食供應。",
+    "en": "Yelia: First return to the camp to take care of the garden, to maintain Hong Cheng's food supply."
+  },
+  "伊莉亞 先回營地照料菜園，維持港城糧食供應。": {
+    "zh": "伊莉亞 先回營地照料菜園，維持港城糧食供應。",
+    "en": "Elia returns to the camp to take care of the garden, maintaining the food supply of Hongcheng."
+  },
+  "伊莉亞 先回營地照料菜園，維持穩定供糧。": {
+    "zh": "伊莉亞 先回營地照料菜園，維持穩定供糧。",
+    "en": "Yilia First return to the camp to care for the garden, maintaining stable grain supply."
+  },
+  "伊莉亞 先回營地補充水源，再照料菜園；之後前往木材場，勘探通往內陸的小路。": {
+    "zh": "伊莉亞 先回營地補充水源，再照料菜園；之後前往木材場，勘探通往內陸的小路。",
+    "en": "Elia returns to the camp to supplement water, then cares for the garden; afterwards, goes to the wood yard to explore the small path leading to the inland."
+  },
+  "伊莉亞 先回營地補充體力，並照料菜園，維持港城的糧食供應。": {
+    "zh": "伊莉亞 先回營地補充體力，並照料菜園，維持港城的糧食供應。",
+    "en": "Yelia: First return to the camp to replenish energy and tend the garden, maintaining port food supply."
+  },
+  "伊莉亞 先回營地補充體力，再確認港城設施與物資狀況。": {
+    "zh": "伊莉亞 先回營地補充體力，再確認港城設施與物資狀況。",
+    "en": "Yilia return to the camp to replenish her energy, then confirm the status of the Hongcheng facilities and supplies."
+  },
+  "伊莉亞 先回營地補水並照料菜園，維持港城的基本供應。": {
+    "zh": "伊莉亞 先回營地補水並照料菜園，維持港城的基本供應。",
+    "en": "Elia returns to the camp to refill the well with water and take care of the garden, maintaining the basic supply of Hongcheng."
+  },
   "伊莉亞 先回營地補足供水；水道會持續補水，之後再依實際缺口調整。": {
     "zh": "伊莉亞 先回營地補足供水；水道會持續補水，之後再依實際缺口調整。",
     "en": "Yilia will return to the camp to replenish water supply; the water pipeline will continue to supply water, and then adjust the water supply based on the actual deficit."
+  },
+  "伊莉亞 先回營地，以水井補充用水，再照料即將到期的菜園。": {
+    "zh": "伊莉亞 先回營地，以水井補充用水，再照料即將到期的菜園。",
+    "en": "Elia returns to the camp to replenish the well with water, then takes care of the garden that is about to expire."
+  },
+  "伊莉亞 先回營地，為菜園補水維護。": {
+    "zh": "伊莉亞 先回營地，為菜園補水維護。",
+    "en": "Yelia: First return to the camp, to replenish water and maintain the garden."
+  },
+  "伊莉亞 先在營地休息恢復精力，再接近期限時照料菜園。": {
+    "zh": "伊莉亞 先在營地休息恢復精力，再接近期限時照料菜園。",
+    "en": "Yilia: First rest in the camp to recover energy, then take care of the garden according to the schedule."
+  },
+  "伊莉亞 先巡查西側灣口的碼頭與航標，確認港灣設施狀況。": {
+    "zh": "伊莉亞 先巡查西側灣口的碼頭與航標，確認港灣設施狀況。",
+    "en": "Yilia First inspect the wharf and markers at the western bay to confirm the status of the harbor facilities."
+  },
+  "伊莉亞 先巡查西側灣口的碼頭與航標；營地水庫已滿，暫不取水。": {
+    "zh": "伊莉亞 先巡查西側灣口的碼頭與航標；營地水庫已滿，暫不取水。",
+    "en": "Yelia first inspects the wharf and lighthouses on the west side of the harbor; the camp reservoir is full, so no water is taken."
+  },
+  "伊莉亞 先巡查西側灣口與碼頭，確認港口設施狀況。": {
+    "zh": "伊莉亞 先巡查西側灣口與碼頭，確認港口設施狀況。",
+    "en": "Yelia first inspects the west side of the harbor and the wharf to confirm the status of the port facilities."
   },
   "伊莉亞 先把井水卸入營地庫存，再維護菜園；已有港口設施需求已登記，暫不重提。": {
     "zh": "伊莉亞 先把井水卸入營地庫存，再維護菜園；已有港口設施需求已登記，暫不重提。",
     "en": "Elia: First, unload the well water into the camp storage, then maintain the garden; the port facility requirements have been registered, and they are temporarily not re-mentioned."
   },
+  "伊莉亞 先把剩餘的水放回營地，再到西側灣口巡查碼頭與航標。": {
+    "zh": "伊莉亞 先把剩餘的水放回營地，再到西側灣口巡查碼頭與航標。",
+    "en": "Yelia: First put the remaining water back into the camp, then go to the western bay mouth to inspect the wharf and lighthouses."
+  },
+  "伊莉亞 先把剩餘的水放回營地，再補充體力，前往西側灣口巡查碼頭與航標。": {
+    "zh": "伊莉亞 先把剩餘的水放回營地，再補充體力，前往西側灣口巡查碼頭與航標。",
+    "en": "Yelia: First return to the camp, refill the remaining water, then replenish energy, then patrol the wharf and lighthouses at the west side bay."
+  },
+  "伊莉亞 先把石料存回營地並休息恢復體力，再於菜園照料期限接近時補水照料。": {
+    "zh": "伊莉亞 先把石料存回營地並休息恢復體力，再於菜園照料期限接近時補水照料。",
+    "en": "Yelia First Stores Stone Materials Back to the Camp and Rest to Recover Strength, Then Care for the Garden Near the End of the Garden Care Period"
+  },
+  "伊莉亞 先把隨身的水卸入營地，再照料菜園，維持港城的糧食供應。": {
+    "zh": "伊莉亞 先把隨身的水卸入營地，再照料菜園，維持港城的糧食供應。",
+    "en": "Yilia: First unload my personal water into the camp, then cultivate the garden, maintain the food supply of Hongcheng."
+  },
+  "伊莉亞 先把隨身的水存入營地水庫，保留菜園照料所需的水。": {
+    "zh": "伊莉亞 先把隨身的水存入營地水庫，保留菜園照料所需的水。",
+    "en": "Yelia first stores her personal water in the camp reservoir, preserving the water needed for garden tending."
+  },
+  "伊莉亞 先把隨身的水存入營地，再以休息恢復精力。菜園目前維持至生活週期 747，暫不重複照料。": {
+    "zh": "伊莉亞 先把隨身的水存入營地，再以休息恢復精力。菜園目前維持至生活週期 747，暫不重複照料。",
+    "en": "Yelia will first store her personal water supply into the camp, then rest to recover energy. The garden is currently maintained until the life cycle 747, and it will not be repeated in care."
+  },
+  "伊莉亞 先把隨身的水存入營地，再到西側灣口巡查碼頭與航標。": {
+    "zh": "伊莉亞 先把隨身的水存入營地，再到西側灣口巡查碼頭與航標。",
+    "en": "Yelia stores her personal water in the camp, then patrols the western bay mouth to inspect the dock and lighthouses."
+  },
+  "伊莉亞 先把隨身的水存入營地，再從水井補水；菜園已照料，暫不重複作業。": {
+    "zh": "伊莉亞 先把隨身的水存入營地，再從水井補水；菜園已照料，暫不重複作業。",
+    "en": "Yilia: First store the water carried with me into the camp, then replenish water from the well; the garden is already tended, and the operation will not be repeated."
+  },
+  "伊莉亞 先把隨身的水存回營地，再保養井、住屋與菜園，維持港城生活設施。": {
+    "zh": "伊莉亞 先把隨身的水存回營地，再保養井、住屋與菜園，維持港城生活設施。",
+    "en": "Yelia First Stores Personal Water Back to the Camp, Then Maintains the Well, House, and Garden to Maintain the Port City Facilities"
+  },
+  "伊莉亞 先把隨身的水存回營地，再前往灣口檢視港口設施狀況。": {
+    "zh": "伊莉亞 先把隨身的水存回營地，再前往灣口檢視港口設施狀況。",
+    "en": "Yilia First store personal water back at the camp, then go to the bay to inspect the port facilities."
+  },
   "伊莉亞 先把隨身的水存回營地，再巡查西側灣口，確認港口設施狀況。": {
     "zh": "伊莉亞 先把隨身的水存回營地，再巡查西側灣口，確認港口設施狀況。",
     "en": "Yilia First, I will store the water I carry with me in the camp, then inspect the wharf and lighthouses at the western bay to confirm the status of the port facilities."
   },
+  "伊莉亞 先把隨身的水放入營地，再從水井補充泉水，補足儲水空間。": {
+    "zh": "伊莉亞 先把隨身的水放入營地，再從水井補充泉水，補足儲水空間。",
+    "en": "Elia: First, put my personal water into the camp, then draw water from the well to supplement the spring water, filling the storage space."
+  },
+  "伊莉亞 先把隨身的水放回營地，休息恢復體力，再到西側灣口查看港灣狀況。": {
+    "zh": "伊莉亞 先把隨身的水放回營地，休息恢復體力，再到西側灣口查看港灣狀況。",
+    "en": "Elia first puts her personal water back into the camp, rests to recover energy, then goes to the western bay mouth to check the harbor condition."
+  },
+  "伊莉亞 先把隨身的水放回營地，再休息恢復體力；菜園已照料至第 760 週期，之後留意期限與港灣需求。": {
+    "zh": "伊莉亞 先把隨身的水放回營地，再休息恢復體力；菜園已照料至第 760 週期，之後留意期限與港灣需求。",
+    "en": "Yelia will first return her personal water supply to the camp, then rest to recover energy; the garden has been cared for to the 760th cycle, and afterward, I will pay attention to the deadline and port needs."
+  },
+  "伊莉亞 先把隨身的水放回營地，再從井旁引水補足庫存。": {
+    "zh": "伊莉亞 先把隨身的水放回營地，再從井旁引水補足庫存。",
+    "en": "Ilyana first returns the water she carries back to the camp, then draws water from the well to replenish the stock."
+  },
+  "伊莉亞 先把飲水卸回營地，再補充體力，前往西側灣口巡查碼頭與航標。": {
+    "zh": "伊莉亞 先把飲水卸回營地，再補充體力，前往西側灣口巡查碼頭與航標。",
+    "en": "Yelia: First put the drinking water back into the camp, then replenish energy, go to the western bay mouth to inspect the wharf and lighthouses."
+  },
+  "伊莉亞 先替菜園補水，再引泉水補足營地水庫存。海象觀測站的需求已登記。": {
+    "zh": "伊莉亞 先替菜園補水，再引泉水補足營地水庫存。海象觀測站的需求已登記。",
+    "en": "Yelia First, replenish the garden's water, then draw fresh water to supplement the camp's reservoir. The whale observation station's needs have been registered."
+  },
+  "伊莉亞 先歸還石料並休息，再替菜園澆水，確保接下來的供應。": {
+    "zh": "伊莉亞 先歸還石料並休息，再替菜園澆水，確保接下來的供應。",
+    "en": "Yilia: First return the stone and rest, then irrigate the garden to ensure the next supply."
+  },
   "伊莉亞 先照料菜園，維持港城的糧食供應。": {
     "zh": "伊莉亞 先照料菜園，維持港城的糧食供應。",
     "en": "Yilia First, care for the garden, maintaining the food supply of the city."
+  },
+  "伊莉亞 先補充營地用水，確保下一次生活結算與菜園照料有餘裕。": {
+    "zh": "伊莉亞 先補充營地用水，確保下一次生活結算與菜園照料有餘裕。",
+    "en": "Yilia: First replenish the camp's water, ensuring there is enough reserve for the next life settlement and garden care."
+  },
+  "伊莉亞 先補充精力，再到西側灣口巡視碼頭與航標，確認是否需要修繕。": {
+    "zh": "伊莉亞 先補充精力，再到西側灣口巡視碼頭與航標，確認是否需要修繕。",
+    "en": "Yilia: First, replenish energy, then inspect the wharf and lighthouses on the west side, confirm if repairs are needed."
+  },
+  "伊莉亞 先補充體力，再到西側灣口勘查碼頭與航標的狀況。": {
+    "zh": "伊莉亞 先補充體力，再到西側灣口勘查碼頭與航標的狀況。",
+    "en": "Yilia supplement her energy, then go to the western bay to inspect the dock and lighthouses."
+  },
+  "伊莉亞 建議發展海圖測繪技術，記錄航道、灣口與各航標位置，協助船隻安全進出港灣。": {
+    "zh": "伊莉亞 建議發展海圖測繪技術，記錄航道、灣口與各航標位置，協助船隻安全進出港灣。",
+    "en": "Ilyana suggests developing sea charting technology, recording the positions of channels, bay mouths, and lighthouses, to assist ships in safely entering and exiting the bay."
+  },
+  "伊莉亞 建議研發港灣潮汐與水深監測技術，協助船隻避開淺灘、安全進出港口。": {
+    "zh": "伊莉亞 建議研發港灣潮汐與水深監測技術，協助船隻避開淺灘、安全進出港口。",
+    "en": "Yilia suggests developing coastal tidal and depth monitoring technology to help ships avoid shallow areas and safely enter and exit ports."
+  },
+  "伊莉亞 建議設立海象觀測站，記錄風浪與天候變化，協助港灣安全通航。": {
+    "zh": "伊莉亞 建議設立海象觀測站，記錄風浪與天候變化，協助港灣安全通航。",
+    "en": "Yelia Suggest establishing the whale observation station, recording wave and weather changes to assist safe navigation in the harbor."
   },
   "伊莉亞 建議設置船舶維修設施，支援船隻保養與港灣航行安全。": {
     "zh": "伊莉亞 建議設置船舶維修設施，支援船隻保養與港灣航行安全。",
@@ -495,21 +727,301 @@ window.FutureLabSectionStrings = {
     "zh": "伊莉亞 我先休息恢復精力，再取水照料菜園，延長供應期限。",
     "en": "Yilia I will first rest to recover my energy, then take water to care for the garden, extending the supply period."
   },
+  "伊莉亞 我先休息恢復體力，再維護營地的菜園、水井和住屋，為港城長期發展保留穩定的生活設施。": {
+    "zh": "伊莉亞 我先休息恢復體力，再維護營地的菜園、水井和住屋，為港城長期發展保留穩定的生活設施。",
+    "en": "Yelia: I will first rest to recover my energy, then maintain the camp's garden, well, and residence, to preserve stable living facilities for Hong Cheng's long-term development."
+  },
+  "伊莉亞 我先修繕營地的菜園、水井和住屋，維持港城的生活基礎。": {
+    "zh": "伊莉亞 我先修繕營地的菜園、水井和住屋，維持港城的生活基礎。",
+    "en": "Yilia first repairs the garden, well, and house at the camp, maintaining the base of the port city."
+  },
+  "伊莉亞 我先修繕營地的菜園、水井和住屋，讓港城的生活設施保持穩定。": {
+    "zh": "伊莉亞 我先修繕營地的菜園、水井和住屋，讓港城的生活設施保持穩定。",
+    "en": "Yilia: I will repair the garden, well, and house of the camp to ensure the stability of the Hongcheng facilities."
+  },
+  "伊莉亞 我先到西側灣口巡查碼頭與航標，確認港口設施狀況。": {
+    "zh": "伊莉亞 我先到西側灣口巡查碼頭與航標，確認港口設施狀況。",
+    "en": "Yilia I first go to the western bay to inspect the wharf and lighthouses, confirming the status of the port facilities."
+  },
+  "伊莉亞 我先前往西側灣口巡視碼頭與航標，確認狀況後再決定是否需要修繕。": {
+    "zh": "伊莉亞 我先前往西側灣口巡視碼頭與航標，確認狀況後再決定是否需要修繕。",
+    "en": "Elia I will first go to the western bay to inspect the wharf and lighthouses, confirm the condition, then decide whether to repair them."
+  },
+  "伊莉亞 我先回營地照料菜園，維持港城的糧食供應。": {
+    "zh": "伊莉亞 我先回營地照料菜園，維持港城的糧食供應。",
+    "en": "Yilia: I first return to the camp to cultivate the garden, maintain the food supply of Hongcheng."
+  },
+  "伊莉亞 我先回營地補充水源，再照料菜園，維持港城的基本供應。": {
+    "zh": "伊莉亞 我先回營地補充水源，再照料菜園，維持港城的基本供應。",
+    "en": "Yelia first returns to the camp to replenish the water source, then takes care of the garden, maintaining the basic supply of the city."
+  },
+  "伊莉亞 我先回營地補充體力，再照料菜園。": {
+    "zh": "伊莉亞 我先回營地補充體力，再照料菜園。",
+    "en": "Yilia: I will first return to the camp to replenish energy, then take care of the garden."
+  },
+  "伊莉亞 我先在營地休息，再補充共用水庫；菜園已照料至週期 731，暫不重複照料。": {
+    "zh": "伊莉亞 我先在營地休息，再補充共用水庫；菜園已照料至週期 731，暫不重複照料。",
+    "en": "Yilia: I first rest in the camp, then replenish the common reservoir; the garden has been tended to the 731st cycle, and will not be tended again."
+  },
+  "伊莉亞 我先在營地檢查菜園、井和住屋的狀況，再視需要安排維護。": {
+    "zh": "伊莉亞 我先在營地檢查菜園、井和住屋的狀況，再視需要安排維護。",
+    "en": "Yilia: I will first check the condition of the garden, well, and house in the camp, then arrange maintenance as needed."
+  },
+  "伊莉亞 我先巡查西側灣口的碼頭與航標；若需要修繕，再依現場狀況安排材料。": {
+    "zh": "伊莉亞 我先巡查西側灣口的碼頭與航標；若需要修繕，再依現場狀況安排材料。",
+    "en": "Yilia I will first inspect the west bay dock and markers; if repairs are needed, arrange materials according to the site conditions."
+  },
+  "伊莉亞 我先從水井補充營地用水，再檢查西側灣口。": {
+    "zh": "伊莉亞 我先從水井補充營地用水，再檢查西側灣口。",
+    "en": "Yilia I will first supplement the camp's water from the well, then check the western bay."
+  },
+  "伊莉亞 我先把剩餘的水存回營地，再休息恢復精力；之後查看港灣與周邊狀況。": {
+    "zh": "伊莉亞 我先把剩餘的水存回營地，再休息恢復精力；之後查看港灣與周邊狀況。",
+    "en": "Yilia: I will store the remaining water in the camp, rest to recover energy, and then check the harbor and surrounding conditions."
+  },
+  "伊莉亞 我先把剩餘的水放回營地，補充體力後檢查西側灣口的港灣設施。": {
+    "zh": "伊莉亞 我先把剩餘的水放回營地，補充體力後檢查西側灣口的港灣設施。",
+    "en": "Yilia: I will return the remaining water to the camp to replenish my energy, then check the harbor facilities on the west side of the bay."
+  },
+  "伊莉亞 我先把隨身水送回營地，再補充用水；之後前往灣口查看港口設施狀況。": {
+    "zh": "伊莉亞 我先把隨身水送回營地，再補充用水；之後前往灣口查看港口設施狀況。",
+    "en": "Yilia: I will first send my personal water back to the camp, then replenish water; afterwards, go to the bay to check the port facilities."
+  },
+  "伊莉亞 我先把隨身的水存入營地，再為港城備妥新一輪建設與生活用水。": {
+    "zh": "伊莉亞 我先把隨身的水存入營地，再為港城備妥新一輪建設與生活用水。",
+    "en": "Yelia: I first store the water carried with me in the camp, then prepare a new round of construction and living water for Hongcheng."
+  },
+  "伊莉亞 我先把隨身的水存回營地，再巡查灣口的碼頭與航標。": {
+    "zh": "伊莉亞 我先把隨身的水存回營地，再巡查灣口的碼頭與航標。",
+    "en": "Elia I will first store my personal water in the camp, then inspect the wharf and lighthouses at the bay."
+  },
+  "伊莉亞 我先把隨身的水送回營地，再補充食物和水、休息恢復體力。": {
+    "zh": "伊莉亞 我先把隨身的水送回營地，再補充食物和水、休息恢復體力。",
+    "en": "Elia I will first send my personal water back to the camp, then replenish food and water, rest to restore energy."
+  },
+  "伊莉亞 我先把隨身的水送回營地，補充庫存。": {
+    "zh": "伊莉亞 我先把隨身的水送回營地，補充庫存。",
+    "en": "Yelia takes her portable water back to the camp to replenish the stock."
+  },
+  "伊莉亞 我先照料菜園，再整理營地的住屋與水井，維持港城的基本生活設施。": {
+    "zh": "伊莉亞 我先照料菜園，再整理營地的住屋與水井，維持港城的基本生活設施。",
+    "en": "Yelia: I first tend the garden, then organize the camp's living quarters and water well, maintaining the basic living facilities of Hongcheng."
+  },
+  "伊莉亞 我先照料菜園，延長供應期限；之後留意營地水量與設施狀況。": {
+    "zh": "伊莉亞 我先照料菜園，延長供應期限；之後留意營地水量與設施狀況。",
+    "en": "Yilia: I will first take care of the garden, extending the supply period; afterwards, I will pay attention to the water level and facility conditions of the camp."
+  },
+  "伊莉亞 我先用隨身的水照料菜園，再按營地儲水缺口從水井補水。": {
+    "zh": "伊莉亞 我先用隨身的水照料菜園，再按營地儲水缺口從水井補水。",
+    "en": "Yelia I will first use the water I carry to tend the garden, then supplement the camp's water reservoir from the well according to the water shortage."
+  },
+  "伊莉亞 我先補充營地水源，保留物資供港城後續發展；菜園照料由商人處理。": {
+    "zh": "伊莉亞 我先補充營地水源，保留物資供港城後續發展；菜園照料由商人處理。",
+    "en": "Yilia: I will first supplement the camp's water supply, preserving resources for the city's subsequent development; the garden care is handled by the merchant."
+  },
+  "伊莉亞 我先補充營地水源，再採集木材，為港城後續建設備料。": {
+    "zh": "伊莉亞 我先補充營地水源，再採集木材，為港城後續建設備料。",
+    "en": "Yilia: I will first supplement the camp's water supply, then collect wood, preparing for subsequent construction of the city."
+  },
+  "伊莉亞 我先補充營地用水，再到西側灣口巡查碼頭與航標。": {
+    "zh": "伊莉亞 我先補充營地用水，再到西側灣口巡查碼頭與航標。",
+    "en": "Elia returns to the camp to replenish the well with water, then goes to the western bay mouth to inspect the wharf and lighthouses."
+  },
+  "伊莉亞 我先返回營地，查看菜園並補充水分，維持港城的食物供應。": {
+    "zh": "伊莉亞 我先返回營地，查看菜園並補充水分，維持港城的食物供應。",
+    "en": "Yelia: I will first return to the camp, check the garden, and replenish water, maintaining the food supply in Hongcheng."
+  },
+  "伊莉亞 我會先把隨身的水存入營地，再前往西側灣口檢視港口狀況。": {
+    "zh": "伊莉亞 我會先把隨身的水存入營地，再前往西側灣口檢視港口狀況。",
+    "en": "Yilia I will first store my personal water in the camp, then go to the western bay to inspect the port conditions."
+  },
+  "伊莉亞 我會先用隨身的水照料菜園，再休息恢復精力；營地水庫存已有10，暫不取水。": {
+    "zh": "伊莉亞 我會先用隨身的水照料菜園，再休息恢復精力；營地水庫存已有10，暫不取水。",
+    "en": "Yilia I will first use my personal water to care for the garden, then rest to recover energy; the camp's water reservoir already has 10, and no water is taken."
+  },
+  "伊莉亞 我會從營地水井引水，補充儲水。": {
+    "zh": "伊莉亞 我會從營地水井引水，補充儲水。",
+    "en": "Yilia I will draw water from the camp well to replenish the stored water."
+  },
+  "伊莉亞 水庫存仍有缺口，我先操作導水槽補水。": {
+    "zh": "伊莉亞 水庫存仍有缺口，我先操作導水槽補水。",
+    "en": "Yelia: The reservoir still has a deficit, I first operate the water channel to replenish water."
+  },
   "伊莉亞 海圖室已完工。菜園與設施狀況良好，水道和糧站可持續補給；我先恢復精力，再按需要照料營地。": {
     "zh": "伊莉亞 海圖室已完工。菜園與設施狀況良好，水道和糧站可持續補給；我先恢復精力，再按需要照料營地。",
     "en": "Ilya's maritime room is completed. The garden and facilities are in good condition, and the water channel and granary can continue to supply; I will first restore my energy, then take care of the camp according to need."
+  },
+  "伊莉亞 海圖測繪需求已登記，港灣設施目前運作正常；先等待新規則、素材或需要處理的港灣狀況。": {
+    "zh": "伊莉亞 海圖測繪需求已登記，港灣設施目前運作正常；先等待新規則、素材或需要處理的港灣狀況。",
+    "en": "Ilyana the sea charting demand has been recorded, and the bay facilities are currently operating normally; first wait for new rules, materials, or situations that need to be handled at the bay."
+  },
+  "伊莉亞 海關檢疫站已登記，先不重複提議。我會把隨身的水送回營地，並留意菜園照料期限。": {
+    "zh": "伊莉亞 海關檢疫站已登記，先不重複提議。我會把隨身的水送回營地，並留意菜園照料期限。",
+    "en": "Yilia: The customs and quarantine station has been registered; I will not repeat the proposal. I will send my personal water back to the camp and keep an eye on the garden care period."
+  },
+  "伊莉亞 港口發展所需設施已登記；先補充營地用水，並休息恢復精力，為後續工程備妥人力。": {
+    "zh": "伊莉亞 港口發展所需設施已登記；先補充營地用水，並休息恢復精力，為後續工程備妥人力。",
+    "en": "Yilia The facilities required for port development have been registered; first replenish camp water, and rest to recover energy, preparing human resources for subsequent engineering."
+  },
+  "伊莉亞 港口目前最需要貨倉與裝卸設施，方便集中保管貨物、提高碼頭作業效率；這些需求都已登記。我先替菜園補水續養。": {
+    "zh": "伊莉亞 港口目前最需要貨倉與裝卸設施，方便集中保管貨物、提高碼頭作業效率；這些需求都已登記。我先替菜園補水續養。",
+    "en": "Yelia currently needs warehouses and loading/unloading facilities at the port to centrally store goods and improve the efficiency of the wharf operations; these needs have already been registered. I will first water the garden to continue its care."
+  },
+  "伊莉亞 港城已具備港埠與導航設施；我會先維持營地的供水與菜園，為後續發展保留穩定補給。": {
+    "zh": "伊莉亞 港城已具備港埠與導航設施；我會先維持營地的供水與菜園，為後續發展保留穩定補給。",
+    "en": "Yilia: The harbor is already equipped with a port and navigation facilities; I will first maintain the camp's water supply and garden, to preserve stable supply for future development."
+  },
+  "伊莉亞 港灣航標已齊備；我回營地照料菜園，並就近補充井水。": {
+    "zh": "伊莉亞 港灣航標已齊備；我回營地照料菜園，並就近補充井水。",
+    "en": "Yelia The harbor lighthouses are fully equipped; I return to the camp to tend the garden, and nearby supplement the well water."
+  },
+  "伊莉亞 港灣航標與碼頭已建成；我先檢查西側灣口，尋找下一步發展港城的機會。": {
+    "zh": "伊莉亞 港灣航標與碼頭已建成；我先檢查西側灣口，尋找下一步發展港城的機會。",
+    "en": "Yelia: The bay lighthouses and wharf have been built; I will first check the western bay entrance, looking for opportunities to develop Hongcheng next."
   },
   "伊莉亞 港灣設施狀況良好，物資充足；先等待菜園需要照料、設施需要修繕，或出現新的港口發展機會。": {
     "zh": "伊莉亞 港灣設施狀況良好，物資充足；先等待菜園需要照料、設施需要修繕，或出現新的港口發展機會。",
     "en": "Ilya's port facility is in good condition, with sufficient supplies; I will first wait for the garden to be cared for, the facility to be repaired, or new port development opportunities to arise."
   },
+  "伊莉亞 潮汐與水深監測需求已登記。我先照料菜園，延長供應期限。": {
+    "zh": "伊莉亞 潮汐與水深監測需求已登記。我先照料菜園，延長供應期限。",
+    "en": "Yilia The tidal and depth monitoring requirements have been registered. I will first tend the garden, extending the supply period."
+  },
+  "伊莉亞 灣口的碼頭與航標都已建成；我先到營地補足菜園用水，再照料菜園，維持港城的糧食供應。": {
+    "zh": "伊莉亞 灣口的碼頭與航標都已建成；我先到營地補足菜園用水，再照料菜園，維持港城的糧食供應。",
+    "en": "Yelia: The wharf and lighthouses at the bay have been built; I will first go to the camp to replenish the garden's water supply, then care for the garden, maintaining the food supply of Hongcheng."
+  },
+  "伊莉亞 營地儲備充足，水道與糧站可持續補給。我先查看西側灣口，確認港口後續發展的條件。": {
+    "zh": "伊莉亞 營地儲備充足，水道與糧站可持續補給。我先查看西側灣口，確認港口後續發展的條件。",
+    "en": "Yelia: The camp reserve is sufficient, the water channel and grain warehouse can sustain supply. I first check the west side bay to confirm the conditions for port development."
+  },
+  "伊莉亞 營地儲水已達 11，菜園照料至週期 660；先等下一次生活結算，再確認實際缺口。": {
+    "zh": "伊莉亞 營地儲水已達 11，菜園照料至週期 660；先等下一次生活結算，再確認實際缺口。",
+    "en": "Yilia: The camp's stored water has reached 11, the garden care has reached the cycle 660; I will first wait for the next life settlement, then confirm the actual deficit."
+  },
+  "伊莉亞 營地水庫存接近上限，先不搬水；我會回營地協助整理現有港城設施的維護。": {
+    "zh": "伊莉亞 營地水庫存接近上限，先不搬水；我會回營地協助整理現有港城設施的維護。",
+    "en": "Yilia: The camp's water reservoir is nearing its limit; I will not move the water first; I will return to the camp to assist in maintaining the existing port facilities."
+  },
+  "伊莉亞 營地水庫已滿，我先休息恢復體力，再取水照料菜園。": {
+    "zh": "伊莉亞 營地水庫已滿，我先休息恢復體力，再取水照料菜園。",
+    "en": "Yelia the camp reservoir is full; I first rest to recover energy, then take water to tend the garden."
+  },
+  "伊莉亞 營地水庫已滿，我先帶著水前往黏土岸勘查可用資源。": {
+    "zh": "伊莉亞 營地水庫已滿，我先帶著水前往黏土岸勘查可用資源。",
+    "en": "Elia the camp reservoir is full. I will take water with me to investigate the clay shore for available resources."
+  },
+  "伊莉亞 營地水庫還有四份空間，我先利用水道補充兩次，維持港城用水。": {
+    "zh": "伊莉亞 營地水庫還有四份空間，我先利用水道補充兩次，維持港城用水。",
+    "en": "Yelia: The water reservoir in the camp still has four spaces left. I will use the water channel to supplement twice, maintaining the water supply of Hongcheng."
+  },
+  "伊莉亞 營地水量偏低，我先在水井旁引水補充；接著整理菜園，維持糧食供應。": {
+    "zh": "伊莉亞 營地水量偏低，我先在水井旁引水補充；接著整理菜園，維持糧食供應。",
+    "en": "Yilia: The camp's water supply is low; I will first draw water from the well to supplement it; then I will organize the garden and maintain food supply."
+  },
+  "伊莉亞 營地水量偏低，我先補水，再取用食水休息；接著到西側灣口檢查碼頭與航標。": {
+    "zh": "伊莉亞 營地水量偏低，我先補水，再取用食水休息；接著到西側灣口檢查碼頭與航標。",
+    "en": "Yelia: The camp water is low, I will first replenish water, then use drink water to rest; afterwards, I will go to the western bay to check the dock and lighthouses."
+  },
+  "伊莉亞 營地水量可補充，菜園也快到照料期限；我先取水入庫，再照料菜園。": {
+    "zh": "伊莉亞 營地水量可補充，菜園也快到照料期限；我先取水入庫，再照料菜園。",
+    "en": "Elia: The water in the camp can be replenished, and the garden is approaching its maintenance period; I will first take water into the store, then care for the garden."
+  },
+  "伊莉亞 營地水量尚有缺口，我先引水補充；菜園由港務同伴照料，我再巡查灣口設施。": {
+    "zh": "伊莉亞 營地水量尚有缺口，我先引水補充；菜園由港務同伴照料，我再巡查灣口設施。",
+    "en": "Elia: The camp's water is still short; I will first draw water to supplement it; the garden is being cared for by the harbor companions, and I will then inspect the bay mouth facilities."
+  },
+  "伊莉亞 營地補給充足，菜園期限還有十個週期；先等候。若菜園接近照料期限、設施需要修繕，或港灣出現新狀況，再採取行動。": {
+    "zh": "伊莉亞 營地補給充足，菜園期限還有十個週期；先等候。若菜園接近照料期限、設施需要修繕，或港灣出現新狀況，再採取行動。",
+    "en": "Yelia has sufficient camp supplies, and the garden's deadline is still 10 cycles left; I will first wait. If the garden is approaching its care deadline, the facilities need repair, or the port presents new conditions, I will take action thereafter."
+  },
+  "伊莉亞 航標已齊備，先回營地照料菜園，維持糧食供應。": {
+    "zh": "伊莉亞 航標已齊備，先回營地照料菜園，維持糧食供應。",
+    "en": "Yelia: The lighthouses are ready; I will first return to the camp to care for the garden, maintaining the food supply of Hongcheng."
+  },
+  "伊莉亞 菜園即將需要照料；我先取水並維護菜園。": {
+    "zh": "伊莉亞 菜園即將需要照料；我先取水並維護菜園。",
+    "en": "Yilia The garden will soon need care; I will first take water and maintain the garden."
+  },
+  "伊莉亞 菜園已有同伴照料；我先補充營地水源，之後視庫存與設施狀況再行動。": {
+    "zh": "伊莉亞 菜園已有同伴照料；我先補充營地水源，之後視庫存與設施狀況再行動。",
+    "en": "Ilyana the garden has already been maintained by companions; I first replenish the camp's water supply, then, depending on the stock and facility conditions, proceed further."
+  },
+  "伊莉亞 菜園已有夥伴照料，我去西側灣口巡查港灣設施。": {
+    "zh": "伊莉亞 菜園已有夥伴照料，我去西側灣口巡查港灣設施。",
+    "en": "Yelia the garden already has companions to tend it; I go to the western bay mouth to inspect the bay facilities."
+  },
+  "伊莉亞 菜園已照料至第 719 週期，先補充精力，再檢查海灣港口的發展狀況。": {
+    "zh": "伊莉亞 菜園已照料至第 719 週期，先補充精力，再檢查海灣港口的發展狀況。",
+    "en": "Yilia's garden has been maintained to the 719th cycle, replenish energy, then check the development status of the bay port."
+  },
+  "伊莉亞 菜園已照料至週期 697，設施狀況尚可；我先補充營地飲水，並備水照料菜園。": {
+    "zh": "伊莉亞 菜園已照料至週期 697，設施狀況尚可；我先補充營地飲水，並備水照料菜園。",
+    "en": "Yilia The garden has been cared for until the life cycle of 697, the facilities are in good condition; I first replenish the camp's drinking water, and prepare water to care for the garden."
+  },
+  "伊莉亞 菜園已照料，先在營地放下剩餘的水並休息恢復精力，再到石場採石補充營地庫存。": {
+    "zh": "伊莉亞 菜園已照料，先在營地放下剩餘的水並休息恢復精力，再到石場採石補充營地庫存。",
+    "en": "Yelia: The garden is already tended; first, leave the remaining water at the camp and rest to restore vitality, then go to the stone field to collect stone and replenish the camp's inventory."
+  },
+  "伊莉亞 菜園已照料，先把身上的水存回營地，再利用水井補充庫存；接著巡視港口。": {
+    "zh": "伊莉亞 菜園已照料，先把身上的水存回營地，再利用水井補充庫存；接著巡視港口。",
+    "en": "Yilia: The garden has been cultivated; first store my personal water back in the camp, then use the well to replenish the stock, and then inspect the port."
+  },
+  "伊莉亞 菜園已照料，先把隨身的水放回營地，再前往灣口檢視港口設施。": {
+    "zh": "伊莉亞 菜園已照料，先把隨身的水放回營地，再前往灣口檢視港口設施。",
+    "en": "Yilia: The garden has been tended; I first put the water I carry back to the camp, then go to the western bay to inspect the port facilities."
+  },
   "伊莉亞 菜園已照料，港灣三處航標也已設置。我先把剩餘飲水放回營地，再提出港城的船舶維修設施需求。": {
     "zh": "伊莉亞 菜園已照料，港灣三處航標也已設置。我先把剩餘飲水放回營地，再提出港城的船舶維修設施需求。",
     "en": "Ilya's garden has been cared for, and the three harbor beacons have been set up. I will first put the remaining water back into the camp, then propose the needs for the ship maintenance facilities in the city."
   },
+  "伊莉亞 菜園已照料，營地水庫存充足；我先補充精力，並留意下一次照料時限。": {
+    "zh": "伊莉亞 菜園已照料，營地水庫存充足；我先補充精力，並留意下一次照料時限。",
+    "en": "Elia The garden has been taken care of, the camp's water reservoir is sufficient; I will first supplement my energy, and pay attention to the next care time limit."
+  },
+  "伊莉亞 菜園已照料，營地水庫已滿；先歸還隨身的水，再前往灣口查看碼頭狀況。": {
+    "zh": "伊莉亞 菜園已照料，營地水庫已滿；先歸還隨身的水，再前往灣口查看碼頭狀況。",
+    "en": "Yilia: The garden has been tended, the camp's water reservoir is full; first return the personal water, then go to the bay to check the wharf condition."
+  },
   "伊莉亞 菜園已照料，營地水量充足。我先休息恢復精力，再到西側灣口巡查港口設施。": {
     "zh": "伊莉亞 菜園已照料，營地水量充足。我先休息恢復精力，再到西側灣口巡查港口設施。",
     "en": "Elia: The garden is well-tended, the camp's water is sufficient. I will first rest and recover my energy, then go to the western bay to inspect the port facilities."
+  },
+  "伊莉亞 菜園快到照料期限，先從井裡取水並照料；營地水量有缺口，接著引泉水入庫。": {
+    "zh": "伊莉亞 菜園快到照料期限，先從井裡取水並照料；營地水量有缺口，接著引泉水入庫。",
+    "en": "Yelia: The garden is nearing its maintenance period. First, take water from the well and tend it; the camp's water supply is insufficient, so the spring water is diverted into the reservoir."
+  },
+  "伊莉亞 菜園快到照料期限，我先用隨身的水澆灌。": {
+    "zh": "伊莉亞 菜園快到照料期限，我先用隨身的水澆灌。",
+    "en": "Yilia: The garden is approaching its care period, I first water it with personal water."
+  },
+  "伊莉亞 菜園照料已到期，我先用隨身的水續養。": {
+    "zh": "伊莉亞 菜園照料已到期，我先用隨身的水續養。",
+    "en": "Yilia's garden care has expired. I will use her personal water to continue it."
+  },
+  "伊莉亞 菜園照料至第 673 週期；我先休息恢復精力，再取水照料菜園並將餘水存回。": {
+    "zh": "伊莉亞 菜園照料至第 673 週期；我先休息恢復精力，再取水照料菜園並將餘水存回。",
+    "en": "Yilia: The garden tending is completed to the 673rd cycle; I will first rest to recover energy, then take water to tend the garden, and store the remaining water back."
+  },
+  "伊莉亞 菜園的照料快到期，我先回營地取水照料。": {
+    "zh": "伊莉亞 菜園的照料快到期，我先回營地取水照料。",
+    "en": "Yelia: The care of the garden is about to expire; I will first return to the camp to draw water to take care of it."
+  },
+  "伊莉亞 菜園的照料期限將近；我先回營地取水照料，再補充營地飲水。": {
+    "zh": "伊莉亞 菜園的照料期限將近；我先回營地取水照料，再補充營地飲水。",
+    "en": "Yilia The care period for the garden is approaching; I will first return to the camp to take water to care for it, then supplement the camp's water supply."
+  },
+  "伊莉亞 菜園的照料期限快到了，我先用隨身的水照料，再補足營地水庫存。": {
+    "zh": "伊莉亞 菜園的照料期限快到了，我先用隨身的水照料，再補足營地水庫存。",
+    "en": "Yilia The care for the garden is nearing its deadline; I first use my personal water to care for it, then replenish the camp's water reservoir."
+  },
+  "伊莉亞 菜園的照料期限快到了，我先補充體力，再澆水維護。": {
+    "zh": "伊莉亞 菜園的照料期限快到了，我先補充體力，再澆水維護。",
+    "en": "Yelia The care period for the garden is approaching, I first replenish my vitality, then water it."
+  },
+  "伊莉亞 菜園目前照料有效，營地水庫存已滿；我先前往木材場，探查通往內陸的小路。": {
+    "zh": "伊莉亞 菜園目前照料有效，營地水庫存已滿；我先前往木材場，探查通往內陸的小路。",
+    "en": "Yelia: The garden is currently being cared for effectively, the camp's water reservoir is full; I will first go to the wood yard to check the small road leading to the inland."
   },
   "住屋": {
     "zh": "住屋",
@@ -517,7 +1029,7 @@ window.FutureLabSectionStrings = {
   },
   "住所": {
     "zh": "住所",
-    "en": "Residence"
+    "en": "Shelter"
   },
   "住所 3/3": {
     "zh": "住所 3/3",
@@ -561,7 +1073,7 @@ window.FutureLabSectionStrings = {
   },
   "倉庫": {
     "zh": "倉庫",
-    "en": "Storage"
+    "en": "Storehouse"
   },
   "個人網站 · 累積訪客": {
     "zh": "個人網站 · 累積訪客",
@@ -661,7 +1173,7 @@ window.FutureLabSectionStrings = {
   },
   "北岸台地": {
     "zh": "北岸台地",
-    "en": "North Bank Terrace"
+    "en": "North bank terrace"
   },
   "午後": {
     "zh": "午後",
@@ -762,6 +1274,170 @@ window.FutureLabSectionStrings = {
   "塞努": {
     "zh": "塞努",
     "en": "Senu"
+  },
+  "塞努 我先休息恢復體力，之後協助補充食水。": {
+    "zh": "塞努 我先休息恢復體力，之後協助補充食水。",
+    "en": "Senu I rest to recover my energy, then assist in supplementing the village's drinking water."
+  },
+  "塞努 我先休息恢復體力，之後採集飲水。": {
+    "zh": "塞努 我先休息恢復體力，之後採集飲水。",
+    "en": "Senu I rest to recover my energy, then collect drinking water."
+  },
+  "塞努 我先休息恢復體力，再協助採集食水。": {
+    "zh": "塞努 我先休息恢復體力，再協助採集食水。",
+    "en": "Senu I rest and recover my strength, then assist in collecting water."
+  },
+  "塞努 我先休息恢復體力，再協助補充食水。": {
+    "zh": "塞努 我先休息恢復體力，再協助補充食水。",
+    "en": "Senu I will rest first, recover my energy, then assist in replenishing water."
+  },
+  "塞努 我先休息恢復體力，再協助補充食糧。": {
+    "zh": "塞努 我先休息恢復體力，再協助補充食糧。",
+    "en": "Senu I will rest to recover my energy, then assist in supplementing the village's food supply."
+  },
+  "塞努 我先休息恢復體力，再補充河岸食水。": {
+    "zh": "塞努 我先休息恢復體力，再補充河岸食水。",
+    "en": "Senu I will rest and recover my energy first, then replenish the riverbank food supply."
+  },
+  "塞努 我先休息恢復體力，才能採集聚落急需的食水。": {
+    "zh": "塞努 我先休息恢復體力，才能採集聚落急需的食水。",
+    "en": "Senu I will rest to recover strength, then collect urgently needed drinking water for the village."
+  },
+  "塞努 我先休息恢復體力，才能繼續補給。": {
+    "zh": "塞努 我先休息恢復體力，才能繼續補給。",
+    "en": "Senu I will rest first to recover my strength, then continue to supplement."
+  },
+  "塞努 我先休息恢復體力，接著採集河水。": {
+    "zh": "塞努 我先休息恢復體力，接著採集河水。",
+    "en": "Senu I will rest and recover my energy first, then collect river water."
+  },
+  "塞努 我先休息恢復體力，接著採集飲水。": {
+    "zh": "塞努 我先休息恢復體力，接著採集飲水。",
+    "en": "Senu I will rest and recover my energy first, then collect water."
+  },
+  "塞努 我先休息恢復體力，準備採集食水。": {
+    "zh": "塞努 我先休息恢復體力，準備採集食水。",
+    "en": "Senu I will rest to recover strength, prepare to collect drinking water."
+  },
+  "塞努 我先休息恢復體力，準備採集飲水。": {
+    "zh": "塞努 我先休息恢復體力，準備採集飲水。",
+    "en": "Senu I rest to recover my energy, prepare to collect drinking water."
+  },
+  "塞努 我先休息恢復體力，準備補充飲水。": {
+    "zh": "塞努 我先休息恢復體力，準備補充飲水。",
+    "en": "Senu I will rest first, recover my energy, prepare to supplement water."
+  },
+  "塞努 我先休息，恢復體力後採集飲水。": {
+    "zh": "塞努 我先休息，恢復體力後採集飲水。",
+    "en": "Senu I will rest first, recover my energy, then collect water."
+  },
+  "塞努 我先在河岸取水，補充飲水。": {
+    "zh": "塞努 我先在河岸取水，補充飲水。",
+    "en": "Senu I take water at the bank to supplement drinking water."
+  },
+  "塞努 我先在河岸採集飲水，補充聚落急需的水。": {
+    "zh": "塞努 我先在河岸採集飲水，補充聚落急需的水。",
+    "en": "Senu I collect water at the bank to supplement the village's urgently needed water."
+  },
+  "塞努 我先從河岸取水，補充急缺的飲水。": {
+    "zh": "塞努 我先從河岸取水，補充急缺的飲水。",
+    "en": "Senu I will first collect water from the riverbank, to supplement the urgent need for drinking water."
+  },
+  "塞努 我先採集食物，補充聚落糧食。": {
+    "zh": "塞努 我先採集食物，補充聚落糧食。",
+    "en": "Senu I will collect food first to supplement the village's food supply."
+  },
+  "塞努 我先採集飲水，補充聚落所需。": {
+    "zh": "塞努 我先採集飲水，補充聚落所需。",
+    "en": "Senu I collect drinking water, supplement the village's needs."
+  },
+  "塞努 我先歇息，恢復體力後取水。": {
+    "zh": "塞努 我先歇息，恢復體力後取水。",
+    "en": "Senu I rest, recover my strength, then take water."
+  },
+  "塞努 我在河岸採集飲水，補充聚落所需。": {
+    "zh": "塞努 我在河岸採集飲水，補充聚落所需。",
+    "en": "Senu I will collect drinking water on the riverbank to supplement what the village needs."
+  },
+  "塞努 我帶些蘆葦到農田，支援梅莉修復。": {
+    "zh": "塞努 我帶些蘆葦到農田，支援梅莉修復。",
+    "en": "Senu I brought some reeds to the fields to support Mely's repair."
+  },
+  "塞努 我帶蘆葦去農田，讓梅莉修復時可以使用。": {
+    "zh": "塞努 我帶蘆葦去農田，讓梅莉修復時可以使用。",
+    "en": "Senu I brought reeds to the fields to use when Mely repairs them."
+  },
+  "塞努 梅莉，我會帶水去照料農田，你可以先重新評估其他需要。": {
+    "zh": "塞努 梅莉，我會帶水去照料農田，你可以先重新評估其他需要。",
+    "en": "Senu Meli, I will take water to care for the fields; you can first re-evaluate other needs."
+  },
+  "塞努 梅莉，謝謝你準備運水；我會用身上的水先照料農田。": {
+    "zh": "塞努 梅莉，謝謝你準備運水；我會用身上的水先照料農田。",
+    "en": "Senu Meli, thanks for preparing the water; I will use the water I have on hand to take care of the fields."
+  },
+  "塞努 河岸沒有存水，我先採集飲水補充聚落。": {
+    "zh": "塞努 河岸沒有存水，我先採集飲水補充聚落。",
+    "en": "Senu's bank has no water, I will collect drinking water to supplement the village."
+  },
+  "塞努 河岸缺水，我先採集飲水。": {
+    "zh": "塞努 河岸缺水，我先採集飲水。",
+    "en": "Senu The riverbank is dry, so I will collect water first."
+  },
+  "塞努 河岸缺水，我先採集飲水供大家使用。": {
+    "zh": "塞努 河岸缺水，我先採集飲水供大家使用。",
+    "en": "Senu The bank of the river is short of water, I will first collect water to be used by all."
+  },
+  "塞努 河岸缺糧，我先採集食物。": {
+    "zh": "塞努 河岸缺糧，我先採集食物。",
+    "en": "Senu The riverbank is lacking in food, so I will collect food first."
+  },
+  "塞努 河岸缺糧，我先採集食物供大家取用。": {
+    "zh": "塞努 河岸缺糧，我先採集食物供大家取用。",
+    "en": "Senu The river bank is lacking in food, so I will collect food to be used by others."
+  },
+  "塞努 納赫特，農田的灌溉泵站已完工，謝謝你幫忙準備石塊。": {
+    "zh": "塞努 納赫特，農田的灌溉泵站已完工，謝謝你幫忙準備石塊。",
+    "en": "Senu Nahhet, The irrigation pump station for the fields is completed. Thank you for your help in preparing stones."
+  },
+  "塞努 胡伊，冷藏糧倉已完工。我想在石灰岩露頭興建獅身人面像，你願意一起支持這項提案嗎？": {
+    "zh": "塞努 胡伊，冷藏糧倉已完工。我想在石灰岩露頭興建獅身人面像，你願意一起支持這項提案嗎？",
+    "en": "Senu Hui, the cold storage warehouse has been completed. I want to build a lion-man figure on the outcrop of limestone; would you like to support this proposal together?"
+  },
+  "塞努 胡伊，我剛才沒找到獅身人面像的提案。你願意在這裡提出嗎？我會準備原石。": {
+    "zh": "塞努 胡伊，我剛才沒找到獅身人面像的提案。你願意在這裡提出嗎？我會準備原石。",
+    "en": "Senu Huiy, I just did not find the proposal for the lion-faced man statue. Are you willing to submit it here? I will prepare the raw stones."
+  },
+  "塞努 胡伊，我想在石灰岩露頭興建獅身人面像；你願意同意這項提案嗎？": {
+    "zh": "塞努 胡伊，我想在石灰岩露頭興建獅身人面像；你願意同意這項提案嗎？",
+    "en": "Senu Hui, I want to build a lion-man figure on the outcrop of limestone; would you agree to this proposal?"
+  },
+  "塞努 胡伊，我願意合作。我這就到石灰岩露頭，支持你的提案並協助施工。": {
+    "zh": "塞努 胡伊，我願意合作。我這就到石灰岩露頭，支持你的提案並協助施工。",
+    "en": "Senu Huiy, I am willing to cooperate. I will go to the limestone outcrop, support your proposal, and assist in construction."
+  },
+  "塞努 胡伊，我願意支持在營地興建工坊；我先去採石，帶回施工所需的石材。": {
+    "zh": "塞努 胡伊，我願意支持在營地興建工坊；我先去採石，帶回施工所需的石材。",
+    "en": "Senu Huayi, I am willing to support the establishment of the workshop in the camp; I will first collect stone, bring back the construction materials required."
+  },
+  "塞努 胡伊，我願意支持農田灌溉泵站的提案，並協助準備石塊和蘆葦。": {
+    "zh": "塞努 胡伊，我願意支持農田灌溉泵站的提案，並協助準備石塊和蘆葦。",
+    "en": "Sen Hui, I agree to support the proposal for the irrigation pump station in the farmland and assist in preparing stones and reeds."
+  },
+  "塞努 胡伊，我願意與你合作，在沙漠台地興建金字塔。我先到那裡勘查，並支持你的提案。": {
+    "zh": "塞努 胡伊，我願意與你合作，在沙漠台地興建金字塔。我先到那裡勘查，並支持你的提案。",
+    "en": "Senu Huiy, I am willing to cooperate in building the pyramid on the desert plateau. I will first survey there and support your proposal."
+  },
+  "塞努 胡伊，現有工程都已完工，蒂雅正在照料農田。我會繼續補充河階營地的水；你認為還有其他需要優先處理的事嗎？": {
+    "zh": "塞努 胡伊，現有工程都已完工，蒂雅正在照料農田。我會繼續補充河階營地的水；你認為還有其他需要優先處理的事嗎？",
+    "en": "Senu: Hui, all existing engineering is completed, Tia is currently maintaining the fields. I will continue to supplement the water in the river terrace camp; do you think there are other matters that need to be prioritized?"
+  },
+  "塞努 蒂雅，我同意胡伊的建議；我先休息，再看看哪裡需要幫忙。": {
+    "zh": "塞努 蒂雅，我同意胡伊的建議；我先休息，再看看哪裡需要幫忙。",
+    "en": "Senu Tia, I agree with Huay's suggestion; I will rest first and then see where I can help."
+  },
+  "塞努 農田已經修好了，我來照料莊稼。": {
+    "zh": "塞努 農田已經修好了，我來照料莊稼。",
+    "en": "Senu The fields have been repaired, I will take care of the crops."
   },
   "夏娃": {
     "zh": "夏娃",
@@ -1226,6 +1902,166 @@ window.FutureLabSectionStrings = {
   "帕伊": {
     "zh": "帕伊",
     "en": "Pay"
+  },
+  "帕伊 大家分頭照顧農田和補充物資，我先去修復營地的茅舍。": {
+    "zh": "帕伊 大家分頭照顧農田和補充物資，我先去修復營地的茅舍。",
+    "en": "Payi Everyone is taking care of the fields and replenishing supplies, and I will go repair the hut first."
+  },
+  "帕伊 我先休息恢復體力，之後採集河岸的食水。": {
+    "zh": "帕伊 我先休息恢復體力，之後採集河岸的食水。",
+    "en": "Payi I will rest to recover strength, then collect drinking water from the bank."
+  },
+  "帕伊 我先休息恢復體力，再協助補充食水。": {
+    "zh": "帕伊 我先休息恢復體力，再協助補充食水。",
+    "en": "Pai I will rest and recover my energy first, then assist in replenishing water."
+  },
+  "帕伊 我先休息恢復體力，再幫忙補充食水。": {
+    "zh": "帕伊 我先休息恢復體力，再幫忙補充食水。",
+    "en": "Payi I rest and recover my strength, then help to replenish water."
+  },
+  "帕伊 我先休息恢復體力，再採集食水。": {
+    "zh": "帕伊 我先休息恢復體力，再採集食水。",
+    "en": "Pa Yi I rest to recover my energy, then collect drinking water."
+  },
+  "帕伊 我先休息恢復體力，再採集食物補充聚落。": {
+    "zh": "帕伊 我先休息恢復體力，再採集食物補充聚落。",
+    "en": "Payi I will rest to recover strength, then collect food to supplement the village."
+  },
+  "帕伊 我先休息恢復體力，再採集飲水。": {
+    "zh": "帕伊 我先休息恢復體力，再採集飲水。",
+    "en": "Pai I will rest to recover my energy first, then collect drinking water."
+  },
+  "帕伊 我先休息恢復體力，才能繼續補充聚落的食水。": {
+    "zh": "帕伊 我先休息恢復體力，才能繼續補充聚落的食水。",
+    "en": "Pai I will rest first, recover my energy, then continue to supplement the settlement's water supply."
+  },
+  "帕伊 我先休息恢復體力，才能繼續補充食水。": {
+    "zh": "帕伊 我先休息恢復體力，才能繼續補充食水。",
+    "en": "Pai I will rest to recover my energy first, then continue to supplement the village's food supply."
+  },
+  "帕伊 我先休息恢復體力，接著採集食物補充存糧。": {
+    "zh": "帕伊 我先休息恢復體力，接著採集食物補充存糧。",
+    "en": "Pai I will rest and recover my energy first, then collect food to supplement the stored food."
+  },
+  "帕伊 我先休息恢復體力，接著採集飲水。": {
+    "zh": "帕伊 我先休息恢復體力，接著採集飲水。",
+    "en": "Pai I will rest to recover my energy first, then collect drinking water."
+  },
+  "帕伊 我先休息恢復體力，準備採集食物。": {
+    "zh": "帕伊 我先休息恢復體力，準備採集食物。",
+    "en": "Pa Yi I rest to recover my energy, prepare to collect food."
+  },
+  "帕伊 我先在河岸採集食物，補充聚落存糧。": {
+    "zh": "帕伊 我先在河岸採集食物，補充聚落存糧。",
+    "en": "Payi I collect food at the bank to supplement the village's stored grain."
+  },
+  "帕伊 我先採集河岸的食物，補充聚落糧食。": {
+    "zh": "帕伊 我先採集河岸的食物，補充聚落糧食。",
+    "en": "Pai I will collect food from the riverbank first, to supplement the village's food supply."
+  },
+  "帕伊 我先採集河水，補充聚落的飲水。": {
+    "zh": "帕伊 我先採集河水，補充聚落的飲水。",
+    "en": "Payi I will collect river water to supplement the village's drinking water supply."
+  },
+  "帕伊 我先採集河水，補充聚落飲水。": {
+    "zh": "帕伊 我先採集河水，補充聚落飲水。",
+    "en": "Payi I will collect river water first to supplement the village's drinking water."
+  },
+  "帕伊 我先採集食物，補充聚落的糧食。": {
+    "zh": "帕伊 我先採集食物，補充聚落的糧食。",
+    "en": "Pai I will collect food first to supplement the village's food supply."
+  },
+  "帕伊 我先採集飲水，補充河岸的共用庫存。": {
+    "zh": "帕伊 我先採集飲水，補充河岸的共用庫存。",
+    "en": "Pai I will collect water first, to supplement the common storage at the riverbank."
+  },
+  "帕伊 我先歇息恢復體力，再協助補充食水。": {
+    "zh": "帕伊 我先歇息恢復體力，再協助補充食水。",
+    "en": "Payi I rest and recover my strength, then assist in replenishing water."
+  },
+  "帕伊 我先歇息恢復體力，準備採集食水。": {
+    "zh": "帕伊 我先歇息恢復體力，準備採集食水。",
+    "en": "Pa Yi I rest to recover my energy, prepare to collect drinking water."
+  },
+  "帕伊 我剛採到食物，先放進河岸共用庫存。": {
+    "zh": "帕伊 我剛採到食物，先放進河岸共用庫存。",
+    "en": "Pai I just collected food, so I will put it into the riverbank common storage first."
+  },
+  "帕伊 我在河岸取水，補充聚落的飲水。": {
+    "zh": "帕伊 我在河岸取水，補充聚落的飲水。",
+    "en": "Payi I take water at the bank to supplement the village's drinking water."
+  },
+  "帕伊 我在河岸採集食物，補充聚落存糧。": {
+    "zh": "帕伊 我在河岸採集食物，補充聚落存糧。",
+    "en": "Pa Yi I collect food on the river bank, supplement the village's stored grain."
+  },
+  "帕伊 梅莉照顧農田，我去修復營地的茅舍。": {
+    "zh": "帕伊 梅莉照顧農田，我去修復營地的茅舍。",
+    "en": "Payi Mely is taking care of the fields, and I will repair the hut."
+  },
+  "帕伊 沙漠台地的金字塔已完工。我想在這裡興建神廟，納赫特，你願意一起參與嗎？": {
+    "zh": "帕伊 沙漠台地的金字塔已完工。我想在這裡興建神廟，納赫特，你願意一起參與嗎？",
+    "en": "Pai Desert Plateau Pyramid is completed. I want to build the temple here, Nahet, will you agree to participate together?"
+  },
+  "帕伊 河岸沒有存糧，我先採集食物。": {
+    "zh": "帕伊 河岸沒有存糧，我先採集食物。",
+    "en": "Pai River bank has no food reserves. I will collect food first."
+  },
+  "帕伊 河岸缺糧，我先採集食物供大家使用。": {
+    "zh": "帕伊 河岸缺糧，我先採集食物供大家使用。",
+    "en": "Pai The bank of the river is short of food, I will first collect food to be used by all."
+  },
+  "帕伊 河岸缺糧，我先採集食物補充庫存。": {
+    "zh": "帕伊 河岸缺糧，我先採集食物補充庫存。",
+    "en": "Payi's bank has food shortage, I will collect food first to supplement the stock."
+  },
+  "帕伊 發電站已完工，我想在河階營地興建鐵路車站。納赫特，你願意到河階營地同意提案、一起推進嗎？": {
+    "zh": "帕伊 發電站已完工，我想在河階營地興建鐵路車站。納赫特，你願意到河階營地同意提案、一起推進嗎？",
+    "en": "Pay: Power station has been completed, I would like to build a railway station in the river terrace camp. Nahet, would you agree to approve this proposal and jointly push it forward?"
+  },
+  "帕伊 磚造工廠已完工，我提議接著在沙漠台地興建發電站。納赫特，你願意同意並一起推進嗎？": {
+    "zh": "帕伊 磚造工廠已完工，我提議接著在沙漠台地興建發電站。納赫特，你願意同意並一起推進嗎？",
+    "en": "Pai K'ang, the brick factory is completed, I propose to build the power station on the desert plateau next. Nahet, will you agree and proceed together?"
+  },
+  "帕伊 納赫特，我願意合作興建神廟；我會同意提案並先備妥基礎所需的石料。": {
+    "zh": "帕伊 納赫特，我願意合作興建神廟；我會同意提案並先備妥基礎所需的石料。",
+    "en": "Pai Yehaet, I am willing to cooperate in building the temple; I will agree to the proposal and prepare the stone materials needed for the foundation."
+  },
+  "帕伊 胡伊正準備淨水廠的石塊，我先研究電力冷藏，避免重複加工。": {
+    "zh": "帕伊 胡伊正準備淨水廠的石塊，我先研究電力冷藏，避免重複加工。",
+    "en": "Pai Yi Hui Yi Is Preparing Stones for the Water Purification Plant. I Will First Study Power-Cooled Storage to Avoid Repeating the Processing."
+  },
+  "帕伊 胡伊，我支持在農田興建灌溉泵站；我會運些蘆葦過去。": {
+    "zh": "帕伊 胡伊，我支持在農田興建灌溉泵站；我會運些蘆葦過去。",
+    "en": "Pai Hui, I support the construction of an irrigation pump station in the farmland; I will transport some reeds over."
+  },
+  "帕伊 胡伊，我願意在沙漠台地同意磚造工廠提案，並協助施工。": {
+    "zh": "帕伊 胡伊，我願意在沙漠台地同意磚造工廠提案，並協助施工。",
+    "en": "Pai Huay, I agree to the brick factory proposal on the desert plateau and will assist in the construction."
+  },
+  "帕伊 胡伊，目前工程都已完工，也沒有列出新的工程。我會把身上的石材存入營地備用；蒂雅和塞努正在照料農田與供水。": {
+    "zh": "帕伊 胡伊，目前工程都已完工，也沒有列出新的工程。我會把身上的石材存入營地備用；蒂雅和塞努正在照料農田與供水。",
+    "en": "Pay: Hui, currently all engineering is completed, no new engineering is listed. I will store my stones in the camp for future use; Tia and Senu are currently maintaining the fields and water supply."
+  },
+  "帕伊 胡伊，謝謝告知。我會補充農田的備用水。": {
+    "zh": "帕伊 胡伊，謝謝告知。我會補充農田的備用水。",
+    "en": "Pai Hui, Thank you for informing me. I will supplement the backup water for the fields."
+  },
+  "帕伊 茅舍已修好，我去河岸取水，送到農田。": {
+    "zh": "帕伊 茅舍已修好，我去河岸取水，送到農田。",
+    "en": "Pa Yi The house has been repaired, I will go to the river bank to fetch water and deliver it to the fields."
+  },
+  "帕伊 蒂雅，幾座大型工程都已完工，我也贊成先休息；梅莉和塞努會留意補給與農田，我先在台地休息。": {
+    "zh": "帕伊 蒂雅，幾座大型工程都已完工，我也贊成先休息；梅莉和塞努會留意補給與農田，我先在台地休息。",
+    "en": "Pay: Tia, several large-scale engineering have been completed, I also agree to rest first; Meli and Senu will monitor supplies and fields, and I will rest on the plateau first."
+  },
+  "帕伊 蒂雅，電力冷藏已有研究成果。我想在農田興建冷藏糧倉，減緩糧食腐敗；你願意同意這項提案嗎？": {
+    "zh": "帕伊 蒂雅，電力冷藏已有研究成果。我想在農田興建冷藏糧倉，減緩糧食腐敗；你願意同意這項提案嗎？",
+    "en": "Pay: Tia, power refrigeration has already had research results. I would like to build a refrigerated grain warehouse in the fields to reduce food spoilage; would you agree to this proposal?"
+  },
+  "帕伊 車站下一階段需要八塊石塊，目前營地只有兩塊；納赫特正在準備加工，我先等原石送抵再協助。": {
+    "zh": "帕伊 車站下一階段需要八塊石塊，目前營地只有兩塊；納赫特正在準備加工，我先等原石送抵再協助。",
+    "en": "Pay: Station, the next stage requires 8 stones, currently the camp only has 2; Nahet is preparing for processing, I will first wait for the original stones to arrive before assisting."
   },
   "建築提案": {
     "zh": "建築提案",
@@ -1847,6 +2683,14 @@ window.FutureLabSectionStrings = {
     "zh": "旁白 亞當 · 飲水",
     "en": "Narrator Adam - Water"
   },
+  "旁白 伊莉亞：井水來源不足或超重（未完成）": {
+    "zh": "旁白 伊莉亞：井水來源不足或超重（未完成）",
+    "en": "Narrator: Yelia - Insufficient or Overweight Water Source (Not Completed)"
+  },
+  "旁白 伊莉亞：前往木材場。": {
+    "zh": "旁白 伊莉亞：前往木材場。",
+    "en": "Narrator: Elia: Going to the wood yard."
+  },
   "旁白 伊莉亞：前往東側岬角。": {
     "zh": "旁白 伊莉亞：前往東側岬角。",
     "en": "Narrator: Ilya: Going to the eastern cape."
@@ -1855,33 +2699,97 @@ window.FutureLabSectionStrings = {
     "zh": "旁白 伊莉亞：前往營地。",
     "en": "Narrator: Ilya: Going to the camp."
   },
+  "旁白 伊莉亞：前往石場。": {
+    "zh": "旁白 伊莉亞：前往石場。",
+    "en": "Narrator: Yelia: Go to the stone field."
+  },
   "旁白 伊莉亞：前往西側灣口。": {
     "zh": "旁白 伊莉亞：前往西側灣口。",
     "en": "Narrator: Elia: Go to the western bay."
+  },
+  "旁白 伊莉亞：前往黏土岸。": {
+    "zh": "旁白 伊莉亞：前往黏土岸。",
+    "en": "Narrator: Elia: Going to the clay shore."
+  },
+  "旁白 伊莉亞：卸下1份food。": {
+    "zh": "旁白 伊莉亞：卸下1份food。",
+    "en": "Narrator: Yilia removes 1 food."
   },
   "旁白 伊莉亞：卸下1份water。": {
     "zh": "旁白 伊莉亞：卸下1份water。",
     "en": "Narrator: Yilia: Discharge 1 water."
   },
+  "旁白 伊莉亞：卸下2份stone。": {
+    "zh": "旁白 伊莉亞：卸下2份stone。",
+    "en": "Narrator: Yilia removes 2 stones."
+  },
+  "旁白 伊莉亞：卸下3份stone。": {
+    "zh": "旁白 伊莉亞：卸下3份stone。",
+    "en": "Narrator: Yelia - Remove 3 Stones"
+  },
+  "旁白 伊莉亞：卸下3份water。": {
+    "zh": "旁白 伊莉亞：卸下3份water。",
+    "en": "Narrator: Yilia: Remove 3 units of water."
+  },
+  "旁白 伊莉亞：卸下4份stone。": {
+    "zh": "旁白 伊莉亞：卸下4份stone。",
+    "en": "Narrator: Yelia: Remove 4 units of stone."
+  },
   "旁白 伊莉亞：卸下4份water。": {
     "zh": "旁白 伊莉亞：卸下4份water。",
     "en": "Narrator: Elia: Unload 4 pieces of water."
+  },
+  "旁白 伊莉亞：卸下4份wood。": {
+    "zh": "旁白 伊莉亞：卸下4份wood。",
+    "en": "Narrator: Yilia: Removes 4 pieces of wood."
   },
   "旁白 伊莉亞：在東側岬角核對航標與方位，海圖已驗證，可建造海圖室。": {
     "zh": "旁白 伊莉亞：在東側岬角核對航標與方位，海圖已驗證，可建造海圖室。",
     "en": "Narrator: Ilya: Verify lighthouses and bearings at the eastern cape, chart has been verified, can build a chart room."
   },
+  "旁白 伊莉亞：存量不足或超過負重（未完成）": {
+    "zh": "旁白 伊莉亞：存量不足或超過負重（未完成）",
+    "en": "Narrator: Yilia's current stock is insufficient or exceeds the load capacity (not completed)."
+  },
+  "旁白 伊莉亞：就地採集 4 份木材，可搬回營地。": {
+    "zh": "旁白 伊莉亞：就地採集 4 份木材，可搬回營地。",
+    "en": "Narrator: Yilia: Collects 4 pieces of wood on-site, which can be brought back to the camp."
+  },
+  "旁白 伊莉亞：就地採集 4 份石料，可搬回營地。": {
+    "zh": "旁白 伊莉亞：就地採集 4 份石料，可搬回營地。",
+    "en": "Narrator: Yelia: Collect 4 units of stone on-site, which can be brought back to the camp."
+  },
+  "旁白 伊莉亞：已勘查陸地，可依需求與工料選擇設施。": {
+    "zh": "旁白 伊莉亞：已勘查陸地，可依需求與工料選擇設施。",
+    "en": "Narrator: Yilia: Have investigated the land, and can choose facilities according to needs and materials."
+  },
+  "旁白 伊莉亞：已登記建築需求：海象觀測站；尚未施工或取得能力。": {
+    "zh": "旁白 伊莉亞：已登記建築需求：海象觀測站；尚未施工或取得能力。",
+    "en": "Narrator: Yelia: The building needs have been registered: Whale Observation Station; not yet constructed or acquired capacity."
+  },
   "旁白 伊莉亞：已登記建築需求：船舶維修設施；尚未施工或取得能力。": {
     "zh": "旁白 伊莉亞：已登記建築需求：船舶維修設施；尚未施工或取得能力。",
     "en": "Narrator Yilia: Registered building requirements: Ship maintenance facilities; not yet constructed or acquired capacity."
+  },
+  "旁白 伊莉亞：已登記發展需求：海圖測繪技術；待補規則與素材，不代表已建造或新增人口。": {
+    "zh": "旁白 伊莉亞：已登記發展需求：海圖測繪技術；待補規則與素材，不代表已建造或新增人口。",
+    "en": "Narrator: Ilyana: Recorded development demand: sea charting technology; wait for rules and materials to be added, which does not mean the facility has been built or new population added."
   },
   "旁白 伊莉亞：從水井打取4份飲水，須卸至共用庫存": {
     "zh": "旁白 伊莉亞：從水井打取4份飲水，須卸至共用庫存",
     "en": "Narrator: Elia: Draw 4 pieces of water from the well, must unload them into the common storage."
   },
+  "旁白 伊莉亞：操作已驗證的導水槽：井源2水直接進入共用庫存。": {
+    "zh": "旁白 伊莉亞：操作已驗證的導水槽：井源2水直接進入共用庫存。",
+    "en": "Narrator: Yilia: The operation of the verified water channel has been validated: 2 units of well water directly enters the common storage."
+  },
   "旁白 伊莉亞：整理三處航標位置，用1木製作海圖底板，待岬角查驗。": {
     "zh": "旁白 伊莉亞：整理三處航標位置，用1木製作海圖底板，待岬角查驗。",
     "en": "Narrator: Ilya: Organize three lighthouse positions, make a sea chart base with 1 wood, wait for the cape inspection."
+  },
+  "旁白 伊莉亞：木材場與石場有可向內陸勘探的小路。（未完成）": {
+    "zh": "旁白 伊莉亞：木材場與石場有可向內陸勘探的小路。（未完成）",
+    "en": "Narrator: Elia: There is a small path leading to the inland from the wood yard and the stone yard. (Not completed)"
   },
   "旁白 伊莉亞：此處是海岸，聚落設施須選陸地。": {
     "zh": "旁白 伊莉亞：此處是海岸，聚落設施須選陸地。",
@@ -1898,6 +2806,222 @@ window.FutureLabSectionStrings = {
   "旁白 伊莉亞：海圖室 3/3，完工。": {
     "zh": "旁白 伊莉亞：海圖室 3/3，完工。",
     "en": "Narrator: Ilya: Chart room 3/3, completed."
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期645": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期645",
+    "en": "Narrator: Elia: Consume 1 water to take care of the garden, maintaining supply until life cycle 645"
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期647": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期647",
+    "en": "Narrator: Elia: Consume 1 water to take care of the garden, maintaining supply until life cycle 647"
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期648": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期648",
+    "en": "Narrator: Elia: Consume 1 water to take care of the garden, maintaining supply until life cycle 648"
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期651": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期651",
+    "en": "Narrator: Yilia: Consumes 1 unit of water to tend the garden, maintaining it until life cycle 651."
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期654": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期654",
+    "en": "Narrator: Yelia: Consume 1 water to care for the garden, maintaining the life cycle for 654."
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期655": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期655",
+    "en": "Narrator: Yelia: Consume 1 water to care for the garden, maintaining the life cycle for 655."
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期656": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期656",
+    "en": "Narrator Yelia: Consumes 1 water to tend the garden, maintains until life cycle 656"
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期658": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期658",
+    "en": "Narrator Yelia: Consumes 1 water to tend the garden, maintains until life cycle 658"
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期660": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期660",
+    "en": "Narrator: Yilia: Consuming 1 water to take care of the garden, maintaining until the life cycle 660"
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期671": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期671",
+    "en": "Narrator: Yilia: Consuming 1 water to take care of the garden, maintaining until the life cycle 671"
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期672": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期672",
+    "en": "Narrator: Yilia: Consume 1 water to tend the garden, and maintain until the life cycle 672"
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期673": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期673",
+    "en": "Narrator: Yilia: Consume 1 water to tend the garden, and maintain until the life cycle 673"
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期675": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期675",
+    "en": "Narrator Yilia: Consume 1 water for garden care, maintain until life cycle 675"
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期676": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期676",
+    "en": "Narrator Yilia: Consume 1 water for garden care, maintain until life cycle 676"
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期687": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期687",
+    "en": "Narrator Yilia: Consume 1 water for garden care, maintain until life cycle 687"
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期698": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期698",
+    "en": "Narrator Yilia: Consumes 1 water to care for the garden, maintaining until the life cycle of 698."
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期700": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期700",
+    "en": "Narrator Yilia: Consumes 1 water to care for the garden, maintaining until the life cycle of 700."
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期701": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期701",
+    "en": "Narrator: Yilia - consume 1 water to cultivate the garden, maintain until life cycle 701"
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期703": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期703",
+    "en": "Narrator: Yilia - consume 1 water to cultivate the garden, maintain until life cycle 703"
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期707": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期707",
+    "en": "Narrator: Yilia consumes 1 water to care for the garden, maintaining it through life cycle 707."
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期708": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期708",
+    "en": "Narrator: Yilia consumes 1 water to tend the garden, maintaining it until life cycle 708."
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期710": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期710",
+    "en": "Narrator: Yilia consumes 1 water to tend the garden, maintaining it until life cycle 710."
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期712": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期712",
+    "en": "Narrator: Yelia: consumes 1 water to take care of the garden, maintaining it until the life cycle reaches 712."
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期714": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期714",
+    "en": "Narrator: Yelia consumes 1 water to take care of the garden, maintaining it until the life cycle reaches 714."
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期717": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期717",
+    "en": "Narrator: Yelia: Consume 1 unit of water to take care of the garden, maintaining the food supply through life cycle 717"
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期719": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期719",
+    "en": "Narrator: Yilia consumes 1 water to maintain the garden, lasting through the 719th life cycle."
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期720": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期720",
+    "en": "Narrator Yilia: Consume 1 water to care for the garden, maintaining until the life cycle 720"
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期722": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期722",
+    "en": "Narrator Yilia: Consume 1 water to care for the garden, maintaining until the life cycle 722"
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期723": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期723",
+    "en": "Narrator Yilia: Consume 1 water to care for the garden, maintaining until the life cycle 723"
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期724": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期724",
+    "en": "Narrator: Yelia: Consume 1 water to tend the garden, maintain until life cycle 724"
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期725": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期725",
+    "en": "Narrator: Yelia: Consume 1 water to tend the garden, maintain until life cycle 725"
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期726": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期726",
+    "en": "Narrator: Yelia: Consume 1 water to tend the garden, maintain until life cycle 726"
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期727": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期727",
+    "en": "Narrator: Yelia: Consume 1 water to tend the garden, maintain until life cycle 727"
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期729": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期729",
+    "en": "Narrator: Yelia: Consume 1 unit of water to tend the garden, maintaining supply for life cycle 729"
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期731": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期731",
+    "en": "Narrator: Yelia: Consume 1 unit of water to tend the garden, maintaining supply for life cycle 731"
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期732": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期732",
+    "en": "Narrator: Yilia: Consume 1 water to tend the garden, maintaining until Life Cycle 732"
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期733": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期733",
+    "en": "Narrator: Yilia: Consume 1 unit of water to tend the garden, maintaining until Life Cycle 733"
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期735": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期735",
+    "en": "Narrator: Elia: Consume 1 water to care for the garden, maintaining life cycle 735"
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期737": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期737",
+    "en": "Narrator: Elia: Consume 1 water to care for the garden, maintaining life cycle 737"
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期738": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期738",
+    "en": "Narrator: Yelia: Consume 1 water to tend the garden, maintaining life cycle 738"
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期739": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期739",
+    "en": "Narrator: Yelia: Consume 1 water to tend the garden, maintaining life cycle 739"
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期741": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期741",
+    "en": "Narrator: Yelia: Consume 1 water to tend the garden, maintaining life cycle 741"
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期743": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期743",
+    "en": "Narrator: Yelia: Consumes 1 unit of water to take care of the garden, maintains until life cycle 743."
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期744": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期744",
+    "en": "Narrator: Yelia: Consumes 1 unit of water to take care of the garden, maintains until life cycle 744."
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期747": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期747",
+    "en": "Narrator Elia: Consumes 1 unit of water to care for the garden, maintaining until the life cycle of 747."
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期749": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期749",
+    "en": "Narrator Elia: Consumes 1 unit of water to care for the garden, maintaining until the life cycle of 749."
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期761": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期761",
+    "en": "Narrator: Ilyana: Consume 1 water to maintain the garden, until Life Cycle 761"
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期762": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期762",
+    "en": "Narrator: Yilia: Consumed 1 water to tend the garden, maintained until life cycle 762"
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期764": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期764",
+    "en": "Narrator: Yilia: Consumed 1 water to tend the garden, maintained until life cycle 764"
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期766": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期766",
+    "en": "Narrator: Yelia - Consume 1 Water to Care for the Garden, Maintain to Life Cycle 766"
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期767": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期767",
+    "en": "Narrator: Yelia - Consume 1 Water to Care for the Garden, Maintain to Life Cycle 767"
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期770": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期770",
+    "en": "Narrator: Yelia: Consume 1 unit of water to tend the garden, maintaining until life cycle 770"
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期771": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期771",
+    "en": "Narrator: Yilia: Consume 1 water to take care of the garden, maintain until life cycle 771"
+  },
+  "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期773": {
+    "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期773",
+    "en": "Narrator Elia: Consume 1 water to take care of the garden, maintaining the food supply until life cycle 773"
   },
   "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期775": {
     "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期775",
@@ -1919,6 +3043,22 @@ window.FutureLabSectionStrings = {
     "zh": "旁白 伊莉亞：消耗1水照料菜園，維持至生活週期821",
     "en": "Narration: Yilia consumes 1 water to care for the garden, maintained until the life cycle 821"
   },
+  "旁白 伊莉亞：用1石料修繕住屋，耐久恢復至100": {
+    "zh": "旁白 伊莉亞：用1石料修繕住屋，耐久恢復至100",
+    "en": "Narrator: Yelia - Repair the House with 1 Stone, Durability Rejuvenates to 100"
+  },
+  "旁白 伊莉亞：用1石料修繕水井，耐久恢復至100": {
+    "zh": "旁白 伊莉亞：用1石料修繕水井，耐久恢復至100",
+    "en": "Narrator: Yelia - Repair the Well with 1 Stone, Durability Rejuvenates to 100"
+  },
+  "旁白 伊莉亞：用1石料修繕菜園，耐久恢復至100": {
+    "zh": "旁白 伊莉亞：用1石料修繕菜園，耐久恢復至100",
+    "en": "Narrator: Yelia - Repair the Garden with 1 Stone, Durability Rejuvenates to 100"
+  },
+  "旁白 伊莉亞：發起對話。": {
+    "zh": "旁白 伊莉亞：發起對話。",
+    "en": "Narrator: Ilyana: Initiates a dialogue."
+  },
   "旁白 伊莉亞：等候並觀察。": {
     "zh": "旁白 伊莉亞：等候並觀察。",
     "en": "Narrator: Yelia: Wait and observe."
@@ -1927,9 +3067,45 @@ window.FutureLabSectionStrings = {
     "zh": "旁白 伊莉亞：補給休息，消耗1食物1水，精力恢復至100",
     "en": "Narrator: Ilya: Supply rest, consume 1 food 1 water, restore energy to 100"
   },
+  "旁白 伊莉亞：補給休息，消耗1食物1水，精力恢復至60": {
+    "zh": "旁白 伊莉亞：補給休息，消耗1食物1水，精力恢復至60",
+    "en": "Narrator: Yelia - Refueling, Consume 1 Food and 1 Water, Rejuvenate to 60"
+  },
+  "旁白 伊莉亞：補給休息，消耗1食物1水，精力恢復至70": {
+    "zh": "旁白 伊莉亞：補給休息，消耗1食物1水，精力恢復至70",
+    "en": "Narrator: Yelia: Supply rest, consume 1 unit of food and 1 unit of water, restoring energy to 70"
+  },
+  "旁白 伊莉亞：補給休息，消耗1食物1水，精力恢復至80": {
+    "zh": "旁白 伊莉亞：補給休息，消耗1食物1水，精力恢復至80",
+    "en": "Narrator: Yilia: Rest and consume 1 food and 1 water, energy restored to 80%"
+  },
+  "旁白 伊莉亞：補給休息，消耗1食物1水，精力恢復至90": {
+    "zh": "旁白 伊莉亞：補給休息，消耗1食物1水，精力恢復至90",
+    "en": "Narrator: Yelia: Supply rest, consume 1 unit of food and 1 unit of water, restoring vitality to 90"
+  },
+  "旁白 伊莉亞：裝載1份food。": {
+    "zh": "旁白 伊莉亞：裝載1份food。",
+    "en": "Narrator: Yelia: Load 1 portion of food."
+  },
+  "旁白 伊莉亞：裝載1份stone。": {
+    "zh": "旁白 伊莉亞：裝載1份stone。",
+    "en": "Narrator: Yilia: Loads 1 stone."
+  },
   "旁白 伊莉亞：裝載1份water。": {
     "zh": "旁白 伊莉亞：裝載1份water。",
     "en": "Narrator: Yilia: Load 1 water."
+  },
+  "旁白 伊莉亞：裝載2份stone。": {
+    "zh": "旁白 伊莉亞：裝載2份stone。",
+    "en": "Narrator: Yilia loads 2 stones."
+  },
+  "旁白 伊莉亞：裝載3份stone。": {
+    "zh": "旁白 伊莉亞：裝載3份stone。",
+    "en": "Narrator: Yelia - Load 3 Stones"
+  },
+  "旁白 伊莉亞：這條路線已經勘明。（未完成）": {
+    "zh": "旁白 伊莉亞：這條路線已經勘明。（未完成）",
+    "en": "Narrator: Elia: This route has been surveyed. (Not completed)"
   },
   "旁白 夏娃 · 交談": {
     "zh": "旁白 夏娃 · 交談",
@@ -2111,6 +3287,18 @@ window.FutureLabSectionStrings = {
     "zh": "旁白 夏娃 · 飲水",
     "en": "Narrator Eve · Drinking Water"
   },
+  "旁白 涅里奧：井水來源不足或超重（未完成）": {
+    "zh": "旁白 涅里奧：井水來源不足或超重（未完成）",
+    "en": "Narrator: Neriō: the water source is insufficient or overloaded (not completed)."
+  },
+  "旁白 涅里奧：前往中央沙灘。": {
+    "zh": "旁白 涅里奧：前往中央沙灘。",
+    "en": "Narrator: Neriio: Go to the central beach."
+  },
+  "旁白 涅里奧：前往木材場。": {
+    "zh": "旁白 涅里奧：前往木材場。",
+    "en": "Narrator: Neriio: Going to the wood yard."
+  },
   "旁白 涅里奧：前往東側岬角。": {
     "zh": "旁白 涅里奧：前往東側岬角。",
     "en": "Narrator: Neriō: Going to the eastern cape."
@@ -2119,25 +3307,269 @@ window.FutureLabSectionStrings = {
     "zh": "旁白 涅里奧：前往營地。",
     "en": "Narrator: Neriō: Going to the camp."
   },
+  "旁白 涅里奧：前往石場。": {
+    "zh": "旁白 涅里奧：前往石場。",
+    "en": "Narrator: Neriō: Go to the stone field."
+  },
   "旁白 涅里奧：前往西側灣口。": {
     "zh": "旁白 涅里奧：前往西側灣口。",
     "en": "Narrator: Neriio: Going to the western bay."
+  },
+  "旁白 涅里奧：卸下1份stone。": {
+    "zh": "旁白 涅里奧：卸下1份stone。",
+    "en": "Narrator: Neriō removes 1 stone."
   },
   "旁白 涅里奧：卸下1份water。": {
     "zh": "旁白 涅里奧：卸下1份water。",
     "en": "Narrator: Neriio: Discharge 1 water."
   },
+  "旁白 涅里奧：卸下3份stone。": {
+    "zh": "旁白 涅里奧：卸下3份stone。",
+    "en": "Narrator: Neriō: Remove 3 units of stone."
+  },
+  "旁白 涅里奧：卸下4份water。": {
+    "zh": "旁白 涅里奧：卸下4份water。",
+    "en": "Narrator: Neriō: Remove 4 units of water."
+  },
+  "旁白 涅里奧：存量不足或超過負重（未完成）": {
+    "zh": "旁白 涅里奧：存量不足或超過負重（未完成）",
+    "en": "Narrator: Neriō: Inventory is insufficient or exceeds the load capacity (not completed)"
+  },
+  "旁白 涅里奧：就地採集 3 份石料，可搬回營地。": {
+    "zh": "旁白 涅里奧：就地採集 3 份石料，可搬回營地。",
+    "en": "Narrator: Neriō: Collect 3 units of stone on-site, which can be brought back to the camp."
+  },
+  "旁白 涅里奧：已勘查陸地，可依需求與工料選擇設施。": {
+    "zh": "旁白 涅里奧：已勘查陸地，可依需求與工料選擇設施。",
+    "en": "Narrator: Nelio: Has investigated the land, and can choose to set up facilities according to needs and materials."
+  },
+  "旁白 涅里奧：已登記發展需求：海圖測繪技術；待補規則與素材，不代表已建造或新增人口。": {
+    "zh": "旁白 涅里奧：已登記發展需求：海圖測繪技術；待補規則與素材，不代表已建造或新增人口。",
+    "en": "Narrator: Nerio: Recorded development demand: sea charting technology; wait for rules and materials to be added, which does not mean the facility has been built or new population added."
+  },
+  "旁白 涅里奧：已登記發展需求：海象觀測站；待補規則與素材，不代表已建造或新增人口。": {
+    "zh": "旁白 涅里奧：已登記發展需求：海象觀測站；待補規則與素材，不代表已建造或新增人口。",
+    "en": "Narrator: Nelio: The development needs have been registered: Whale Observation Station; pending rules and materials, does not mean it has been built or new population added."
+  },
+  "旁白 涅里奧：已登記發展需求：港灣潮汐與水深監測；待補規則與素材，不代表已建造或新增人口。": {
+    "zh": "旁白 涅里奧：已登記發展需求：港灣潮汐與水深監測；待補規則與素材，不代表已建造或新增人口。",
+    "en": "Narrator: Neriio has registered the development demand for coastal tidal and depth monitoring; pending rules and materials do not mean it has been built or population added."
+  },
   "旁白 涅里奧：已登記發展需求：船舶維修設施；待補規則與素材，不代表已建造或新增人口。": {
     "zh": "旁白 涅里奧：已登記發展需求：船舶維修設施；待補規則與素材，不代表已建造或新增人口。",
     "en": "Narrator Neriio: Registered development requirements: Ship maintenance facilities; pending rules and materials, does not mean it has been built or population added."
+  },
+  "旁白 涅里奧：從水井打取4份飲水，須卸至共用庫存": {
+    "zh": "旁白 涅里奧：從水井打取4份飲水，須卸至共用庫存",
+    "en": "Narrator: Neriō: Draw 4 units of drinking water from the well, must be transferred to the common storage."
   },
   "旁白 涅里奧：操作已驗證的導水槽：井源2水直接進入共用庫存。": {
     "zh": "旁白 涅里奧：操作已驗證的導水槽：井源2水直接進入共用庫存。",
     "en": "Narrator: Neriolo: The operation of the water channel has been verified: the well source 2 water directly enters the common storage."
   },
+  "旁白 涅里奧：木材場與石場有可向內陸勘探的小路。（未完成）": {
+    "zh": "旁白 涅里奧：木材場與石場有可向內陸勘探的小路。（未完成）",
+    "en": "Narrator: Neriio: There are small paths inside the land that can be explored towards the mainland. (Not completed)"
+  },
   "旁白 涅里奧：此處是海岸，聚落設施須選陸地。": {
     "zh": "旁白 涅里奧：此處是海岸，聚落設施須選陸地。",
     "en": "Narrator: Neriō: This is the coast, settlements must select land."
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期646": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期646",
+    "en": "Narrator: Neriio: Consume 1 water to take care of the garden, maintaining supply until life cycle 646"
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期647": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期647",
+    "en": "Narrator: Neriio: Consume 1 water to take care of the garden, maintaining supply until life cycle 647"
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期648": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期648",
+    "en": "Narrator: Neriio: Consume 1 water to take care of the garden, maintaining supply until life cycle 648"
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期650": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期650",
+    "en": "Narrator: Nelio: Consumes 1 unit of water to tend the garden, maintaining it until life cycle 650."
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期653": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期653",
+    "en": "Narrator: Neriio: Consume 1 water to care for the garden, maintaining the life cycle for 653."
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期654": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期654",
+    "en": "Narrator: Neriio: Consume 1 water to care for the garden, maintaining the life cycle for 654."
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期655": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期655",
+    "en": "Narrator: Neriio: Consume 1 water to care for the garden, maintaining the life cycle for 655."
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期656": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期656",
+    "en": "Narrator: Neriio: Consume 1 water to care for the garden, maintaining the life cycle for 656."
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期657": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期657",
+    "en": "Narrator Neriō: Consumes 1 water to tend the garden, maintains until life cycle 657"
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期658": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期658",
+    "en": "Narrator Neriō: Consumes 1 water to tend the garden, maintains until life cycle 658"
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期660": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期660",
+    "en": "Narrator: Neriio: Consuming 1 water to take care of the garden, maintaining until the life cycle 660"
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期672": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期672",
+    "en": "Narrator: Neriio: Consume 1 water to tend the garden, and maintain until the life cycle 672"
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期675": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期675",
+    "en": "Narrator Neriio: Consume 1 water for garden care, maintain until life cycle 675"
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期676": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期676",
+    "en": "Narrator Neriio: Consume 1 water for garden care, maintain until life cycle 676"
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期699": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期699",
+    "en": "Narrator Nelio: Consumes 1 water to care for the garden, maintaining until the life cycle of 699."
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期701": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期701",
+    "en": "Narrator: Neriou - consume 1 water to cultivate the garden, maintain until life cycle 701"
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期705": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期705",
+    "en": "Narrator: Neriio: Consumes 1 water to care for the garden, maintaining it through life cycle 705."
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期707": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期707",
+    "en": "Narrator: Marlo consumes 1 water to care for the garden, maintaining it through life cycle 707."
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期708": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期708",
+    "en": "Narrator: Neriō consumes 1 water to tend the garden, maintaining it until life cycle 708."
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期710": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期710",
+    "en": "Narrator: Neriō consumes 1 water to tend the garden, maintaining it until life cycle 710."
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期712": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期712",
+    "en": "Narrator: Neriō: consumes 1 water to take care of the garden, maintaining it until the life cycle reaches 712."
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期714": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期714",
+    "en": "Narrator: Neriō consumes 1 water to take care of the garden, maintaining it until the life cycle reaches 714."
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期716": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期716",
+    "en": "Narrator: Nereio: Consume 1 unit of water to take care of the garden, maintaining the food supply through life cycle 716"
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期719": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期719",
+    "en": "Narrator: Neriō consumes 1 water to maintain the garden, lasting through the 719th life cycle."
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期722": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期722",
+    "en": "Narrator Nelio: Consume 1 water to care for the garden, maintaining until the life cycle 722"
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期724": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期724",
+    "en": "Narrator: Nelio: Consume 1 water to tend the garden, maintain until life cycle 724"
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期725": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期725",
+    "en": "Narrator: Nelio: Consume 1 water to tend the garden, maintain until life cycle 725"
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期727": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期727",
+    "en": "Narrator: Neriio: Consume 1 unit of water to tend the garden, maintaining supply for life cycle 727"
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期729": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期729",
+    "en": "Narrator: Neriio: Consume 1 unit of water to tend the garden, maintaining supply for life cycle 729"
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期730": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期730",
+    "en": "Narrator: Neriio: Consume 1 unit of water to tend the garden, maintaining supply for life cycle 730"
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期732": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期732",
+    "en": "Narrator: Neriō: Consume 1 water to tend the garden, maintaining until Life Cycle 732"
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期734": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期734",
+    "en": "Narrator: Neriō: Consume 1 unit of water to tend the garden, maintaining until Life Cycle 734"
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期735": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期735",
+    "en": "Narrator: Neriio: Consume 1 water to care for the garden, maintaining life cycle 735"
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期737": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期737",
+    "en": "Narrator: Nerio: Consume 1 water to tend the garden, maintaining life cycle 737"
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期740": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期740",
+    "en": "Narrator: Nerio: Consume 1 water to tend the garden, maintaining life cycle 740"
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期741": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期741",
+    "en": "Narrator: Nelio: Consumes 1 unit of water to take care of the garden, maintains until life cycle 741."
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期746": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期746",
+    "en": "Narrator Neri: Consumes 1 unit of water to care for the garden, maintaining until the life cycle of 746."
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期747": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期747",
+    "en": "Narrator Neri: Consumes 1 unit of water to care for the garden, maintaining until the life cycle of 747."
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期748": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期748",
+    "en": "Narrator Neri: Consumes 1 unit of water to care for the garden, maintaining until the life cycle of 748."
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期759": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期759",
+    "en": "Narrator: Nerio: Consume 1 water to maintain the garden, until Life Cycle 759"
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期761": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期761",
+    "en": "Narrator: Nerio: Consume 1 water to maintain the garden, until Life Cycle 761"
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期762": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期762",
+    "en": "Narrator: Neriio: Consumed 1 water to tend the garden, maintained until life cycle 762"
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期764": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期764",
+    "en": "Narrator: Neriio: Consumed 1 water to tend the garden, maintained until life cycle 764"
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期765": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期765",
+    "en": "Narrator: Nelio - Consume 1 Water to Care for the Garden, Maintain to Life Cycle 765"
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期766": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期766",
+    "en": "Narrator: Nelio - Consume 1 Water to Care for the Garden, Maintain to Life Cycle 766"
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期768": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期768",
+    "en": "Narrator: Neriō: Consume 1 unit of water to tend the garden, maintaining until life cycle 768"
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期771": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期771",
+    "en": "Narrator: Neriō: Consume 1 water to take care of the garden, maintain until life cycle 771"
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期773": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期773",
+    "en": "Narrator: Neriō: Consume 1 water to take care of the garden, maintain until life cycle 773"
+  },
+  "旁白 涅里奧：消耗1水照料菜園，維持至生活週期774": {
+    "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期774",
+    "en": "Narrator Neri: Consume 1 water to take care of the garden, maintaining the food supply until life cycle 774"
   },
   "旁白 涅里奧：消耗1水照料菜園，維持至生活週期775": {
     "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期775",
@@ -2155,6 +3587,10 @@ window.FutureLabSectionStrings = {
     "zh": "旁白 涅里奧：消耗1水照料菜園，維持至生活週期831",
     "en": "Narration: Neriō: Consumes 1 water to take care of the garden, maintains life cycle for 831."
   },
+  "旁白 涅里奧：用1石料修繕住屋，耐久恢復至100": {
+    "zh": "旁白 涅里奧：用1石料修繕住屋，耐久恢復至100",
+    "en": "Narrator: Neriō uses 1 stone to repair the house, restoring its durability to 100."
+  },
   "旁白 涅里奧：用1石料修繕住屋，耐久恢復至90": {
     "zh": "旁白 涅里奧：用1石料修繕住屋，耐久恢復至90",
     "en": "Narrator: Neriō: Repair the house with 1 stone, restore durability to 90"
@@ -2167,25 +3603,69 @@ window.FutureLabSectionStrings = {
     "zh": "旁白 涅里奧：用1石料修繕菜園，耐久恢復至89",
     "en": "Narrator: Neriō: Repair the garden with 1 stone, restore durability to 89"
   },
+  "旁白 涅里奧：發起對話。": {
+    "zh": "旁白 涅里奧：發起對話。",
+    "en": "Narrator: Nerio: Initiates a dialogue."
+  },
   "旁白 涅里奧：等候並觀察。": {
     "zh": "旁白 涅里奧：等候並觀察。",
     "en": "Narrator: Neriō: Wait and observe."
+  },
+  "旁白 涅里奧：精力已充足（未完成）": {
+    "zh": "旁白 涅里奧：精力已充足（未完成）",
+    "en": "Narrator: Neriio: My energy is sufficient (not completed)"
   },
   "旁白 涅里奧：補給休息，消耗1食物1水，精力恢復至100": {
     "zh": "旁白 涅里奧：補給休息，消耗1食物1水，精力恢復至100",
     "en": "Narration: Neriō consumes 1 food and 1 water for rest, energy restored to 100"
   },
+  "旁白 涅里奧：補給休息，消耗1食物1水，精力恢復至70": {
+    "zh": "旁白 涅里奧：補給休息，消耗1食物1水，精力恢復至70",
+    "en": "Narrator: Neriō: Supply rest, consume 1 unit of food and 1 unit of water, restoring vitality to 70"
+  },
+  "旁白 涅里奧：補給休息，消耗1食物1水，精力恢復至90": {
+    "zh": "旁白 涅里奧：補給休息，消耗1食物1水，精力恢復至90",
+    "en": "Narrator: Nelio - Refueling, Consume 1 Food and 1 Water, Rejuvenate to 90"
+  },
+  "旁白 涅里奧：裝載1份stone。": {
+    "zh": "旁白 涅里奧：裝載1份stone。",
+    "en": "Narrator: Neriō loads 1 stone."
+  },
   "旁白 涅里奧：裝載1份water。": {
     "zh": "旁白 涅里奧：裝載1份water。",
     "en": "Narrator: Neriio: Load 1 water."
+  },
+  "旁白 涅里奧：這條路線已經勘明。（未完成）": {
+    "zh": "旁白 涅里奧：這條路線已經勘明。（未完成）",
+    "en": "Narrator: Neriio: This route has been surveyed. (Not completed)"
+  },
+  "旁白 馬洛：井水來源不足或超重（未完成）": {
+    "zh": "旁白 馬洛：井水來源不足或超重（未完成）",
+    "en": "Narrator: Marlo: Insufficient well water or overloaded (not completed)"
+  },
+  "旁白 馬洛：你已提出這項需求，等待規則與素材支援（未完成）": {
+    "zh": "旁白 馬洛：你已提出這項需求，等待規則與素材支援（未完成）",
+    "en": "Narrator Malo: You have already proposed this need, waiting for rules and materials support (not completed)"
+  },
+  "旁白 馬洛：前往木材場。": {
+    "zh": "旁白 馬洛：前往木材場。",
+    "en": "Narrator: Marlo: Going to the wood yard."
   },
   "旁白 馬洛：前往營地。": {
     "zh": "旁白 馬洛：前往營地。",
     "en": "Narrator: Marlo: Going to the camp."
   },
+  "旁白 馬洛：前往石場。": {
+    "zh": "旁白 馬洛：前往石場。",
+    "en": "Narrator: Malō: Go to the stone field."
+  },
   "旁白 馬洛：前往西側灣口。": {
     "zh": "旁白 馬洛：前往西側灣口。",
     "en": "Narrator: Marlo: Go to the western bay."
+  },
+  "旁白 馬洛：卸下1份stone。": {
+    "zh": "旁白 馬洛：卸下1份stone。",
+    "en": "Narrator: Malo: Removes 1 stone."
   },
   "旁白 馬洛：卸下1份water。": {
     "zh": "旁白 馬洛：卸下1份water。",
@@ -2195,9 +3675,49 @@ window.FutureLabSectionStrings = {
     "zh": "旁白 馬洛：卸下3份stone。",
     "en": "Narrator: Marlo: Remove 3 pieces of stone."
   },
+  "旁白 馬洛：卸下3份water。": {
+    "zh": "旁白 馬洛：卸下3份water。",
+    "en": "Narrator: Malō: Remove 3 units of water."
+  },
+  "旁白 馬洛：卸下4份stone。": {
+    "zh": "旁白 馬洛：卸下4份stone。",
+    "en": "Narrator: Malō: Remove 4 units of stone."
+  },
+  "旁白 馬洛：卸下4份water。": {
+    "zh": "旁白 馬洛：卸下4份water。",
+    "en": "Narrator: Marlo: Remove 4 units of water."
+  },
+  "旁白 馬洛：就地採集 4 份石料，可搬回營地。": {
+    "zh": "旁白 馬洛：就地採集 4 份石料，可搬回營地。",
+    "en": "Narrator: Malō: Collect 4 units of stone on-site, which can be brought back to the camp."
+  },
+  "旁白 馬洛：已勘查陸地，可依需求與工料選擇設施。": {
+    "zh": "旁白 馬洛：已勘查陸地，可依需求與工料選擇設施。",
+    "en": "Narrator: Marlo: Have investigated the land, and can choose facilities according to needs and materials."
+  },
+  "旁白 馬洛：已登記建築需求：海關檢疫站；尚未施工或取得能力。": {
+    "zh": "旁白 馬洛：已登記建築需求：海關檢疫站；尚未施工或取得能力。",
+    "en": "Narrator: Marlo: The building demand has been registered: customs and quarantine station; not yet constructed or obtained capacity."
+  },
+  "旁白 馬洛：已登記發展需求：海圖測繪技術；待補規則與素材，不代表已建造或新增人口。": {
+    "zh": "旁白 馬洛：已登記發展需求：海圖測繪技術；待補規則與素材，不代表已建造或新增人口。",
+    "en": "Narrator Mallo: Already registered development needs for sea chart mapping technology; pending rules and materials do not mean the facility has been built or new population added."
+  },
+  "旁白 馬洛：從水井打取4份飲水，須卸至共用庫存": {
+    "zh": "旁白 馬洛：從水井打取4份飲水，須卸至共用庫存",
+    "en": "Narrator: Marlo: Draw 4 units of drinking water from the well, must be transferred to the common storage."
+  },
+  "旁白 馬洛：搬運欄位無效（未完成）": {
+    "zh": "旁白 馬洛：搬運欄位無效（未完成）",
+    "en": "Narrator: Malō: The loading area is ineffective (not completed)"
+  },
   "旁白 馬洛：操作已驗證的導水槽：井源2水直接進入共用庫存。": {
     "zh": "旁白 馬洛：操作已驗證的導水槽：井源2水直接進入共用庫存。",
     "en": "Narrator: Marlo: The operation of the water channel has been verified: water from well 2 directly enters the common storage facility."
+  },
+  "旁白 馬洛：木材場與石場有可向內陸勘探的小路。（未完成）": {
+    "zh": "旁白 馬洛：木材場與石場有可向內陸勘探的小路。（未完成）",
+    "en": "Narrator: Marlo: There is a small path leading to the inland from the wood yard and stone yard. (Not completed)"
   },
   "旁白 馬洛：此處是海岸，聚落設施須選陸地。": {
     "zh": "旁白 馬洛：此處是海岸，聚落設施須選陸地。",
@@ -2206,6 +3726,210 @@ window.FutureLabSectionStrings = {
   "旁白 馬洛：此需求已登記（未完成）": {
     "zh": "旁白 馬洛：此需求已登記（未完成）",
     "en": "Narrator: Marlo: This requirement has been registered (not completed)."
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期645": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期645",
+    "en": "Narrator: Marlo: Consume 1 water to take care of the garden, maintaining supply until life cycle 645"
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期647": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期647",
+    "en": "Narrator: Marlo: Consume 1 water to take care of the garden, maintaining supply until life cycle 647"
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期648": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期648",
+    "en": "Narrator: Malo: Consumes 1 unit of water to tend the garden, maintaining it until life cycle 648."
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期652": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期652",
+    "en": "Narrator: Malo consumes 1 unit of water to tend the garden, maintaining it until life cycle 652."
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期654": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期654",
+    "en": "Narrator: Marlo: Consume 1 water to care for the garden, maintaining the life cycle for 654."
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期655": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期655",
+    "en": "Narrator: Marlo: Consume 1 water to care for the garden, maintaining the life cycle for 655."
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期656": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期656",
+    "en": "Narrator Marlo: Consumes 1 water to tend the garden, maintains until life cycle 656"
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期657": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期657",
+    "en": "Narrator Marlo: Consumes 1 water to tend the garden, maintains until life cycle 657"
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期658": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期658",
+    "en": "Narrator Marlo: Consumes 1 water to tend the garden, maintains until life cycle 658"
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期660": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期660",
+    "en": "Narrator: Marlo: Consuming 1 water to take care of the garden, maintaining until the life cycle 660"
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期670": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期670",
+    "en": "Narrator: Marlo: Consuming 1 water to take care of the garden, maintaining until the life cycle 670"
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期673": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期673",
+    "en": "Narrator: Marlo: Consume 1 water to tend the garden, and maintain until the life cycle 673"
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期674": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期674",
+    "en": "Narrator: Marlo: Consume 1 water to tend the garden, and maintain until the life cycle 674"
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期677": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期677",
+    "en": "Narrator Marlo: Consume 1 water for garden care, maintain until life cycle 677"
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期697": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期697",
+    "en": "Narrator Marlo: Consumes 1 water to care for the garden, maintaining until the life cycle of 697."
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期698": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期698",
+    "en": "Narrator Marlo: Consumes 1 water to care for the garden, maintaining until the life cycle of 698."
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期700": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期700",
+    "en": "Narrator Marlo: Consumes 1 water to care for the garden, maintaining until the life cycle of 700."
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期701": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期701",
+    "en": "Narrator: Malo - consume 1 water to cultivate the garden, maintain until life cycle 701"
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期703": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期703",
+    "en": "Narrator: Malo - consume 1 water to cultivate the garden, maintain until life cycle 703"
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期704": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期704",
+    "en": "Narrator: Malo - consume 1 water to cultivate the garden, maintain until life cycle 704"
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期705": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期705",
+    "en": "Narrator: Marlo: Consumes 1 water to care for the garden, maintaining it through life cycle 705."
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期706": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期706",
+    "en": "Narrator: Marlo: Consumes 1 water to care for the garden, maintaining it through life cycle 706."
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期707": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期707",
+    "en": "Narrator: Marlo consumes 1 water to care for the garden, maintaining it through life cycle 707."
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期708": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期708",
+    "en": "Narrator: Malo consumes 1 water to tend the garden, maintaining it until life cycle 708."
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期709": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期709",
+    "en": "Narrator: Malo consumes 1 water to tend the garden, maintaining it until life cycle 709."
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期710": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期710",
+    "en": "Narrator: Malo consumes 1 water to tend the garden, maintaining it until life cycle 710."
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期712": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期712",
+    "en": "Narrator: Marlo: consumes 1 water to take care of the garden, maintaining it until the life cycle reaches 712."
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期715": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期715",
+    "en": "Narrator: Marlo: Consume 1 unit of water to take care of the garden, maintaining the food supply through life cycle 715"
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期719": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期719",
+    "en": "Narrator: Marlo consumes 1 water to maintain the garden, lasting through the 719th life cycle."
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期722": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期722",
+    "en": "Narrator Marlo: Consume 1 water to care for the garden, maintaining until the life cycle 722"
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期724": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期724",
+    "en": "Narrator: Marlo: Consume 1 water to tend the garden, maintain until life cycle 724"
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期728": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期728",
+    "en": "Narrator: Marlo: Consume 1 unit of water to tend the garden, maintaining supply for life cycle 728"
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期729": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期729",
+    "en": "Narrator: Marlo: Consume 1 unit of water to tend the garden, maintaining supply for life cycle 729"
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期731": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期731",
+    "en": "Narrator: Malō: Consume 1 water to tend the garden, maintaining until Life Cycle 731"
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期732": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期732",
+    "en": "Narrator: Malō: Consume 1 water to tend the garden, maintaining until Life Cycle 732"
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期734": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期734",
+    "en": "Narrator: Malō: Consume 1 unit of water to tend the garden, maintaining until Life Cycle 734"
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期736": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期736",
+    "en": "Narrator: Malo: Consume 1 water to care for the garden, maintaining life cycle 736"
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期737": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期737",
+    "en": "Narrator: Malo: Consume 1 water to tend the garden, maintaining life cycle 737"
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期739": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期739",
+    "en": "Narrator: Malo: Consume 1 water to tend the garden, maintaining life cycle 739"
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期740": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期740",
+    "en": "Narrator: Malo: Consume 1 water to tend the garden, maintaining life cycle 740"
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期742": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期742",
+    "en": "Narrator: Marlo: Consumes 1 unit of water to take care of the garden, maintains until life cycle 742."
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期744": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期744",
+    "en": "Narrator: Marlo: Consumes 1 unit of water to take care of the garden, maintains until life cycle 744."
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期745": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期745",
+    "en": "Narrator Mallo: Consumes 1 unit of water to care for the garden, maintaining until the life cycle of 745."
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期747": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期747",
+    "en": "Narrator Mallo: Consumes 1 unit of water to care for the garden, maintaining until the life cycle of 747."
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期760": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期760",
+    "en": "Narrator: Marlo: Consume 1 water to maintain the garden, until Life Cycle 760"
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期761": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期761",
+    "en": "Narrator: Marlo: Consume 1 water to maintain the garden, until Life Cycle 761"
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期762": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期762",
+    "en": "Narrator: Marlo: Consume 1 water to maintain the garden, until Life Cycle 762"
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期763": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期763",
+    "en": "Narrator: Marlo: Consumed 1 water to tend the garden, maintained until life cycle 763"
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期766": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期766",
+    "en": "Narrator: Mallo - Consume 1 Water to Care for the Garden, Maintain to Life Cycle 766"
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期769": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期769",
+    "en": "Narrator: Malō: Consume 1 unit of water to tend the garden, maintaining until life cycle 769"
+  },
+  "旁白 馬洛：消耗1水照料菜園，維持至生活週期774": {
+    "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期774",
+    "en": "Narrator Malo: Consume 1 water to take care of the garden, maintaining the food supply until life cycle 774"
   },
   "旁白 馬洛：消耗1水照料菜園，維持至生活週期775": {
     "zh": "旁白 馬洛：消耗1水照料菜園，維持至生活週期775",
@@ -2239,17 +3963,49 @@ window.FutureLabSectionStrings = {
     "zh": "旁白 馬洛：用1石料修繕菜園，耐久恢復至100",
     "en": "Narrator: Marlo: Use 1 stone to repair the garden, durability restored to 100"
   },
+  "旁白 馬洛：發起對話。": {
+    "zh": "旁白 馬洛：發起對話。",
+    "en": "Narrator Marlo: Initiate a dialogue."
+  },
   "旁白 馬洛：等候並觀察。": {
     "zh": "旁白 馬洛：等候並觀察。",
     "en": "Narration: Marlo: Waiting and observing."
+  },
+  "旁白 馬洛：自主目標：安全航運與港口貿易；已保存意圖，尚不代表達成": {
+    "zh": "旁白 馬洛：自主目標：安全航運與港口貿易；已保存意圖，尚不代表達成",
+    "en": "Narrator: Marlo: Autonomous goals: safe navigation and port trade; the intention has been saved, but it does not represent achievement yet."
+  },
+  "旁白 馬洛：補給休息，消耗1食物1水，精力恢復至100": {
+    "zh": "旁白 馬洛：補給休息，消耗1食物1水，精力恢復至100",
+    "en": "Narrator Malo: Rest and supplement, consume 1 food and 1 water, energy restored to 100"
+  },
+  "旁白 馬洛：補給休息，消耗1食物1水，精力恢復至70": {
+    "zh": "旁白 馬洛：補給休息，消耗1食物1水，精力恢復至70",
+    "en": "Narrator: Malō: Supply rest, consume 1 food and 1 water, energy restored to 70"
+  },
+  "旁白 馬洛：補給休息，消耗1食物1水，精力恢復至80": {
+    "zh": "旁白 馬洛：補給休息，消耗1食物1水，精力恢復至80",
+    "en": "Narrator Marlo: Rest and supplement, consumes 1 food and 1 water, regaining energy to 80."
   },
   "旁白 馬洛：補給休息，消耗1食物1水，精力恢復至90": {
     "zh": "旁白 馬洛：補給休息，消耗1食物1水，精力恢復至90",
     "en": "Narrator: Marlo: Rest and consume 1 food and 1 water, energy restored to 90"
   },
+  "旁白 馬洛：裝載1份stone。": {
+    "zh": "旁白 馬洛：裝載1份stone。",
+    "en": "Narrator: Malo: Loads 1 stone."
+  },
+  "旁白 馬洛：裝載1份water。": {
+    "zh": "旁白 馬洛：裝載1份water。",
+    "en": "Narrator Malo: Load 1 piece of water."
+  },
   "旁白 馬洛：裝載3份stone。": {
     "zh": "旁白 馬洛：裝載3份stone。",
     "en": "Narrator: Marlo: Load 3 pieces of stone."
+  },
+  "旁白 馬洛：這條路線已經勘明。（未完成）": {
+    "zh": "旁白 馬洛：這條路線已經勘明。（未完成）",
+    "en": "Narrator: Marlo: This route has been surveyed. (Not completed)"
   },
   "旁觀鏡頭": {
     "zh": "旁觀鏡頭",
@@ -2303,6 +4059,30 @@ window.FutureLabSectionStrings = {
     "zh": "木材場",
     "en": "Wood field"
   },
+  "未完成：提案不存在或已同意": {
+    "zh": "未完成：提案不存在或已同意",
+    "en": "Incomplete: Proposal does not exist or has been agreed"
+  },
+  "未完成：材料或補給不足": {
+    "zh": "未完成：材料或補給不足",
+    "en": "Incomplete: Materials or supplies are insufficient"
+  },
+  "未完成：無可照料農田或正淹水": {
+    "zh": "未完成：無可照料農田或正淹水",
+    "en": "Incomplete: No fields to take care of or under water flooding."
+  },
+  "未完成：精力不足": {
+    "zh": "未完成：精力不足",
+    "en": "Uncompleted: Insufficient Energy"
+  },
+  "未完成：計畫路徑中斷": {
+    "zh": "未完成：計畫路徑中斷",
+    "en": "Uncompleted: Path Interrupted"
+  },
+  "未完成：須兩人同意同址提案": {
+    "zh": "未完成：須兩人同意同址提案",
+    "en": "Uncompleted: Requires Two People's Agreement for the Same Site Proposal"
+  },
   "本段拖運完成。": {
     "zh": "本段拖運完成。",
     "en": "This segment has been dragged and completed."
@@ -2330,6 +4110,154 @@ window.FutureLabSectionStrings = {
   "梅莉": {
     "zh": "梅莉",
     "en": "Meri"
+  },
+  "梅莉 塞努，你也打算照料農田；我先去看看，若你已經完成，我再重新評估。": {
+    "zh": "梅莉 塞努，你也打算照料農田；我先去看看，若你已經完成，我再重新評估。",
+    "en": "Meli Senu, you are also planning to care for the fields; I will first go and check, and if you have already completed it, I will re-evaluate again."
+  },
+  "梅莉 塞努，我會運水到農田，方便你照料；你可以依現況決定是否使用。": {
+    "zh": "梅莉 塞努，我會運水到農田，方便你照料；你可以依現況決定是否使用。",
+    "en": "Meli Senu, I will bring water to the fields, which will make it easier for you to take care of them; you can decide whether to use it based on the current situation."
+  },
+  "梅莉 塞努，農田目前需要照料和維修，我先在這裡處理；你可以依現況決定自己的工作。": {
+    "zh": "梅莉 塞努，農田目前需要照料和維修，我先在這裡處理；你可以依現況決定自己的工作。",
+    "en": "Meli Senu, the fields currently need care and repair. I will handle this first; you can decide your own work based on the current situation."
+  },
+  "梅莉 帕伊，鐵路車站已有蒂雅續建，我提議在河階營地興建現代醫院；你願意同意這項提案嗎？": {
+    "zh": "梅莉 帕伊，鐵路車站已有蒂雅續建，我提議在河階營地興建現代醫院；你願意同意這項提案嗎？",
+    "en": "Merry Pai, the railway station has been continued construction by Tia, I propose building a modern hospital in the river terrace camp; would you agree to this proposal?"
+  },
+  "梅莉 我先休息恢復體力，再協助補充食水。": {
+    "zh": "梅莉 我先休息恢復體力，再協助補充食水。",
+    "en": "Melie I rest and recover my strength, then assist in replenishing water."
+  },
+  "梅莉 我先休息恢復體力，再幫忙補充食水。": {
+    "zh": "梅莉 我先休息恢復體力，再幫忙補充食水。",
+    "en": "Mely I will rest first to recover my strength, then help supplement the water supply."
+  },
+  "梅莉 我先休息恢復體力，好協助補充食水。": {
+    "zh": "梅莉 我先休息恢復體力，好協助補充食水。",
+    "en": "Meli I will rest and recover my energy first, to assist in replenishing food supplies."
+  },
+  "梅莉 我先休息恢復體力，才能協助補充食水。": {
+    "zh": "梅莉 我先休息恢復體力，才能協助補充食水。",
+    "en": "Meli I will rest and recover my energy first, then assist in replenishing food supplies."
+  },
+  "梅莉 我先休息恢復體力，才能採集食水並修復住所。": {
+    "zh": "梅莉 我先休息恢復體力，才能採集食水並修復住所。",
+    "en": "Meli I will rest to recover strength, then collect drinking water and repair the house."
+  },
+  "梅莉 我先休息恢復體力，才能補充食水。": {
+    "zh": "梅莉 我先休息恢復體力，才能補充食水。",
+    "en": "Me Li I rest to recover my energy, then supplement the village's drinking water."
+  },
+  "梅莉 我先休息恢復體力，接著補充飲水。": {
+    "zh": "梅莉 我先休息恢復體力，接著補充飲水。",
+    "en": "Melie I will rest and recover my energy first, then supplement drinking water."
+  },
+  "梅莉 我先休息恢復體力，準備採集食水。": {
+    "zh": "梅莉 我先休息恢復體力，準備採集食水。",
+    "en": "Meli I will rest first, recover my energy, prepare to collect water."
+  },
+  "梅莉 我先休息，恢復體力後協助補充食水。": {
+    "zh": "梅莉 我先休息，恢復體力後協助補充食水。",
+    "en": "Meli I will rest first, recover my energy, then assist in replenishing water."
+  },
+  "梅莉 我先休息，恢復體力後採集飲水。": {
+    "zh": "梅莉 我先休息，恢復體力後採集飲水。",
+    "en": "Mei Li I will rest first, then recover my energy and collect drinking water."
+  },
+  "梅莉 我先休息，恢復體力後補充聚落食水。": {
+    "zh": "梅莉 我先休息，恢復體力後補充聚落食水。",
+    "en": "Meli I will rest to recover strength, then supplement the village's drinking water."
+  },
+  "梅莉 我先休息，恢復體力後補充食水。": {
+    "zh": "梅莉 我先休息，恢復體力後補充食水。",
+    "en": "Melie I rest, recover my strength, then replenish water."
+  },
+  "梅莉 我先在河岸採集食物，補充聚落存糧。": {
+    "zh": "梅莉 我先在河岸採集食物，補充聚落存糧。",
+    "en": "Melie I collect food at the bank to supplement the village's stored grain."
+  },
+  "梅莉 我先在河岸採集飲水，補充聚落所需。": {
+    "zh": "梅莉 我先在河岸採集飲水，補充聚落所需。",
+    "en": "Mei Li I will collect drinking water first on the river bank to supplement the village's needs."
+  },
+  "梅莉 我先恢復體力，再採集聚落需要的食水。": {
+    "zh": "梅莉 我先恢復體力，再採集聚落需要的食水。",
+    "en": "Meli I will first recover my energy, then collect water needed for the settlement."
+  },
+  "梅莉 我先恢復體力，才能繼續補充食水。": {
+    "zh": "梅莉 我先恢復體力，才能繼續補充食水。",
+    "en": "Mei Li I will recover my energy first, then continue to supplement the village's food supply."
+  },
+  "梅莉 我先把背包裡的蘆葦存入河岸庫存，供大家取用。": {
+    "zh": "梅莉 我先把背包裡的蘆葦存入河岸庫存，供大家取用。",
+    "en": "Meli I will first put the reeds in the riverbank storage, for everyone to take."
+  },
+  "梅莉 我先採集河岸的食物，補充聚落存糧。": {
+    "zh": "梅莉 我先採集河岸的食物，補充聚落存糧。",
+    "en": "Me Li I collect food on the river bank, supplement the village's stored grain."
+  },
+  "梅莉 我先歇息恢復體力，再協助補充食水。": {
+    "zh": "梅莉 我先歇息恢復體力，再協助補充食水。",
+    "en": "Melie I rest and recover my strength, then assist in replenishing water."
+  },
+  "梅莉 河岸沒有共用糧食，我先採集食物。": {
+    "zh": "梅莉 河岸沒有共用糧食，我先採集食物。",
+    "en": "Mei Li I will collect food first since the river bank does not have shared food reserves."
+  },
+  "梅莉 河岸缺水，我先採集飲水。": {
+    "zh": "梅莉 河岸缺水，我先採集飲水。",
+    "en": "Melie The riverbank is dry, so I will collect water first."
+  },
+  "梅莉 河岸缺水，我先採集飲水供大家使用。": {
+    "zh": "梅莉 河岸缺水，我先採集飲水供大家使用。",
+    "en": "Meli The bank of the river is short of water, I will first collect water to be used by all."
+  },
+  "梅莉 河岸缺水，我先採集飲水補充共用庫存。": {
+    "zh": "梅莉 河岸缺水，我先採集飲水補充共用庫存。",
+    "en": "Meli The riverbank is dry, so I will collect water first to supplement the common storage."
+  },
+  "梅莉 河岸缺糧，我先採集食物。": {
+    "zh": "梅莉 河岸缺糧，我先採集食物。",
+    "en": "Meli Chen lack food, I will collect food first."
+  },
+  "梅莉 河岸還沒有儲水，我先採集飲水。": {
+    "zh": "梅莉 河岸還沒有儲水，我先採集飲水。",
+    "en": "Meli's bank has no water, I will collect drinking water first."
+  },
+  "梅莉 納赫特，我同意這項正確的提案，會協助興建淨水廠。": {
+    "zh": "梅莉 納赫特，我同意這項正確的提案，會協助興建淨水廠。",
+    "en": "Meli Nahet, I Agree to This Correct Proposal, I Will Assist in Building the Water Purification Plant."
+  },
+  "梅莉 納赫特，我願意合作興建公共淨水廠；我先同意提案並開始基礎工程。": {
+    "zh": "梅莉 納赫特，我願意合作興建公共淨水廠；我先同意提案並開始基礎工程。",
+    "en": "Meli Nahet, I Will Cooperate in Building the Public Water Purification Plant; I Will First Agree to the Proposal and Begin the Foundation Work."
+  },
+  "梅莉 胡伊，車站和醫院都已完工，暫時沒有新工程可推進。我會把身上的石材留在營地備用；蒂雅和塞努正照看農田與供水。": {
+    "zh": "梅莉 胡伊，車站和醫院都已完工，暫時沒有新工程可推進。我會把身上的石材留在營地備用；蒂雅和塞努正照看農田與供水。",
+    "en": "Meli: Hui, the station and hospital have been completed, currently no new engineering is being pushed. I will leave my stones in the camp for future use; Tia and Senu are currently maintaining the fields and water supply."
+  },
+  "梅莉 蒂雅也去採集食物了，我先帶一趟回農田。": {
+    "zh": "梅莉 蒂雅也去採集食物了，我先帶一趟回農田。",
+    "en": "Melie Tia Ya also went to collect food, I will first take a trip back to the fields."
+  },
+  "梅莉 蒂雅，我也贊成先休息。塞努會留意農田和補給，我休息後去河階營地看看。": {
+    "zh": "梅莉 蒂雅，我也贊成先休息。塞努會留意農田和補給，我休息後去河階營地看看。",
+    "en": "Meli Tia, I also agree to take a break first. Senu will monitor the fields and supplies, and I will go to the river terrace after resting."
+  },
+  "梅莉 謝謝大家幫忙，我現在去修復農田。": {
+    "zh": "梅莉 謝謝大家幫忙，我現在去修復農田。",
+    "en": "Mely Thank you all for helping, I will go repair the fields now."
+  },
+  "梅莉 農田已經修好了，塞努正在照料，我去河岸採集食物補充儲備。": {
+    "zh": "梅莉 農田已經修好了，塞努正在照料，我去河岸採集食物補充儲備。",
+    "en": "Melie The fields have been repaired, Senu is taking care of the crops, I will collect food along the river bank to supplement the reserves."
+  },
+  "梅莉 農田已經荒廢了，我先休息，再帶蘆葦去修復。": {
+    "zh": "梅莉 農田已經荒廢了，我先休息，再帶蘆葦去修復。",
+    "en": "Mely The fields are now abandoned, and I will rest first, then bring reeds to repair them."
   },
   "棧橋與商船停靠地": {
     "zh": "棧橋與商船停靠地",
@@ -2497,7 +4425,7 @@ window.FutureLabSectionStrings = {
   },
   "河東沃土": {
     "zh": "河東沃土",
-    "en": "Fertile Land to the East"
+    "en": "Fertile ground east of the river"
   },
   "河畔草地": {
     "zh": "河畔草地",
@@ -3715,33 +5643,377 @@ window.FutureLabSectionStrings = {
     "zh": "涅里奧",
     "en": "Nerio"
   },
+  "涅里奧 三處海岸已有航標，我先前往灣口巡查碼頭與航標狀況。": {
+    "zh": "涅里奧 三處海岸已有航標，我先前往灣口巡查碼頭與航標狀況。",
+    "en": "Neri Three coastal areas already have lighthouses, I will first go to the bay to inspect the wharf and lighthouse conditions."
+  },
+  "涅里奧 三處海岸已有航標；先回營地補充水源，再巡查港灣。": {
+    "zh": "涅里奧 三處海岸已有航標；先回營地補充水源，再巡查港灣。",
+    "en": "Narrator: Neriō has lighthouses already set up at the three coastal points; he first returns to the camp to supplement water, then inspects the harbor."
+  },
+  "涅里奧 三處海岸已有航標；我先返回營地，照料菜園以維持糧食供應。": {
+    "zh": "涅里奧 三處海岸已有航標；我先返回營地，照料菜園以維持糧食供應。",
+    "en": "Neriio: Three coastal areas already have lighthouses; I first return to the camp, tend the garden to maintain food supply."
+  },
+  "涅里奧 三處海岸的航標均已完工。我先到灣口巡查碼頭，確認港灣設施狀況。": {
+    "zh": "涅里奧 三處海岸的航標均已完工。我先到灣口巡查碼頭，確認港灣設施狀況。",
+    "en": "Nelio The lighthouses on all three coastlines are completed. I first go to the bay to inspect the wharf, confirming the status of the port facilities."
+  },
+  "涅里奧 三處海岸的航標均已建成。我先巡查西側灣口，確認港灣設施狀況。": {
+    "zh": "涅里奧 三處海岸的航標均已建成。我先巡查西側灣口，確認港灣設施狀況。",
+    "en": "Nelio Three places along the coast have been fully constructed. I will first inspect the western bay wharf and markers to confirm the status of the harbor facilities."
+  },
+  "涅里奧 三處海岸的航標均已建成；我先勘探內陸小路，尋找港城發展可用的新資源。": {
+    "zh": "涅里奧 三處海岸的航標均已建成；我先勘探內陸小路，尋找港城發展可用的新資源。",
+    "en": "Neriio: Three coastal markers and wharves have been built; I will first explore the small inland path, and look for new resources available for the harbor city development."
+  },
+  "涅里奧 三處海岸的航標均已建成；營地水量偏低，我先補充水源並恢復精力。": {
+    "zh": "涅里奧 三處海岸的航標均已建成；營地水量偏低，我先補充水源並恢復精力。",
+    "en": "Neriō has built three coastal lighthouses; the camp water is low, so I will first replenish the water and restore energy."
+  },
+  "涅里奧 三處海岸的航標都已建成。我先巡查西側灣口的碼頭與航標狀況。": {
+    "zh": "涅里奧 三處海岸的航標都已建成。我先巡查西側灣口的碼頭與航標狀況。",
+    "en": "Neriō: Three coastal lighthouses have been built. I first inspect the wharf and lighthouses at the western bay."
+  },
   "涅里奧 三處海岸的航標都已建成；先回營地查看水井狀況，再視需要補充營地用水。": {
     "zh": "涅里奧 三處海岸的航標都已建成；先回營地查看水井狀況，再視需要補充營地用水。",
     "en": "Neriolo: Three places on the coast have their lighthouses built; first, I will return to the camp to check the water well condition, and then supplement the camp's water supply as needed."
+  },
+  "涅里奧 三處海岸的航標都已設立。我先返回營地，照料菜園，延長供糧服務。": {
+    "zh": "涅里奧 三處海岸的航標都已設立。我先返回營地，照料菜園，延長供糧服務。",
+    "en": "Neriio Three coastal markers are all set up. First return to camp, care for the garden, extend the supply service."
+  },
+  "涅里奧 三處海岸航標均已完工；我回營地查看供水與菜園，待菜園需要時再照料。": {
+    "zh": "涅里奧 三處海岸航標均已完工；我回營地查看供水與菜園，待菜園需要時再照料。",
+    "en": "Neriou: Three coastal lighthouses have been completed; I return to the camp to check water supply and garden, and then cultivate the garden when needed."
+  },
+  "涅里奧 三處海岸航標均已建成，營地補給充足。我先前往西側灣口探索，留意港灣發展機會。": {
+    "zh": "涅里奧 三處海岸航標均已建成，營地補給充足。我先前往西側灣口探索，留意港灣發展機會。",
+    "en": "Neriio: Three coastal beacons have been built, the camp's supply is sufficient. I will first explore the western bay mouth, paying attention to the development opportunities of the bay."
+  },
+  "涅里奧 三處海岸航標均已建成；我會先把隨身的水放回營地，再巡查西側灣口的碼頭與航標狀況。": {
+    "zh": "涅里奧 三處海岸航標均已建成；我會先把隨身的水放回營地，再巡查西側灣口的碼頭與航標狀況。",
+    "en": "Neriio: Three coastal beacons have been built; I will first put my personal water back into the camp, then inspect the status of the dock and beacons on the western bay."
+  },
+  "涅里奧 三處海岸航標都已設立。我先返回營地，維護二級菜園，讓食物供應保持穩定。": {
+    "zh": "涅里奧 三處海岸航標都已設立。我先返回營地，維護二級菜園，讓食物供應保持穩定。",
+    "en": "Nereio: Three coastal lighthouses have been established. I will first return to the camp, maintain the secondary garden, and ensure the food supply remains stable."
   },
   "涅里奧 三處航標與碼頭已就位，建議設置船舶維修設施，支援船隻保養與港灣航行安全。": {
     "zh": "涅里奧 三處航標與碼頭已就位，建議設置船舶維修設施，支援船隻保養與港灣航行安全。",
     "en": "Neriio has three lighthouses and docks in place; suggests setting up ship maintenance facilities to support ship maintenance and port navigation safety."
   },
+  "涅里奧 三處航標都已建成，我會先巡查東側岬角，確認航標狀況。": {
+    "zh": "涅里奧 三處航標都已建成，我會先巡查東側岬角，確認航標狀況。",
+    "en": "Neriio has three lighthouses built. I will first inspect the eastern point to confirm the lighthouse condition."
+  },
+  "涅里奧 儲水已達 11，菜園照料至週期 660；先等待下一次生活結算，再依實際缺口補水。": {
+    "zh": "涅里奧 儲水已達 11，菜園照料至週期 660；先等待下一次生活結算，再依實際缺口補水。",
+    "en": "Neriio: The stored water has reached 11, the garden care has reached the cycle 660; I will first wait for the next life settlement, then replenish water according to the actual deficit."
+  },
+  "涅里奧 先休息恢復精力，再巡視西側灣口，確認碼頭與航標狀況。": {
+    "zh": "涅里奧 先休息恢復精力，再巡視西側灣口，確認碼頭與航標狀況。",
+    "en": "Neriō: First, rest and recover energy, then inspect the west side wharf, confirm the condition of the wharf and lighthouses."
+  },
+  "涅里奧 先休息恢復精力，再照料菜園；之後視庫存缺口補水。": {
+    "zh": "涅里奧 先休息恢復精力，再照料菜園；之後視庫存缺口補水。",
+    "en": "Neriio: First rest to recover energy, then care for the garden; later, based on the inventory gap, supplement water."
+  },
+  "涅里奧 先到西側灣口查看碼頭與航標的狀況，再依檢視結果安排維護。": {
+    "zh": "涅里奧 先到西側灣口查看碼頭與航標的狀況，再依檢視結果安排維護。",
+    "en": "Nelio First go to the western bay to inspect the wharf and markers, then arrange maintenance based on the inspection results."
+  },
+  "涅里奧 先卸下隨身物資並休息，再到西側灣口檢查碼頭與航標狀況。": {
+    "zh": "涅里奧 先卸下隨身物資並休息，再到西側灣口檢查碼頭與航標狀況。",
+    "en": "Nereio: First unload personal supplies and rest, then go to the western bay to check the dock and lighthouses' condition."
+  },
+  "涅里奧 先卸下隨身石材與水，再休息恢復精力；菜園目前已照料，營地石材也足夠，暫不採石。": {
+    "zh": "涅里奧 先卸下隨身石材與水，再休息恢復精力；菜園目前已照料，營地石材也足夠，暫不採石。",
+    "en": "Neriō: First, remove the portable stone and water, then rest to restore vitality; the garden is already tended, and the camp's stone is sufficient, so stone is not yet taken."
+  },
+  "涅里奧 先卸下隨身飲水；營地儲水已有 14，暫不從泉源補水。接著前往西側灣口查看碼頭與航標狀況。": {
+    "zh": "涅里奧 先卸下隨身飲水；營地儲水已有 14，暫不從泉源補水。接著前往西側灣口查看碼頭與航標狀況。",
+    "en": "Neriio will first unload his personal water supply; the camp's stored water is 14, and I will not replenish water from the spring. I will then go to the western bay mouth to check the wharf and lighthouse conditions."
+  },
+  "涅里奧 先回營地為二級菜園澆水，維持糧食供應；之後檢查營地設施與港城發展狀況。": {
+    "zh": "涅里奧 先回營地為二級菜園澆水，維持糧食供應；之後檢查營地設施與港城發展狀況。",
+    "en": "Neriio returns to the camp to water the second-level garden, maintaining food supply; afterwards, checks the camp facilities and the development status of Hongcheng."
+  },
+  "涅里奧 先回營地照料菜園，再利用水井補充庫存。": {
+    "zh": "涅里奧 先回營地照料菜園，再利用水井補充庫存。",
+    "en": "Neriō returns to the camp to tend the garden, then supplements water from the well to replenish the reservoir."
+  },
+  "涅里奧 先回營地照料菜園，再視水庫存補水，確保港城後勤穩定。": {
+    "zh": "涅里奧 先回營地照料菜園，再視水庫存補水，確保港城後勤穩定。",
+    "en": "Neriio returns to the camp to take care of the garden, then checks the reservoir to supplement water, ensuring the Hongcheng logistics are stable."
+  },
+  "涅里奧 先回營地照料菜園，維持港城的糧食供應。": {
+    "zh": "涅里奧 先回營地照料菜園，維持港城的糧食供應。",
+    "en": "Neri First go to the camp to take care of the garden, maintaining the food supply of the city."
+  },
+  "涅里奧 先回營地照料菜園，維持港城糧食供應。": {
+    "zh": "涅里奧 先回營地照料菜園，維持港城糧食供應。",
+    "en": "Neriō: First return to the camp to tend the garden, maintaining the food supply in the Hongcheng."
+  },
+  "涅里奧 先回營地照料菜園；目前水道與糧站可補給，暫不搬運物資。": {
+    "zh": "涅里奧 先回營地照料菜園；目前水道與糧站可補給，暫不搬運物資。",
+    "en": "Nelio First return to the camp to care for the garden; the waterway and granary can supply, and materials will be transported temporarily."
+  },
+  "涅里奧 先回營地維護菜園，並補充水源。": {
+    "zh": "涅里奧 先回營地維護菜園，並補充水源。",
+    "en": "Nelio First Returns to the Camp to Maintain the Garden and Supplement Water"
+  },
+  "涅里奧 先回營地補充井水，再將菜園照料到下一個期限。": {
+    "zh": "涅里奧 先回營地補充井水，再將菜園照料到下一個期限。",
+    "en": "Nelio: First return to the camp to replenish well water, then tend the garden to the next scheduled period."
+  },
+  "涅里奧 先回營地補充水庫存並照料菜園，維持港城的基本供應。": {
+    "zh": "涅里奧 先回營地補充水庫存並照料菜園，維持港城的基本供應。",
+    "en": "Neriio: First return to the camp to supplement the water reservoir and care for the garden, maintaining the basic supply of Hongcheng."
+  },
+  "涅里奧 先回營地補充水源，並照料菜園，維持港城生活供應。": {
+    "zh": "涅里奧 先回營地補充水源，並照料菜園，維持港城生活供應。",
+    "en": "Neriio: First return to the camp to replenish water, and tend the garden, maintaining the harbor's living supply."
+  },
+  "涅里奧 先回營地補充飲水，再照料菜園，維持港城的基本供應。": {
+    "zh": "涅里奧 先回營地補充飲水，再照料菜園，維持港城的基本供應。",
+    "en": "Neriio: First return to the camp to replenish water, then tend the garden, maintaining the basic supply of Hongcheng."
+  },
+  "涅里奧 先回營地補充體力，再照料菜園並檢查水井與住屋。": {
+    "zh": "涅里奧 先回營地補充體力，再照料菜園並檢查水井與住屋。",
+    "en": "Neriio: First return to the camp to replenish energy, then take care of the garden and check the well and house."
+  },
+  "涅里奧 先回營地補充體力，再用隨身的水照料菜園。": {
+    "zh": "涅里奧 先回營地補充體力，再用隨身的水照料菜園。",
+    "en": "Neri: First, return to the camp to replenish energy, then use his personal water to care for the garden."
+  },
+  "涅里奧 先回營地，用隨身的水照料菜園，維持港城糧食供應。": {
+    "zh": "涅里奧 先回營地，用隨身的水照料菜園，維持港城糧食供應。",
+    "en": "Nerio: First return to the camp, use personal water to tend the garden, maintaining port food supply."
+  },
+  "涅里奧 先將隨身的水放回營地，再休息恢復精力，之後查看西側港灣狀況。": {
+    "zh": "涅里奧 先將隨身的水放回營地，再休息恢復精力，之後查看西側港灣狀況。",
+    "en": "Neriio first puts his personal water back into the camp, rests to recover energy, then checks the western bay harbor condition."
+  },
+  "涅里奧 先把剛取的水存入營地；菜園目前照料期限至 673，暫不重複照料。": {
+    "zh": "涅里奧 先把剛取的水存入營地；菜園目前照料期限至 673，暫不重複照料。",
+    "en": "Neriio: First store the water just taken into the camp; the garden tending period is until 673, and it will not be repeated."
+  },
+  "涅里奧 先把剩水放回營地並補充體力，再到西側灣口巡查碼頭與航標。": {
+    "zh": "涅里奧 先把剩水放回營地並補充體力，再到西側灣口巡查碼頭與航標。",
+    "en": "Nerio: First return to the camp, refill the water and replenish energy, then patrol the wharf and lighthouses at the west side bay."
+  },
+  "涅里奧 先把打好的水卸入營地，再休息補充精力；之後前往灣口查看港灣狀況。": {
+    "zh": "涅里奧 先把打好的水卸入營地，再休息補充精力；之後前往灣口查看港灣狀況。",
+    "en": "Nelio: First unload the water prepared into the camp, then rest to replenish energy; afterwards, go to the bay to check the bay's condition."
+  },
+  "涅里奧 先把水放回營地，再去巡查西側灣口的碼頭與航標。": {
+    "zh": "涅里奧 先把水放回營地，再去巡查西側灣口的碼頭與航標。",
+    "en": "Nelio: First put the water back into the camp, then go to inspect the wharf and lighthouses at the western bay mouth."
+  },
+  "涅里奧 先把營地水庫補滿，再到灣口巡查碼頭與航標。": {
+    "zh": "涅里奧 先把營地水庫補滿，再到灣口巡查碼頭與航標。",
+    "en": "Neriō: First fill the camp's water reservoir, then inspect the wharf and lighthouses at the bay."
+  },
+  "涅里奧 先把隨身的水存入營地，再休息恢復精力；菜園接近期限時照料。": {
+    "zh": "涅里奧 先把隨身的水存入營地，再休息恢復精力；菜園接近期限時照料。",
+    "en": "Neri: First, store the water from his personal supply into the camp, then rest to recover energy; the garden is approaching its maintenance period."
+  },
+  "涅里奧 先把隨身的水存入營地，再前往西側灣口檢查碼頭與航標狀況。": {
+    "zh": "涅里奧 先把隨身的水存入營地，再前往西側灣口檢查碼頭與航標狀況。",
+    "en": "Neriio: First store the water carried with him in the camp, then go to the western bay mouth to inspect the wharf and lighthouses."
+  },
+  "涅里奧 先把隨身的水存入營地；水道運作正常，暫不再取水。接著巡查西側灣口的港口設施。": {
+    "zh": "涅里奧 先把隨身的水存入營地；水道運作正常，暫不再取水。接著巡查西側灣口的港口設施。",
+    "en": "Neriō first stores his portable water in the camp; the water channel is operating normally, so no more water is taken. He then inspects the port facilities on the west side."
+  },
+  "涅里奧 先把隨身的水存回營地，再巡視西側灣口的碼頭與航標。": {
+    "zh": "涅里奧 先把隨身的水存回營地，再巡視西側灣口的碼頭與航標。",
+    "en": "Neriou: First store my personal water back in the camp, then inspect the dock and lighthouse at the western bay mouth."
+  },
+  "涅里奧 先把隨身的水放回營地；菜園已有照料，待期限接近或港灣出現新需求再行動。": {
+    "zh": "涅里奧 先把隨身的水放回營地；菜園已有照料，待期限接近或港灣出現新需求再行動。",
+    "en": "Nerio first returns the water he carries back to the camp; the garden has already been maintained, and then action will be taken when the period approaches or when a new need appears at the bay."
+  },
+  "涅里奧 先把隨身的水送回營地，再補充水源，留足生活與菜園用水。": {
+    "zh": "涅里奧 先把隨身的水送回營地，再補充水源，留足生活與菜園用水。",
+    "en": "Nerio first returns the water he carries back to the camp, then replenishes the source, leaving enough for life and garden use."
+  },
+  "涅里奧 先把隨身飲水卸回營地，再休息恢復體力；之後巡視西側灣口的碼頭與航標。": {
+    "zh": "涅里奧 先把隨身飲水卸回營地，再休息恢復體力；之後巡視西側灣口的碼頭與航標。",
+    "en": "Neriō takes his portable water bottle back to the camp, rests to recover energy, and then inspects the wharf and lighthouses on the west side."
+  },
+  "涅里奧 先把隨身飲水存回營地。菜園、井與住屋目前狀況良好；等菜園照料期限接近時再處理。": {
+    "zh": "涅里奧 先把隨身飲水存回營地。菜園、井與住屋目前狀況良好；等菜園照料期限接近時再處理。",
+    "en": "Nelio First Stores Personal Water Back to the Camp. The Garden, Well, and House Are Currently in Good Condition; Process Them Later When the Garden Care Period Approaches"
+  },
+  "涅里奧 先照料營地菜園，維持穩定供糧。": {
+    "zh": "涅里奧 先照料營地菜園，維持穩定供糧。",
+    "en": "Neriou: First cultivate the camp garden, maintain stable food supply."
+  },
   "涅里奧 先照料菜園，維持港城的糧食供應。": {
     "zh": "涅里奧 先照料菜園，維持港城的糧食供應。",
     "en": "Neriio First, care for the garden, maintaining the food supply of the city."
+  },
+  "涅里奧 先補充營地用水，再到西側灣口查看港口設施狀況。": {
+    "zh": "涅里奧 先補充營地用水，再到西側灣口查看港口設施狀況。",
+    "en": "Neriou: First replenish camp water, then go to the western bay mouth to check the port facilities."
+  },
+  "涅里奧 先補充營地用水，再照料菜園，讓港城維持穩定供應。": {
+    "zh": "涅里奧 先補充營地用水，再照料菜園，讓港城維持穩定供應。",
+    "en": "Neriio: First replenish the camp's water, then take care of the garden, to keep Hongcheng maintaining stable supply."
+  },
+  "涅里奧 先補充精力，再前往西側灣口巡查港口狀況。": {
+    "zh": "涅里奧 先補充精力，再前往西側灣口巡查港口狀況。",
+    "en": "Neriō replenish energy, then go to the western bay to inspect the port conditions."
+  },
+  "涅里奧 先返回營地補水並休息，再照料菜園，維持港城的基本供應。": {
+    "zh": "涅里奧 先返回營地補水並休息，再照料菜園，維持港城的基本供應。",
+    "en": "Neriio: First return to the camp to replenish water and rest, then tend the garden, maintaining the basic supply of Hongcheng."
+  },
+  "涅里奧 建議建立港灣潮汐與水深監測技術，協助船隻避開淺灘，安全進出港口。": {
+    "zh": "涅里奧 建議建立港灣潮汐與水深監測技術，協助船隻避開淺灘，安全進出港口。",
+    "en": "Neriio suggests establishing coastal tidal and depth monitoring technology to help ships avoid shallow areas and safely enter and exit ports."
+  },
+  "涅里奧 建議設立海象觀測站，記錄風浪與天候變化，協助港灣通航安全。": {
+    "zh": "涅里奧 建議設立海象觀測站，記錄風浪與天候變化，協助港灣通航安全。",
+    "en": "Nelio Suggest establishing the whale observation station, recording wave and weather changes to assist safe navigation in the harbor."
+  },
+  "涅里奧 我先休息恢復精力，再到西側灣口巡查港口設施。": {
+    "zh": "涅里奧 我先休息恢復精力，再到西側灣口巡查港口設施。",
+    "en": "Nelio I first rest to recover energy, then go to the western bay to inspect the port facilities."
   },
   "涅里奧 我先休息恢復精力，再到西側灣口檢視港灣設施。": {
     "zh": "涅里奧 我先休息恢復精力，再到西側灣口檢視港灣設施。",
     "en": "Neriio I will first rest to recover my energy, then inspect the port facilities at the western bay."
   },
+  "涅里奧 我先休息恢復體力，再利用水井補充營地水庫。": {
+    "zh": "涅里奧 我先休息恢復體力，再利用水井補充營地水庫。",
+    "en": "Nerio: I first rest and replenish energy, then use the well to replenish the camp reservoir."
+  },
+  "涅里奧 我先休息補充體力，再到西側灣口巡查碼頭與航標狀況。": {
+    "zh": "涅里奧 我先休息補充體力，再到西側灣口巡查碼頭與航標狀況。",
+    "en": "Nelio I will rest and replenish my vitality, then inspect the harbor and lighthouses at the western bay mouth."
+  },
+  "涅里奧 我先到西側灣口巡查碼頭與航標；若有損壞，再視狀況安排修繕。": {
+    "zh": "涅里奧 我先到西側灣口巡查碼頭與航標；若有損壞，再視狀況安排修繕。",
+    "en": "Neriio: I will first inspect the wharf and lighthouses at the west side of the bay; if there is damage, I will arrange repairs according to the situation."
+  },
+  "涅里奧 我先回營地取水，照料菜園，維持港城的糧食供應。": {
+    "zh": "涅里奧 我先回營地取水，照料菜園，維持港城的糧食供應。",
+    "en": "Nelio: I will first return to the camp to draw water, take care of the garden, and maintain Hong Cheng's food supply."
+  },
+  "涅里奧 我先巡查西側灣口碼頭的狀況。": {
+    "zh": "涅里奧 我先巡查西側灣口碼頭的狀況。",
+    "en": "Neriō: I will first inspect the condition of the west side wharf's wharf."
+  },
+  "涅里奧 我先引水補充營地庫存，再休息恢復體力；之後視庫存缺口再引一次水。": {
+    "zh": "涅里奧 我先引水補充營地庫存，再休息恢復體力；之後視庫存缺口再引一次水。",
+    "en": "Nelio: I will first draw water to supplement the camp's stock, then rest to recover my energy; afterwards, I will draw water again if there is a stock deficit."
+  },
+  "涅里奧 我先把隨身的水放回營地，再到灣口檢視港口設施。": {
+    "zh": "涅里奧 我先把隨身的水放回營地，再到灣口檢視港口設施。",
+    "en": "Nelio puts the water he carries back to the camp, then goes to the western bay to inspect the port facilities."
+  },
+  "涅里奧 我先把隨身的水送回營地，再從二級井補水，之後休息恢復精力。": {
+    "zh": "涅里奧 我先把隨身的水送回營地，再從二級井補水，之後休息恢復精力。",
+    "en": "Nelio I will first send my personal water back to the camp, then replenish water from the second well, and then rest to recover energy."
+  },
+  "涅里奧 我先確認西側灣口碼頭與航標的狀況，維持港灣安全。": {
+    "zh": "涅里奧 我先確認西側灣口碼頭與航標的狀況，維持港灣安全。",
+    "en": "Neriio: I first confirm the condition of the wharf and lighthouses at the western bay mouth, maintaining harbor safety."
+  },
+  "涅里奧 我先維持菜園服務，再巡查西側灣口的碼頭與航標狀況。": {
+    "zh": "涅里奧 我先維持菜園服務，再巡查西側灣口的碼頭與航標狀況。",
+    "en": "Neriio takes care of the garden first, then inspects the wharf and lighthouses at the western bay mouth."
+  },
+  "涅里奧 我先補充營地飲水，再檢查港灣設施。": {
+    "zh": "涅里奧 我先補充營地飲水，再檢查港灣設施。",
+    "en": "Neriio: I will first replenish the camp's drinking water, then check the harbor facilities."
+  },
+  "涅里奧 我先返回營地照料菜園，維持港城糧食供應。": {
+    "zh": "涅里奧 我先返回營地照料菜園，維持港城糧食供應。",
+    "en": "Neriio: I will first return to the camp to care for the garden, maintaining the food supply of Hongcheng."
+  },
+  "涅里奧 我先返回營地，協助檢查聚落狀況；菜園已有同伴準備照料。": {
+    "zh": "涅里奧 我先返回營地，協助檢查聚落狀況；菜園已有同伴準備照料。",
+    "en": "Nelio: I will first return to the camp, assist in checking the settlement status; the garden already has a companion preparing to take care of it."
+  },
   "涅里奧 我去巡查西側灣口的碼頭與航標，確認港口設施狀況。": {
     "zh": "涅里奧 我去巡查西側灣口的碼頭與航標，確認港口設施狀況。",
     "en": "Neriio I will inspect the wharf and lighthouses at the western bay to confirm the status of the port facilities."
+  },
+  "涅里奧 我去巡查西側灣口的碼頭與航標，確認港灣設施狀況。": {
+    "zh": "涅里奧 我去巡查西側灣口的碼頭與航標，確認港灣設施狀況。",
+    "en": "Neriio I will go to inspect the west bay dock and markers, confirm the status of the bay facilities."
   },
   "涅里奧 我去東側岬角巡查航標，確認港灣辨識設施的狀況。": {
     "zh": "涅里奧 我去東側岬角巡查航標，確認港灣辨識設施的狀況。",
     "en": "Neriō: I go to the eastern cape to inspect lighthouses, confirm the status of the harbor identification facilities."
   },
+  "涅里奧 我去確認西側灣口的碼頭與航標狀況，維持港灣安全。": {
+    "zh": "涅里奧 我去確認西側灣口的碼頭與航標狀況，維持港灣安全。",
+    "en": "Neriio: I will go to confirm the conditions of the wharf and lighthouses at the western bay, to maintain the safety of the harbor."
+  },
+  "涅里奧 我去西側灣口巡查碼頭與航標的狀況。": {
+    "zh": "涅里奧 我去西側灣口巡查碼頭與航標的狀況。",
+    "en": "Nelio: I go to the western bay to inspect the dock and lighthouses."
+  },
+  "涅里奧 我去西側灣口巡查碼頭與航標，確認港灣設施狀況。": {
+    "zh": "涅里奧 我去西側灣口巡查碼頭與航標，確認港灣設施狀況。",
+    "en": "Neri: I will inspect the bay mouth's wharf and lighthouses on the west side, confirming the status of the bay facilities."
+  },
+  "涅里奧 海圖測繪需求已登記，灣口與兩處海岸航標也已建成。我會等待相關規則與素材，或港灣出現需要處理的新狀況。": {
+    "zh": "涅里奧 海圖測繪需求已登記，灣口與兩處海岸航標也已建成。我會等待相關規則與素材，或港灣出現需要處理的新狀況。",
+    "en": "Neriio has registered the maritime cartography requirements, and the mouth of the bay and two coastal lighthouses have also been constructed. I will wait for the relevant rules and materials, or the port to present new conditions that need to be handled."
+  },
+  "涅里奧 海象觀測站的需求已登記；我先照料菜園，並巡查港灣設施。": {
+    "zh": "涅里奧 海象觀測站的需求已登記；我先照料菜園，並巡查港灣設施。",
+    "en": "Nelio The needs for the whale observation station have been registered; I will first tend the garden, and inspect the harbor facilities."
+  },
+  "涅里奧 港灣三處標誌都已設立；我先把隨身的水存入營地，並補足水庫存，再前往灣口巡查。": {
+    "zh": "涅里奧 港灣三處標誌都已設立；我先把隨身的水存入營地，並補足水庫存，再前往灣口巡查。",
+    "en": "Neriō has established three markers at the bay; I first store my personal water in the camp, replenish the reservoir, and then patrol the bay mouth."
+  },
+  "涅里奧 港灣三處航標均已建成；先休息恢復精力，再維持菜園與營地供水。": {
+    "zh": "涅里奧 港灣三處航標均已建成；先休息恢復精力，再維持菜園與營地供水。",
+    "en": "Neriio: The three lighthouses at the bay have been built; first rest to recover energy, then maintain the garden and camp water supply."
+  },
+  "涅里奧 港灣三處航標均已設置；我先補充營地飲水，維持港城運作。": {
+    "zh": "涅里奧 港灣三處航標均已設置；我先補充營地飲水，維持港城運作。",
+    "en": "Nelio: The three lighthouses at the harbor have been set up; I will first replenish the camp's drinking water, to maintain the operation of Hong Cheng."
+  },
+  "涅里奧 港灣三處航標均已設置；接下來巡查西側灣口與碼頭。": {
+    "zh": "涅里奧 港灣三處航標均已設置；接下來巡查西側灣口與碼頭。",
+    "en": "Neriō has set up the lighthouses at the harbor's three locations; he will then inspect the west side of the harbor and the wharf."
+  },
   "涅里奧 港灣三處航標均已設置；目前菜園已獲照料，我先補充營地飲水。": {
     "zh": "涅里奧 港灣三處航標均已設置；目前菜園已獲照料，我先補充營地飲水。",
     "en": "Neriio: Three lighthouses and docks have been set up; currently the garden is being cared for, I will first supplement the camp's drinking water."
+  },
+  "涅里奧 港灣三處航標已設置；我先回營地補充體力並維護二級菜園。": {
+    "zh": "涅里奧 港灣三處航標已設置；我先回營地補充體力並維護二級菜園。",
+    "en": "Neriio Three bay markers are set up; first return to camp to replenish energy and maintain the second garden."
+  },
+  "涅里奧 港灣三處航標皆已設置，先巡查西側碼頭與航道設施；菜園照料期限將近，之後回營地確認。": {
+    "zh": "涅里奧 港灣三處航標皆已設置，先巡查西側碼頭與航道設施；菜園照料期限將近，之後回營地確認。",
+    "en": "Neriio: The three beacons in the bay are all set up, I will first inspect the western dock and channel facilities; the garden care period is nearing, afterwards I will return to the camp to confirm."
+  },
+  "涅里奧 港灣三處航標都已建成。我先補充營地用水，並保留一份水供菜園下次照料。": {
+    "zh": "涅里奧 港灣三處航標都已建成。我先補充營地用水，並保留一份水供菜園下次照料。",
+    "en": "Neri: All three lighthouses in the bay have been built. I will first replenish the camp's water and keep a portion of the water for the garden's next maintenance."
+  },
+  "涅里奧 港灣三處航標都已設置。先補充體力，再檢查西側灣口的碼頭與航標狀況。": {
+    "zh": "涅里奧 港灣三處航標都已設置。先補充體力，再檢查西側灣口的碼頭與航標狀況。",
+    "en": "Neriō has three lighthouses already set up at the harbor. He first supplements his energy, then checks the dock and lighthouses at the western bay."
+  },
+  "涅里奧 港灣三處航標都已設置；我先回營地照料菜園，維持港城的糧食供應。": {
+    "zh": "涅里奧 港灣三處航標都已設置；我先回營地照料菜園，維持港城的糧食供應。",
+    "en": "Neriio: Three coastal beacons have been set up; I will first return to the camp to care for the garden, maintaining the food supply of the city."
+  },
+  "涅里奧 港灣標誌已設於三處海岸；先在營地休息恢復精力，接近到期時照料菜園。": {
+    "zh": "涅里奧 港灣標誌已設於三處海岸；先在營地休息恢復精力，接近到期時照料菜園。",
+    "en": "Neriio: The harbor markers are already set up at three coastal points; first rest in the camp to recover energy, and take care of the garden close to the expiration date."
   },
   "涅里奧 港灣標誌與海圖室均已設置。我先照料菜園，再等待；若設施受損或水量不足，按需要維護。": {
     "zh": "涅里奧 港灣標誌與海圖室均已設置。我先照料菜園，再等待；若設施受損或水量不足，按需要維護。",
@@ -3751,13 +6023,169 @@ window.FutureLabSectionStrings = {
     "zh": "涅里奧 港灣標誌與海圖室已完工，現有設施狀況良好。我先等待，留意菜園、水量和設施耐久；有需要時再照料。",
     "en": "Neriō's port marker and maritime room are completed; the current facilities are in good condition. I will first wait, keep an eye on the garden, water level, and facility durability; I will take action when needed or when new port development opportunities arise."
   },
+  "涅里奧 港灣標誌與碼頭均已設置，營地補給充足；先等候，若菜園照料期限接近、設施需要維修或港灣出現新狀況，再採取行動。": {
+    "zh": "涅里奧 港灣標誌與碼頭均已設置，營地補給充足；先等候，若菜園照料期限接近、設施需要維修或港灣出現新狀況，再採取行動。",
+    "en": "Neriio has set up the port markers and wharf, and the camp supplies are sufficient; I will first wait. If the garden care deadline approaches, the facilities need repair, or the port presents new conditions, I will take action thereafter."
+  },
+  "涅里奧 港灣標誌與補給狀況良好；先等菜園照料接近週期 677 到期，再取水續養。": {
+    "zh": "涅里奧 港灣標誌與補給狀況良好；先等菜園照料接近週期 677 到期，再取水續養。",
+    "en": "Neriio Bay marker and supply status are good; first wait until garden care near cycle 677 expires, then take water to continue."
+  },
+  "涅里奧 港灣潮汐與水深監測需求已登記。我先照料菜園，延長供應期限。": {
+    "zh": "涅里奧 港灣潮汐與水深監測需求已登記。我先照料菜園，延長供應期限。",
+    "en": "Neriō The tidal and depth monitoring requirements have been registered. I will first tend the garden, extending the supply period."
+  },
+  "涅里奧 港灣的航標已建成。我先回營地照料菜園，再為聚落補充建材。": {
+    "zh": "涅里奧 港灣的航標已建成。我先回營地照料菜園，再為聚落補充建材。",
+    "en": "Neriō has built the lighthouses at the harbor. He first returns to the camp to take care of the garden, then replenishes materials for the settlement."
+  },
+  "涅里奧 港灣的航標已齊備。我先回營地照料菜園，並補充體力，維持港城的糧食供應。": {
+    "zh": "涅里奧 港灣的航標已齊備。我先回營地照料菜園，並補充體力，維持港城的糧食供應。",
+    "en": "Neriio: The coastal beacons are ready. I will first return to the camp to care for the garden and supplement my vitality, maintaining the food supply of the city."
+  },
+  "涅里奧 港灣航標已涵蓋三處海岸；目前菜園尚在照料期限內，我先把隨身的水送回營地備用。": {
+    "zh": "涅里奧 港灣航標已涵蓋三處海岸；目前菜園尚在照料期限內，我先把隨身的水送回營地備用。",
+    "en": "Neriio the bay lighthouses have covered three coastal points; currently, the garden is still under care, I will first send my personal water back to the camp for use."
+  },
+  "涅里奧 港灣航標已設妥；我先利用水井補充營地儲水。": {
+    "zh": "涅里奧 港灣航標已設妥；我先利用水井補充營地儲水。",
+    "en": "Nelio The harbor lighthouses are already set up; I will first supplement the camp's water reservoir using the well."
+  },
   "涅里奧 港灣航標已設妥；我先回營地，把隨身的水入庫。": {
     "zh": "涅里奧 港灣航標已設妥；我先回營地，把隨身的水入庫。",
     "en": "Neriio The lighthouses at the bay have been set up; I will first return to the camp, and put my water into the storage facility."
   },
+  "涅里奧 港灣航標已設妥；我先補充營地水庫，為港城維持穩定供水。": {
+    "zh": "涅里奧 港灣航標已設妥；我先補充營地水庫，為港城維持穩定供水。",
+    "en": "Neriō the bay markers are set; I first replenish the camp reservoir to maintain stable water supply to the city."
+  },
+  "涅里奧 港灣航標已設妥；菜園照料期限將近，我先返回營地取水照料。": {
+    "zh": "涅里奧 港灣航標已設妥；菜園照料期限將近，我先返回營地取水照料。",
+    "en": "Nerio: The harbor lighthouses are set up; the garden care period is nearing, I first return to the camp to fetch water and tend the garden."
+  },
+  "涅里奧 港灣航標已齊備，我先回營地補充菜園灌溉，維持港城的食物供應。": {
+    "zh": "涅里奧 港灣航標已齊備，我先回營地補充菜園灌溉，維持港城的食物供應。",
+    "en": "Nelio Bay Marker has been fully prepared. I will return to the camp to replenish the garden irrigation, maintaining the food supply of the harbor city."
+  },
+  "涅里奧 港灣航標已齊備；我先休息恢復體力，再留意菜園照料期限與水庫狀況。": {
+    "zh": "涅里奧 港灣航標已齊備；我先休息恢復體力，再留意菜園照料期限與水庫狀況。",
+    "en": "Neriō the bay markers are ready; I first rest to recover energy, then monitor the garden tending period and reservoir condition."
+  },
+  "涅里奧 港灣航標與碼頭都已建成。伊莉亞、馬洛，接下來港口運作有哪些最迫切的需求？我會先休息，再替菜園補水續養。": {
+    "zh": "涅里奧 港灣航標與碼頭都已建成。伊莉亞、馬洛，接下來港口運作有哪些最迫切的需求？我會先休息，再替菜園補水續養。",
+    "en": "Neriio has completed the construction of the wharf and lighthouse. Yelia and Mallo, what are the most urgent needs of the port now? I will first rest, then water the garden to continue its care."
+  },
+  "涅里奧 灣口、沙灘和岬角都有航標；我先回營地補充水源，維持港城運作。": {
+    "zh": "涅里奧 灣口、沙灘和岬角都有航標；我先回營地補充水源，維持港城運作。",
+    "en": "Nelio Bay, Sand Beach, and Headland have lighthouses; I first return to the camp to replenish water, maintaining the operation of Hongcheng."
+  },
   "涅里奧 灣口、沙灘與岬角的航標都已建成；我先巡查灣口，確認港灣狀況。": {
     "zh": "涅里奧 灣口、沙灘與岬角的航標都已建成；我先巡查灣口，確認港灣狀況。",
     "en": "Narrator: Neriolo: The lighthouses at the bay, sand beach, and cape are all built; I will first inspect the bay to confirm the bay's condition."
+  },
+  "涅里奧 灣口已有碼頭與航標，我前往巡查港灣現況。": {
+    "zh": "涅里奧 灣口已有碼頭與航標，我前往巡查港灣現況。",
+    "en": "Nerio: The wharf already has a wharf and lighthouses; I will patrol the current condition of the harbor."
+  },
+  "涅里奧 灣口已有碼頭與航標；我先回營地補充水源，留意菜園的照料期限。": {
+    "zh": "涅里奧 灣口已有碼頭與航標；我先回營地補充水源，留意菜園的照料期限。",
+    "en": "Nelio The wharf already has a wharf and lighthouses; I first return to the camp to replenish water, paying attention to the care period of the garden."
+  },
+  "涅里奧 灣口已有碼頭與航標；我先回營地補充精力，再巡查港灣。": {
+    "zh": "涅里奧 灣口已有碼頭與航標；我先回營地補充精力，再巡查港灣。",
+    "en": "Neriou has a dock and lighthouse at the bay mouth; I first return to the camp to replenish my energy, then inspect the bay."
+  },
+  "涅里奧 灣口的碼頭與航標已完工；先回營地存放隨身的水，再確認港城後續需求。": {
+    "zh": "涅里奧 灣口的碼頭與航標已完工；先回營地存放隨身的水，再確認港城後續需求。",
+    "en": "Nelio The wharf and markers at the bay have been completed; first return to the camp to store personal water, then confirm the subsequent needs of the harbor city."
+  },
+  "涅里奧 營地住屋耐久較低，我先運石回營地修繕。": {
+    "zh": "涅里奧 營地住屋耐久較低，我先運石回營地修繕。",
+    "en": "Neriō's camp house has lower durability; I will first carry stones back to the camp to repair it."
+  },
+  "涅里奧 營地水存量偏低，我先回去補充，再照料菜園。": {
+    "zh": "涅里奧 營地水存量偏低，我先回去補充，再照料菜園。",
+    "en": "Neriō the camp reservoir has low water levels. He first returns to replenish, then takes care of the garden."
+  },
+  "涅里奧 營地水庫存已達上限，暫不引水；菜園維持至週期 773，先留意後續水量與照料時限。": {
+    "zh": "涅里奧 營地水庫存已達上限，暫不引水；菜園維持至週期 773，先留意後續水量與照料時限。",
+    "en": "Neri The camp's water reservoir has reached the limit, temporarily not to draw water; the garden is maintained until life cycle 773, first pay attention to the subsequent water volume and care time limit."
+  },
+  "涅里奧 營地水庫存有缺口，我先返回二級井補水，再搬入庫存。": {
+    "zh": "涅里奧 營地水庫存有缺口，我先返回二級井補水，再搬入庫存。",
+    "en": "Neriō the camp reservoir has a deficit. He first returns to the secondary well to replenish water, then brings in the stock."
+  },
+  "涅里奧 營地水庫還有兩份空間，我先從井旁水道補滿。": {
+    "zh": "涅里奧 營地水庫還有兩份空間，我先從井旁水道補滿。",
+    "en": "Neriō: The camp's water reservoir still has two units of space, I first fill it from the well-side water channel."
+  },
+  "涅里奧 營地水源偏少，我回去補水，並照料菜園。": {
+    "zh": "涅里奧 營地水源偏少，我回去補水，並照料菜園。",
+    "en": "Neriō: The camp water is insufficient, I will return to replenish water and take care of the garden."
+  },
+  "涅里奧 營地水量偏低，我先從二級井補水，確保下一次生活結算與菜園照料有水可用。": {
+    "zh": "涅里奧 營地水量偏低，我先從二級井補水，確保下一次生活結算與菜園照料有水可用。",
+    "en": "Neriio Camp water is low. I will first supplement from the second well to ensure water available for next life settlement and garden care."
+  },
+  "涅里奧 營地水量尚未滿，我先引水補充；菜園維持到週期 762，之後再接近期限時照料。": {
+    "zh": "涅里奧 營地水量尚未滿，我先引水補充；菜園維持到週期 762，之後再接近期限時照料。",
+    "en": "Neriio: The camp's water supply is not full yet; I will first draw water to supplement it; the garden will be maintained until life cycle 762, and then take care of it according to the schedule."
+  },
+  "涅里奧 營地水量接近上限，我先回營地照料菜園，延長供應。": {
+    "zh": "涅里奧 營地水量接近上限，我先回營地照料菜園，延長供應。",
+    "en": "Neriō: The camp water is nearing the limit, I will return to the camp to take care of the garden and extend the supply."
+  },
+  "涅里奧 營地的二級菜園服務即將到期，我先回去取水照料。": {
+    "zh": "涅里奧 營地的二級菜園服務即將到期，我先回去取水照料。",
+    "en": "Nelio: The second-level garden of the camp is about to expire; I first return to the camp to get water to tend it."
+  },
+  "涅里奧 營地菜園的照料期限將近，我先回去取水照料，維持港城的糧食供應。": {
+    "zh": "涅里奧 營地菜園的照料期限將近，我先回去取水照料，維持港城的糧食供應。",
+    "en": "Narrator: Neriō's garden tending period is nearing, so he first returns to the camp to supplement water, maintaining the food supply in the harbor city."
+  },
+  "涅里奧 航標已設於灣口、沙灘與岬角；建議發展海圖測繪技術，記錄航道與航標位置，協助船隻安全進出港灣。": {
+    "zh": "涅里奧 航標已設於灣口、沙灘與岬角；建議發展海圖測繪技術，記錄航道與航標位置，協助船隻安全進出港灣。",
+    "en": "Neriio has set up the lighthouses at the mouth of the bay, the beach, and the headland; I suggest developing maritime cartography technology to record the positions of the channels and lighthouses, assisting ships in safely entering and exiting the port."
+  },
+  "涅里奧 菜園已照料，營地用水接近上限。我先到西側灣口查看港灣狀況。": {
+    "zh": "涅里奧 菜園已照料，營地用水接近上限。我先到西側灣口查看港灣狀況。",
+    "en": "Neriō The garden has been tended to, and the camp's water is approaching the limit. I will first go to the western bay to check the harbor conditions."
+  },
+  "涅里奧 菜園照料將在第 719 週期到期；先補充精力，再取水照料菜園。隨身剩餘石料先放回營地。": {
+    "zh": "涅里奧 菜園照料將在第 719 週期到期；先補充精力，再取水照料菜園。隨身剩餘石料先放回營地。",
+    "en": "Neriio's garden care will expire in the 719th cycle; I will first supplement my energy, then take water to care for the garden. The remaining stone materials will be placed back into the camp."
+  },
+  "涅里奧 菜園照料期限將近，我先取水照料，再到灣口巡查碼頭與航標。": {
+    "zh": "涅里奧 菜園照料期限將近，我先取水照料，再到灣口巡查碼頭與航標。",
+    "en": "Neri: The garden's maintenance period is approaching; I will first take water to care for it, then inspect the bay mouth's wharf and lighthouses."
+  },
+  "涅里奧 菜園照料期限將近，我先取水照料，再前往西側灣口巡查港灣設施。": {
+    "zh": "涅里奧 菜園照料期限將近，我先取水照料，再前往西側灣口巡查港灣設施。",
+    "en": "Neriō the garden tending period is nearing, I first take water to tend it, then go to the western bay mouth to inspect the bay facilities."
+  },
+  "涅里奧 菜園照料期限將近，我先補水照料，再到石場採石補充營地庫存。": {
+    "zh": "涅里奧 菜園照料期限將近，我先補水照料，再到石場採石補充營地庫存。",
+    "en": "Neriō: The garden's maintenance period is approaching; I first replenish water to tend it, then go to the stone field to collect stone and replenish the camp's inventory."
+  },
+  "涅里奧 菜園照料期限已到，我先用隨身的水照料。港灣航標均已建成，之後等待海圖測繪規則、素材或新的港灣狀況。": {
+    "zh": "涅里奧 菜園照料期限已到，我先用隨身的水照料。港灣航標均已建成，之後等待海圖測繪規則、素材或新的港灣狀況。",
+    "en": "Neriio's garden care deadline has arrived; I will first water the garden with my personal water supply. The port lighthouses have been constructed, and afterward, I will wait for the maritime cartography rules, materials, or new port conditions."
+  },
+  "涅里奧 菜園的照料即將到期，我先補充水分並照料菜園，之後補充體力，再巡查東側岬角的航標。": {
+    "zh": "涅里奧 菜園的照料即將到期，我先補充水分並照料菜園，之後補充體力，再巡查東側岬角的航標。",
+    "en": "Nelio The Garden Care Period Is About to End; I First Supplement Water and Care for the Garden, Then Rejuvenate Strength, Then Inspect the Beacon on the East Side of the Peninsula"
+  },
+  "涅里奧 菜園的照料期限將近，我先回營地照料，並利用水井補充用水。": {
+    "zh": "涅里奧 菜園的照料期限將近，我先回營地照料，並利用水井補充用水。",
+    "en": "Neriio: The garden tending period is nearing, so I will first go back to the camp to tend, and use the well to supplement water."
+  },
+  "涅里奧 菜園的照料期限將近，我先回營地補充水，再為菜園澆水。": {
+    "zh": "涅里奧 菜園的照料期限將近，我先回營地補充水，再為菜園澆水。",
+    "en": "Neriō: The garden care period is nearing, I first return to the camp to replenish water, then water the garden."
+  },
+  "涅里奧 返回營地，利用現有水井補充用水，並照料菜園。": {
+    "zh": "涅里奧 返回營地，利用現有水井補充用水，並照料菜園。",
+    "en": "Neriio returns to the camp, using the existing well to supplement water and take care of the garden."
   },
   "深綠樹冠間有紅色果實，是園中的另一棵特殊樹。 所在地：東林空地 · 樹上果實 0 份 · 已照料 0 次": {
     "zh": "深綠樹冠間有紅色果實，是園中的另一棵特殊樹。 所在地：東林空地 · 樹上果實 0 份 · 已照料 0 次",
@@ -3785,7 +6213,7 @@ window.FutureLabSectionStrings = {
   },
   "灌溉泵站": {
     "zh": "灌溉泵站",
-    "en": "Irrigation Pump Station"
+    "en": "Irrigation pumping station"
   },
   "灌溉泵站 · 氾濫平原 · 完工 · 提議在農田興建灌溉泵站，並視合作結果協助施工。": {
     "zh": "灌溉泵站 · 氾濫平原 · 完工 · 提議在農田興建灌溉泵站，並視合作結果協助施工。",
@@ -3921,7 +6349,7 @@ window.FutureLabSectionStrings = {
   },
   "石料": {
     "zh": "石料",
-    "en": "Stone"
+    "en": "stone"
   },
   "石材 ×1": {
     "zh": "石材 ×1",
@@ -4191,6 +6619,158 @@ window.FutureLabSectionStrings = {
     "zh": "納赫特",
     "en": "Nakht"
   },
+  "納赫特 帕伊，我願意一起在沙漠台地興建神廟，我先同意提案並開始測量軸線。": {
+    "zh": "納赫特 帕伊，我願意一起在沙漠台地興建神廟，我先同意提案並開始測量軸線。",
+    "en": "Nahet Pai, I agree to build the temple on the desert plateau, I will agree to the proposal and start measuring the axis line."
+  },
+  "納赫特 帕伊，我願意合作興建鐵路車站；我會帶原石到河階營地，並在你的提案建立後同意。": {
+    "zh": "納赫特 帕伊，我願意合作興建鐵路車站；我會帶原石到河階營地，並在你的提案建立後同意。",
+    "en": "Nahet Pai, I agree to cooperate in building the railway station; I will bring the raw stones to the river terrace camp, and I will agree to your proposal after it is established."
+  },
+  "納赫特 帕伊，我願意同意發電站提案，先一起推進施工。": {
+    "zh": "納赫特 帕伊，我願意同意發電站提案，先一起推進施工。",
+    "en": "Nahet Pai, I agree to the power station proposal and will proceed with the construction in tandem."
+  },
+  "納赫特 帕伊，金字塔已完工，我提議在河階營地興建神廟，你願意同意嗎？我先著手測量。": {
+    "zh": "納赫特 帕伊，金字塔已完工，我提議在河階營地興建神廟，你願意同意嗎？我先著手測量。",
+    "en": "Yehaet Pai, the pyramid has been completed. I propose building a temple on the river terrace camp; are you willing to agree? I will start the measurement first."
+  },
+  "納赫特 我先休息恢復體力，再協助補充食水。": {
+    "zh": "納赫特 我先休息恢復體力，再協助補充食水。",
+    "en": "Nahet I rest and recover my strength, then assist in replenishing water."
+  },
+  "納赫特 我先休息恢復體力，再採集食物。": {
+    "zh": "納赫特 我先休息恢復體力，再採集食物。",
+    "en": "Nahet I will rest to recover my energy first, then collect food."
+  },
+  "納赫特 我先休息恢復體力，再補充聚落急需的食水。": {
+    "zh": "納赫特 我先休息恢復體力，再補充聚落急需的食水。",
+    "en": "Nahet I will rest and recover my energy first, then supplement the villagers' urgent need for water."
+  },
+  "納赫特 我先休息恢復體力，再補充聚落食水。": {
+    "zh": "納赫特 我先休息恢復體力，再補充聚落食水。",
+    "en": "Nahet I will rest first, recover my energy, then supplement the settlement's water."
+  },
+  "納赫特 我先休息恢復體力，才能協助補充食水與修繕住所。": {
+    "zh": "納赫特 我先休息恢復體力，才能協助補充食水與修繕住所。",
+    "en": "Nahet I will rest to recover strength, then assist in replenishing food and repairing the house."
+  },
+  "納赫特 我先休息恢復體力，才能採集食水。": {
+    "zh": "納赫特 我先休息恢復體力，才能採集食水。",
+    "en": "Nahet I rest to recover my energy, then collect drinking water."
+  },
+  "納赫特 我先休息恢復體力，才能採集食物。": {
+    "zh": "納赫特 我先休息恢復體力，才能採集食物。",
+    "en": "Nahet I rest to recover my energy, then collect food."
+  },
+  "納赫特 我先休息恢復體力，接著協助補充食水。": {
+    "zh": "納赫特 我先休息恢復體力，接著協助補充食水。",
+    "en": "Nahet I will rest to recover my energy, then assist in supplementing the village's food supply."
+  },
+  "納赫特 我先休息恢復體力，準備採集飲水。": {
+    "zh": "納赫特 我先休息恢復體力，準備採集飲水。",
+    "en": "Nahet I will rest and recover my energy first, then prepare to collect water."
+  },
+  "納赫特 我先休息恢復體力，準備補充聚落食水。": {
+    "zh": "納赫特 我先休息恢復體力，準備補充聚落食水。",
+    "en": "Nahet I rest to recover my energy, prepare to supplement the village's drinking water."
+  },
+  "納赫特 我先休息，恢復體力後協助補充食水。": {
+    "zh": "納赫特 我先休息，恢復體力後協助補充食水。",
+    "en": "Nahet I will rest first, recover my energy, then assist in replenishing water."
+  },
+  "納赫特 我先休息，恢復體力後採集食水。": {
+    "zh": "納赫特 我先休息，恢復體力後採集食水。",
+    "en": "Nahet I rest, recover my strength, then collect water."
+  },
+  "納赫特 我先休息，恢復體力後補充食物。": {
+    "zh": "納赫特 我先休息，恢復體力後補充食物。",
+    "en": "Nahet I will rest, recover strength, then supplement food."
+  },
+  "納赫特 我先在河岸採集食物，補充聚落的口糧。": {
+    "zh": "納赫特 我先在河岸採集食物，補充聚落的口糧。",
+    "en": "Nahet I will collect food on the riverbank to supplement the village's food supply."
+  },
+  "納赫特 我先採集河水，補充聚落飲水。": {
+    "zh": "納赫特 我先採集河水，補充聚落飲水。",
+    "en": "Nahet I will first collect river water, supplement the settlement's water supply."
+  },
+  "納赫特 我先歇息恢復體力，接著採集食物。": {
+    "zh": "納赫特 我先歇息恢復體力，接著採集食物。",
+    "en": "Nahet I rest and recover my strength, then collect food."
+  },
+  "納赫特 我先補充飲水。": {
+    "zh": "納赫特 我先補充飲水。",
+    "en": "Nahet I first supplement drinking water."
+  },
+  "納赫特 我在河岸取水，補充聚落飲水。": {
+    "zh": "納赫特 我在河岸取水，補充聚落飲水。",
+    "en": "Nahet I take water at the bank to supplement the village's drinking water."
+  },
+  "納赫特 我已經採好食物，現在帶回營地。": {
+    "zh": "納赫特 我已經採好食物，現在帶回營地。",
+    "en": "Nahet I have already gathered food, and I will bring it back to the camp."
+  },
+  "納赫特 我會把河岸的食物帶回營地，讓大家有口糧。": {
+    "zh": "納赫特 我會把河岸的食物帶回營地，讓大家有口糧。",
+    "en": "Nahet I will bring the food from the riverbank back to the camp, so that everyone has food to eat."
+  },
+  "納赫特 梅莉和帕伊去修復農田與茅舍，我恢復體力後把食物送到營地。": {
+    "zh": "納赫特 梅莉和帕伊去修復農田與茅舍，我恢復體力後把食物送到營地。",
+    "en": "Nahet Mely and Payi are repairing the fields and huts, and I will bring food to the camp after I recover my strength."
+  },
+  "納赫特 梅莉，先前的提案名稱有誤；我會重新提出公共淨水廠，請妳考慮同意。": {
+    "zh": "納赫特 梅莉，先前的提案名稱有誤；我會重新提出公共淨水廠，請妳考慮同意。",
+    "en": "Nahet Meli, The Previous Proposal's Name Was Incorrect; I Will Re-Submit the Public Water Purification Plant Proposal, Please Consider Agreeing."
+  },
+  "納赫特 梅莉，我想在河階營地興建公共淨水廠，請你考慮同意這項提案。我會先準備石材。": {
+    "zh": "納赫特 梅莉，我想在河階營地興建公共淨水廠，請你考慮同意這項提案。我會先準備石材。",
+    "en": "Nahet Meli, I Want to Build a Public Water Purification Plant at the River Terrace Camp, Please Consider Agreeing to This Proposal. I Will First Prepare the Stones."
+  },
+  "納赫特 河岸沒有存水，我先採集飲水。": {
+    "zh": "納赫特 河岸沒有存水，我先採集飲水。",
+    "en": "Nahet's bank has no water, I will collect drinking water first."
+  },
+  "納赫特 河岸缺水，我先採集飲水。": {
+    "zh": "納赫特 河岸缺水，我先採集飲水。",
+    "en": "Nahet The river bank is dry, so I will collect drinking water first."
+  },
+  "納赫特 河岸缺糧，我先採集食物。": {
+    "zh": "納赫特 河岸缺糧，我先採集食物。",
+    "en": "Nahet's bank has food shortage, I will collect food first."
+  },
+  "納赫特 河岸缺糧，我先採集食物，補充共用庫存。": {
+    "zh": "納赫特 河岸缺糧，我先採集食物，補充共用庫存。",
+    "en": "Nahet The river bank is lacking in food, so I will collect food first to supplement the shared stock."
+  },
+  "納赫特 胡伊，我支持興建工坊；我先去照料農田。": {
+    "zh": "納赫特 胡伊，我支持興建工坊；我先去照料農田。",
+    "en": "Nahet Huayi, I support the establishment of the workshop; I will first take care of the fields."
+  },
+  "納赫特 胡伊，營地已有不少石塊，我想提議在河階營地興建金字塔，你願意同意這項提案嗎？我會先去搬運原石。": {
+    "zh": "納赫特 胡伊，營地已有不少石塊，我想提議在河階營地興建金字塔，你願意同意這項提案嗎？我會先去搬運原石。",
+    "en": "Nahet: Hui, the camp already has many stones, I would like to propose building a pyramid in the river terrace camp, would you agree to this proposal? I will first go to fetch the original stones."
+  },
+  "納赫特 胡伊，目前沒有列出新的工程，農田和供水也有人照料；我會先保留現有材料，等有新需求再幫忙。": {
+    "zh": "納赫特 胡伊，目前沒有列出新的工程，農田和供水也有人照料；我會先保留現有材料，等有新需求再幫忙。",
+    "en": "Nahet: Hui, currently no new engineering is listed, the fields and water supply are also being maintained; I will first keep the existing materials, and help when there is a new need."
+  },
+  "納赫特 胡伊，謝謝你幫忙送水，我也去看看農田。": {
+    "zh": "納赫特 胡伊，謝謝你幫忙送水，我也去看看農田。",
+    "en": "Nahet Huayi, thank you for helping to deliver water, I will also go and check the fields."
+  },
+  "納赫特 蒂雅，我也贊成先休息；我之後會在台地加工一些石塊，留作日後使用。": {
+    "zh": "納赫特 蒂雅，我也贊成先休息；我之後會在台地加工一些石塊，留作日後使用。",
+    "en": "Nahet Tia, I also agree to take a break first; I will process some stone blocks afterward for future use."
+  },
+  "納赫特 金字塔已經完工，胡伊和塞努正準備在採石場合作。我先在營地加工石塊，為日後興建神廟做準備。": {
+    "zh": "納赫特 金字塔已經完工，胡伊和塞努正準備在採石場合作。我先在營地加工石塊，為日後興建神廟做準備。",
+    "en": "Nahet: The pyramid has been completed, Hui and Senu are preparing to cooperate at the stone quarry. I will first process the stones in the camp to prepare for future construction of the temple."
+  },
+  "納赫特 食物已送回營地，我去照料農田。": {
+    "zh": "納赫特 食物已送回營地，我去照料農田。",
+    "en": "Nahet The food has been sent back to the camp, I will take care of the fields."
+  },
   "累積統計尚未建立": {
     "zh": "累積統計尚未建立",
     "en": "Cumulative Statistics Not Established"
@@ -4283,6 +6863,178 @@ window.FutureLabSectionStrings = {
     "zh": "胡伊",
     "en": "Huy"
   },
+  "胡伊 塞努，我這就在露頭勘查並提出獅身人面像的提案，請你在這裡同意提案。": {
+    "zh": "胡伊 塞努，我這就在露頭勘查並提出獅身人面像的提案，請你在這裡同意提案。",
+    "en": "Huiy Senu, I am currently surveying the outcrop and submitting the proposal for the lion-faced man statue; please agree here."
+  },
+  "胡伊 大家正在修復建築和搬運食物，我來把河水送到營地。": {
+    "zh": "胡伊 大家正在修復建築和搬運食物，我來把河水送到營地。",
+    "en": "Hui Everyone is repairing buildings and moving food, and I will send the river water to the camp."
+  },
+  "胡伊 帕伊，我想在沙漠台地興建磚造工廠，你願意在這裡同意提案並合作嗎？": {
+    "zh": "胡伊 帕伊，我想在沙漠台地興建磚造工廠，你願意在這裡同意提案並合作嗎？",
+    "en": "Huay Pai, I want to build the brick factory on the desert plateau, and you will agree to the proposal and cooperate here?"
+  },
+  "胡伊 帕伊，農田的灌溉泵站已完工，謝謝你協助，不必再為施工運送蘆葦了。": {
+    "zh": "胡伊 帕伊，農田的灌溉泵站已完工，謝謝你協助，不必再為施工運送蘆葦了。",
+    "en": "Hui Pai, The irrigation pump station for the fields is completed. Thank you for your assistance, no more need to transport reeds for construction."
+  },
+  "胡伊 我先休息恢復體力，之後協助補給與修繕住所。": {
+    "zh": "胡伊 我先休息恢復體力，之後協助補給與修繕住所。",
+    "en": "Huai I will rest to recover my energy, then assist in supplying and repairing the dwelling."
+  },
+  "胡伊 我先休息恢復體力，再修繕茅舍。": {
+    "zh": "胡伊 我先休息恢復體力，再修繕茅舍。",
+    "en": "Hui I will rest and recover my energy first, then repair the hut."
+  },
+  "胡伊 我先休息恢復體力，再協助補充食水和修繕住所。": {
+    "zh": "胡伊 我先休息恢復體力，再協助補充食水和修繕住所。",
+    "en": "Hui I will rest and recover my energy first, then assist in replenishing water and repairing the dwelling."
+  },
+  "胡伊 我先休息恢復體力，再協助補充食水與修繕茅舍。": {
+    "zh": "胡伊 我先休息恢復體力，再協助補充食水與修繕茅舍。",
+    "en": "Hui I will rest to recover strength, then assist in replenishing food and repairing the house."
+  },
+  "胡伊 我先休息恢復體力，再去修繕茅舍。": {
+    "zh": "胡伊 我先休息恢復體力，再去修繕茅舍。",
+    "en": "Huai I will rest to recover my energy, then go to repair the house."
+  },
+  "胡伊 我先休息恢復體力，再幫大家補充食水和修繕住所。": {
+    "zh": "胡伊 我先休息恢復體力，再幫大家補充食水和修繕住所。",
+    "en": "Hui I rest and recover my strength, then help to replenish food and repair homes."
+  },
+  "胡伊 我先休息恢復體力，再採集河岸的食水。": {
+    "zh": "胡伊 我先休息恢復體力，再採集河岸的食水。",
+    "en": "Hui I will rest to recover strength, then collect drinking water from the bank."
+  },
+  "胡伊 我先休息恢復體力，再搬運修繕茅舍所需的材料。": {
+    "zh": "胡伊 我先休息恢復體力，再搬運修繕茅舍所需的材料。",
+    "en": "Hui I will rest and recover my energy first, then transport and repair the hut materials."
+  },
+  "胡伊 我先休息恢復體力，才能採集食水。": {
+    "zh": "胡伊 我先休息恢復體力，才能採集食水。",
+    "en": "Hu Yi I rest to recover my energy, then collect drinking water."
+  },
+  "胡伊 我先休息恢復體力，才能採集食水並修繕住所。": {
+    "zh": "胡伊 我先休息恢復體力，才能採集食水並修繕住所。",
+    "en": "Hui I will rest first, recover my energy, then collect water and repair the dwelling."
+  },
+  "胡伊 我先休息恢復體力，才能繼續補給與修繕。": {
+    "zh": "胡伊 我先休息恢復體力，才能繼續補給與修繕。",
+    "en": "Hui I will rest first to recover my strength, then continue to supplement and repair."
+  },
+  "胡伊 我先休息恢復體力，接著採集飲水。": {
+    "zh": "胡伊 我先休息恢復體力，接著採集飲水。",
+    "en": "Hui I rest and recover my strength, then collect drinking water."
+  },
+  "胡伊 我先休息恢復體力，準備修繕茅舍。": {
+    "zh": "胡伊 我先休息恢復體力，準備修繕茅舍。",
+    "en": "Hui I will rest first, recover my energy, then repair the hut."
+  },
+  "胡伊 我先休息恢復體力，準備協助補充食水。": {
+    "zh": "胡伊 我先休息恢復體力，準備協助補充食水。",
+    "en": "Hui I will rest first to recover my strength, preparing to assist in supplementing water."
+  },
+  "胡伊 我先休息恢復體力，準備採集食水。": {
+    "zh": "胡伊 我先休息恢復體力，準備採集食水。",
+    "en": "Hu Yi I rest to recover my energy, prepare to collect drinking water."
+  },
+  "胡伊 我先休息恢復體力，準備補充聚落所需物資。": {
+    "zh": "胡伊 我先休息恢復體力，準備補充聚落所需物資。",
+    "en": "Hui I will rest to recover strength, prepare to supplement the village's needs."
+  },
+  "胡伊 我先休息，恢復體力後協助修繕住所。": {
+    "zh": "胡伊 我先休息，恢復體力後協助修繕住所。",
+    "en": "Hui I will rest, recover my energy, and assist in repairing the house."
+  },
+  "胡伊 我先休息，恢復體力後才能採集食水。": {
+    "zh": "胡伊 我先休息，恢復體力後才能採集食水。",
+    "en": "Hui I will rest first, recover my energy afterwards, then collect water for everyone."
+  },
+  "胡伊 我先到河岸取水，補充聚落飲水。": {
+    "zh": "胡伊 我先到河岸取水，補充聚落飲水。",
+    "en": "Hu Yi I will go to the river bank to draw water, supplementing the village's drinking water."
+  },
+  "胡伊 我先採集河水，補充聚落的飲水。": {
+    "zh": "胡伊 我先採集河水，補充聚落的飲水。",
+    "en": "Huai I will collect water from the river to supplement the village's drinking water."
+  },
+  "胡伊 我先採集河水，補充聚落飲水。": {
+    "zh": "胡伊 我先採集河水，補充聚落飲水。",
+    "en": "Huai I will collect water from the river to supplement the village's drinking water."
+  },
+  "胡伊 我已經裝好水，休息一下就送回營地。": {
+    "zh": "胡伊 我已經裝好水，休息一下就送回營地。",
+    "en": "Hui I have already filled the water, and I will bring it back to the camp later."
+  },
+  "胡伊 我精力耗盡，先休息恢復體力，再協助補給和修繕住所。": {
+    "zh": "胡伊 我精力耗盡，先休息恢復體力，再協助補給和修繕住所。",
+    "en": "Hu Yi My energy is exhausted, rest to recover my energy, then assist in supplying and repairing the dwelling."
+  },
+  "胡伊 機械灌溉已經發現，農田也有興建泵站所需的原石。我想在農田提議興建灌溉泵站，誰願意一同支持？": {
+    "zh": "胡伊 機械灌溉已經發現，農田也有興建泵站所需的原石。我想在農田提議興建灌溉泵站，誰願意一同支持？",
+    "en": "Hui: Mechanical irrigation has been discovered, the fields also have original stones needed for pump stations. I would like to propose building an irrigation pump station in the fields, and who is willing to support this proposal?"
+  },
+  "胡伊 河岸沒有儲水，我先採集飲水，補充聚落急需。": {
+    "zh": "胡伊 河岸沒有儲水，我先採集飲水，補充聚落急需。",
+    "en": "Hui I will rest to recover strength, then collect food to supplement the village."
+  },
+  "胡伊 河岸缺少飲水，我先採集並準備集中存放。": {
+    "zh": "胡伊 河岸缺少飲水，我先採集並準備集中存放。",
+    "en": "Hui The riverbank lacks water, so I will collect and prepare to centrally store it."
+  },
+  "胡伊 河岸缺水，我先取水補充飲用。": {
+    "zh": "胡伊 河岸缺水，我先取水補充飲用。",
+    "en": "Hui The bank is dry, I take water to supplement drinking water."
+  },
+  "胡伊 河岸缺水，我先採集飲水。": {
+    "zh": "胡伊 河岸缺水，我先採集飲水。",
+    "en": "Hui's bank has water shortage, I will collect drinking water first."
+  },
+  "胡伊 河岸缺水，我先採集飲水供大家使用。": {
+    "zh": "胡伊 河岸缺水，我先採集飲水供大家使用。",
+    "en": "Hui The riverbank is dry, so I will collect water first for everyone."
+  },
+  "胡伊 河岸缺糧，我先採集食物供大家使用。": {
+    "zh": "胡伊 河岸缺糧，我先採集食物供大家使用。",
+    "en": "Hui The bank of the river is short of food, I will first collect food to be used by all."
+  },
+  "胡伊 河階營地的工坊已完工。我想在沙漠台地興建另一座金字塔；塞努，你願意在那裡與我合作嗎？": {
+    "zh": "胡伊 河階營地的工坊已完工。我想在沙漠台地興建另一座金字塔；塞努，你願意在那裡與我合作嗎？",
+    "en": "The workshop of the Huiy River terrace has been completed. I want to build another pyramid on the desert plateau; Senu, are you willing to cooperate with me there?"
+  },
+  "胡伊 營地已有不少石塊。我想在河階營地興建工坊，有人願意一起商議並支持嗎？": {
+    "zh": "胡伊 營地已有不少石塊。我想在河階營地興建工坊，有人願意一起商議並支持嗎？",
+    "en": "Huayi Camp has already had many stones. I want to build a workshop in the terrace camp, anyone willing to discuss and support it?"
+  },
+  "胡伊 營地的水已送到，我去看看農田是否需要幫忙。": {
+    "zh": "胡伊 營地的水已送到，我去看看農田是否需要幫忙。",
+    "en": "Huayi The water has been delivered to the camp, I will go and check if the fields need help."
+  },
+  "胡伊 目前沒有其他需要優先處理的事；農田和供水已有同伴照料，我先待命，有新需求再幫忙。": {
+    "zh": "胡伊 目前沒有其他需要優先處理的事；農田和供水已有同伴照料，我先待命，有新需求再幫忙。",
+    "en": "Hui Yi, There Is No Other Priority Task Currently; The Field and Water Supply Have Companions Taking Care of Them, I Will Wait First, Help When There Is a New Need."
+  },
+  "胡伊 蒂雅，我覺得可以先休息，再看看農田和補給是否需要人手；目前幾座大型工程都已完工。": {
+    "zh": "胡伊 蒂雅，我覺得可以先休息，再看看農田和補給是否需要人手；目前幾座大型工程都已完工。",
+    "en": "Huay Tia, I think it's better to rest first and check if the fields and supplies need people, as several large projects are already completed."
+  },
+  "胡伊 農田泵站的提案已獲支持，我會先協助施工；謝謝大家運送材料。": {
+    "zh": "胡伊 農田泵站的提案已獲支持，我會先協助施工；謝謝大家運送材料。",
+    "en": "Hui Farm Pump Station's proposal has been supported. I will first assist with construction; thank you for delivering the materials."
+  },
+  "胡伊 農田的灌溉泵站已完工，謝謝大家幫忙。": {
+    "zh": "胡伊 農田的灌溉泵站已完工，謝謝大家幫忙。",
+    "en": "Hui Field Irrigation Pump Station Completed, Thank You All for Helping"
+  },
+  "胡伊 金字塔已經完工。我想在石灰岩露頭雕造獅身人面像，塞努，你願意到那裡與我合作嗎？": {
+    "zh": "胡伊 金字塔已經完工。我想在石灰岩露頭雕造獅身人面像，塞努，你願意到那裡與我合作嗎？",
+    "en": "Huayi Pyramid has been completed. I want to carve lion-faced statues on the limestone outcrop, Senu, would you like to cooperate with me there?"
+  },
+  "胡伊 鐵路車站和醫院都已完工，採石地也有原石了。大家覺得還有什麼需要優先處理？": {
+    "zh": "胡伊 鐵路車站和醫院都已完工，採石地也有原石了。大家覺得還有什麼需要優先處理？",
+    "en": "Hui Yi, The Railway Station and Hospital Have Been Completed, The Quarry Also Has Original Stones. What Else Should Be Prioritized?"
+  },
   "自主討論：角色依觀察提出方案，也能討論新的建築需求。": {
     "zh": "自主討論：角色依觀察提出方案，也能討論新的建築需求。",
     "en": "Autonomous Discussion: Roles are proposed based on observation, and new architectural needs can also be discussed."
@@ -4315,9 +7067,141 @@ window.FutureLabSectionStrings = {
     "zh": "蒂雅",
     "en": "Tiya"
   },
+  "蒂雅 帕伊去照料農田，我會支持納赫特提出的金字塔工程，先到營地勘查與研究。": {
+    "zh": "蒂雅 帕伊去照料農田，我會支持納赫特提出的金字塔工程，先到營地勘查與研究。",
+    "en": "Tia Ya Pai Yi will take care of the fields, and I will support the pyramid project proposed by Nahet, first to the camp for investigation and research."
+  },
+  "蒂雅 帕伊，我願意支持農田的冷藏糧倉。我會先去採石，再到農田同意提案並勘查。": {
+    "zh": "蒂雅 帕伊，我願意支持農田的冷藏糧倉。我會先去採石，再到農田同意提案並勘查。",
+    "en": "Tia Ya Pai Yi, I Will Support the Cold Storage Warehouse for the Field. I Will First Go to Collect Stones, Then Proceed to the Field to Present the Proposal and Conduct an Inspection."
+  },
+  "蒂雅 我先休息恢復體力，再採集河岸的食物。": {
+    "zh": "蒂雅 我先休息恢復體力，再採集河岸的食物。",
+    "en": "Tia I will rest and recover my energy first, then collect food from the riverbank."
+  },
+  "蒂雅 我先休息恢復體力，再採集食物。": {
+    "zh": "蒂雅 我先休息恢復體力，再採集食物。",
+    "en": "Tia I rest and recover my strength, then collect food."
+  },
+  "蒂雅 我先休息恢復體力，才有力氣採集食水。": {
+    "zh": "蒂雅 我先休息恢復體力，才有力氣採集食水。",
+    "en": "Tia I will rest to recover strength, then have the energy to collect drinking water."
+  },
+  "蒂雅 我先休息恢復體力，才能採集食物。": {
+    "zh": "蒂雅 我先休息恢復體力，才能採集食物。",
+    "en": "Tia Ya I rest to recover my energy, then collect food."
+  },
+  "蒂雅 我先休息恢復體力，才能採集食物與照料農田。": {
+    "zh": "蒂雅 我先休息恢復體力，才能採集食物與照料農田。",
+    "en": "Tia I will rest and recover my energy first, then collect food and take care of the fields."
+  },
+  "蒂雅 我先休息恢復體力，接著採集河水。": {
+    "zh": "蒂雅 我先休息恢復體力，接著採集河水。",
+    "en": "Tia I will rest first, recover my energy, then collect river water."
+  },
+  "蒂雅 我先休息恢復體力，接著採集食物。": {
+    "zh": "蒂雅 我先休息恢復體力，接著採集食物。",
+    "en": "Tia I will rest and recover my energy first, then collect food."
+  },
+  "蒂雅 我先休息恢復體力，準備採集食物。": {
+    "zh": "蒂雅 我先休息恢復體力，準備採集食物。",
+    "en": "Tia I will rest and recover my energy first, then prepare to collect food."
+  },
+  "蒂雅 我先休息恢復體力，準備補充聚落糧食。": {
+    "zh": "蒂雅 我先休息恢復體力，準備補充聚落糧食。",
+    "en": "Tia I will rest to recover my energy and prepare to supplement the village's food supply."
+  },
+  "蒂雅 我先休息，恢復體力後採集食物。": {
+    "zh": "蒂雅 我先休息，恢復體力後採集食物。",
+    "en": "Tia Ya I rest, recover my energy after that, then collect food."
+  },
+  "蒂雅 我先在河岸採集食物，補充聚落存糧。": {
+    "zh": "蒂雅 我先在河岸採集食物，補充聚落存糧。",
+    "en": "Tia I collect food at the bank to supplement the village's stored grain."
+  },
+  "蒂雅 我先恢復體力，準備採集食物。": {
+    "zh": "蒂雅 我先恢復體力，準備採集食物。",
+    "en": "Tia I will first recover my energy, prepare to collect food."
+  },
+  "蒂雅 我先把水送到農田，看看修復得怎麼樣。": {
+    "zh": "蒂雅 我先把水送到農田，看看修復得怎麼樣。",
+    "en": "Tia Ya I will first deliver water to the fields, and check how the repair is going."
+  },
+  "蒂雅 我先採集河岸的食物，補充聚落存糧。": {
+    "zh": "蒂雅 我先採集河岸的食物，補充聚落存糧。",
+    "en": "Tia Ya I collect food on the river bank, supplement the village's stored grain."
+  },
+  "蒂雅 我先採集河岸食物，補充聚落糧食。": {
+    "zh": "蒂雅 我先採集河岸食物，補充聚落糧食。",
+    "en": "Tia I will first collect food from the riverbank, supplement the settlement's food supply."
+  },
+  "蒂雅 我先採集河水，補充河岸的飲水。": {
+    "zh": "蒂雅 我先採集河水，補充河岸的飲水。",
+    "en": "Tia I will collect river water first, to supplement the riverbank's drinking water."
+  },
+  "蒂雅 我先採集食物，補充聚落的糧食。": {
+    "zh": "蒂雅 我先採集食物，補充聚落的糧食。",
+    "en": "Tia I will collect food first to supplement the village's food supply."
+  },
+  "蒂雅 我先採集飲水，補充河岸的食水供應。": {
+    "zh": "蒂雅 我先採集飲水，補充河岸的食水供應。",
+    "en": "Tia I will collect drinking water first to supplement the river bank's food supply."
+  },
+  "蒂雅 我先歇息恢復體力，再採集食物。": {
+    "zh": "蒂雅 我先歇息恢復體力，再採集食物。",
+    "en": "Tia I will rest first to recover my strength, then collect food."
+  },
+  "蒂雅 我先歇息恢復體力，準備採集食物。": {
+    "zh": "蒂雅 我先歇息恢復體力，準備採集食物。",
+    "en": "Tia I will rest first to recover my strength, then prepare to collect food."
+  },
+  "蒂雅 我在河岸採集食物，先補充聚落存糧。": {
+    "zh": "蒂雅 我在河岸採集食物，先補充聚落存糧。",
+    "en": "Tia Ya I collect food on the river bank, first supplementing the village's stored grain."
+  },
+  "蒂雅 我已經裝好水，現在送到農田。": {
+    "zh": "蒂雅 我已經裝好水，現在送到農田。",
+    "en": "Tia I have already filled the water, and I will take it to the fields now."
+  },
+  "蒂雅 我會著手研究機械灌溉，請大家留意，避免重複研究。": {
+    "zh": "蒂雅 我會著手研究機械灌溉，請大家留意，避免重複研究。",
+    "en": "Tia I will start researching mechanical irrigation, please keep an eye on it and avoid repeating the research."
+  },
+  "蒂雅 梅莉正在修復農田，我先帶水過去，準備照料作物。": {
+    "zh": "蒂雅 梅莉正在修復農田，我先帶水過去，準備照料作物。",
+    "en": "Tia Mely is repairing the fields, and I will go bring water to the fields first, preparing to take care of the crops."
+  },
+  "蒂雅 機械灌溉已有研究成果。我會運送石塊到農田，並在泵站工程核准後協助施工。": {
+    "zh": "蒂雅 機械灌溉已有研究成果。我會運送石塊到農田，並在泵站工程核准後協助施工。",
+    "en": "Tia Mechanical Irrigation has achieved research results. I will transport stones to the farmland and assist with construction after the pump station is approved."
+  },
+  "蒂雅 水已經送到農田。塞努在照料莊稼，我去河岸幫忙採集食物。": {
+    "zh": "蒂雅 水已經送到農田。塞努在照料莊稼，我去河岸幫忙採集食物。",
+    "en": "Tia Ya The water has been delivered to the fields. Senu is taking care of the crops, I will help collect food along the river bank."
+  },
+  "蒂雅 沙漠台地的神廟已完工。大家覺得接下來聚落最需要做什麼？": {
+    "zh": "蒂雅 沙漠台地的神廟已完工。大家覺得接下來聚落最需要做什麼？",
+    "en": "Tia Desert Plateau Temple is completed. What should the settlement focus on next?"
+  },
+  "蒂雅 河岸缺糧，我先採集食物。": {
+    "zh": "蒂雅 河岸缺糧，我先採集食物。",
+    "en": "Tia The riverbank is lacking in food, so I will collect food first."
+  },
+  "蒂雅 泵站已完工，我會留意並維護它。": {
+    "zh": "蒂雅 泵站已完工，我會留意並維護它。",
+    "en": "Tia Pump Station Completed, I will monitor and maintain it."
+  },
+  "蒂雅 泵站已獲核准，農田已有石塊和蘆葦，我會協助施工。": {
+    "zh": "蒂雅 泵站已獲核准，農田已有石塊和蘆葦，我會協助施工。",
+    "en": "Tia Pump Station has been approved; the farmland already has stones and reeds. I will assist with construction."
+  },
+  "蒂雅 獅身人面像已完工，我去營地支援工坊，先運些原石過去。": {
+    "zh": "蒂雅 獅身人面像已完工，我去營地支援工坊，先運些原石過去。",
+    "en": "Tia Ya Liushen Manhaima has been completed. I will go to the camp to support the workshop and bring some raw stones over."
+  },
   "蓄水池": {
     "zh": "蓄水池",
-    "en": "Water Tank"
+    "en": "Water reservoir"
   },
   "蘆葦河岸 · 31 歲 · 精力 3 · 休息恢復體力，再觀察聚落需求。": {
     "zh": "蘆葦河岸 · 31 歲 · 精力 3 · 休息恢復體力，再觀察聚落需求。",
@@ -4327,25 +7211,333 @@ window.FutureLabSectionStrings = {
     "zh": "蘆葦河岸 · 34 歲 · 石匠 · 第 72 天遷入 · 精力 0 · 休息恢復體力，再考慮聚落需求。",
     "en": "Sedge River Bank · 34 years old · Stonecutter · Day 72 Moved In · Energy 0 · Rest and recover strength, then consider village needs."
   },
+  "行動：分層堆砌，已結算一工次": {
+    "zh": "行動：分層堆砌，已結算一工次",
+    "en": "Action: Layered stacking, settled one work"
+  },
+  "行動：刻飾，已結算一工次": {
+    "zh": "行動：刻飾，已結算一工次",
+    "en": "Action: Carving, settled one work"
+  },
+  "行動：加工一份石塊": {
+    "zh": "行動：加工一份石塊",
+    "en": "Action: Processed one stone block"
+  },
+  "行動：原岩粗雕，已結算一工次": {
+    "zh": "行動：原岩粗雕，已結算一工次",
+    "en": "Action: Original rock rough carving, one work stage completed"
+  },
+  "行動：圈定岩床，已結算一工次": {
+    "zh": "行動：圈定岩床，已結算一工次",
+    "en": "Action: Defining rock beds, one work stage completed"
+  },
+  "行動：地基與病房，已結算一工次": {
+    "zh": "行動：地基與病房，已結算一工次",
+    "en": "Action: Foundation and Ward, Completed One Task"
+  },
+  "行動：基礎與管線，已結算一工次": {
+    "zh": "行動：基礎與管線，已結算一工次",
+    "en": "Action: Foundation and Pipeline, Completed One Task"
+  },
+  "行動：基礎，已結算一工次": {
+    "zh": "行動：基礎，已結算一工次",
+    "en": "Action: Foundation, settled one work"
+  },
+  "行動：外層修整，已結算一工次": {
+    "zh": "行動：外層修整，已結算一工次",
+    "en": "Action: Outer trimming, settled one work"
+  },
+  "行動：岩體勘查，已結算一工次": {
+    "zh": "行動：岩體勘查，已結算一工次",
+    "en": "Action: Rock mass survey, one work stage completed"
+  },
   "行動：已休息": {
     "zh": "行動：已休息",
     "en": "Action: Rested"
+  },
+  "行動：已勘查氾濫平原": {
+    "zh": "行動：已勘查氾濫平原",
+    "en": "Action: Surveyed the floodplain"
+  },
+  "行動：已勘查沙漠台地": {
+    "zh": "行動：已勘查沙漠台地",
+    "en": "Action: Surveyed the desert plateau"
+  },
+  "行動：已勘查河階營地": {
+    "zh": "行動：已勘查河階營地",
+    "en": "Action: Surveyed the river terrace camp"
+  },
+  "行動：已勘查石灰岩露頭": {
+    "zh": "行動：已勘查石灰岩露頭",
+    "en": "Action: Surveyed limestone outcrops"
+  },
+  "行動：已勘查蘆葦河岸": {
+    "zh": "行動：已勘查蘆葦河岸",
+    "en": "Action: Surveyed the reed river bank"
+  },
+  "行動：已取出 1 份水": {
+    "zh": "行動：已取出 1 份水",
+    "en": "Action: 1 liter of water has been taken out"
+  },
+  "行動：已取出 1 份石塊": {
+    "zh": "行動：已取出 1 份石塊",
+    "en": "Action: 1 stone block removed"
+  },
+  "行動：已取出 1 份石料": {
+    "zh": "行動：已取出 1 份石料",
+    "en": "Action: 1 stone removed"
+  },
+  "行動：已取出 1 份蘆葦": {
+    "zh": "行動：已取出 1 份蘆葦",
+    "en": "Action: 1 stem of reeds has been collected"
+  },
+  "行動：已取出 2 份水": {
+    "zh": "行動：已取出 2 份水",
+    "en": "Action: Took Out 2 Units of Water"
+  },
+  "行動：已取出 2 份石塊": {
+    "zh": "行動：已取出 2 份石塊",
+    "en": "Action: 2 stone blocks have been removed"
+  },
+  "行動：已取出 2 份石料": {
+    "zh": "行動：已取出 2 份石料",
+    "en": "Action: 2 stone blocks have been removed"
   },
   "行動：已取出 2 份食物": {
     "zh": "行動：已取出 2 份食物",
     "en": "Action: Took out 2 pieces of food"
   },
+  "行動：已取出 3 份石塊": {
+    "zh": "行動：已取出 3 份石塊",
+    "en": "Action: 3 Stone Blocks Have Been Taken Out"
+  },
+  "行動：已取出 3 份食物": {
+    "zh": "行動：已取出 3 份食物",
+    "en": "Action: 3 food items have been taken out."
+  },
+  "行動：已取出 4 份石料": {
+    "zh": "行動：已取出 4 份石料",
+    "en": "Action: 4 stone blocks have been removed"
+  },
+  "行動：已取出 4 份食物": {
+    "zh": "行動：已取出 4 份食物",
+    "en": "Action: 4 food items have been taken out."
+  },
+  "行動：已取出 5 份水": {
+    "zh": "行動：已取出 5 份水",
+    "en": "Action: 5 liters of water have been taken out"
+  },
+  "行動：已取出 5 份蘆葦": {
+    "zh": "行動：已取出 5 份蘆葦",
+    "en": "Action: Took Out 5 Units of Reed"
+  },
+  "行動：已取出 6 份水": {
+    "zh": "行動：已取出 6 份水",
+    "en": "Action: 6 liters of water have been taken out"
+  },
+  "行動：已取出 6 份石料": {
+    "zh": "行動：已取出 6 份石料",
+    "en": "Action: 6 stones removed"
+  },
+  "行動：已取出 6 份蘆葦": {
+    "zh": "行動：已取出 6 份蘆葦",
+    "en": "Action: Took Out 6 Units of Reed"
+  },
+  "行動：已取出 6 份食物": {
+    "zh": "行動：已取出 6 份食物",
+    "en": "Action: 6 food items have been taken out."
+  },
+  "行動：已存入 1 份水": {
+    "zh": "行動：已存入 1 份水",
+    "en": "Action: 1 liter of water has been stored"
+  },
+  "行動：已存入 1 份石塊": {
+    "zh": "行動：已存入 1 份石塊",
+    "en": "Action: 1 stone block stored"
+  },
+  "行動：已存入 1 份石料": {
+    "zh": "行動：已存入 1 份石料",
+    "en": "Action: 1 Stone Block Has Been Deposited"
+  },
+  "行動：已存入 1 份蘆葦": {
+    "zh": "行動：已存入 1 份蘆葦",
+    "en": "Action: Stored 1 Unit of Reed"
+  },
+  "行動：已存入 2 份水": {
+    "zh": "行動：已存入 2 份水",
+    "en": "Action: 2 liters of water have been stored"
+  },
+  "行動：已存入 2 份石塊": {
+    "zh": "行動：已存入 2 份石塊",
+    "en": "Action: 2 stone blocks have been stored"
+  },
+  "行動：已存入 2 份石料": {
+    "zh": "行動：已存入 2 份石料",
+    "en": "Action: 2 stone blocks have been stored"
+  },
+  "行動：已存入 2 份蘆葦": {
+    "zh": "行動：已存入 2 份蘆葦",
+    "en": "Action: Stored 2 Units of Reed"
+  },
+  "行動：已存入 3 份水": {
+    "zh": "行動：已存入 3 份水",
+    "en": "Action: 3 liters of water stored"
+  },
+  "行動：已存入 3 份石塊": {
+    "zh": "行動：已存入 3 份石塊",
+    "en": "Action: 3 Stone Blocks Have Been Deposited"
+  },
+  "行動：已存入 3 份食物": {
+    "zh": "行動：已存入 3 份食物",
+    "en": "Action: 3 food items have been stored."
+  },
+  "行動：已存入 4 份水": {
+    "zh": "行動：已存入 4 份水",
+    "en": "Action: 4 liters of water stored"
+  },
+  "行動：已存入 4 份石料": {
+    "zh": "行動：已存入 4 份石料",
+    "en": "Action: Stored 4 Units of Stone"
+  },
+  "行動：已存入 4 份蘆葦": {
+    "zh": "行動：已存入 4 份蘆葦",
+    "en": "Action: 4 bundles of reeds stored"
+  },
+  "行動：已存入 4 份食物": {
+    "zh": "行動：已存入 4 份食物",
+    "en": "Action: 4 food items have been stored."
+  },
+  "行動：已存入 5 份水": {
+    "zh": "行動：已存入 5 份水",
+    "en": "Action: 5 liters of water have been stored"
+  },
+  "行動：已存入 5 份石料": {
+    "zh": "行動：已存入 5 份石料",
+    "en": "Action: 5 Stone Blocks Have Been Deposited"
+  },
+  "行動：已存入 5 份蘆葦": {
+    "zh": "行動：已存入 5 份蘆葦",
+    "en": "Action: Stored 5 bundles of reeds"
+  },
+  "行動：已存入 5 份食物": {
+    "zh": "行動：已存入 5 份食物",
+    "en": "Action: 5 portions of food stored"
+  },
+  "行動：已存入 6 份水": {
+    "zh": "行動：已存入 6 份水",
+    "en": "Action: Stored 6 Units of Water"
+  },
+  "行動：已存入 6 份石料": {
+    "zh": "行動：已存入 6 份石料",
+    "en": "Action: 6 units of stone material have been stored"
+  },
+  "行動：已存入 6 份蘆葦": {
+    "zh": "行動：已存入 6 份蘆葦",
+    "en": "Action: Stored 6 Units of Reed"
+  },
+  "行動：已存入 6 份食物": {
+    "zh": "行動：已存入 6 份食物",
+    "en": "Action: 6 portions of food stored"
+  },
+  "行動：已完工": {
+    "zh": "行動：已完工",
+    "en": "Action: Completed"
+  },
+  "行動：已完成實作研究": {
+    "zh": "行動：已完成實作研究",
+    "en": "Action: Completed practical research"
+  },
+  "行動：已抵達氾濫平原": {
+    "zh": "行動：已抵達氾濫平原",
+    "en": "Action: Arrived at Floodplain"
+  },
+  "行動：已抵達沙漠台地": {
+    "zh": "行動：已抵達沙漠台地",
+    "en": "Action: Arrived at Desert Terrace"
+  },
+  "行動：已抵達河階營地": {
+    "zh": "行動：已抵達河階營地",
+    "en": "Action: Arrived at River Terrace Camp"
+  },
+  "行動：已抵達石灰岩露頭": {
+    "zh": "行動：已抵達石灰岩露頭",
+    "en": "Action: Arrived at Limestone Outcrop"
+  },
   "行動：已抵達蘆葦河岸": {
     "zh": "行動：已抵達蘆葦河岸",
     "en": "Action: Reached the Lushan Riverbank"
+  },
+  "行動：已採集 1 份水": {
+    "zh": "行動：已採集 1 份水",
+    "en": "Action: 1 liter of water has been collected"
+  },
+  "行動：已採集 1 份石料": {
+    "zh": "行動：已採集 1 份石料",
+    "en": "Action: 1 stone collected"
+  },
+  "行動：已採集 1 份蘆葦": {
+    "zh": "行動：已採集 1 份蘆葦",
+    "en": "Action: 1 reed has been collected"
+  },
+  "行動：已採集 1 份食物": {
+    "zh": "行動：已採集 1 份食物",
+    "en": "Action: Already collected 1 piece of food"
   },
   "行動：已採集 2 份水": {
     "zh": "行動：已採集 2 份水",
     "en": "Action: Collected 2 Water Samples"
   },
+  "行動：已採集 2 份石料": {
+    "zh": "行動：已採集 2 份石料",
+    "en": "Action: 2 units of stone material have been collected"
+  },
+  "行動：已採集 2 份蘆葦": {
+    "zh": "行動：已採集 2 份蘆葦",
+    "en": "Action: Collected 2 Units of Reed"
+  },
   "行動：已採集 2 份食物": {
     "zh": "行動：已採集 2 份食物",
     "en": "Action: Collected 2 pieces of food"
+  },
+  "行動：已採集 3 份水": {
+    "zh": "行動：已採集 3 份水",
+    "en": "Action: 3 liters of water collected"
+  },
+  "行動：已採集 4 份石料": {
+    "zh": "行動：已採集 4 份石料",
+    "en": "Action: 4 stone blocks have been collected"
+  },
+  "行動：已採集 4 份蘆葦": {
+    "zh": "行動：已採集 4 份蘆葦",
+    "en": "Action: 4 bundles of reeds collected"
+  },
+  "行動：已採集 4 份食物": {
+    "zh": "行動：已採集 4 份食物",
+    "en": "Action: 4 food items have been collected."
+  },
+  "行動：已採集 5 份水": {
+    "zh": "行動：已採集 5 份水",
+    "en": "Action: 5 liters of water have been collected"
+  },
+  "行動：已採集 5 份石料": {
+    "zh": "行動：已採集 5 份石料",
+    "en": "Action: 5 Stone Blocks Have Been Collected"
+  },
+  "行動：已採集 6 份水": {
+    "zh": "行動：已採集 6 份水",
+    "en": "Action: Collected 6 Units of Water"
+  },
+  "行動：已採集 6 份石料": {
+    "zh": "行動：已採集 6 份石料",
+    "en": "Action: 6 units of stone material have been collected"
+  },
+  "行動：已採集 6 份蘆葦": {
+    "zh": "行動：已採集 6 份蘆葦",
+    "en": "Action: 6 reeds collected"
+  },
+  "行動：已採集 6 份食物": {
+    "zh": "行動：已採集 6 份食物",
+    "en": "Action: 6 portions of food collected"
   },
   "行動：已決定計畫": {
     "zh": "行動：已決定計畫",
@@ -4355,9 +7547,125 @@ window.FutureLabSectionStrings = {
     "zh": "行動：已照料，可生產三日",
     "en": "Action: Cared for, can produce for 3 days"
   },
+  "行動：已照料，可生產三日，耕地擴為 2 畦": {
+    "zh": "行動：已照料，可生產三日，耕地擴為 2 畦",
+    "en": "Action: It is being cared for, can produce for three days, the field has been expanded to two plots."
+  },
+  "行動：已照料，可生產三日，耕地擴為 3 畦": {
+    "zh": "行動：已照料，可生產三日，耕地擴為 3 畦",
+    "en": "Action: Cultivated, can produce for 3 days, land expanded to 3 plots"
+  },
+  "行動：已照料，可生產三日，耕地擴為 4 畦": {
+    "zh": "行動：已照料，可生產三日，耕地擴為 4 畦",
+    "en": "Action: Cultivated, can produce for 3 days, land expanded to 4 plots"
+  },
+  "行動：已照料，可生產三日，耕地擴為 5 畦": {
+    "zh": "行動：已照料，可生產三日，耕地擴為 5 畦",
+    "en": "Action: Cultivated, can produce for 3 days, land expanded to 5 plots"
+  },
+  "行動：已照料，可生產三日，耕地擴為 6 畦": {
+    "zh": "行動：已照料，可生產三日，耕地擴為 6 畦",
+    "en": "Action: Cultivated, can produce for 3 days, land expanded to 6 plots"
+  },
+  "行動：已登記提案": {
+    "zh": "行動：已登記提案",
+    "en": "Action: Proposal has been registered"
+  },
+  "行動：已維修": {
+    "zh": "行動：已維修",
+    "en": "Action: Maintenance has been performed"
+  },
+  "行動：廠房基礎，已結算一工次": {
+    "zh": "行動：廠房基礎，已結算一工次",
+    "en": "Action: Factory foundation, settled one work"
+  },
+  "行動：廠房與煙囪，已結算一工次": {
+    "zh": "行動：廠房與煙囪，已結算一工次",
+    "en": "Action: Factory and chimney, settled one work"
+  },
+  "行動：整平基礎，已結算一工次": {
+    "zh": "行動：整平基礎，已結算一工次",
+    "en": "Action: Leveling the base, one work stage completed"
+  },
+  "行動：施工坡道，已結算一工次": {
+    "zh": "行動：施工坡道，已結算一工次",
+    "en": "Action: Construction ramp, one work stage completed"
+  },
+  "行動：施工架，已結算一工次": {
+    "zh": "行動：施工架，已結算一工次",
+    "en": "Action: Construction scaffold, settled one work"
+  },
+  "行動：本人已同意此處的提案": {
+    "zh": "行動：本人已同意此處的提案",
+    "en": "Action: I have agreed to this proposal"
+  },
+  "行動：柱廊與屋頂，已結算一工次": {
+    "zh": "行動：柱廊與屋頂，已結算一工次",
+    "en": "Action: Column and roof, settled one work"
+  },
+  "行動：機組基座，已結算一工次": {
+    "zh": "行動：機組基座，已結算一工次",
+    "en": "Action: Engine base, settled one work shift"
+  },
+  "行動：機組與配電設施，已結算一工次": {
+    "zh": "行動：機組與配電設施，已結算一工次",
+    "en": "Action: Engine and electrical facilities, settled one work shift"
+  },
+  "行動：水泵與配水管，已結算一工次": {
+    "zh": "行動：水泵與配水管，已結算一工次",
+    "en": "Action: Pump and pipe system has been settled for one work shift"
+  },
+  "行動：泵室與取水口，已結算一工次": {
+    "zh": "行動：泵室與取水口，已結算一工次",
+    "en": "Action: Pump room and water intake have been settled for one work shift"
+  },
+  "行動：測量定位，已結算一工次": {
+    "zh": "行動：測量定位，已結算一工次",
+    "en": "Action: Measurement and positioning, one work stage completed"
+  },
+  "行動：測量軸線，已結算一工次": {
+    "zh": "行動：測量軸線，已結算一工次",
+    "en": "Action: Measurement of axis line, settled one work"
+  },
+  "行動：研發完成：機械灌溉": {
+    "zh": "行動：研發完成：機械灌溉",
+    "en": "Action: Development completed: Mechanical Irrigation"
+  },
+  "行動：研發完成：電力冷藏": {
+    "zh": "行動：研發完成：電力冷藏",
+    "en": "Action: Research Completed: Power-Cooled Storage"
+  },
   "行動：等候": {
     "zh": "行動：等候",
-    "en": "Action: Waiting"
+    "en": "Action: waited"
+  },
+  "行動：細雕與修面，已結算一工次": {
+    "zh": "行動：細雕與修面，已結算一工次",
+    "en": "Action: Fine carving and surface finishing, one work stage completed"
+  },
+  "行動：組裝，已結算一工次": {
+    "zh": "行動：組裝，已結算一工次",
+    "en": "Action: Assembly, one work stage completed"
+  },
+  "行動：設備與試運轉，已結算一工次": {
+    "zh": "行動：設備與試運轉，已結算一工次",
+    "en": "Action: Equipment and trial operation, settled one work"
+  },
+  "行動：路基與月台，已結算一工次": {
+    "zh": "行動：路基與月台，已結算一工次",
+    "en": "Action: Track and platform, settled one work shift"
+  },
+  "行動：軌道與站房，已結算一工次": {
+    "zh": "行動：軌道與站房，已結算一工次",
+    "en": "Action: Track and Station House, Completed One Task"
+  },
+  "行動：門診與設備，已結算一工次": {
+    "zh": "行動：門診與設備，已結算一工次",
+    "en": "Action: Doctor's Office and Equipment, Completed One Task"
+  },
+  "行動：開槽隔離岩體，已結算一工次": {
+    "zh": "行動：開槽隔離岩體，已結算一工次",
+    "en": "Action: Slotting and isolating rock masses, one work stage completed"
   },
   "複製修改意見": {
     "zh": "複製修改意見",
@@ -4529,7 +7837,7 @@ window.FutureLabSectionStrings = {
   },
   "野果林": {
     "zh": "野果林",
-    "en": "Wild Fruit Forest"
+    "en": "Wild fruit grove"
   },
   "野果林 · 施工 3/3 · 耐久 94": {
     "zh": "野果林 · 施工 3/3 · 耐久 94",
@@ -4657,55 +7965,575 @@ window.FutureLabSectionStrings = {
   },
   "馬洛": {
     "zh": "馬洛",
-    "en": "Marlo"
+    "en": "Marlow"
   },
   "馬洛 三座航標與海圖室都已完成。我先回營地，留意設施維護與補給需求。": {
     "zh": "馬洛 三座航標與海圖室都已完成。我先回營地，留意設施維護與補給需求。",
     "en": "Marlo: Three lighthouses and chart rooms have been completed. I will first return to the camp, keep an eye on facility maintenance and supply needs."
   },
+  "馬洛 三處海岸航標均已完成，營地水庫也滿了。我先巡查西側灣口，確認港灣現況。": {
+    "zh": "馬洛 三處海岸航標均已完成，營地水庫也滿了。我先巡查西側灣口，確認港灣現況。",
+    "en": "Malo has three coastal lighthouses completed, the camp reservoir is full. I will first inspect the western bay to confirm the current condition of the bay."
+  },
+  "馬洛 三處海岸航標與碼頭已建成，我先巡查西側灣口，尋找港城下一步發展機會。": {
+    "zh": "馬洛 三處海岸航標與碼頭已建成，我先巡查西側灣口，尋找港城下一步發展機會。",
+    "en": "Marlo: Three coastal markers and wharves have been built; I will first inspect the western bay entrance, and look for new development opportunities in the harbor city."
+  },
   "馬洛 三處航標和碼頭已就位，建議設置船舶維修設施，支援船隻保養與港灣航行安全。": {
     "zh": "馬洛 三處航標和碼頭已就位，建議設置船舶維修設施，支援船隻保養與港灣航行安全。",
     "en": "Marlo Three lighthouses and wharves are now in place; it is recommended to set up a ship maintenance facility to support ship maintenance and port navigation safety."
+  },
+  "馬洛 三處航標均已完成；我會前往木材場，勘探通往內陸的小路，尋找港城可用的新資源。": {
+    "zh": "馬洛 三處航標均已完成；我會前往木材場，勘探通往內陸的小路，尋找港城可用的新資源。",
+    "en": "Marlo: Three markers have been completed; I will go to the wood yard, explore the small path leading to the inland, and look for new resources available in the harbor city."
+  },
+  "馬洛 三處航標均已建成；營地水庫存較低，我先回營地從水井補水。": {
+    "zh": "馬洛 三處航標均已建成；營地水庫存較低，我先回營地從水井補水。",
+    "en": "Marlo has built three lighthouses; the camp reservoir has low water, so I will first go back to the camp to draw water from the well."
+  },
+  "馬洛 三處航標都已設置；我先回營地，為菜園續水，維持港城糧食供應。": {
+    "zh": "馬洛 三處航標都已設置；我先回營地，為菜園續水，維持港城糧食供應。",
+    "en": "Malo: All three lighthouses have been set up; I first return to the camp, continue water supply to the garden, maintain the food supply of Hongcheng."
+  },
+  "馬洛 以安全航運與港口貿易作為港城發展目標。海圖測繪需求已登記，先等待相關規則與素材。": {
+    "zh": "馬洛 以安全航運與港口貿易作為港城發展目標。海圖測繪需求已登記，先等待相關規則與素材。",
+    "en": "Marlo uses safe navigation and port trade as the goals for the city's development. The sea charting demand has been recorded, and first wait for relevant rules and materials."
+  },
+  "馬洛 先休息恢復精力，再到西側灣口查看港灣狀況。": {
+    "zh": "馬洛 先休息恢復精力，再到西側灣口查看港灣狀況。",
+    "en": "Malo: First rest to recover energy, then go to the western bay to check the bay's condition."
+  },
+  "馬洛 先休息恢復精力，再從營地搬運石材到石場，補充營地石料；菜園照料期限接近時回營地補水照料。": {
+    "zh": "馬洛 先休息恢復精力，再從營地搬運石材到石場，補充營地石料；菜園照料期限接近時回營地補水照料。",
+    "en": "Mallo will rest to recover energy, then move stones from the camp to the stone yard to supplement the camp's stone supply; the care of the garden is approaching its deadline, so I will return to the camp to water and care for it."
+  },
+  "馬洛 先休息恢復精力，再補充營地用水，並在菜園需要時重新照料。": {
+    "zh": "馬洛 先休息恢復精力，再補充營地用水，並在菜園需要時重新照料。",
+    "en": "Marlo: First rest to recover energy, then supplement the camp's water supply, and care for the garden when needed."
+  },
+  "馬洛 先休息恢復體力，再把隨身的水存回營地；菜園目前仍在照料期限內。": {
+    "zh": "馬洛 先休息恢復體力，再把隨身的水存回營地；菜園目前仍在照料期限內。",
+    "en": "Marlo First rest and restore vitality, then store the water I carry back to the camp; the garden is still in its care period."
+  },
+  "馬洛 先到西側灣口巡視碼頭與航標，確認狀況後再決定是否修繕。": {
+    "zh": "馬洛 先到西側灣口巡視碼頭與航標，確認狀況後再決定是否修繕。",
+    "en": "Malo goes to the western bay to inspect the wharf and lighthouses, confirms the condition, then decides whether to repair them."
+  },
+  "馬洛 先到西側灣口查看碼頭與航標狀況，再依現況決定是否修繕。": {
+    "zh": "馬洛 先到西側灣口查看碼頭與航標狀況，再依現況決定是否修繕。",
+    "en": "Marlo goes to the western bay to check the dock and lighthouse conditions, then decides based on the current situation."
+  },
+  "馬洛 先到西側灣口查看碼頭與航標的狀況，再視需要安排維護。": {
+    "zh": "馬洛 先到西側灣口查看碼頭與航標的狀況，再視需要安排維護。",
+    "en": "Marlo First go to the western bay to inspect the wharf and markers, then arrange maintenance as needed."
+  },
+  "馬洛 先卸下剩餘的水並休息恢復體力，再確認西側灣口碼頭周邊情況。": {
+    "zh": "馬洛 先卸下剩餘的水並休息恢復體力，再確認西側灣口碼頭周邊情況。",
+    "en": "Marlo: First, remove the remaining water and rest to recover energy, then confirm the condition of the wharf's surrounding area."
+  },
+  "馬洛 先卸下隨身飲水，再利用水道補足營地儲水。": {
+    "zh": "馬洛 先卸下隨身飲水，再利用水道補足營地儲水。",
+    "en": "Marlo first removes personal water, then uses the water channel to replenish camp water storage."
+  },
+  "馬洛 先回營地取水，讓菜園的照料期限延長，再把剩餘的水存回營地。": {
+    "zh": "馬洛 先回營地取水，讓菜園的照料期限延長，再把剩餘的水存回營地。",
+    "en": "Marlo: First go back to the camp to take water, extend the garden tending period, and then store the remaining water back into the camp."
+  },
+  "馬洛 先回營地從二級井補水，再照料菜園，維持港城糧水供應。": {
+    "zh": "馬洛 先回營地從二級井補水，再照料菜園，維持港城糧水供應。",
+    "en": "Mallo First Returns to the Camp to Draw Water from the Secondary Well, Then Cares for the Garden, Maintaining the Port City Water Supply"
+  },
+  "馬洛 先回營地把隨身的水入庫，並留意菜園照料期限。": {
+    "zh": "馬洛 先回營地把隨身的水入庫，並留意菜園照料期限。",
+    "en": "Marlo: First return to the camp to store the water carried with him in the camp, and pay attention to the garden care schedule."
+  },
+  "馬洛 先回營地整備港城的生活設施，維持穩定供水與糧食。": {
+    "zh": "馬洛 先回營地整備港城的生活設施，維持穩定供水與糧食。",
+    "en": "Marlo: First return to the camp to prepare the harbor's living facilities, maintaining stable water supply and food."
+  },
+  "馬洛 先回營地檢查供水，並在菜園到期前照料。": {
+    "zh": "馬洛 先回營地檢查供水，並在菜園到期前照料。",
+    "en": "Marlo first returns to the camp to check the water supply, and takes care of the garden before it expires."
+  },
+  "馬洛 先回營地照料菜園，再補充營地用水。": {
+    "zh": "馬洛 先回營地照料菜園，再補充營地用水。",
+    "en": "Malo returns to the camp to care for the garden, then replenishes the camp water."
+  },
+  "馬洛 先回營地照料菜園，延續糧食供應。": {
+    "zh": "馬洛 先回營地照料菜園，延續糧食供應。",
+    "en": "Marlo returns to the camp to take care of the garden, continuing the food supply."
+  },
+  "馬洛 先回營地照料菜園，延長食物供應。": {
+    "zh": "馬洛 先回營地照料菜園，延長食物供應。",
+    "en": "Marlo goes back to the camp to tend the garden, extending food supply."
+  },
+  "馬洛 先回營地照料菜園，確保持續供糧。": {
+    "zh": "馬洛 先回營地照料菜園，確保持續供糧。",
+    "en": "Marlo First return to the camp to care for the garden, ensuring continued grain supply."
+  },
+  "馬洛 先回營地照料菜園，維持港城的糧食供應。": {
+    "zh": "馬洛 先回營地照料菜園，維持港城的糧食供應。",
+    "en": "Malō: First return to the camp to tend the garden, maintaining the food supply in the Hongcheng."
+  },
+  "馬洛 先回營地用井補水，並照料菜園。": {
+    "zh": "馬洛 先回營地用井補水，並照料菜園。",
+    "en": "Marlo returns to the camp to refill the well with water and take care of the garden."
+  },
+  "馬洛 先回營地補充水源；水庫容量有限，補足後再確認需求。": {
+    "zh": "馬洛 先回營地補充水源；水庫容量有限，補足後再確認需求。",
+    "en": "Marlo: Return to the camp to replenish water; the reservoir capacity is limited, confirm the need after replenishing."
+  },
+  "馬洛 先回營地補充體力，再為菜園澆水，延長供應時間。": {
+    "zh": "馬洛 先回營地補充體力，再為菜園澆水，延長供應時間。",
+    "en": "Marlo: First return to the camp to replenish energy, then water the garden, to extend the supply time."
+  },
+  "馬洛 先回營地補充體力，再照料菜園，維持港城的食物供應。": {
+    "zh": "馬洛 先回營地補充體力，再照料菜園，維持港城的食物供應。",
+    "en": "Mallo: First, return to the camp to replenish energy, then care for the garden, maintaining the food supply in the harbor city."
+  },
+  "馬洛 先回營地補水並照料菜園，再休息恢復精力。": {
+    "zh": "馬洛 先回營地補水並照料菜園，再休息恢復精力。",
+    "en": "Marlo returns to the camp to replenish water and tend the garden, then rests to recover energy."
+  },
+  "馬洛 先回營地補水並照料菜園，維持港城供應。": {
+    "zh": "馬洛 先回營地補水並照料菜園，維持港城供應。",
+    "en": "Marlo: First return to the camp to replenish water and care for the garden, maintaining the supply of Hongcheng."
+  },
+  "馬洛 先巡查西側灣口與碼頭，確認港口設施狀況。": {
+    "zh": "馬洛 先巡查西側灣口與碼頭，確認港口設施狀況。",
+    "en": "Marlo first inspects the west side of the harbor and the wharf to confirm the status of the port facilities."
+  },
+  "馬洛 先把剩餘的水存入營地，再到西側灣口巡查碼頭與航標。": {
+    "zh": "馬洛 先把剩餘的水存入營地，再到西側灣口巡查碼頭與航標。",
+    "en": "Marlo: First store the remaining water in the camp, then go to the western bay mouth to inspect the wharf and lighthouses."
+  },
+  "馬洛 先把剩餘的水存入營地，再確認港口貨倉的需求與施工條件。": {
+    "zh": "馬洛 先把剩餘的水存入營地，再確認港口貨倉的需求與施工條件。",
+    "en": "Marlo First store the remaining water in the camp, then confirm the port warehouse needs and construction conditions."
+  },
+  "馬洛 先把剩餘的水放回營地，再恢復精力，前往港灣巡查碼頭與航標。": {
+    "zh": "馬洛 先把剩餘的水放回營地，再恢復精力，前往港灣巡查碼頭與航標。",
+    "en": "Malo: First return to the camp, refill the remaining water, then restore energy, then patrol the harbor and lighthouses."
   },
   "馬洛 先把剩餘飲水放回營地，再提出船舶維修設施需求，支援港口船隻保養與安全航運。": {
     "zh": "馬洛 先把剩餘飲水放回營地，再提出船舶維修設施需求，支援港口船隻保養與安全航運。",
     "en": "Marlo should first return remaining drinking water to the camp, then propose the ship maintenance facility requirement to support port ship maintenance and safe navigation."
   },
+  "馬洛 先把水放回營地並休息，接著到西側灣口查看港灣狀況。": {
+    "zh": "馬洛 先把水放回營地並休息，接著到西側灣口查看港灣狀況。",
+    "en": "Marlo first puts the water back into the camp and rests, then goes to the western bay mouth to check the harbor condition."
+  },
+  "馬洛 先把隨身的水存入營地，再休息恢復精力；菜園接近期限時再照料。": {
+    "zh": "馬洛 先把隨身的水存入營地，再休息恢復精力；菜園接近期限時再照料。",
+    "en": "Mallo: First, store the water from his personal supply into the camp, then rest to recover energy; the garden is approaching its maintenance period."
+  },
+  "馬洛 先把隨身的水存入營地，再巡視西側灣口。": {
+    "zh": "馬洛 先把隨身的水存入營地，再巡視西側灣口。",
+    "en": "Marlo: First, store the water carried with me in the camp, then inspect the west side wharf."
+  },
+  "馬洛 先把隨身的水存回營地，再到西側灣口巡查碼頭與航標。營地水量充足，暫不取水。": {
+    "zh": "馬洛 先把隨身的水存回營地，再到西側灣口巡查碼頭與航標。營地水量充足，暫不取水。",
+    "en": "Marlo stores his personal water in the camp, then patrols the western bay mouth to inspect the dock and lighthouses. The camp has sufficient water, so water is not taken yet."
+  },
+  "馬洛 先把隨身的水存回營地，再前往灣口巡查港口設施。": {
+    "zh": "馬洛 先把隨身的水存回營地，再前往灣口巡查港口設施。",
+    "en": "Malo puts the water he carries back to the camp, then goes to the western bay to inspect the port facilities."
+  },
+  "馬洛 先把隨身的水放回營地，再巡查西側灣口的碼頭與航標。": {
+    "zh": "馬洛 先把隨身的水放回營地，再巡查西側灣口的碼頭與航標。",
+    "en": "Marlo: First put the water I carry back into the camp, then inspect the wharf and lighthouses at the western bay mouth."
+  },
+  "馬洛 先把隨身的水放回營地，接著休息恢復精力。菜園照料將於週期 761 到期，之後再照料。": {
+    "zh": "馬洛 先把隨身的水放回營地，接著休息恢復精力。菜園照料將於週期 761 到期，之後再照料。",
+    "en": "Marlo first returns the water he carries back to the camp, then rests to recover energy. Garden maintenance will end at Life Cycle 761, and then it will be done again."
+  },
+  "馬洛 先把隨身的水放回營地，補充體力後前往灣口查看港口設施狀況。": {
+    "zh": "馬洛 先把隨身的水放回營地，補充體力後前往灣口查看港口設施狀況。",
+    "en": "Malō: First return the personal water to the camp, replenish energy, then go to the bay to check the port facilities."
+  },
+  "馬洛 先把隨身的水送回營地，再補充食物與水休息，為港城後續發展保留體力。": {
+    "zh": "馬洛 先把隨身的水送回營地，再補充食物與水休息，為港城後續發展保留體力。",
+    "en": "Malo first sends my personal water back to the camp, then replenishes food and water, rest to preserve energy for Hongcheng's subsequent development."
+  },
+  "馬洛 先把隨身的水送回營地；菜園目前仍在照料期限內，水庫也有人補充。": {
+    "zh": "馬洛 先把隨身的水送回營地；菜園目前仍在照料期限內，水庫也有人補充。",
+    "en": "Marlo first sends his portable water back to the camp; the garden is still under the care period, and the reservoir is being replenished."
+  },
+  "馬洛 先把隨身石材卸回營地，再補充井水並照料菜園。": {
+    "zh": "馬洛 先把隨身石材卸回營地，再補充井水並照料菜園。",
+    "en": "Malō: First, return the portable stone to the camp, then replenish well water and tend the garden."
+  },
+  "馬洛 先把隨身飲水存回營地；菜園目前已照料，井與住屋狀況良好。": {
+    "zh": "馬洛 先把隨身飲水存回營地；菜園目前已照料，井與住屋狀況良好。",
+    "en": "Mallo First Stores Personal Water Back to the Camp; The Garden Is Already Cared For, the Well and House Are in Good Condition"
+  },
+  "馬洛 先把飲水送回營地並補充體力，再到西側灣口巡查碼頭與航標。": {
+    "zh": "馬洛 先把飲水送回營地並補充體力，再到西側灣口巡查碼頭與航標。",
+    "en": "Marlo: First send the water I carry back to the camp and replenish energy, then go to the western bay mouth to inspect the wharf and lighthouses."
+  },
   "馬洛 先歸還剩餘石料並休息恢復精力，再為二級菜園補水維護。": {
     "zh": "馬洛 先歸還剩餘石料並休息恢復精力，再為二級菜園補水維護。",
     "en": "Marlo: First return the remaining stone and rest to recover energy, then water the second-level garden and maintain it."
+  },
+  "馬洛 先歸還石料，再補充營地用水；菜園尚有服務期限，暫不澆水。": {
+    "zh": "馬洛 先歸還石料，再補充營地用水；菜園尚有服務期限，暫不澆水。",
+    "en": "Malo: First return the stone, then replenish camp water; the garden still has a service period, so it will not be watered temporarily."
+  },
+  "馬洛 先維持菜園供應，再補充營地水源。": {
+    "zh": "馬洛 先維持菜園供應，再補充營地水源。",
+    "en": "Marlo will first maintain the garden supply, then supplement the camp's water supply."
+  },
+  "馬洛 先補充營地水庫存，為港城後續發展保留水源。": {
+    "zh": "馬洛 先補充營地水庫存，為港城後續發展保留水源。",
+    "en": "Malo First supplement the camp's water reservoir, to reserve water for the city's subsequent development."
+  },
+  "馬洛 先補充營地用水，再休息恢復精力；菜園目前可維持至週期 722。": {
+    "zh": "馬洛 先補充營地用水，再休息恢復精力；菜園目前可維持至週期 722。",
+    "en": "Marlo First replenish camp water, then rest to recover energy; the garden can be maintained until the cycle 722."
+  },
+  "馬洛 先補充體力，再前往西側灣口查看碼頭與航標狀況。": {
+    "zh": "馬洛 先補充體力，再前往西側灣口查看碼頭與航標狀況。",
+    "en": "Malo supplement his energy, then go to the western bay to check the dock and lighthouses."
+  },
+  "馬洛 先返回營地，為菜園補水，維持港城的糧食供應。": {
+    "zh": "馬洛 先返回營地，為菜園補水，維持港城的糧食供應。",
+    "en": "Malo returns to the camp to water the garden, maintaining the food supply of Hongcheng."
+  },
+  "馬洛 回營地取水照料菜園，並留意水庫存。": {
+    "zh": "馬洛 回營地取水照料菜園，並留意水庫存。",
+    "en": "Malo returns to the camp to take water and tend the garden, paying attention to the reservoir."
+  },
+  "馬洛 園圃服務即將到期，我先取水照料，再把井水補回營地庫存。": {
+    "zh": "馬洛 園圃服務即將到期，我先取水照料，再把井水補回營地庫存。",
+    "en": "The garden service is about to expire, so I first take water to take care of it, then put the well water back into the camp's storage."
+  },
+  "馬洛 建議發展海圖測繪技術，記錄灣口、岬角與航標位置，協助船隻辨識航道。": {
+    "zh": "馬洛 建議發展海圖測繪技術，記錄灣口、岬角與航標位置，協助船隻辨識航道。",
+    "en": "Mallo suggests developing sea chart mapping technology to record the positions of the mouth of the river, headlands, and lighthouses, helping ships identify the channels."
+  },
+  "馬洛 建議發展海圖測繪技術，記錄灣口、岬角與航標位置，支援安全航行和港口貿易。我會先把隨身水存回營地。": {
+    "zh": "馬洛 建議發展海圖測繪技術，記錄灣口、岬角與航標位置，支援安全航行和港口貿易。我會先把隨身水存回營地。",
+    "en": "Mallo suggests developing maritime cartography technology to record the positions of the mouth of the bay, headlands, and lighthouses, supporting safe navigation and port trade. I will first return my personal water supply to the camp."
+  },
+  "馬洛 建議研發港灣潮汐與水深監測技術，用來辨識淺灘，協助船隻安全進出港口。": {
+    "zh": "馬洛 建議研發港灣潮汐與水深監測技術，用來辨識淺灘，協助船隻安全進出港口。",
+    "en": "Marlo suggests developing coastal tidal and depth monitoring technology to identify shallow areas, helping ships safely enter and exit ports."
+  },
+  "馬洛 建議設立海象觀測站，記錄風浪與天候變化，協助港灣安全通航。": {
+    "zh": "馬洛 建議設立海象觀測站，記錄風浪與天候變化，協助港灣安全通航。",
+    "en": "Marlo Suggest establishing the whale observation station, recording wave and weather changes to assist safe navigation in the harbor."
+  },
+  "馬洛 我先休息恢復精力，再等待菜園照料期限或生活結算；屆時確認水量與菜園狀況。": {
+    "zh": "馬洛 我先休息恢復精力，再等待菜園照料期限或生活結算；屆時確認水量與菜園狀況。",
+    "en": "Marlo: I will first rest to recover my energy, then wait for the garden care period or the life settlement; when that comes, I will confirm the water level and garden condition."
+  },
+  "馬洛 我先休息恢復體力，再到西側灣口巡查港灣設施。": {
+    "zh": "馬洛 我先休息恢復體力，再到西側灣口巡查港灣設施。",
+    "en": "Mallo I First Rest and Rejuvenate Strength, Then Inspect the Port Facilities at the West Side of the Bay"
   },
   "馬洛 我先休息恢復體力，再到西側灣口巡查碼頭與航標狀況。": {
     "zh": "馬洛 我先休息恢復體力，再到西側灣口巡查碼頭與航標狀況。",
     "en": "Marlo I will first rest to recover my energy, then inspect the wharf and lighthouses at the western bay."
   },
+  "馬洛 我先休息恢復體力，再用井水補充營地水庫；菜園目前仍有人照料。": {
+    "zh": "馬洛 我先休息恢復體力，再用井水補充營地水庫；菜園目前仍有人照料。",
+    "en": "Malo: I first rest and replenish energy, then use well water to replenish the camp reservoir; the garden is currently being tended by someone."
+  },
+  "馬洛 我先休息補充精力，再照料菜園，並用導水槽補充營地用水。": {
+    "zh": "馬洛 我先休息補充精力，再照料菜園，並用導水槽補充營地用水。",
+    "en": "Malo I will first rest and supplement my energy, then take care of the garden, and use the water channel to supplement the camp's drinking water."
+  },
+  "馬洛 我先到西側灣口巡查港灣設施。": {
+    "zh": "馬洛 我先到西側灣口巡查港灣設施。",
+    "en": "Marlo I first patrol the western bay mouth to inspect the bay facilities."
+  },
+  "馬洛 我先取一份水照料菜園，維持營地食物供應。": {
+    "zh": "馬洛 我先取一份水照料菜園，維持營地食物供應。",
+    "en": "Marlo I first take a portion of water to tend the garden, maintaining the camp's food supply."
+  },
+  "馬洛 我先取水照料菜園，再檢查營地，為港城發展維持穩定補給。": {
+    "zh": "馬洛 我先取水照料菜園，再檢查營地，為港城發展維持穩定補給。",
+    "en": "Marlo takes water to take care of the garden, then checks the camp to maintain stable supply for Hongcheng."
+  },
+  "馬洛 我先回營地照料菜園，再補充井水，維持港城的生活供應。": {
+    "zh": "馬洛 我先回營地照料菜園，再補充井水，維持港城的生活供應。",
+    "en": "Marlo I first return to the camp to care for the garden, then replenish well water, maintaining the life supply of Hongcheng."
+  },
+  "馬洛 我先回營地照料菜園，維持糧食供應。": {
+    "zh": "馬洛 我先回營地照料菜園，維持糧食供應。",
+    "en": "Malo: I first return to the camp to cultivate the garden, maintain the food supply."
+  },
+  "馬洛 我先回營地補充體力，再為菜園澆水，維持港城糧食供應。": {
+    "zh": "馬洛 我先回營地補充體力，再為菜園澆水，維持港城糧食供應。",
+    "en": "Marlo: I will return to the camp to replenish my energy, then water the garden to maintain the food supply of Hongcheng."
+  },
+  "馬洛 我先在營地休息恢復精力，再利用水井補充公共水庫。": {
+    "zh": "馬洛 我先在營地休息恢復精力，再利用水井補充公共水庫。",
+    "en": "Marlo I will first rest in the camp to recover energy, then use the well to supplement the public reservoir."
+  },
   "馬洛 我先巡查西側灣口的碼頭與航標，確認港口設施狀況。": {
     "zh": "馬洛 我先巡查西側灣口的碼頭與航標，確認港口設施狀況。",
     "en": "Marlo: I will first inspect the wharf and lighthouses at the western bay to confirm the status of the port facilities."
+  },
+  "馬洛 我先把剩餘的水存回營地，休息恢復精力；之後取水照料菜園，並把餘水存回。": {
+    "zh": "馬洛 我先把剩餘的水存回營地，休息恢復精力；之後取水照料菜園，並把餘水存回。",
+    "en": "Marlo: I will first store the remaining water in the camp, rest to recover energy, and then take water to tend the garden, and store the remaining water back."
+  },
+  "馬洛 我先把隨身的水存回營地；目前水庫已滿，暫不引水。接著巡查灣口碼頭與航標。": {
+    "zh": "馬洛 我先把隨身的水存回營地；目前水庫已滿，暫不引水。接著巡查灣口碼頭與航標。",
+    "en": "Mallo: I will first store my personal water back into the camp; the reservoir is now full, so I won't draw water. I will then inspect the bay mouth's wharf and lighthouses."
+  },
+  "馬洛 我先把隨身的水放回營地，補充體力；之後檢查西側灣口的港口設施。": {
+    "zh": "馬洛 我先把隨身的水放回營地，補充體力；之後檢查西側灣口的港口設施。",
+    "en": "Marlo: I will first put back my personal water, replenish my energy, and then check the port facilities at the western bay."
+  },
+  "馬洛 我先把隨身石材與水放回營地，再休息恢復體力，之後巡查灣口碼頭。": {
+    "zh": "馬洛 我先把隨身石材與水放回營地，再休息恢復體力，之後巡查灣口碼頭。",
+    "en": "Marlo I first put the portable stone and water back into the camp, then rest to recover strength, after that inspect the wharf at the bay."
+  },
+  "馬洛 我先為營地三處設施安排維護，再照料菜園並補充庫存水。": {
+    "zh": "馬洛 我先為營地三處設施安排維護，再照料菜園並補充庫存水。",
+    "en": "Marlo I first arrange maintenance for the three facilities at the camp, then care for the garden and replenish the water supply."
+  },
+  "馬洛 我先補充精力，再照料菜園並查看營地用水。": {
+    "zh": "馬洛 我先補充精力，再照料菜園並查看營地用水。",
+    "en": "Malo I will first supplement my energy, then tend the garden and check the camp's water supply."
+  },
+  "馬洛 我先補足營地飲水，再照料菜園，讓港城的生活補給持續穩定。": {
+    "zh": "馬洛 我先補足營地飲水，再照料菜園，讓港城的生活補給持續穩定。",
+    "en": "Marlo: I will first replenish the camp's drinking water, then take care of the garden, to ensure continuous and stable supply for Hong Cheng."
   },
   "馬洛 我先返回營地，照料菜園並維護供水與住屋設施。": {
     "zh": "馬洛 我先返回營地，照料菜園並維護供水與住屋設施。",
     "en": "Marlo: I will first return to the camp, tend the garden, and maintain the water supply and housing facilities."
   },
+  "馬洛 我去巡查西側灣口的碼頭與航標，確認港口設施狀況。": {
+    "zh": "馬洛 我去巡查西側灣口的碼頭與航標，確認港口設施狀況。",
+    "en": "Marlo goes to inspect the wharf and lighthouses on the west side of the harbor to confirm the status of the port facilities."
+  },
+  "馬洛 我去西側灣口巡查碼頭與航標，再視狀況安排維護。": {
+    "zh": "馬洛 我去西側灣口巡查碼頭與航標，再視狀況安排維護。",
+    "en": "Marlo goes to the western bay mouth to inspect the wharf and lighthouses, and then arrange maintenance according to the situation."
+  },
+  "馬洛 我去西側灣口巡查碼頭與航標，再返回營地。": {
+    "zh": "馬洛 我去西側灣口巡查碼頭與航標，再返回營地。",
+    "en": "Marlo: I will go to the western bay mouth to inspect the wharf and lighthouses, then return to the camp."
+  },
+  "馬洛 我去西側灣口巡查碼頭與航標，確認港灣設施狀況。": {
+    "zh": "馬洛 我去西側灣口巡查碼頭與航標，確認港灣設施狀況。",
+    "en": "Marlo I will inspect the wharf and markers at the western bay to confirm the status of the harbor facilities."
+  },
+  "馬洛 我去西側灣口查看碼頭與航標狀況，確認港灣設施是否需要維護。": {
+    "zh": "馬洛 我去西側灣口查看碼頭與航標狀況，確認港灣設施是否需要維護。",
+    "en": "Marlo: I go to the western bay mouth to check the wharf and lighthouses, confirming whether the harbor facilities need maintenance."
+  },
+  "馬洛 我會先巡查西側灣口的碼頭與航標，確認港口狀況。": {
+    "zh": "馬洛 我會先巡查西側灣口的碼頭與航標，確認港口狀況。",
+    "en": "Malo I will first inspect the dock and lighthouses at the western bay to confirm the port conditions."
+  },
+  "馬洛 我會到西側灣口巡查港口設施，確認救援站需求已登記，暫不重提。": {
+    "zh": "馬洛 我會到西側灣口巡查港口設施，確認救援站需求已登記，暫不重提。",
+    "en": "Marlo I will go to inspect the west bay port facilities, confirm the rescue station needs are registered, and temporarily not re-mention them."
+  },
+  "馬洛 我會在菜園照料期限前再次澆水，維持營地食物供應。": {
+    "zh": "馬洛 我會在菜園照料期限前再次澆水，維持營地食物供應。",
+    "en": "Marlo: I will water the garden before the care period, maintaining the food supply of the camp."
+  },
+  "馬洛 涅里奧、伊莉亞，海灣三處航標都已建成。你們覺得接下來港城應優先改善哪一方面？": {
+    "zh": "馬洛 涅里奧、伊莉亞，海灣三處航標都已建成。你們覺得接下來港城應優先改善哪一方面？",
+    "en": "Marlo Neriio and Yilia, three bay markers are all built. You think which aspect of the city should be prioritized for improvement next?"
+  },
+  "馬洛 港口貿易需要穩定的貨物檢驗與通關流程；建議設立海關檢疫站，供進出港貨物查驗與登記。": {
+    "zh": "馬洛 港口貿易需要穩定的貨物檢驗與通關流程；建議設立海關檢疫站，供進出港貨物查驗與登記。",
+    "en": "Marlo: The port trade requires stable cargo inspection and customs clearance processes; I suggest establishing a customs and quarantine station to check and register goods entering and exiting the port."
+  },
+  "馬洛 港口需求都已登記；我先補充營地水源，並留水續養菜園。": {
+    "zh": "馬洛 港口需求都已登記；我先補充營地水源，並留水續養菜園。",
+    "en": "Marlo port demand has been recorded; I first replenish the camp's water supply and leave water to sustain the garden."
+  },
+  "馬洛 港城既有設施與海岸航標均已完成；我先休息補足精力，再補充營地水源。": {
+    "zh": "馬洛 港城既有設施與海岸航標均已完成；我先休息補足精力，再補充營地水源。",
+    "en": "Marlo: The existing facilities and coastal beacons in the city are all completed; I will first rest and replenish my energy, then supplement the camp's water supply."
+  },
+  "馬洛 港灣標記與碼頭已完成；菜園照料快到期，我先取水並續養，維持港城的糧食供應。": {
+    "zh": "馬洛 港灣標記與碼頭已完成；菜園照料快到期，我先取水並續養，維持港城的糧食供應。",
+    "en": "Marlo Bay marker and dock are complete; garden care is about to expire, I will first take water and continue, maintaining the food supply of the city."
+  },
   "馬洛 港灣標誌與海圖室均已完工，現有設施狀況良好；我會留意菜園、水量與設施耐久，待需要照料或出現新的港口發展機會時再行動。": {
     "zh": "馬洛 港灣標誌與海圖室均已完工，現有設施狀況良好；我會留意菜園、水量與設施耐久，待需要照料或出現新的港口發展機會時再行動。",
     "en": "Marlo's port marker and maritime room are completed; the current facilities are in good condition; I will keep an eye on the garden, water level, and facility durability, and take action when needed or when new port development opportunities arise."
+  },
+  "馬洛 港灣的航標與碼頭已有基礎，我先前往灣口巡查設施狀況，再決定是否需要修繕。": {
+    "zh": "馬洛 港灣的航標與碼頭已有基礎，我先前往灣口巡查設施狀況，再決定是否需要修繕。",
+    "en": "Marlo The lighthouses and wharves at the harbor have a foundation, I will first inspect the facilities at the bay mouth, then decide whether to repair them."
+  },
+  "馬洛 港灣航標已建妥，先回營地補充飲水，再照料菜園，維持港城供應。": {
+    "zh": "馬洛 港灣航標已建妥，先回營地補充飲水，再照料菜園，維持港城供應。",
+    "en": "Malo: The harbor lighthouses are ready; first return to the camp to replenish water, then tend the garden, maintaining port supply."
+  },
+  "馬洛 港灣航標與碼頭已建成；先恢復體力，並在菜園照料期限前補水續養。": {
+    "zh": "馬洛 港灣航標與碼頭已建成；先恢復體力，並在菜園照料期限前補水續養。",
+    "en": "Marlo the bay lighthouse and wharf have been built; first restore energy, and before the garden maintenance period, replenish the water to sustain the garden."
+  },
+  "馬洛 港灣設施已建妥，現有補給充足；先把隨身的水放回營地，之後等候菜園照料期限接近或港灣出現新需求。": {
+    "zh": "馬洛 港灣設施已建妥，現有補給充足；先把隨身的水放回營地，之後等候菜園照料期限接近或港灣出現新需求。",
+    "en": "Mallo has completed the construction of the port facilities, and current supplies are sufficient; I will first return my personal water supply to the camp, and then wait for the garden care deadline to approach or the port to present new needs."
+  },
+  "馬洛 港灣設施與航標已建成，海圖測繪需求也已登記；等待相關規則、素材或港灣出現需要處理的新狀況。": {
+    "zh": "馬洛 港灣設施與航標已建成，海圖測繪需求也已登記；等待相關規則、素材或港灣出現需要處理的新狀況。",
+    "en": "Mallo has completed the construction of the port facilities and lighthouses, and the maritime cartography requirements have also been registered; I will wait for the relevant rules, materials, or new port conditions that need to be handled."
+  },
+  "馬洛 港灣設施與補給目前充足，我先休息恢復精力；菜園接近照料期限時再補水照料。": {
+    "zh": "馬洛 港灣設施與補給目前充足，我先休息恢復精力；菜園接近照料期限時再補水照料。",
+    "en": "Marlo The port facilities and supplies are currently sufficient; I first rest to recover energy; the garden will be watered again when its care period approaches."
+  },
+  "馬洛 灣口、沙灘和岬角的航標都已建成；我先巡視灣口的碼頭與航標，確認港口設施狀況。": {
+    "zh": "馬洛 灣口、沙灘和岬角的航標都已建成；我先巡視灣口的碼頭與航標，確認港口設施狀況。",
+    "en": "Marlo: The lighthouses at the bay, sand beach, and cape are all built; I will first inspect the wharf and lighthouses at the bay to confirm the status of the port facilities."
+  },
+  "馬洛 灣口已有碼頭與航標；我先回營地，照料菜園並補充精力。": {
+    "zh": "馬洛 灣口已有碼頭與航標；我先回營地，照料菜園並補充精力。",
+    "en": "Malo: The bay mouth already has a dock and lighthouse; I first return to the camp, cultivate the garden, and replenish my energy."
+  },
+  "馬洛 灣口的碼頭與航標已經完工，我去現場查看港城的發展情況。": {
+    "zh": "馬洛 灣口的碼頭與航標已經完工，我去現場查看港城的發展情況。",
+    "en": "Marlo: The wharf and lighthouses at the bay have been completed. I will go to the site to check the development status of Hongcheng."
+  },
+  "馬洛 灣口航標與碼頭都已完工；我先回營地備妥一份修繕石材，供港城設施後續維護。": {
+    "zh": "馬洛 灣口航標與碼頭都已完工；我先回營地備妥一份修繕石材，供港城設施後續維護。",
+    "en": "Malo: The bay's lighthouses and dock are all completed; I first return to the camp to prepare a repair stone for the port facilities' subsequent maintenance."
+  },
+  "馬洛 營地儲水已有 11，菜園照料有效至週期 660；先等下次生活結算，再依實際缺口補水。": {
+    "zh": "馬洛 營地儲水已有 11，菜園照料有效至週期 660；先等下次生活結算，再依實際缺口補水。",
+    "en": "Marlo: The camp's stored water has already reached 11, the garden care is effective until the cycle 660; I will first wait for the next life settlement, then replenish water according to the actual deficit."
+  },
+  "馬洛 營地水存量偏低，我先用水井引水補充，並保留隨身水供後續照料菜園。": {
+    "zh": "馬洛 營地水存量偏低，我先用水井引水補充，並保留隨身水供後續照料菜園。",
+    "en": "Mallo: The current water level in the camp is low; I will first draw water from the well to replenish it, and keep his personal water for subsequent garden maintenance."
+  },
+  "馬洛 營地水庫存只剩 9，先從二級井補水，再巡視西側灣口的港口。": {
+    "zh": "馬洛 營地水庫存只剩 9，先從二級井補水，再巡視西側灣口的港口。",
+    "en": "Malo: The camp water reservoir has only 9 left; first supplement water from the second well, then inspect the western bay mouth port."
+  },
+  "馬洛 營地水庫尚有空間，我先將隨身的水入庫，再從井旁引水；菜園接近期限時再澆灌。": {
+    "zh": "馬洛 營地水庫尚有空間，我先將隨身的水入庫，再從井旁引水；菜園接近期限時再澆灌。",
+    "en": "Malo: The camp reservoir still has space; I first fill the personal water into the reservoir, then draw water from the well; the garden will be watered periodically."
+  },
+  "馬洛 營地水庫尚有缺口，我會先補充泉水，並留意菜園的照料期限。": {
+    "zh": "馬洛 營地水庫尚有缺口，我會先補充泉水，並留意菜園的照料期限。",
+    "en": "Marlo the camp reservoir still has a gap; I will first supplement spring water, and monitor the garden tending period."
+  },
+  "馬洛 營地水庫目前有 9 份水，我先把隨身的 1 份補入庫，再到井旁引水補足缺口。": {
+    "zh": "馬洛 營地水庫目前有 9 份水，我先把隨身的 1 份補入庫，再到井旁引水補足缺口。",
+    "en": "Malō: The camp's water reservoir currently has 9 units of water, I first add 1 unit from personal water to the reservoir, then go to the well to draw water to fill the gap."
   },
   "馬洛 營地水庫還有四份空間，我先補水，再照料菜園。": {
     "zh": "馬洛 營地水庫還有四份空間，我先補水，再照料菜園。",
     "en": "Marlo: The camp reservoir has four spaces left; I will first water it, then care for the garden."
   },
+  "馬洛 營地水源偏少，我先去補水，維持港城的基本供應。": {
+    "zh": "馬洛 營地水源偏少，我先去補水，維持港城的基本供應。",
+    "en": "Marlo: The camp water is insufficient, I will go to replenish water, maintain the basic supply of the port city."
+  },
+  "馬洛 營地水量偏低，我先回去利用水道補充儲水。": {
+    "zh": "馬洛 營地水量偏低，我先回去利用水道補充儲水。",
+    "en": "Marlo: The camp's water is low, I first go back to use the water channel to supplement stored water."
+  },
+  "馬洛 營地水量偏低，我先引水補充；補滿後再確認實際缺口。": {
+    "zh": "馬洛 營地水量偏低，我先引水補充；補滿後再確認實際缺口。",
+    "en": "Marlo: The water in the camp is low, so I will first draw water to supplement it; after it is full, I will confirm the actual deficit."
+  },
+  "馬洛 營地水量偏低，我先從水井補水，並照料菜園。": {
+    "zh": "馬洛 營地水量偏低，我先從水井補水，並照料菜園。",
+    "en": "Marlo The camp's water is low, I will first supplement the water from the well, and tend the garden."
+  },
   "馬洛 營地水量偏低，我先補水，並留意菜園照料期限。": {
     "zh": "馬洛 營地水量偏低，我先補水，並留意菜園照料期限。",
     "en": "Marlo The camp's water supply is low; I will first replenish water and pay attention to the care of the garden for the scheduled period."
+  },
+  "馬洛 營地水量已滿，我先休息恢復精力，再到西側灣口查看碼頭與航標狀況。": {
+    "zh": "馬洛 營地水量已滿，我先休息恢復精力，再到西側灣口查看碼頭與航標狀況。",
+    "en": "Marlo's camp water is full; I first rest to recover energy, then go to the western bay to check the wharf and lighthouses."
   },
   "馬洛 營地物資充足，設施狀況尚可；先等菜園需要照料、設施需要修繕，或出現新的港口發展機會。": {
     "zh": "馬洛 營地物資充足，設施狀況尚可；先等菜園需要照料、設施需要修繕，或出現新的港口發展機會。",
     "en": "Marlo: Camp supplies are sufficient, facilities are in good condition; wait for garden care, facilities need repair, or new port development opportunities appear."
   },
+  "馬洛 營地飲水儲備偏低；我先回營地從二級井取水補充。菜園已有夥伴照料。": {
+    "zh": "馬洛 營地飲水儲備偏低；我先回營地從二級井取水補充。菜園已有夥伴照料。",
+    "en": "Marlo The camp's water reserve is low; I will first return to the camp to take water from the second well to supplement, and the garden is already being cared for by companions."
+  },
+  "馬洛 營地飲水剩餘 11 份，先利用二級井旁的水道補充；泉水尚有 15 份，不需搬運或休息。": {
+    "zh": "馬洛 營地飲水剩餘 11 份，先利用二級井旁的水道補充；泉水尚有 15 份，不需搬運或休息。",
+    "en": "Mallo has 11 remaining portions of camp water, and I will first supplement it using the water channel next to the second well; the spring still has 15 portions, and no need to move or rest."
+  },
+  "馬洛 菜園即將需要照料，我先取水澆灌，再休息並補足營地水庫存。": {
+    "zh": "馬洛 菜園即將需要照料，我先取水澆灌，再休息並補足營地水庫存。",
+    "en": "Malo: The garden will soon need tending; I first take water to irrigate it, then rest and replenish the camp's water reservoir."
+  },
+  "馬洛 菜園將於第 732 週期到期，我先照料，再補充營地用水。": {
+    "zh": "馬洛 菜園將於第 732 週期到期，我先照料，再補充營地用水。",
+    "en": "Malō: The garden will expire at the 732nd cycle, I first tend it, then replenish camp water."
+  },
+  "馬洛 菜園已照料至第 719 週期；先補充精力，再到西側灣口查看港口狀況。": {
+    "zh": "馬洛 菜園已照料至第 719 週期；先補充精力，再到西側灣口查看港口狀況。",
+    "en": "Marlo's garden has been maintained to the 719th cycle; replenish energy, then go to the western bay to check the port conditions."
+  },
+  "馬洛 菜園已照料，三處海岸航標也已建成。我先到灣口查看港口現況。": {
+    "zh": "馬洛 菜園已照料，三處海岸航標也已建成。我先到灣口查看港口現況。",
+    "en": "Malo: The garden has been cultivated, three coastal lighthouses have been built. I first go to the bay to check the current situation."
+  },
+  "馬洛 菜園已照料，先把剩餘的水放回營地，再補充水道庫存。": {
+    "zh": "馬洛 菜園已照料，先把剩餘的水放回營地，再補充水道庫存。",
+    "en": "Marlo: The garden is well-tended; I will first return the remaining water to the camp, then replenish the water supply warehouse."
+  },
+  "馬洛 菜園已照料，營地補給充足；先等到接近週期 677，再用隨身的水續養。": {
+    "zh": "馬洛 菜園已照料，營地補給充足；先等到接近週期 677，再用隨身的水續養。",
+    "en": "Marlo Garden care is complete, camp supply is sufficient; first wait until near cycle 677, then use personal water to continue."
+  },
+  "馬洛 菜園照料已到期，先補上照料；營地水量尚足，之後觀察生活結算再決定是否補水。": {
+    "zh": "馬洛 菜園照料已到期，先補上照料；營地水量尚足，之後觀察生活結算再決定是否補水。",
+    "en": "Marlo: The garden care period has ended, I will first replenish the care; the camp water is still sufficient, afterwards I will observe the life settlement and decide whether to replenish water based on the actual deficit."
+  },
+  "馬洛 菜園照料期限接近，我先取水照料；之後等待港灣新狀況或設施需要維護。": {
+    "zh": "馬洛 菜園照料期限接近，我先取水照料；之後等待港灣新狀況或設施需要維護。",
+    "en": "Marlo the garden maintenance period is approaching; I first take water to maintain it; then wait for new bay conditions or facility maintenance needs."
+  },
+  "馬洛 菜園的照料即將到期，我先取水照料，再休息恢復精力。": {
+    "zh": "馬洛 菜園的照料即將到期，我先取水照料，再休息恢復精力。",
+    "en": "Marlo: The care of the garden is about to expire; I will first draw water to take care of it, then rest to recover my energy."
+  },
+  "馬洛 菜園的照料即將到期，我先取水續養，再休息恢復精力。": {
+    "zh": "馬洛 菜園的照料即將到期，我先取水續養，再休息恢復精力。",
+    "en": "Marlo: The garden care is about to expire, I first fetch water to continue raising, then rest to recover energy."
+  },
+  "馬洛 菜園的照料即將到期；我先回營地取水照料，再留意水源補充。": {
+    "zh": "馬洛 菜園的照料即將到期；我先回營地取水照料，再留意水源補充。",
+    "en": "Marlo: The care of the garden is about to expire; I will first return to the camp to draw water to take care of it, then watch for water replenishment."
+  },
+  "馬洛 菜園的照料將於週期 704 到期；我先照料，並把隨身剩餘的水放回營地。": {
+    "zh": "馬洛 菜園的照料將於週期 704 到期；我先照料，並把隨身剩餘的水放回營地。",
+    "en": "Marlo: The garden care will end at life cycle 704; I will first care for it, and put any remaining water from my personal supply back into the camp."
+  },
+  "馬洛 菜園的照料將於週期 708 到期，我會先在營地準備水，屆時再照料菜園。": {
+    "zh": "馬洛 菜園的照料將於週期 708 到期，我會先在營地準備水，屆時再照料菜園。",
+    "en": "Malo The garden tending period will expire at life cycle 708, so I will first prepare water at the camp, then tend the garden later."
+  },
+  "馬洛 菜園的照料效期將近，我先補足菜園用水並照料；港口新設施的需求已登記。": {
+    "zh": "馬洛 菜園的照料效期將近，我先補足菜園用水並照料；港口新設施的需求已登記。",
+    "en": "Marlo: The care period for the garden is approaching. I will first replenish the garden's water supply and care for it; the new facilities at the port have been registered."
+  },
   "馬洛 菜園的照料期限將近，我先休息恢復精力，再補水並照料菜園。": {
     "zh": "馬洛 菜園的照料期限將近，我先休息恢復精力，再補水並照料菜園。",
     "en": "Marlo The care period for the garden is approaching; I will first rest to recover my energy, then replenish water and care for the garden."
+  },
+  "馬洛 菜園的照料期限已到，我先用隨身的水續養。": {
+    "zh": "馬洛 菜園的照料期限已到，我先用隨身的水續養。",
+    "en": "Marlo The care period for the garden has arrived; I first use my personal water to continue caring for it."
+  },
+  "馬洛 菜園還有服務期限；我先回營地休息，再取水照料，維持港城供應。": {
+    "zh": "馬洛 菜園還有服務期限；我先回營地休息，再取水照料，維持港城供應。",
+    "en": "Malō: The garden still has a service period; I first return to the camp to rest, then take water to tend it, maintaining the supply in the Hongcheng."
   },
   "高地石脊": {
     "zh": "高地石脊",
@@ -4862,5 +8690,249 @@ window.FutureLabSectionStrings = {
   "模擬時間": {
     "zh": "模擬時間",
     "en": "Simulation time"
+  },
+  "行動：已存入 {count} 份{item}": {
+    "zh": "行動：已存入 {count} 份{item}",
+    "en": "Action: stored {count} × {item}"
+  },
+  "行動：已取出 {count} 份{item}": {
+    "zh": "行動：已取出 {count} 份{item}",
+    "en": "Action: retrieved {count} × {item}"
+  },
+  "行動：已採集 {count} 份{item}": {
+    "zh": "行動：已採集 {count} 份{item}",
+    "en": "Action: gathered {count} × {item}"
+  },
+  "行動：已抵達{place}": {
+    "zh": "行動：已抵達{place}",
+    "en": "Action: reached {place}"
+  },
+  "河階營地": {
+    "zh": "河階營地",
+    "en": "River terrace camp"
+  },
+  "氾濫平原": {
+    "zh": "氾濫平原",
+    "en": "Floodplain"
+  },
+  "蘆葦河岸": {
+    "zh": "蘆葦河岸",
+    "en": "Reed bank"
+  },
+  "石灰岩露頭": {
+    "zh": "石灰岩露頭",
+    "en": "Limestone outcrop"
+  },
+  "水": {
+    "zh": "水",
+    "en": "water"
+  },
+  "飲水": {
+    "zh": "飲水",
+    "en": "drinking water"
+  },
+  "蘆葦": {
+    "zh": "蘆葦",
+    "en": "reeds"
+  },
+  "石材": {
+    "zh": "石材",
+    "en": "stone"
+  },
+  "木料": {
+    "zh": "木料",
+    "en": "wood"
+  },
+  "食物": {
+    "zh": "食物",
+    "en": "food"
+  },
+  "野果": {
+    "zh": "野果",
+    "en": "wild fruit"
+  },
+  "尚未播種": {
+    "zh": "尚未播種",
+    "en": "Awaiting sowing"
+  },
+  "耐久 {count} · 示意圖": {
+    "zh": "耐久 {count} · 示意圖",
+    "en": "Durability {count} · illustration"
+  },
+  "正在讀取世界狀態…": {
+    "zh": "正在讀取世界狀態…",
+    "en": "Loading world status…"
+  },
+  "地圖": {
+    "zh": "地圖",
+    "en": "Map"
+  },
+  "聚落 · 第 {day} 天 · #{id} · 按計畫執行": {
+    "zh": "聚落 · 第 {day} 天 · #{id} · 按計畫執行",
+    "en": "Settlement · day {day} · #{id} · Plan executed"
+  },
+  "旁白 世界": {
+    "zh": "旁白 世界",
+    "en": "World narration"
+  },
+  "旁白 亞當": {
+    "zh": "旁白 亞當",
+    "en": "Narration: Adam"
+  },
+  "旁白 夏娃": {
+    "zh": "旁白 夏娃",
+    "en": "Narration: Eve"
+  },
+  "春季": {
+    "zh": "春季",
+    "en": "spring"
+  },
+  "夏季": {
+    "zh": "夏季",
+    "en": "summer"
+  },
+  "秋季": {
+    "zh": "秋季",
+    "en": "autumn"
+  },
+  "冬季": {
+    "zh": "冬季",
+    "en": "winter"
+  },
+  "晴": {
+    "zh": "晴",
+    "en": "clear"
+  },
+  "降雨": {
+    "zh": "降雨",
+    "en": "rain"
+  },
+  "世界": {
+    "zh": "世界",
+    "en": "World"
+  },
+  "木材": {
+    "zh": "木材",
+    "en": "wood"
+  },
+  "枯枝": {
+    "zh": "枯枝",
+    "en": "fallen branch"
+  },
+  "野果林新增一份可採集枯枝": {
+    "zh": "野果林新增一份可採集枯枝",
+    "en": "The fruit grove gained a fallen branch that can be gathered"
+  },
+  "開始休息": {
+    "zh": "開始休息",
+    "en": "Began resting"
+  },
+  "休息結束": {
+    "zh": "休息結束",
+    "en": "Finished resting"
+  },
+  "示意圖": {
+    "zh": "示意圖",
+    "en": "Illustration"
+  },
+  "第 {day} 天日結，{season}，{weather}": {
+    "zh": "第 {day} 天日結，{season}，{weather}",
+    "en": "End of day {day}, {season}, {weather}"
+  },
+  "field 蓄水池補水 {count}": {
+    "zh": "field 蓄水池補水 {count}",
+    "en": "Field reservoir refilled by {count}"
+  },
+  "受阻（同地點已依 #{id} 完工）": {
+    "zh": "受阻（同地點已依 #{id} 完工）",
+    "en": "Blocked (completed at the same location under #{id})"
+  },
+  "採集 {item} ×{count}": {
+    "zh": "採集 {item} ×{count}",
+    "en": "Gathered {item} ×{count}"
+  },
+  "存入 {item} ×{count}": {
+    "zh": "存入 {item} ×{count}",
+    "en": "Stored {item} ×{count}"
+  },
+  "取出 {item} ×{count}": {
+    "zh": "取出 {item} ×{count}",
+    "en": "Took {item} ×{count}"
+  },
+  "倉內 {item} ×{count}": {
+    "zh": "倉內 {item} ×{count}",
+    "en": "In storage: {item} ×{count}"
+  },
+  "抵達{place}": {
+    "zh": "抵達{place}",
+    "en": "Arrived at {place}"
+  },
+  "{name} 休息結束": {
+    "zh": "{name} 休息結束",
+    "en": "{name} finished resting"
+  },
+  "{person} {work} 施工 {done}/{total}": {
+    "zh": "{person} {work} 施工 {done}/{total}",
+    "en": "{person}: {work} construction {done}/{total}"
+  },
+  "設計高度 {height} 公尺": {
+    "zh": "設計高度 {height} 公尺",
+    "en": "Design height: {height} m"
+  },
+  "已耕作 {day} 日": {
+    "zh": "已耕作 {day} 日",
+    "en": "Cultivated for {day} days"
+  },
+  "{count} 畦": {
+    "zh": "{count} 畦",
+    "en": "{count} garden beds"
+  },
+  "台灣 {date}": {
+    "zh": "台灣 {date}",
+    "en": "Taiwan time: {date}"
+  },
+  "#{id} {person}": {
+    "zh": "#{id} {person}",
+    "en": "#{id} {person}"
+  },
+  "耐久 {n} 原始提案 #{id}": {
+    "zh": "耐久 {n} 原始提案 #{id}",
+    "en": "Durability {n} · Original proposal #{id}"
+  },
+  "耐久 {n} 倉內 {item} ×{qty} 原始提案 #{id}": {
+    "zh": "耐久 {n} 倉內 {item} ×{qty} 原始提案 #{id}",
+    "en": "Durability {n} · Stored {item} ×{qty} · Original proposal #{id}"
+  },
+  "耐久 {n} 尚未播種 原始提案 #{id}": {
+    "zh": "耐久 {n} 尚未播種 原始提案 #{id}",
+    "en": "Durability {n} · Awaiting sowing · Original proposal #{id}"
+  },
+  "#{id} 住所": {
+    "zh": "#{id} 住所",
+    "en": "#{id} Shelter"
+  },
+  "#{id} 倉庫": {
+    "zh": "#{id} 倉庫",
+    "en": "#{id} Storehouse"
+  },
+  "#{id} 農田": {
+    "zh": "#{id} 農田",
+    "en": "#{id} Field"
+  },
+  "#{id} 工坊": {
+    "zh": "#{id} 工坊",
+    "en": "#{id} Workshop"
+  },
+  "分級濾水": {
+    "zh": "分級濾水",
+    "en": "Staged water filtration"
+  },
+  "行動：研發完成：{research}": {
+    "zh": "行動：研發完成：{research}",
+    "en": "Action: completed research on {research}"
+  },
+  "旁白 {person}：消耗{count}水照料菜園，維持至生活週期{cycle}": {
+    "zh": "旁白 {person}：消耗{count}水照料菜園，維持至生活週期{cycle}",
+    "en": "Narration: {person} used {count} water to tend the garden, effective through cycle {cycle}"
   }
 };
