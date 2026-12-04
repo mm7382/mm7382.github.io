@@ -11586,5 +11586,25 @@ window.FutureLabSectionStrings = {
   "旁白 {person}：消耗{count}水照料菜園，維持至生活週期{cycle}": {
     "zh": "旁白 {person}：消耗{count}水照料菜園，維持至生活週期{cycle}",
     "en": "Narration: {person} used {count} water to tend the garden, effective through cycle {cycle}"
+  },
+  "準備工地場景": {
+    "zh": "準備工地場景",
+    "en": "Preparing the construction site"
+  },
+  "載入寫實背景與人物步伐…": {
+    "zh": "載入寫實背景與人物步伐…",
+    "en": "Loading the scene and character movement…"
+  },
+  "讀取工地狀態": {
+    "zh": "讀取工地狀態",
+    "en": "Loading site status"
+  },
+  "播放動作": {
+    "zh": "播放動作",
+    "en": "Play motion preview"
+  },
+  "播放速度": {
+    "zh": "播放速度",
+    "en": "Playback speed"
   }
 };
