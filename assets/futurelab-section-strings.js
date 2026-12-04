@@ -11606,5 +11606,193 @@ window.FutureLabSectionStrings = {
   "播放速度": {
     "zh": "播放速度",
     "en": "Playback speed"
+  },
+  "檢查連線": {
+    "zh": "檢查連線",
+    "en": "Checking connection"
+  },
+  "讀取世界狀態…": {
+    "zh": "讀取世界狀態…",
+    "en": "Loading world status…"
+  },
+  "正在讀取工地紀錄。": {
+    "zh": "正在讀取工地紀錄。",
+    "en": "Loading construction records."
+  },
+  "世界時間待啟動": {
+    "zh": "世界時間待啟動",
+    "en": "Waiting for the world clock"
+  },
+  "素材載入失敗": {
+    "zh": "素材載入失敗",
+    "en": "The scene assets could not load"
+  },
+  "請重新整理頁面再試。": {
+    "zh": "請重新整理頁面再試。",
+    "en": "Refresh the page to try again."
+  },
+  "正在讀取真實紀錄…": {
+    "zh": "正在讀取真實紀錄…",
+    "en": "Loading saved records…"
+  },
+  "設計尚未定案": {
+    "zh": "設計尚未定案",
+    "en": "Design pending"
+  },
+  "讀取統計中…": {
+    "zh": "讀取統計中…",
+    "en": "Loading visitor statistics…"
+  },
+  "讀取世界時間…": {
+    "zh": "讀取世界時間…",
+    "en": "Loading world time…"
+  },
+  "開場 · 尚未修建港口": {
+    "zh": "開場 · 尚未修建港口",
+    "en": "Opening scene · Port construction has yet to start"
+  },
+  "讀取紀錄…": {
+    "zh": "讀取紀錄…",
+    "en": "Loading records…"
+  },
+  "給雅特蘭提斯的建議": {
+    "zh": "給雅特蘭提斯的建議",
+    "en": "Suggestions for Atlantis"
+  },
+  "你希望這個世界如何發展？歡迎留下觀察, 建議或想改善的地方。Michael 會在這裡回覆。": {
+    "zh": "你希望這個世界如何發展？歡迎留下觀察, 建議或想改善的地方。Michael 會在這裡回覆。",
+    "en": "How would you like this world to develop? Share an observation or a suggestion for Michael to respond to here."
+  },
+  "留言公開顯示，暱稱不代表已驗證身分。請勿填寫個人聯絡資料；垃圾訊息與不當留言將由管理員移除。": {
+    "zh": "留言公開顯示，暱稱不代表已驗證身分。請勿填寫個人聯絡資料；垃圾訊息與不當留言將由管理員移除。",
+    "en": "Comments are public. Display names are unverified. Keep personal contact details out of comments. Moderators remove spam and inappropriate comments."
+  },
+  "正在連接留言板…": {
+    "zh": "正在連接留言板…",
+    "en": "Connecting to the comments board…"
+  },
+  "你的暱稱": {
+    "zh": "你的暱稱",
+    "en": "Your display name"
+  },
+  "網站（請留白）": {
+    "zh": "網站（請留白）",
+    "en": "Website (leave blank)"
+  },
+  "管理員登入": {
+    "zh": "管理員登入",
+    "en": "Administrator sign-in"
+  },
+  "管理密碼": {
+    "zh": "管理密碼",
+    "en": "Administrator password"
+  },
+  "登入": {
+    "zh": "登入",
+    "en": "Sign in"
+  },
+  "生成場景與人物素材 · 真實 AI 決策紀錄 · 非實景攝影": {
+    "zh": "生成場景與人物素材 · 真實 AI 決策紀錄 · 非實景攝影",
+    "en": "Generated scenery and characters · Recorded AI decisions"
+  },
+  "尚未載入回放": {
+    "zh": "尚未載入回放",
+    "en": "Replay has not loaded"
+  },
+  "流量統計說明與設定": {
+    "zh": "流量統計說明與設定",
+    "en": "Visitor statistics and settings"
+  },
+  "匿名裝置估計訪客數，非目前在線人數；本機預覽不計入。": {
+    "zh": "匿名裝置估計訪客數，非目前在線人數；本機預覽不計入。",
+    "en": "Visitor estimates count anonymous devices. Local previews are excluded."
+  },
+  "排除這台裝置之後的瀏覽": {
+    "zh": "排除這台裝置之後的瀏覽",
+    "en": "Exclude future visits from this device"
+  },
+  "網站層級導覽": {
+    "zh": "網站層級導覽",
+    "en": "Site navigation"
+  },
+  "公開網站流量": {
+    "zh": "公開網站流量",
+    "en": "Public site traffic"
+  },
+  "切換世界設計": {
+    "zh": "切換世界設計",
+    "en": "Choose a world design"
+  },
+  "雅特蘭提斯・海神的黃金卷軸": {
+    "zh": "雅特蘭提斯・海神的黃金卷軸",
+    "en": "Atlantis · The Sea God’s Golden Scroll"
+  },
+  "海灣觀景台": {
+    "zh": "海灣觀景台",
+    "en": "Bay lookout"
+  },
+  "地圖縮放": {
+    "zh": "地圖縮放",
+    "en": "Map zoom"
+  },
+  "放大地圖": {
+    "zh": "放大地圖",
+    "en": "Zoom in"
+  },
+  "縮小地圖": {
+    "zh": "縮小地圖",
+    "en": "Zoom out"
+  },
+  "恢復完整海灣": {
+    "zh": "恢復完整海灣",
+    "en": "Reset bay view"
+  },
+  "2.5D 海灣與三位角色": {
+    "zh": "2.5D 海灣與三位角色",
+    "en": "2.5D bay with three characters"
+  },
+  "近看港務官": {
+    "zh": "近看港務官",
+    "en": "Follow the harbourmaster"
+  },
+  "近看工匠": {
+    "zh": "近看工匠",
+    "en": "Follow the craftsperson"
+  },
+  "近看商人": {
+    "zh": "近看商人",
+    "en": "Follow the merchant"
+  },
+  "回到第一幕": {
+    "zh": "回到第一幕",
+    "en": "Return to the first scene"
+  },
+  "播放": {
+    "zh": "播放",
+    "en": "Play"
+  },
+  "下一幕": {
+    "zh": "下一幕",
+    "en": "Next scene"
+  },
+  "搜尋訊息": {
+    "zh": "搜尋訊息",
+    "en": "Search messages"
+  },
+  "訪客留言": {
+    "zh": "訪客留言",
+    "en": "Visitor comments"
+  },
+  "{count} 則紀錄": {
+    "zh": "{count} 則紀錄",
+    "en": "{count} records"
+  },
+  "觀察當地環境": {
+    "zh": "觀察當地環境",
+    "en": "Observed the surroundings"
+  },
+  "計畫中斷：有人提出新對話或建議": {
+    "zh": "計畫中斷：有人提出新對話或建議",
+    "en": "Plan interrupted by a new conversation or suggestion"
   }
 };
