@@ -4,8 +4,21 @@ const PAGE_PATHS=["/yijian-web/cast/index.html", "/yijian-web/cast/", "/yijian-w
 /* One page-local translation bundle; shared preference across public pages. */
 (()=>{'use strict';
 const normalize=s=>String(s??'').replace(/\s+/g,' ').trim(), key='mal.siteLanguage.v1';
-const pageData=window.SitePageTranslations||{}, dictionary={...DICTIONARY,...pageData.dictionary}, routes=pageData.nativeRoutes||{};
+const pageData=window.SitePageTranslations||{}, dictionary={...DICTIONARY,...window.FutureLabSectionStrings,...pageData.dictionary}, routes={...window.FutureLabSectionRoutes,...pageData.nativeRoutes};
 let current='zh-Hant';try{const q=new URL(location.href).searchParams.get('lang');current=(q||localStorage.getItem(key))==='en'?'en':'zh-Hant'}catch{}
+const pageAlternates=Object.fromEntries([...document.head.querySelectorAll('link[rel="alternate"][hreflang]')]
+ .filter(link=>['en','zh-Hant'].includes(link.hreflang)&&new URL(link.href).origin===location.origin)
+ .map(link=>[link.hreflang,new URL(link.href).pathname]));
+const currentPath=location.pathname;
+const pairedGuide=currentPath.startsWith('/learn/')&&pageAlternates.en&&pageAlternates['zh-Hant'];
+if(pairedGuide){routes[currentPath]=pageAlternates;for(const path of Object.values(pageAlternates))routes[path]=pageAlternates;}
+const nativePage=window.FutureLabSectionRoutes?.[currentPath]||(pairedGuide?pageAlternates:null);
+if(nativePage){
+ const url=new URL(location.href);
+ const requested=url.searchParams.get('lang');
+ if(!requested){current=nativePage.en===url.pathname||nativePage.en+'index.html'===url.pathname?'en':'zh-Hant';}
+ else if(nativePage[current]!==url.pathname&&nativePage[current]+'index.html'!==url.pathname){url.pathname=nativePage[current];location.replace(url.href);return;}
+}
 const pairs=new Map(),templates=[];
 for(const [source,p] of Object.entries(dictionary)){if(!p||!p.en||!p.zh)continue;for(const s of [source,p.zh,p.en])pairs.set(normalize(s),p);
  const s=normalize(source);if(/\$\{|\{[\w]+\}/.test(s)&&!/[<>]/.test(s)){let end=0,pattern='^',tokens=[];const re=/\$\{[^}]+\}|\{[\w]+\}/g;let m;while((m=re.exec(s))){pattern+=s.slice(end,m.index).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(.+?)';tokens.push(m[0]);end=re.lastIndex}pattern+=s.slice(end).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'$';if(tokens.length&&(p.en.match(/\$\{[^}]+\}|\{[\w]+\}/g)||[]).every(t=>tokens.includes(t))&&tokens.every(t=>p.en.includes(t))&&/[A-Za-z\u3400-\u9fff]/.test(s.replace(/\$\{[^}]+\}|\{[\w]+\}/g,'')))try{templates.push({re:new RegExp(pattern),tokens,p,specificity:s.length-tokens.join('').length})}catch{}}
@@ -22,6 +35,9 @@ function captureText(v){return pairs.get(normalize(v))?.en||domain.get(v)||(doma
 function translated(original){
  const legacy=/(?:Michael|Micro)[ _-]+(?:AI[ _-]+)?Agent[ _-]+Lab|未來實驗室|Future Lab/gi;
  let value=translatedRaw(original);
+ if(current==='en'&&location.pathname.startsWith('/ai-world/')&&/[㐀-鿿]/.test(value)){
+  value=value.split(/( · )/).map(part=>part===' · '?part:translatedRaw(part)).join('');
+ }
  if(value===original&&typeof original==='string'&&/未來實驗室|Future Lab/.test(original)){
   const previous=original.replace(/未來實驗室|Future Lab/g,'Michael Agent Lab');
   const found=translatedRaw(previous);

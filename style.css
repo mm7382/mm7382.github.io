@@ -103,3 +103,9 @@ ol li,ul li{margin:5px 0}
 .app-cta-btn:hover{background:var(--red);color:var(--paper)}
 .app-cta-btn:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 @media(max-width:520px){.app-cta{grid-template-columns:1fr}.app-cta img{width:56px;height:56px}}
+
+.guide-table-scroll { max-width: 100%; overflow-x: auto; }
+.guide-table-scroll:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.guide-languages { display: flex; justify-content: flex-end; gap: .35rem; padding: .5rem 0 0; }
+.guide-languages a { display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; margin: 0; }
+.guide-languages a[aria-current="page"] { font-weight: 700; }
