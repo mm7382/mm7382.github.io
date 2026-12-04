@@ -11,6 +11,10 @@ window.FutureLabSectionStrings = {
     "zh": "12582 則紀錄",
     "en": "12582 records"
   },
+  "15423 則紀錄": {
+    "zh": "15423 則紀錄",
+    "en": "15423 Records"
+  },
   "18560 則紀錄": {
     "zh": "18560 則紀錄",
     "en": "18,560 Records"
@@ -91,6 +95,10 @@ window.FutureLabSectionStrings = {
     "zh": "AI 決策 9076 次",
     "en": "AI Decision 9076 Times"
   },
+  "AI 決策 9700 次": {
+    "zh": "AI 決策 9700 次",
+    "en": "AI Decision: 9700 times"
+  },
   "AI 選定 3 × 3 底座、2 層；已安放 1 / 10 塊。": {
     "zh": "AI 選定 3 × 3 底座、2 層；已安放 1 / 10 塊。",
     "en": "AI selected a 3×3 base and 2 layers; 1/10 of the block has been placed."
@@ -103,6 +111,18 @@ window.FutureLabSectionStrings = {
     "zh": "K001 已安放完成。",
     "en": "K001 has been placed completely."
   },
+  "Michael 先看見的，是遠處的建築。": {
+    "zh": "Michael 先看見的，是遠處的建築。",
+    "en": "Michael first sees the building in the distance."
+  },
+  "Michael 的心聲｜空橋": {
+    "zh": "Michael 的心聲｜空橋",
+    "en": "Michael's Voice | Empty Bridge"
+  },
+  "‹ 上一張": {
+    "zh": "‹ 上一張",
+    "en": "‹ Previous Photo"
+  },
   "上一筆": {
     "zh": "上一筆",
     "en": "Previous Record"
@@ -110,6 +130,14 @@ window.FutureLabSectionStrings = {
   "上游淺灘": {
     "zh": "上游淺灘",
     "en": "Shallow Shoreline Upstream"
+  },
+  "下一幕 · 兩人相遇 →": {
+    "zh": "下一幕 · 兩人相遇 →",
+    "en": "Next Scene · Two People Meet →"
+  },
+  "下一張 ›": {
+    "zh": "下一張 ›",
+    "en": "Next Photo ›"
   },
   "下一筆": {
     "zh": "下一筆",
@@ -127,9 +155,17 @@ window.FutureLabSectionStrings = {
     "zh": "中央沙灘",
     "en": "Central sand beach"
   },
+  "主要分頁": {
+    "zh": "主要分頁",
+    "en": "Main page"
+  },
   "亞當": {
     "zh": "亞當",
     "en": "Adam"
+  },
+  "亞當 上游有水，我先補充體力，再繼續尋找木頭和種子。": {
+    "zh": "亞當 上游有水，我先補充體力，再繼續尋找木頭和種子。",
+    "en": "Adam upstream has water, I first replenish my energy, then continue to look for wood and seeds."
   },
   "亞當 住所旁有種子和木頭，我想在這裡建一塊農田，讓食物來源更穩定。": {
     "zh": "亞當 住所旁有種子和木頭，我想在這裡建一塊農田，讓食物來源更穩定。",
@@ -139,6 +175,14 @@ window.FutureLabSectionStrings = {
     "zh": "亞當 先到河岸補充飲水，再看看夏娃是否在附近。",
     "en": "Adam, First go to the river bank to replenish drinking water, then check if Eve is nearby."
   },
+  "亞當 先吃點野果，再繼續想辦法尋找種子和木頭。": {
+    "zh": "亞當 先吃點野果，再繼續想辦法尋找種子和木頭。",
+    "en": "Adam will eat some wild fruits first, then continue to find seeds and wood."
+  },
+  "亞當 先回河東沃土看看，留意農田和可用的食物。": {
+    "zh": "亞當 先回河東沃土看看，留意農田和可用的食物。",
+    "en": "Adam First go to the east fertile land to check the fields and available food."
+  },
   "亞當 先回野果林補充食物，再繼續尋找木材。": {
     "zh": "亞當 先回野果林補充食物，再繼續尋找木材。",
     "en": "Adam first returns to the wild fruit forest to replenish food, then continues looking for wood."
@@ -146,6 +190,10 @@ window.FutureLabSectionStrings = {
   "亞當 先在住所休息，等精力恢復後再想辦法補水和尋找木材。": {
     "zh": "亞當 先在住所休息，等精力恢復後再想辦法補水和尋找木材。",
     "en": "Adam first rests at home, then later plans to replenish water and find wood."
+  },
+  "亞當 夏娃去了河東沃土，我也過去看看，順便確認那裡還有什麼資源。": {
+    "zh": "亞當 夏娃去了河東沃土，我也過去看看，順便確認那裡還有什麼資源。",
+    "en": "Adam Eve went to the east fertile land, I will also go there to check and confirm if there are any other resources."
   },
   "亞當 夏娃，住所已經修好了。我們先去河邊補水，再看看附近有沒有木材，好嗎？": {
     "zh": "亞當 夏娃，住所已經修好了。我們先去河邊補水，再看看附近有沒有木材，好嗎？",
@@ -158,6 +206,26 @@ window.FutureLabSectionStrings = {
   "亞當 夏娃，住所建好了！我們一起完成了。接下來先補充體力，再想想怎麼讓生活更安穩。": {
     "zh": "亞當 夏娃，住所建好了！我們一起完成了。接下來先補充體力，再想想怎麼讓生活更安穩。",
     "en": "Adam Eve, the residence is completed! We have finished together. Next, we'll replenish our energy, and then think about how to make life more stable."
+  },
+  "亞當 夏娃，倉庫裡現在有一份木頭，我取出來修繕農田。": {
+    "zh": "亞當 夏娃，倉庫裡現在有一份木頭，我取出來修繕農田。",
+    "en": "Adam Eve, there is now a pile of wood in the warehouse, I take it out to repair the fields."
+  },
+  "亞當 夏娃，倉庫裡的木頭還在，我先取出來修繕倉庫。": {
+    "zh": "亞當 夏娃，倉庫裡的木頭還在，我先取出來修繕倉庫。",
+    "en": "Adam and Eve, the wood in the warehouse is still there, and I will first take it out to repair the warehouse."
+  },
+  "亞當 夏娃，倉庫裡還有野果，我先去野果林看看能不能找到木頭或種子。": {
+    "zh": "亞當 夏娃，倉庫裡還有野果，我先去野果林看看能不能找到木頭或種子。",
+    "en": "Adam and Eve, there are still wild fruits in the warehouse, so I will go to the wild fruit forest to see if I can find any wood or seeds."
+  },
+  "亞當 夏娃，先喝點水、歇一歇吧。住所附近有充足的果實和木材，我們之後可以想想如何穩定取得水。": {
+    "zh": "亞當 夏娃，先喝點水、歇一歇吧。住所附近有充足的果實和木材，我們之後可以想想如何穩定取得水。",
+    "en": "Adam, Xiaowa, take a drink and rest first. There are plenty of fruits and wood nearby, and we can later think about how to stabilize water supply."
+  },
+  "亞當 夏娃，妳剛才提到開闢農田。我也想先準備住所；我們可以一起想想哪裡適合生活，先做哪一件事。": {
+    "zh": "亞當 夏娃，妳剛才提到開闢農田。我也想先準備住所；我們可以一起想想哪裡適合生活，先做哪一件事。",
+    "en": "Adam, Xiaowa, you mentioned opening up farmland. I also want to prepare a shelter first; we can think together about where to live and what to do first."
   },
   "亞當 夏娃，妳好！很高興在這裡遇見妳。妳想先一起認識這片地方嗎？": {
     "zh": "亞當 夏娃，妳好！很高興在這裡遇見妳。妳想先一起認識這片地方嗎？",
@@ -203,6 +271,10 @@ window.FutureLabSectionStrings = {
     "zh": "亞當 夏娃，我再試著照顧這座住所；如果修繕不成，我們再一起想辦法。",
     "en": "Adam and Eve, I will try to take care of this home; if it can't be repaired, we can think of a way together."
   },
+  "亞當 夏娃，我回來了。上游有水，但沿途沒有找到木頭或種子；我先喝點水。": {
+    "zh": "亞當 夏娃，我回來了。上游有水，但沿途沒有找到木頭或種子；我先喝點水。",
+    "en": "Adam and Eve, I have returned. There is water upstream, but no wood or seeds were found along the way; I first drink some water."
+  },
   "亞當 夏娃，我在野果林採到了果子，身上還有三份。妳在河岸有找到木頭嗎？": {
     "zh": "亞當 夏娃，我在野果林採到了果子，身上還有三份。妳在河岸有找到木頭嗎？",
     "en": "Adam, Eve, I have collected fruits in the wild fruit forest, and I still have three. Have you found any wood on the river bank?"
@@ -223,6 +295,10 @@ window.FutureLabSectionStrings = {
     "zh": "亞當 夏娃，我覺得先照顧現有的住所最重要。我身上還有兩份木材，可以先試著修繕。",
     "en": "Adam and Eve, I think it's most important to take care of the current home first. I still have two pieces of wood, so I will try to repair it first."
   },
+  "亞當 夏娃，我還不知道哪裡有種子；我去野果林看看，找到後再回來告訴妳。": {
+    "zh": "亞當 夏娃，我還不知道哪裡有種子；我去野果林看看，找到後再回來告訴妳。",
+    "en": "Adam, Eve, I don't know where there are seeds; I'll go to the wild fruit forest and find them after returning."
+  },
   "亞當 夏娃，河東沃土適合耕作，我已在那裡提出建農田。我想先帶些木頭過去。": {
     "zh": "亞當 夏娃，河東沃土適合耕作，我已在那裡提出建農田。我想先帶些木頭過去。",
     "en": "Adam and Eve, the fertile land of the East is suitable for farming, and I have already proposed to build a farm there. I want to bring some wood over."
@@ -235,9 +311,21 @@ window.FutureLabSectionStrings = {
     "zh": "亞當 夏娃，石頭帶回來了，我先放在這裡，讓我們開始建住所。",
     "en": "Adam Eve, stones have been brought back, I'll place them here first, and let's start building the residence."
   },
+  "亞當 夏娃，謝謝你修繕倉庫。我們先留意農田的狀況，等找到種子和木頭再繼續照料。": {
+    "zh": "亞當 夏娃，謝謝你修繕倉庫。我們先留意農田的狀況，等找到種子和木頭再繼續照料。",
+    "en": "Adam and Eve, thank you for repairing the warehouse. We will first pay attention to the condition of the fields, and then continue to care for them once we find seeds and wood."
+  },
+  "亞當 夏娃，謝謝你照料家園。我也把帶回來的石頭存好；接下來我們還需要找些木頭和種子。": {
+    "zh": "亞當 夏娃，謝謝你照料家園。我也把帶回來的石頭存好；接下來我們還需要找些木頭和種子。",
+    "en": "Adam and Eve, thank you for taking care of our home. I will also store the stones I brought back; next, we need to find some wood and seeds."
+  },
   "亞當 夏娃，謝謝妳收成並把果實存好。我去河邊取些水，之後照需要再安排農田。": {
     "zh": "亞當 夏娃，謝謝妳收成並把果實存好。我去河邊取些水，之後照需要再安排農田。",
     "en": "Adam and Eve, thank you for your harvest and storing the fruits. I will go to the riverbank to take some water, and then arrange the fields as needed."
+  },
+  "亞當 夏娃，這片林子有豐富的果實和木頭。我想先為我們找個遮風避雨的地方，妳覺得在這裡建立住所如何？": {
+    "zh": "亞當 夏娃，這片林子有豐富的果實和木頭。我想先為我們找個遮風避雨的地方，妳覺得在這裡建立住所如何？",
+    "en": "Adam, Xiaowa, this forest has rich fruits and wood. I want to first find a place to shelter from the wind and rain, and you think about building a shelter here, okay?"
   },
   "亞當 夏娃，這裡已有一座住所，狀況還算穩固。我先收些野果，之後我們再商量如何照顧它。": {
     "zh": "亞當 夏娃，這裡已有一座住所，狀況還算穩固。我先收些野果，之後我們再商量如何照顧它。",
@@ -251,6 +339,10 @@ window.FutureLabSectionStrings = {
     "zh": "亞當 夏娃，這裡有充足的水！我先帶一些回去，以後也可以來這裡取水。",
     "en": "Adam Eve, there is plenty of water here! I will take some back first, and later I can come here to take water."
   },
+  "亞當 夏娃，這裡有很多野果，但我沒看到種子或木頭。我去北岸台地看看。": {
+    "zh": "亞當 夏娃，這裡有很多野果，但我沒看到種子或木頭。我去北岸台地看看。",
+    "en": "Adam, Eve, there are many wild fruits here, but I didn't see any seeds or wood. I'll go to the northern shore terrace."
+  },
   "亞當 夏娃，這裡有石頭，我先帶兩份回林子，準備建住所。": {
     "zh": "亞當 夏娃，這裡有石頭，我先帶兩份回林子，準備建住所。",
     "en": "Adam: Hannah, there are stones here. I will first bring two stones back to the forest to prepare the dwelling."
@@ -258,6 +350,14 @@ window.FutureLabSectionStrings = {
   "亞當 夏娃，野果林也沒有種子。我先看看附近還有什麼資源。": {
     "zh": "亞當 夏娃，野果林也沒有種子。我先看看附近還有什麼資源。",
     "en": "Adam and Eve, there are no seeds seen here in the wild fruit forest. I will first check nearby for any resources."
+  },
+  "亞當 夏娃，野果林還有不少果實，但沒有找到木頭或種子。我先吃點東西，再想辦法維持家園。": {
+    "zh": "亞當 夏娃，野果林還有不少果實，但沒有找到木頭或種子。我先吃點東西，再想辦法維持家園。",
+    "en": "Adam and Eve, there are still many fruits in the wild fruit forest, but we haven't found any wood or seeds. I will first eat some food, and then think of ways to maintain our home."
+  },
+  "亞當 夏娃，雨天先補充水分。倉庫狀況有些損耗，之後找到木頭可以修繕。": {
+    "zh": "亞當 夏娃，雨天先補充水分。倉庫狀況有些損耗，之後找到木頭可以修繕。",
+    "en": "Adam and Eve, during the rain, we should first replenish the water. The warehouse condition is a bit damaged, and later we can find wood to repair it."
   },
   "亞當 好啊，夏娃！草地上有果實和木頭，我想先去河邊看看水源，妳願意一起來嗎？": {
     "zh": "亞當 好啊，夏娃！草地上有果實和木頭，我想先去河邊看看水源，妳願意一起來嗎？",
@@ -271,9 +371,25 @@ window.FutureLabSectionStrings = {
     "zh": "亞當 好，我去附近找找木頭，找到後再回來告訴妳。",
     "en": "Adam: Okay, I'll Go Around to Find Wood, Then Come Back to Tell You."
   },
+  "亞當 我先帶些水，再繼續尋找木頭和種子。": {
+    "zh": "亞當 我先帶些水，再繼續尋找木頭和種子。",
+    "en": "Adam I first bring some water, then continue to look for wood and seeds."
+  },
+  "亞當 我先用這份木頭修繕農田。": {
+    "zh": "亞當 我先用這份木頭修繕農田。",
+    "en": "Adam I will first use this wood to repair the fields."
+  },
+  "亞當 我去上游淺灘看看，順便留意能不能找到木頭或種子。": {
+    "zh": "亞當 我去上游淺灘看看，順便留意能不能找到木頭或種子。",
+    "en": "Adam, I will go to the shallow bank upstream and check if I can find any wood or seeds."
+  },
   "亞當 我去山脊看看有沒有建住所需要的石頭。": {
     "zh": "亞當 我去山脊看看有沒有建住所需要的石頭。",
     "en": "Adam: I will go to the ridge to check if there are stones needed to build the dwelling."
+  },
+  "亞當 我去東林空地看看，找找木頭或種子。": {
+    "zh": "亞當 我去東林空地看看，找找木頭或種子。",
+    "en": "Adam, I'll go to the east forest open space and look for wood or seeds."
   },
   "亞當 我去樹林看看還有什麼資源。": {
     "zh": "亞當 我去樹林看看還有什麼資源。",
@@ -287,6 +403,14 @@ window.FutureLabSectionStrings = {
     "zh": "亞當 材料已經齊了，我們開始建住所吧。",
     "en": "Adam Materials are ready, let's start building the residence."
   },
+  "亞當 東林空地還是沒有物資，我去河東沃土看看。": {
+    "zh": "亞當 東林空地還是沒有物資，我去河東沃土看看。",
+    "en": "Adam's empty field in the east still has no supplies; I go to the east fertile land."
+  },
+  "亞當 水帶夠了，我先回北岸台地，繼續尋找木頭和種子。": {
+    "zh": "亞當 水帶夠了，我先回北岸台地，繼續尋找木頭和種子。",
+    "en": "Adam's water is sufficient; I first go back to the northern terrace to continue looking for wood and seeds."
+  },
   "亞當 石頭帶回來了，先在林子裡提出建住所的計畫。": {
     "zh": "亞當 石頭帶回來了，先在林子裡提出建住所的計畫。",
     "en": "Adam Stones have been brought back, and we'll propose building the residence in the forest."
@@ -294,6 +418,14 @@ window.FutureLabSectionStrings = {
   "亞當 草地上有果實和木頭，我先帶些果實備用。夏娃如果也在附近，可以一起想想接下來需要什麼。": {
     "zh": "亞當 草地上有果實和木頭，我先帶些果實備用。夏娃如果也在附近，可以一起想想接下來需要什麼。",
     "en": "Adam: There are fruits and wood on the grass. I will first bring some fruits as a backup. If Hannah is also nearby, we can think about what we need next together."
+  },
+  "亞當 這裡也沒有看到木頭或種子。我先回北岸台地，再想想還能往哪裡找。": {
+    "zh": "亞當 這裡也沒有看到木頭或種子。我先回北岸台地，再想想還能往哪裡找。",
+    "en": "Adam, I didn't see any wood or seeds here. I'll first go back to the northern shore terrace and think about where else to look."
+  },
+  "亞當 這裡仍沒有木頭或種子，我去河東沃土再看看。": {
+    "zh": "亞當 這裡仍沒有木頭或種子，我去河東沃土再看看。",
+    "en": "Adam, there is still no wood or seeds here, so I will go to the East River Valley to check again."
   },
   "亞當 這裡有可耕地和種子，我想在這裡建一塊農田，讓食物來源更穩定。": {
     "zh": "亞當 這裡有可耕地和種子，我想在這裡建一塊農田，讓食物來源更穩定。",
@@ -310,6 +442,10 @@ window.FutureLabSectionStrings = {
   "人物與世界圖鑑": {
     "zh": "人物與世界圖鑑",
     "en": "Residents and field guide"
+  },
+  "他往前走了一小步，才發現自己站在一座空橋上。": {
+    "zh": "他往前走了一小步，才發現自己站在一座空橋上。",
+    "en": "He walks forward a small step and realizes he is standing on an empty bridge."
   },
   "伊甸園": {
     "zh": "伊甸園",
@@ -359,6 +495,18 @@ window.FutureLabSectionStrings = {
     "zh": "伊莉亞 我先休息恢復精力，再取水照料菜園，延長供應期限。",
     "en": "Yilia I will first rest to recover my energy, then take water to care for the garden, extending the supply period."
   },
+  "伊莉亞 海圖室已完工。菜園與設施狀況良好，水道和糧站可持續補給；我先恢復精力，再按需要照料營地。": {
+    "zh": "伊莉亞 海圖室已完工。菜園與設施狀況良好，水道和糧站可持續補給；我先恢復精力，再按需要照料營地。",
+    "en": "Ilya's maritime room is completed. The garden and facilities are in good condition, and the water channel and granary can continue to supply; I will first restore my energy, then take care of the camp according to need."
+  },
+  "伊莉亞 港灣設施狀況良好，物資充足；先等待菜園需要照料、設施需要修繕，或出現新的港口發展機會。": {
+    "zh": "伊莉亞 港灣設施狀況良好，物資充足；先等待菜園需要照料、設施需要修繕，或出現新的港口發展機會。",
+    "en": "Ilya's port facility is in good condition, with sufficient supplies; I will first wait for the garden to be cared for, the facility to be repaired, or new port development opportunities to arise."
+  },
+  "伊莉亞 菜園已照料，港灣三處航標也已設置。我先把剩餘飲水放回營地，再提出港城的船舶維修設施需求。": {
+    "zh": "伊莉亞 菜園已照料，港灣三處航標也已設置。我先把剩餘飲水放回營地，再提出港城的船舶維修設施需求。",
+    "en": "Ilya's garden has been cared for, and the three harbor beacons have been set up. I will first put the remaining water back into the camp, then propose the needs for the ship maintenance facilities in the city."
+  },
   "伊莉亞 菜園已照料，營地水量充足。我先休息恢復精力，再到西側灣口巡查港口設施。": {
     "zh": "伊莉亞 菜園已照料，營地水量充足。我先休息恢復精力，再到西側灣口巡查港口設施。",
     "en": "Elia: The garden is well-tended, the camp's water is sufficient. I will first rest and recover my energy, then go to the western bay to inspect the port facilities."
@@ -390,6 +538,10 @@ window.FutureLabSectionStrings = {
   "依居民篩選": {
     "zh": "依居民篩選",
     "en": "Filter by residents"
+  },
+  "依視角篩選的場景畫面": {
+    "zh": "依視角篩選的場景畫面",
+    "en": "Scene view with an anaglyph filter"
   },
   "保存已驗證的航標方位與海圖": {
     "zh": "保存已驗證的航標方位與海圖",
@@ -431,6 +583,14 @@ window.FutureLabSectionStrings = {
     "zh": "倒木材料",
     "en": "Decayed Wood Materials"
   },
+  "健康": {
+    "zh": "健康",
+    "en": "Health"
+  },
+  "像夕陽一樣的光，沿著弧形的牆面慢慢滑下來。那種材質有點像金屬，可他叫不出名字。": {
+    "zh": "像夕陽一樣的光，沿著弧形的牆面慢慢滑下來。那種材質有點像金屬，可他叫不出名字。",
+    "en": "Like the sunset's light, it slowly slides down the curved wall. The material is a bit like metal, but he can't name it."
+  },
   "儲備糧食": {
     "zh": "儲備糧食",
     "en": "Reserve Grain"
@@ -438,6 +598,10 @@ window.FutureLabSectionStrings = {
   "儲存於此瀏覽器": {
     "zh": "儲存於此瀏覽器",
     "en": "Stored in this browser"
+  },
+  "先分配17人給運輸同事，請適量灑水後重新估算阻力與所需人力；確認可行再搬運，運抵後再協調至少四人安放。": {
+    "zh": "先分配17人給運輸同事，請適量灑水後重新估算阻力與所需人力；確認可行再搬運，運抵後再協調至少四人安放。",
+    "en": "First allocate 17 people to the transport team. Please water them appropriately and then re-estimate the resistance and required manpower; confirm it's feasible before moving, and after arrival, coordinate at least four people to place it."
   },
   "先指定第一塊石材放在底層角落；請運輸同事灑水後重新估算拉力與人力，確認可行再搬運。": {
     "zh": "先指定第一塊石材放在底層角落；請運輸同事灑水後重新估算拉力與人力，確認可行再搬運。",
@@ -471,13 +635,29 @@ window.FutureLabSectionStrings = {
     "zh": "公共糧站",
     "en": "Public Grain Store"
   },
+  "其他網站分頁": {
+    "zh": "其他網站分頁",
+    "en": "Other website pagination"
+  },
   "冷藏糧倉": {
     "zh": "冷藏糧倉",
     "en": "Cold Storage Warehouse"
   },
+  "冷藏糧倉 · 氾濫平原 · 完工 · 在農田籌備冷藏糧倉，減緩糧食腐敗，並避開淨水廠施工分工。": {
+    "zh": "冷藏糧倉 · 氾濫平原 · 完工 · 在農田籌備冷藏糧倉，減緩糧食腐敗，並避開淨水廠施工分工。",
+    "en": "Cold Storage Warehouse · Floodplain · Completed · Prepare cold storage warehouse in the fields to reduce food spoilage and avoid water purification plant construction division."
+  },
   "分別善惡樹": {
     "zh": "分別善惡樹",
     "en": "The Tree of Good and Evil"
+  },
+  "切換地圖視角": {
+    "zh": "切換地圖視角",
+    "en": "Switch Map Perspective"
+  },
+  "前往 Lucy 的書房": {
+    "zh": "前往 Lucy 的書房",
+    "en": "Go to Lucy's Room"
   },
   "北岸台地": {
     "zh": "北岸台地",
@@ -499,6 +679,10 @@ window.FutureLabSectionStrings = {
     "zh": "古埃及 · 尼羅河聚落",
     "en": "Ancient Egypt · Nile Settlement"
   },
+  "只有實際安放紀錄計入成果；外觀素材生成不代表建築已經完工。網站為唯讀觀察，不能透過公開頁面操作模型。": {
+    "zh": "只有實際安放紀錄計入成果；外觀素材生成不代表建築已經完工。網站為唯讀觀察，不能透過公開頁面操作模型。",
+    "en": "Only actual placement records are counted as results; external material generation does not mean the building is completed. The website is read-only observation and cannot operate the model through the public page."
+  },
   "可勘查的海岸": {
     "zh": "可勘查的海岸",
     "en": "Can Explore Coastal Areas"
@@ -515,9 +699,17 @@ window.FutureLabSectionStrings = {
     "zh": "可試燒儲糧陶甕",
     "en": "Can Try Burning Stored Grain Pot"
   },
+  "合作服務": {
+    "zh": "合作服務",
+    "en": "Collaborative Services"
+  },
   "商船": {
     "zh": "商船",
     "en": "Cargo Ship"
+  },
+  "回來以後": {
+    "zh": "回來以後",
+    "en": "Back After"
   },
   "回到全景": {
     "zh": "回到全景",
@@ -530,6 +722,10 @@ window.FutureLabSectionStrings = {
   "回放進度": {
     "zh": "回放進度",
     "en": "Replay Progress"
+  },
+  "回首頁": {
+    "zh": "回首頁",
+    "en": "Back to Home"
   },
   "在河畔觀察亞當與夏娃的選擇、對話與生活。": {
     "zh": "在河畔觀察亞當與夏娃的選擇、對話與生活。",
@@ -555,6 +751,10 @@ window.FutureLabSectionStrings = {
     "zh": "執行：裝載雪橇",
     "en": "Execute: Load the snowmobile"
   },
+  "場景照片": {
+    "zh": "場景照片",
+    "en": "Scene photos"
+  },
   "場景說明：後方石台是初始佈景，不計入 AI 新建成果。": {
     "zh": "場景說明：後方石台是初始佈景，不計入 AI 新建成果。",
     "en": "Scene Explanation: The stone platform behind is the initial scenery, and is not counted as AI-created content."
@@ -567,9 +767,17 @@ window.FutureLabSectionStrings = {
     "zh": "夏娃",
     "en": "Eve"
   },
+  "夏娃 下雨了，我先喝點水，再留意農田和倉庫的狀況。": {
+    "zh": "夏娃 下雨了，我先喝點水，再留意農田和倉庫的狀況。",
+    "en": "Eve, it's raining, so I will first drink some water, and then pay attention to the condition of the fields and the warehouse."
+  },
   "夏娃 亞當去田地找石頭了，我也到附近草地看看，找到後再回來商量。": {
     "zh": "夏娃 亞當去田地找石頭了，我也到附近草地看看，找到後再回來商量。",
     "en": "Hannah: Adam is going to the field to find stones, and I will also go to the nearby grassland to check and find them afterwards."
+  },
+  "夏娃 亞當，住所和農田都已經建好了。我先把身上的石頭放進倉庫，留著以後使用。": {
+    "zh": "夏娃 亞當，住所和農田都已經建好了。我先把身上的石頭放進倉庫，留著以後使用。",
+    "en": "Eve and Adam, our residence and fields are already built. I will first put my stones into the warehouse, saving them for later use."
   },
   "夏娃 亞當，住所快建好了，我來繼續施工。": {
     "zh": "夏娃 亞當，住所快建好了，我來繼續施工。",
@@ -586,6 +794,14 @@ window.FutureLabSectionStrings = {
   "夏娃 亞當，你好！我們先認識這片地方，看看需要什麼，好嗎？": {
     "zh": "夏娃 亞當，你好！我們先認識這片地方，看看需要什麼，好嗎？",
     "en": "Hesperus Adam, hello! Let's recognize this place first, and see what's needed, okay?"
+  },
+  "夏娃 亞當，倉庫已經修好了。農田也有些磨損，我去東林空地看看有沒有木頭或種子。": {
+    "zh": "夏娃 亞當，倉庫已經修好了。農田也有些磨損，我去東林空地看看有沒有木頭或種子。",
+    "en": "Eve and Adam, the warehouse is already repaired. The fields are a bit damaged, and I will go to the East Forest to check if there are any wood or seeds."
+  },
+  "夏娃 亞當，倉庫有些磨損，我先取一份木頭，準備修繕。": {
+    "zh": "夏娃 亞當，倉庫有些磨損，我先取一份木頭，準備修繕。",
+    "en": "Eve and Adam, the warehouse is a bit damaged, and I will first take a piece of wood, preparing to repair it."
   },
   "夏娃 亞當，我也先帶些水回住所。河岸水很充足，之後我們可以再來取水。": {
     "zh": "夏娃 亞當，我也先帶些水回住所。河岸水很充足，之後我們可以再來取水。",
@@ -627,6 +843,14 @@ window.FutureLabSectionStrings = {
     "zh": "夏娃 亞當，我先拿一份野果補充體力。田地暫時空著，之後可以留意有沒有種子再種。",
     "en": "Eve and Adam, I will first take some wild fruits to replenish my energy. The fields are temporarily empty, and I will keep an eye out for seeds to plant later."
   },
+  "夏娃 亞當，我先歇一會兒。住所附近有種子，之後我們可以一起看看農田需要什麼，也想想怎麼穩定取水。": {
+    "zh": "夏娃 亞當，我先歇一會兒。住所附近有種子，之後我們可以一起看看農田需要什麼，也想想怎麼穩定取水。",
+    "en": "Xiaowa, Adam, I'll take a break first. There are seeds nearby, and we can later check what the fields need and think about how to stabilize water supply."
+  },
+  "夏娃 亞當，我取出的木頭還在身上，先用它修繕倉庫。": {
+    "zh": "夏娃 亞當，我取出的木頭還在身上，先用它修繕倉庫。",
+    "en": "Eve and Adam, the wood I took is still on me, and I will first use it to repair the warehouse."
+  },
   "夏娃 亞當，我回來了，也帶了一份石頭。我先把它放在這裡，看看住所準備得怎麼樣。": {
     "zh": "夏娃 亞當，我回來了，也帶了一份石頭。我先把它放在這裡，看看住所準備得怎麼樣。",
     "en": "Eve Adam, I've returned, and also brought some stones. I'll place them here first, and check how prepared the residence is."
@@ -634,6 +858,30 @@ window.FutureLabSectionStrings = {
   "夏娃 亞當，我已經帶好水了。我們可以去找些木材，再回住所看看。": {
     "zh": "夏娃 亞當，我已經帶好水了。我們可以去找些木材，再回住所看看。",
     "en": "Hannah and Adam, I have already brought the water. We can go and find some wood, and then check our home."
+  },
+  "夏娃 亞當，我想先在野果林待一會兒，享受春天。這裡有工坊和穀倉，住起來很安心；你接下來想做什麼？": {
+    "zh": "夏娃 亞當，我想先在野果林待一會兒，享受春天。這裡有工坊和穀倉，住起來很安心；你接下來想做什麼？",
+    "en": "Xiaowa, Adam, I want to take a break first in the Wild Fruit Forest to enjoy spring. There are workshops and granaries, living there is very safe; what do you want to do next?"
+  },
+  "夏娃 亞當，我把其餘石頭也存進倉庫，之後需要時可以取用。": {
+    "zh": "夏娃 亞當，我把其餘石頭也存進倉庫，之後需要時可以取用。",
+    "en": "Eve and Adam, I have stored the remaining stones in the warehouse, and they can be used when needed."
+  },
+  "夏娃 亞當，我覺得建個住所可以讓我們有地方歇息。我身上有一份石頭，先去南岸草甸看看還有沒有木材。": {
+    "zh": "夏娃 亞當，我覺得建個住所可以讓我們有地方歇息。我身上有一份石頭，先去南岸草甸看看還有沒有木材。",
+    "en": "Xiaowa, Adam, I think building a shelter can let us have a place to rest. I have some stones, first go to the southern grassland to check if there are any more wood."
+  },
+  "夏娃 亞當，我贊成先在這片林子建住所，這裡有果實和木材。我們先找石頭，之後再考慮在沃土開闢農田，好嗎？": {
+    "zh": "夏娃 亞當，我贊成先在這片林子建住所，這裡有果實和木材。我們先找石頭，之後再考慮在沃土開闢農田，好嗎？",
+    "en": "Xiaowa, Adam, I approve of building a shelter first here, where there are fruits and wood. We will first find stones, and then consider cultivating farmland in the fertile land, okay?"
+  },
+  "夏娃 亞當，我身上還有一份木頭，先存進倉庫，讓需要修繕時可以取用。": {
+    "zh": "夏娃 亞當，我身上還有一份木頭，先存進倉庫，讓需要修繕時可以取用。",
+    "en": "Eve and Adam, I have some wood on me, and I will first store it in the warehouse so it can be used when needed."
+  },
+  "夏娃 亞當，東林空地和這裡都沒找到木頭或種子。我去河岸看看，若找到木頭就帶回來修繕農田。": {
+    "zh": "夏娃 亞當，東林空地和這裡都沒找到木頭或種子。我去河岸看看，若找到木頭就帶回來修繕農田。",
+    "en": "Eve Adam, the east forest empty space and here have not found any wood or seeds. I go to the river bank, if I find wood, I will bring it back to repair the fields."
   },
   "夏娃 亞當，河岸有充足的水。我們找到水源了，可以再想想怎麼方便地把水帶回住所。": {
     "zh": "夏娃 亞當，河岸有充足的水。我們找到水源了，可以再想想怎麼方便地把水帶回住所。",
@@ -667,21 +915,49 @@ window.FutureLabSectionStrings = {
     "zh": "夏娃 亞當，這裡有石頭，但我帶的東西太重了。我先把木頭放下，帶石頭回林子。",
     "en": "Hannah: There are stones here, but my things are too heavy. I will first put down the wood and bring the stones back to the forest."
   },
+  "夏娃 亞當，這裡的住所已經建好了，謝謝你。我注意到它有些磨損，之後找到木材可以修繕。你覺得接下來最需要做什麼？": {
+    "zh": "夏娃 亞當，這裡的住所已經建好了，謝謝你。我注意到它有些磨損，之後找到木材可以修繕。你覺得接下來最需要做什麼？",
+    "en": "Xiaowa, Adam, the shelter is already built, thank you. I noticed it's a bit worn, and later I can use wood to repair it. What do you think is the most important thing to do next?"
+  },
   "夏娃 亞當，這裡的野果很充足，我先收一些帶在身上。": {
     "zh": "夏娃 亞當，這裡的野果很充足，我先收一些帶在身上。",
     "en": "Eve and Adam, the wild fruits here are abundant, and I will collect some and carry them with me."
+  },
+  "夏娃 亞當，野果林也沒有種子或木頭。我們先留意住所的狀況，再找找能取得木頭的地方。": {
+    "zh": "夏娃 亞當，野果林也沒有種子或木頭。我們先留意住所的狀況，再找找能取得木頭的地方。",
+    "en": "Eve, Adam, there are no seeds or wood in the wild fruit forest. We'll first check the condition of our shelter, and then look for places to get wood."
   },
   "夏娃 亞當，野果林這裡也沒有看到種子。我去河畔草地看看。": {
     "zh": "夏娃 亞當，野果林這裡也沒有看到種子。我去河畔草地看看。",
     "en": "Eve and Adam, there are no seeds seen here in the wild fruit forest. I will go to the riverbank meadow."
   },
+  "夏娃 先去上游淺灘看看有沒有木頭或種子。": {
+    "zh": "夏娃 先去上游淺灘看看有沒有木頭或種子。",
+    "en": "Eve First go to the upper shallow bank to check if there is any wood or seeds."
+  },
   "夏娃 先吃些果實補充體力，再看看附近有什麼需要。": {
     "zh": "夏娃 先吃些果實補充體力，再看看附近有什麼需要。",
     "en": "Hannah, first eat some fruits to replenish your energy, then check what is needed around."
   },
+  "夏娃 先吃點果子，再想辦法尋找種子和木頭。": {
+    "zh": "夏娃 先吃點果子，再想辦法尋找種子和木頭。",
+    "en": "Eve, first eat some fruits, and then think of ways to find seeds and wood."
+  },
   "夏娃 先喝些水，照顧好自己，再去找木材。": {
     "zh": "夏娃 先喝些水，照顧好自己，再去找木材。",
     "en": "Hannah drinks some water first, takes care of herself, and then goes to find wood."
+  },
+  "夏娃 先喝點水，再繼續尋找木頭。": {
+    "zh": "夏娃 先喝點水，再繼續尋找木頭。",
+    "en": "Eve First drink some water, then continue searching for wood."
+  },
+  "夏娃 先喝點水，再繼續尋找木頭和種子。": {
+    "zh": "夏娃 先喝點水，再繼續尋找木頭和種子。",
+    "en": "Eve first drink some water, then continue to look for wood and seeds."
+  },
+  "夏娃 天晴了，我去河畔草地繼續尋找木頭和種子。": {
+    "zh": "夏娃 天晴了，我去河畔草地繼續尋找木頭和種子。",
+    "en": "Eve the sky is clear, I go to the river bank grass to continue looking for wood and seeds."
   },
   "夏娃 好啊，亞當！我們先去河邊看看水源，再一起想想需要準備什麼。": {
     "zh": "夏娃 好啊，亞當！我們先去河邊看看水源，再一起想想需要準備什麼。",
@@ -699,6 +975,10 @@ window.FutureLabSectionStrings = {
     "zh": "夏娃 我先回河邊找水。",
     "en": "Eve, I will first go to the river bank to find water."
   },
+  "夏娃 我去南岸草甸看看有沒有木頭或種子。": {
+    "zh": "夏娃 我去南岸草甸看看有沒有木頭或種子。",
+    "en": "Eve, I'll go to the southern shore meadow and check if there are any wood or seeds."
+  },
   "夏娃 我去河東沃土看看有什麼資源。": {
     "zh": "夏娃 我去河東沃土看看有什麼資源。",
     "en": "Eve: I go to the east fertile land to see what resources are available."
@@ -715,13 +995,37 @@ window.FutureLabSectionStrings = {
     "zh": "夏娃 我覺得在這裡建立住所很好，林子裡有木材和野果。我們還需要石頭，可以先找找附近哪裡有。",
     "en": "Hannah: I think it's good to build a dwelling here. There are wood and wild fruits in the forest. We still need stones; we can first check nearby areas for them."
   },
+  "夏娃 我還沒去野果林找過，現在去看看有沒有種子或木頭。": {
+    "zh": "夏娃 我還沒去野果林找過，現在去看看有沒有種子或木頭。",
+    "en": "Eve, I haven't gone to the wild fruit forest yet; I'll check if there are any seeds or wood now."
+  },
+  "夏娃 東林空地沒有找到木頭或種子，我去河東沃土看看。": {
+    "zh": "夏娃 東林空地沒有找到木頭或種子，我去河東沃土看看。",
+    "en": "Eve The east forest empty space has not found any wood or seeds, so she went to the east fertile land."
+  },
+  "夏娃 果子已經帶上了，我去河東沃土看看能不能找到種子。": {
+    "zh": "夏娃 果子已經帶上了，我去河東沃土看看能不能找到種子。",
+    "en": "Eve has brought the fruits, I go to the east fertile land to see if I can find seeds."
+  },
   "夏娃 河邊有充足的水，我先帶一些。亞當，我們接著去草地看看有什麼資源，好嗎？": {
     "zh": "夏娃 河邊有充足的水，我先帶一些。亞當，我們接著去草地看看有什麼資源，好嗎？",
     "en": "Hesperus By the river there is plenty of water, I'll take some first. Adam, let's go to the grassland and see what resources are available, okay?"
   },
+  "夏娃 石坡也沒有木頭，我去西側礫灘看看。": {
+    "zh": "夏娃 石坡也沒有木頭，我去西側礫灘看看。",
+    "en": "Eve did not find any wood in Xiahe, so she went to the west shore gravel bank."
+  },
+  "夏娃 石坡有一份木頭，我先帶著，之後繼續尋找建造農田需要的物資。": {
+    "zh": "夏娃 石坡有一份木頭，我先帶著，之後繼續尋找建造農田需要的物資。",
+    "en": "Eve has wood on the stone slope, I first take some, then continue to look for supplies needed to build the farm."
+  },
   "夏娃 草地上有野果和木頭，我再到高地看看有沒有石頭。": {
     "zh": "夏娃 草地上有野果和木頭，我再到高地看看有沒有石頭。",
     "en": "Hannah: There are wild fruits and wood on the grass. I will go to the high ground to check if there are stones."
+  },
+  "夏娃 草地上沒有木頭，我去野果林看看能找到什麼。": {
+    "zh": "夏娃 草地上沒有木頭，我去野果林看看能找到什麼。",
+    "en": "Eve has no wood on the grass, I go to the wild fruit forest to see what I can find."
   },
   "夏娃 謝謝你，亞當，我身上還有果子和水，先喝點水。這一路暫時沒找到木頭。": {
     "zh": "夏娃 謝謝你，亞當，我身上還有果子和水，先喝點水。這一路暫時沒找到木頭。",
@@ -731,21 +1035,73 @@ window.FutureLabSectionStrings = {
     "zh": "夏娃 農田有些損耗，我取些木材來修繕。",
     "en": "Eve's fields are damaged; I take some wood to repair them."
   },
+  "夏娃 農田有些磨損，這裡暫時沒有木頭或種子。我先休息一下，再繼續尋找。": {
+    "zh": "夏娃 農田有些磨損，這裡暫時沒有木頭或種子。我先休息一下，再繼續尋找。",
+    "en": "Eve The fields have some damage, temporarily there is no wood or seeds. I will rest first, then continue searching."
+  },
   "夏娃 這片林子有很多木頭和野果。我先帶些木頭，之後我們可以一起考慮在哪裡開闢農田。": {
     "zh": "夏娃 這片林子有很多木頭和野果。我先帶些木頭，之後我們可以一起考慮在哪裡開闢農田。",
     "en": "Hannah: This forest has a lot of wood and wild fruits. I will first bring some wood, and later we can consider where to cultivate fields."
+  },
+  "夏娃 這裡也沒有木頭或種子，我先到西側礫灘看看。": {
+    "zh": "夏娃 這裡也沒有木頭或種子，我先到西側礫灘看看。",
+    "en": "Eve, there's no wood or seeds here. I'll go to the western gravel bank first."
+  },
+  "夏娃 這裡也沒有木頭或種子，我去北岸台地看看。": {
+    "zh": "夏娃 這裡也沒有木頭或種子，我去北岸台地看看。",
+    "en": "Eve There is also no wood or seeds here, so she went to the northern shore terrace."
   },
   "夏娃 這裡也沒有木頭，我先去南岸草甸看看。": {
     "zh": "夏娃 這裡也沒有木頭，我先去南岸草甸看看。",
     "en": "Eve, There is no wood here; I will go to the south bank meadow first."
   },
+  "夏娃 這裡也沒有木頭，我去野果林看看。": {
+    "zh": "夏娃 這裡也沒有木頭，我去野果林看看。",
+    "en": "Eve There is also no wood here, so she went to the Wild Fruit Forest."
+  },
+  "夏娃 這裡也沒有石頭，我去石坡看看。": {
+    "zh": "夏娃 這裡也沒有石頭，我去石坡看看。",
+    "en": "Eve, there's no stone here. I'll go to the stone slope."
+  },
+  "夏娃 這裡有果子，我先帶一些，繼續尋找農田需要的木頭和種子。": {
+    "zh": "夏娃 這裡有果子，我先帶一些，繼續尋找農田需要的木頭和種子。",
+    "en": "Eve has found fruits here, I first take some, then continue to look for wood and seeds needed for farming."
+  },
+  "夏娃 這裡有石頭，我先帶一些，之後再尋找木頭和種子。": {
+    "zh": "夏娃 這裡有石頭，我先帶一些，之後再尋找木頭和種子。",
+    "en": "Eve has stones here, I first take some, then continue to look for wood and seeds."
+  },
   "夏娃 這裡有種子，我先帶一些，之後可以考慮開闢農田。": {
     "zh": "夏娃 這裡有種子，我先帶一些，之後可以考慮開闢農田。",
     "en": "Hermes Here is a seed, I'll take some first, later we can consider farming."
   },
+  "夏娃 這裡沒有木頭，我去石坡看看。": {
+    "zh": "夏娃 這裡沒有木頭，我去石坡看看。",
+    "en": "Eve There is no wood here, so she went to Shishou."
+  },
   "夏娃 這裡的果實還很充足，我再採一些帶著。": {
     "zh": "夏娃 這裡的果實還很充足，我再採一些帶著。",
     "en": "Hannah, the fruits here are still quite abundant, I will take some more with me."
+  },
+  "夏娃 這裡的陽光真的很舒服，我也想和你一起待一會兒。": {
+    "zh": "夏娃 這裡的陽光真的很舒服，我也想和你一起待一會兒。",
+    "en": "Eve Here the Sunlight is Very Comfortable, I Also Want to Stay with You."
+  },
+  "夏娃 野果林的住所已有磨損，我繼續找木頭，看看能不能修繕。": {
+    "zh": "夏娃 野果林的住所已有磨損，我繼續找木頭，看看能不能修繕。",
+    "en": "Eve The residence in the Wild Fruit Forest has been damaged, so she continues to search for wood to repair it."
+  },
+  "夏娃 陽光真的很舒服，我也想在這裡待一會兒。": {
+    "zh": "夏娃 陽光真的很舒服，我也想在這裡待一會兒。",
+    "en": "Eve, the sun is very comfortable; I also want to stay here for a while."
+  },
+  "夏娃 雨天先休息一下，養足精神再繼續找木頭和種子。": {
+    "zh": "夏娃 雨天先休息一下，養足精神再繼續找木頭和種子。",
+    "en": "Eve rests in the rain first, then replenishes energy and continues to look for wood and seeds."
+  },
+  "夏娃 雨還在下，我先吃點果子，再繼續尋找木頭和種子。": {
+    "zh": "夏娃 雨還在下，我先吃點果子，再繼續尋找木頭和種子。",
+    "en": "Eve is still raining, I first eat some fruits, then continue to look for wood and seeds."
   },
   "天然積水": {
     "zh": "天然積水",
@@ -767,6 +1123,14 @@ window.FutureLabSectionStrings = {
     "zh": "存放：無庫存",
     "en": "Storage: No Inventory"
   },
+  "學習日誌": {
+    "zh": "學習日誌",
+    "en": "Learning Journal"
+  },
+  "學習資源": {
+    "zh": "學習資源",
+    "en": "Learning Resources"
+  },
   "完工後降低營地庫存的食物腐敗率": {
     "zh": "完工後降低營地庫存的食物腐敗率",
     "en": "Reduce the rate of food spoilage after completion"
@@ -778,6 +1142,10 @@ window.FutureLabSectionStrings = {
   "實際紀錄：對話來自模型回覆，施工結果由模擬規則判定。": {
     "zh": "實際紀錄：對話來自模型回覆，施工結果由模擬規則判定。",
     "en": "Actual Records: Dialogues come from model responses, and construction results are determined by simulation rules."
+  },
+  "寫實素材構成的 2.5D 場景，可切換全景與跟隨工班。動作預覽為固定展示，不計入 AI 施工成果。": {
+    "zh": "寫實素材構成的 2.5D 場景，可切換全景與跟隨工班。動作預覽為固定展示，不計入 AI 施工成果。",
+    "en": "A 2.5D scene composed of realistic materials, which can switch between full panoramic view and following the work team. The action preview is a fixed display and does not count toward AI construction results."
   },
   "對照核准示意圖": {
     "zh": "對照核准示意圖",
@@ -867,6 +1235,14 @@ window.FutureLabSectionStrings = {
     "zh": "建築需求與來源",
     "en": "Building Needs and Sources"
   },
+  "從空橋望向 LM 城市": {
+    "zh": "從空橋望向 LM 城市",
+    "en": "Viewing the LM city from the bridge"
+  },
+  "從空橋望向 LM 城市，前往下一張照片": {
+    "zh": "從空橋望向 LM 城市，前往下一張照片",
+    "en": "Viewing the LM city from the bridge, next photo"
+  },
   "成年 · 北岸台地 吃些果實後，到北岸台地與夏娃會合。": {
     "zh": "成年 · 北岸台地 吃些果實後，到北岸台地與夏娃會合。",
     "en": "Adult · Northern Shore Terrace After Eating Some Fruits, Adam Meets Eve at the Northern Shore Terrace."
@@ -882,6 +1258,10 @@ window.FutureLabSectionStrings = {
   "成年 · 南岸草甸 休息恢復精力，之後尋找石材製作工具。": {
     "zh": "成年 · 南岸草甸 休息恢復精力，之後尋找石材製作工具。",
     "en": "Adult · South Shore Meadow Rest and recover energy, then look for stone-making tools."
+  },
+  "成年 · 河東沃土 享受晴天，維持安穩的生活。": {
+    "zh": "成年 · 河東沃土 享受晴天，維持安穩的生活。",
+    "en": "Adult · Dongling Soil Enjoy the Sunny Day, Maintain a Stable Life."
   },
   "成年 · 河東沃土 尚未登記個人目標": {
     "zh": "成年 · 河東沃土 尚未登記個人目標",
@@ -918,6 +1298,10 @@ window.FutureLabSectionStrings = {
   "成年 · 野果林 在野果林享受春日，與亞當聊聊接下來的生活。": {
     "zh": "成年 · 野果林 在野果林享受春日，與亞當聊聊接下來的生活。",
     "en": "Adult · Wild Fruit Forest Enjoy the Spring in the Wild Fruit Forest, Chat with Adam About the Future Life."
+  },
+  "成年 · 野果林 在野果林避雨休息，等待夏娃回來。": {
+    "zh": "成年 · 野果林 在野果林避雨休息，等待夏娃回來。",
+    "en": "Adult · Wild Fruit Forest: Seeking Shelter in the Wild Fruit Forest, Waiting for Eve to Return."
   },
   "成年 · 野果林 尚未登記個人目標": {
     "zh": "成年 · 野果林 尚未登記個人目標",
@@ -963,6 +1347,18 @@ window.FutureLabSectionStrings = {
     "zh": "放大",
     "en": "Zoom in"
   },
+  "故事導覽": {
+    "zh": "故事導覽",
+    "en": "Story navigation"
+  },
+  "故事視角": {
+    "zh": "故事視角",
+    "en": "Story Perspective"
+  },
+  "故事閱讀與導覽": {
+    "zh": "故事閱讀與導覽",
+    "en": "Story reading and navigation"
+  },
   "施工紀錄": {
     "zh": "施工紀錄",
     "en": "Construction records"
@@ -987,6 +1383,18 @@ window.FutureLabSectionStrings = {
     "zh": "旁白 世界 · field 蓄水池補水 1、第 1344 天日結，秋季，晴",
     "en": "Narrator World · Reservoir Watering 1, Day 1344, Autumn, Clear Sky"
   },
+  "旁白 世界 · field 蓄水池補水 1、第 1611 天日結，夏季，晴": {
+    "zh": "旁白 世界 · field 蓄水池補水 1、第 1611 天日結，夏季，晴",
+    "en": "Narrator: World · Water Tank Refill 1, Day 1611, Summer, Sunny"
+  },
+  "旁白 世界 · field 蓄水池補水 1、第 1615 天日結，夏季，晴": {
+    "zh": "旁白 世界 · field 蓄水池補水 1、第 1615 天日結，夏季，晴",
+    "en": "Narrator: World · Water Tank Refill 1, Day 1615, Summer, Sunny"
+  },
+  "旁白 世界 · field 蓄水池補水 1、第 1619 天日結，夏季，晴": {
+    "zh": "旁白 世界 · field 蓄水池補水 1、第 1619 天日結，夏季，晴",
+    "en": "Narrator: World · Watering Pool in Field, Day 1619, Summer, Clear"
+  },
   "旁白 世界 · field 蓄水池補水 2、第 1336 天日結，秋季，晴": {
     "zh": "旁白 世界 · field 蓄水池補水 2、第 1336 天日結，秋季，晴",
     "en": "Narration World: Watering the reservoir, Day 1336, Autumn, Clear Sky"
@@ -1006,6 +1414,10 @@ window.FutureLabSectionStrings = {
   "旁白 世界 · 亞當 住所 施工 3/3": {
     "zh": "旁白 世界 · 亞當 住所 施工 3/3",
     "en": "Narrator World · Adam's Residence Construction 3/3"
+  },
+  "旁白 世界 · 園中加入生命樹與分別善惡樹；居民可自行觀察、照料、採果或討論": {
+    "zh": "旁白 世界 · 園中加入生命樹與分別善惡樹；居民可自行觀察、照料、採果或討論",
+    "en": "Narrator: World · Adding the Tree of Life and the Tree of Good and Evil; residents can observe, care for, pick fruits, or discuss."
   },
   "旁白 世界 · 第 10 天日結，春季，晴": {
     "zh": "旁白 世界 · 第 10 天日結，春季，晴",
@@ -1059,6 +1471,62 @@ window.FutureLabSectionStrings = {
     "zh": "旁白 世界 · 第 1345 天日結，秋季，降雨",
     "en": "Narrative World · Day 1345, Autumn, Rainfall"
   },
+  "旁白 世界 · 第 135 天日結，夏季，晴": {
+    "zh": "旁白 世界 · 第 135 天日結，夏季，晴",
+    "en": "Narrator: World · Day 135, Summer, Clear"
+  },
+  "旁白 世界 · 第 136 天日結，夏季，晴": {
+    "zh": "旁白 世界 · 第 136 天日結，夏季，晴",
+    "en": "Narrator: World · Day 136, Summer, Clear"
+  },
+  "旁白 世界 · 第 137 天日結，夏季，降雨": {
+    "zh": "旁白 世界 · 第 137 天日結，夏季，降雨",
+    "en": "Narrator: World · Day 137, Summer, Rainfall"
+  },
+  "旁白 世界 · 第 138 天日結，夏季，晴": {
+    "zh": "旁白 世界 · 第 138 天日結，夏季，晴",
+    "en": "Narrator: World · Day 138, Summer, Clear"
+  },
+  "旁白 世界 · 第 139 天日結，夏季，晴": {
+    "zh": "旁白 世界 · 第 139 天日結，夏季，晴",
+    "en": "Narrator: World · Day 139, Summer, Clear"
+  },
+  "旁白 世界 · 第 140 天日結，夏季，晴": {
+    "zh": "旁白 世界 · 第 140 天日結，夏季，晴",
+    "en": "Narrator: World · Day 140, Summer, Clear"
+  },
+  "旁白 世界 · 第 141 天日結，夏季，降雨": {
+    "zh": "旁白 世界 · 第 141 天日結，夏季，降雨",
+    "en": "Narrator: World · Day 141, Summer, Rain"
+  },
+  "旁白 世界 · 第 142 天日結，夏季，晴": {
+    "zh": "旁白 世界 · 第 142 天日結，夏季，晴",
+    "en": "Narrator: World · Day 142, Summer, Clear Sky"
+  },
+  "旁白 世界 · 第 143 天日結，夏季，晴": {
+    "zh": "旁白 世界 · 第 143 天日結，夏季，晴",
+    "en": "Narrator World · Day 143, Summer, Clear Sky"
+  },
+  "旁白 世界 · 第 144 天日結，夏季，晴": {
+    "zh": "旁白 世界 · 第 144 天日結，夏季，晴",
+    "en": "Narrator World · Day 144, Summer, Clear Sky"
+  },
+  "旁白 世界 · 第 145 天日結，夏季，降雨": {
+    "zh": "旁白 世界 · 第 145 天日結，夏季，降雨",
+    "en": "Narrator World · Day 145, Summer, Rain"
+  },
+  "旁白 世界 · 第 146 天日結，夏季，晴": {
+    "zh": "旁白 世界 · 第 146 天日結，夏季，晴",
+    "en": "Narrator World · Day 146, Summer, Clear Sky"
+  },
+  "旁白 世界 · 第 147 天日結，夏季，晴": {
+    "zh": "旁白 世界 · 第 147 天日結，夏季，晴",
+    "en": "Narrator World · Day 147, Summer, Clear Sky"
+  },
+  "旁白 世界 · 第 148 天日結，夏季，晴": {
+    "zh": "旁白 世界 · 第 148 天日結，夏季，晴",
+    "en": "Narrator World · Day 148, Summer, Clear Sky"
+  },
   "旁白 世界 · 第 149 天日結，夏季，降雨": {
     "zh": "旁白 世界 · 第 149 天日結，夏季，降雨",
     "en": "Narration World · Day 149, Summer, Rain"
@@ -1074,6 +1542,38 @@ window.FutureLabSectionStrings = {
   "旁白 世界 · 第 152 天日結，夏季，晴": {
     "zh": "旁白 世界 · 第 152 天日結，夏季，晴",
     "en": "Narration World · Day 152, Summer, Clear Sky"
+  },
+  "旁白 世界 · 第 1612 天日結，夏季，晴": {
+    "zh": "旁白 世界 · 第 1612 天日結，夏季，晴",
+    "en": "Narrator: World · Day 1612, Summer, Sunny"
+  },
+  "旁白 世界 · 第 1613 天日結，夏季，降雨": {
+    "zh": "旁白 世界 · 第 1613 天日結，夏季，降雨",
+    "en": "Narrator: World · Day 1613, Summer, Rain"
+  },
+  "旁白 世界 · 第 1614 天日結，夏季，晴": {
+    "zh": "旁白 世界 · 第 1614 天日結，夏季，晴",
+    "en": "Narrator: World · Day 1614, Summer, Sunny"
+  },
+  "旁白 世界 · 第 1616 天日結，夏季，晴": {
+    "zh": "旁白 世界 · 第 1616 天日結，夏季，晴",
+    "en": "Narrator: World · Day 1616, Summer, Sunny"
+  },
+  "旁白 世界 · 第 1617 天日結，夏季，降雨": {
+    "zh": "旁白 世界 · 第 1617 天日結，夏季，降雨",
+    "en": "Narrator: World · Day 1617, Summer, Rain"
+  },
+  "旁白 世界 · 第 1618 天日結，夏季，晴": {
+    "zh": "旁白 世界 · 第 1618 天日結，夏季，晴",
+    "en": "Narrator: World · Day 1618, Summer, Sunny"
+  },
+  "旁白 世界 · 第 1620 天日結，夏季，晴": {
+    "zh": "旁白 世界 · 第 1620 天日結，夏季，晴",
+    "en": "Narrator: World · Day 1620, Summer, Clear"
+  },
+  "旁白 世界 · 第 1621 天日結，秋季，降雨": {
+    "zh": "旁白 世界 · 第 1621 天日結，秋季，降雨",
+    "en": "Narrator: World · Day 1621, Summer, Rain"
   },
   "旁白 世界 · 第 2 天日結，春季，晴": {
     "zh": "旁白 世界 · 第 2 天日結，春季，晴",
@@ -1143,6 +1643,10 @@ window.FutureLabSectionStrings = {
     "zh": "旁白 世界 · 第 99 天日結，夏季，晴",
     "en": "Narrator World · Day 99, Summer, Clear Sky"
   },
+  "旁白 世界 · 野果林新增一份可採集枯枝、field 蓄水池補水 1、第 2172 天日結，春季，晴": {
+    "zh": "旁白 世界 · 野果林新增一份可採集枯枝、field 蓄水池補水 1、第 2172 天日結，春季，晴",
+    "en": "Narrator: World · Wild Fruit Forest adds a collection of collected fallen branches and field water reservoirs, Day 2172, Spring, Clear Sky"
+  },
   "旁白 世界 · 開放上游、北岸、東林與南岸步道，五處地點可抵達": {
     "zh": "旁白 世界 · 開放上游、北岸、東林與南岸步道，五處地點可抵達",
     "en": "Narrator World · Open Upper Stream, North Bank, East Forest, and South Bank Trails, Five Locations Can Be Reached"
@@ -1170,6 +1674,22 @@ window.FutureLabSectionStrings = {
   "旁白 亞當 · 制定個人計畫：先補充食水與休息，再照看成熟的作物。": {
     "zh": "旁白 亞當 · 制定個人計畫：先補充食水與休息，再照看成熟的作物。",
     "en": "Narrator: Adam · Create personal plan: First, replenish water and rest, then take care of the mature crops."
+  },
+  "旁白 亞當 · 制定個人計畫：先補充食物和水，再回野果林避雨休息。": {
+    "zh": "旁白 亞當 · 制定個人計畫：先補充食物和水，再回野果林避雨休息。",
+    "en": "Narrator: Adam · Establish Personal Plan: First, Supplement Food and Water, Then Return to Wild Fruit Forest to Seek Shelter."
+  },
+  "旁白 亞當 · 制定個人計畫：在野果林享受晴天，等夏娃回來。": {
+    "zh": "旁白 亞當 · 制定個人計畫：在野果林享受晴天，等夏娃回來。",
+    "en": "Narrator: Adam · Establish Personal Plan: Enjoy the Sunny Day in Wild Fruit Forest, Wait for Eve to Return."
+  },
+  "旁白 亞當 · 制定個人計畫：在野果林避雨休息，等待夏娃回來。": {
+    "zh": "旁白 亞當 · 制定個人計畫：在野果林避雨休息，等待夏娃回來。",
+    "en": "Narrator: Adam · Establish Personal Plan: Seek Shelter in Wild Fruit Forest, Wait for Eve to Return."
+  },
+  "旁白 亞當 · 制定個人計畫：在野果林避雨，照顧自己並等待夏娃回來。": {
+    "zh": "旁白 亞當 · 制定個人計畫：在野果林避雨，照顧自己並等待夏娃回來。",
+    "en": "Narrator: Adam · Establish Personal Plan: Seek Shelter in Wild Fruit Forest, Take Care of Oneself and Wait for Eve to Return."
   },
   "旁白 亞當 · 制定個人計畫：待作物成熟後收成，留種維持食物來源。": {
     "zh": "旁白 亞當 · 制定個人計畫：待作物成熟後收成，留種維持食物來源。",
@@ -1199,9 +1719,17 @@ window.FutureLabSectionStrings = {
     "zh": "旁白 亞當 · 制定個人計畫：與夏娃分享研究水利的收穫，享受野果林的春日。",
     "en": "Narration Adam: Create Personal Plan: Share the Harvest of Water Management with Eve, Enjoy the Spring in the Wild Fruit Forest."
   },
+  "旁白 亞當 · 取出 木材 ×1": {
+    "zh": "旁白 亞當 · 取出 木材 ×1",
+    "en": "Narrator Adam · Take wood ×1"
+  },
   "旁白 亞當 · 受阻 · 作物尚未成熟": {
     "zh": "旁白 亞當 · 受阻 · 作物尚未成熟",
     "en": "Narrator Adam · Blocked · Crop Not Yet Mature"
+  },
+  "旁白 亞當 · 受阻 · 材料或庫存不足": {
+    "zh": "旁白 亞當 · 受阻 · 材料或庫存不足",
+    "en": "Narrator: Adam · Blocked · Material or Inventory Insufficient"
   },
   "旁白 亞當 · 受阻 · 沒有完工設施": {
     "zh": "旁白 亞當 · 受阻 · 沒有完工設施",
@@ -1214,6 +1742,10 @@ window.FutureLabSectionStrings = {
   "旁白 亞當 · 受阻 · 需要可耕地": {
     "zh": "旁白 亞當 · 受阻 · 需要可耕地",
     "en": "Narrator Adam · Blocked · Needs Fertile Land"
+  },
+  "旁白 亞當 · 存入 石材 ×4": {
+    "zh": "旁白 亞當 · 存入 石材 ×4",
+    "en": "Narrator: Adam · Stored Stone ×4"
   },
   "旁白 亞當 · 已完成本人計畫": {
     "zh": "旁白 亞當 · 已完成本人計畫",
@@ -1278,6 +1810,10 @@ window.FutureLabSectionStrings = {
   "旁白 亞當 · 採集 飲水 ×1": {
     "zh": "旁白 亞當 · 採集 飲水 ×1",
     "en": "Narrator Adam Collects Water ×1"
+  },
+  "旁白 亞當 · 採集 飲水 ×2": {
+    "zh": "旁白 亞當 · 採集 飲水 ×2",
+    "en": "Narrator: Adam · Collect Water ×2"
   },
   "旁白 亞當 · 採集 飲水 ×4": {
     "zh": "旁白 亞當 · 採集 飲水 ×4",
@@ -1403,6 +1939,14 @@ window.FutureLabSectionStrings = {
     "zh": "旁白 夏娃 · 修復設施",
     "en": "Narration Eve: Repair the facilities"
   },
+  "旁白 夏娃 · 制定個人計畫：享受晴天，也照顧自己的需要。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：享受晴天，也照顧自己的需要。",
+    "en": "Narrator: Eve · Establish Personal Plan: Enjoy the Sunny Day, Also Take Care of One's Own Needs."
+  },
+  "旁白 夏娃 · 制定個人計畫：享受晴天，維持安穩的生活。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：享受晴天，維持安穩的生活。",
+    "en": "Narrator: Eve · Creating Personal Plan: Enjoying Clear Days, Maintaining a Stable Life."
+  },
   "旁白 夏娃 · 制定個人計畫：享受晴朗的秋日，照顧自己的需要。": {
     "zh": "旁白 夏娃 · 制定個人計畫：享受晴朗的秋日，照顧自己的需要。",
     "en": "Narrator: Eve · Create personal plan: Enjoy the bright autumn day, take care of your own needs."
@@ -1418,6 +1962,10 @@ window.FutureLabSectionStrings = {
   "旁白 夏娃 · 制定個人計畫：在野果林享受春日，與亞當聊聊接下來的生活。": {
     "zh": "旁白 夏娃 · 制定個人計畫：在野果林享受春日，與亞當聊聊接下來的生活。",
     "en": "Narration Eve: Create Personal Plan: Enjoy the Spring in the Wild Fruit Forest, Chat with Adam About the Future Life."
+  },
+  "旁白 夏娃 · 制定個人計畫：照顧自己的需要，享受晴天。": {
+    "zh": "旁白 夏娃 · 制定個人計畫：照顧自己的需要，享受晴天。",
+    "en": "Narrator: Eve · Establish Personal Plan: Take Care of One's Own Needs, Enjoy the Sunny Day."
   },
   "旁白 夏娃 · 制定個人計畫：照顧自己的飲食與水分，享受秋日。": {
     "zh": "旁白 夏娃 · 制定個人計畫：照顧自己的飲食與水分，享受秋日。",
@@ -1459,6 +2007,18 @@ window.FutureLabSectionStrings = {
     "zh": "旁白 夏娃 · 受阻 · 負重不足",
     "en": "Narrator Eve · Blocked · Heavy Load Insufficient"
   },
+  "旁白 夏娃 · 存入 木材 ×1": {
+    "zh": "旁白 夏娃 · 存入 木材 ×1",
+    "en": "Narrator: Eve · Stored Wood ×1"
+  },
+  "旁白 夏娃 · 存入 石材 ×1": {
+    "zh": "旁白 夏娃 · 存入 石材 ×1",
+    "en": "Narrator: Eve · Stored Stone ×1"
+  },
+  "旁白 夏娃 · 存入 石材 ×4": {
+    "zh": "旁白 夏娃 · 存入 石材 ×4",
+    "en": "Narrator: Eve · Stored Stone ×4"
+  },
   "旁白 夏娃 · 存入 野果 ×1": {
     "zh": "旁白 夏娃 · 存入 野果 ×1",
     "en": "Narrator Eve · Stored Wild Fruits ×1"
@@ -1466,6 +2026,10 @@ window.FutureLabSectionStrings = {
   "旁白 夏娃 · 已完成本人計畫": {
     "zh": "旁白 夏娃 · 已完成本人計畫",
     "en": "Narrator Eve · Completed My Plan"
+  },
+  "旁白 夏娃 · 抵達上游淺灘": {
+    "zh": "旁白 夏娃 · 抵達上游淺灘",
+    "en": "Narrator Eve · Arrived at the upper shallow bank"
   },
   "旁白 夏娃 · 抵達河東沃土": {
     "zh": "旁白 夏娃 · 抵達河東沃土",
@@ -1487,6 +2051,10 @@ window.FutureLabSectionStrings = {
     "zh": "旁白 夏娃 · 抵達野果林",
     "en": "Narrator Eve · Arriving at the Wild Fruit Forest"
   },
+  "旁白 夏娃 · 採集 木材 ×1": {
+    "zh": "旁白 夏娃 · 採集 木材 ×1",
+    "en": "Narrator: Eve · Collecting Wood ×1"
+  },
   "旁白 夏娃 · 採集 木材 ×4": {
     "zh": "旁白 夏娃 · 採集 木材 ×4",
     "en": "Narrator: Hannah · Collecting Wood ×4"
@@ -1495,6 +2063,10 @@ window.FutureLabSectionStrings = {
     "zh": "旁白 夏娃 · 採集 石材 ×1",
     "en": "Narrator: Hannah · Collecting Stones ×1"
   },
+  "旁白 夏娃 · 採集 石材 ×4": {
+    "zh": "旁白 夏娃 · 採集 石材 ×4",
+    "en": "Narrator: Eve · Collecting Stone ×4"
+  },
   "旁白 夏娃 · 採集 種子 ×2": {
     "zh": "旁白 夏娃 · 採集 種子 ×2",
     "en": "Narrator Hesperus Collects Seeds ×2"
@@ -1502,6 +2074,10 @@ window.FutureLabSectionStrings = {
   "旁白 夏娃 · 採集 野果 ×1": {
     "zh": "旁白 夏娃 · 採集 野果 ×1",
     "en": "Narrator Eve · Collecting Wild Fruits ×1"
+  },
+  "旁白 夏娃 · 採集 野果 ×4": {
+    "zh": "旁白 夏娃 · 採集 野果 ×4",
+    "en": "Narrator: Eve · Collecting Wild Fruits ×4"
   },
   "旁白 夏娃 · 採集 飲水 ×1": {
     "zh": "旁白 夏娃 · 採集 飲水 ×1",
@@ -1675,9 +2251,17 @@ window.FutureLabSectionStrings = {
     "zh": "旁白 馬洛：裝載3份stone。",
     "en": "Narrator: Marlo: Load 3 pieces of stone."
   },
+  "旁觀鏡頭": {
+    "zh": "旁觀鏡頭",
+    "en": "Observation Lens"
+  },
   "日間航行地標": {
     "zh": "日間航行地標",
     "en": "Daytime Navigation Markers"
+  },
+  "時來－紫微": {
+    "zh": "時來－紫微",
+    "en": "Time Comes - Zhi Wei"
   },
   "暫停觀看": {
     "zh": "暫停觀看",
@@ -1734,6 +2318,10 @@ window.FutureLabSectionStrings = {
   "查看動作預覽": {
     "zh": "查看動作預覽",
     "en": "View action preview"
+  },
+  "查看後續空間": {
+    "zh": "查看後續空間",
+    "en": "View Subsequent Space"
   },
   "查看早期 GitHub 留言": {
     "zh": "查看早期 GitHub 留言",
@@ -1874,6 +2462,10 @@ window.FutureLabSectionStrings = {
   "氾濫平原 · 26 歲 · 精力 3 · 適時照料農田，維持作物供應。": {
     "zh": "氾濫平原 · 26 歲 · 精力 3 · 適時照料農田，維持作物供應。",
     "en": "Floodplain · 26 years old · Energy 3 · Cultivate fields timely, maintain crop supply."
+  },
+  "氾濫平原 · 29 歲 · 耕作者 · 第 72 天遷入 · 精力 2 · 維護農田灌溉泵站，使其保持可用。": {
+    "zh": "氾濫平原 · 29 歲 · 耕作者 · 第 72 天遷入 · 精力 2 · 維護農田灌溉泵站，使其保持可用。",
+    "en": "Floodplain · 29 years old · Farmer · Day 72 Moved In · Energy 2 · Maintain irrigation pump station to keep it operational."
   },
   "氾濫平原 · 耐久 11": {
     "zh": "氾濫平原 · 耐久 11",
@@ -2807,6 +3399,10 @@ window.FutureLabSectionStrings = {
     "zh": "河谷 第 2123 天 · 制定個人計畫：修復河東沃土的倉庫，讓物資重新能夠存放。",
     "en": "Hegu Day 2123 · Create Personal Plan: Repair the Warehouse of the East Valley Field, So That Goods Can Be Stored Again."
   },
+  "河谷 第 2123 天 · 制定個人計畫：取些木材修復河東沃土的倉庫，讓裡面的石材重新可用。": {
+    "zh": "河谷 第 2123 天 · 制定個人計畫：取些木材修復河東沃土的倉庫，讓裡面的石材重新可用。",
+    "en": "River Valley, Day 2123 · Personal Plan: Take some wood to repair the warehouse in the East River Valley, let the stone be reused again."
+  },
   "河谷 第 2123 天 · 收穫四份作物，留種兩份": {
     "zh": "河谷 第 2123 天 · 收穫四份作物，留種兩份",
     "en": "Hegu Day 2123 · Harvest Four Crops, Save Two for Seed"
@@ -2934,6 +3530,10 @@ window.FutureLabSectionStrings = {
   "河谷 第 2187 天 · 制定個人計畫：分享水利研究的收穫，然後留時間給彼此。": {
     "zh": "河谷 第 2187 天 · 制定個人計畫：分享水利研究的收穫，然後留時間給彼此。",
     "en": "Valley No. 2187 · Formulate Personal Plan: Share the Harvest from Water Management Research, and Leave Time for Each Other."
+  },
+  "河谷 第 2187 天 · 制定個人計畫：去野果林看看夏娃與穀倉的情況，分享水利研究的收穫。": {
+    "zh": "河谷 第 2187 天 · 制定個人計畫：去野果林看看夏娃與穀倉的情況，分享水利研究的收穫。",
+    "en": "River Valley, Day 2187 · Personal Plan: Go see the situation of Xiaowa and Gaochang in the Wild Fruit Forest, share the harvest of water management research."
   },
   "河谷 第 2196 天 · 制定個人計畫：與夏娃分享研究水利的收穫，享受野果林的春日。": {
     "zh": "河谷 第 2196 天 · 制定個人計畫：與夏娃分享研究水利的收穫，享受野果林的春日。",
@@ -3147,6 +3747,10 @@ window.FutureLabSectionStrings = {
     "zh": "涅里奧 港灣標誌與海圖室均已設置。我先照料菜園，再等待；若設施受損或水量不足，按需要維護。",
     "en": "Neriō: The harbor marker and chart room have been set up. I will first tend the garden, then wait; if facilities are damaged or water is insufficient, maintain as needed."
   },
+  "涅里奧 港灣標誌與海圖室已完工，現有設施狀況良好。我先等待，留意菜園、水量和設施耐久；有需要時再照料。": {
+    "zh": "涅里奧 港灣標誌與海圖室已完工，現有設施狀況良好。我先等待，留意菜園、水量和設施耐久；有需要時再照料。",
+    "en": "Neriō's port marker and maritime room are completed; the current facilities are in good condition. I will first wait, keep an eye on the garden, water level, and facility durability; I will take action when needed or when new port development opportunities arise."
+  },
   "涅里奧 港灣航標已設妥；我先回營地，把隨身的水入庫。": {
     "zh": "涅里奧 港灣航標已設妥；我先回營地，把隨身的水入庫。",
     "en": "Neriio The lighthouses at the bay have been set up; I will first return to the camp, and put my water into the storage facility."
@@ -3154,6 +3758,14 @@ window.FutureLabSectionStrings = {
   "涅里奧 灣口、沙灘與岬角的航標都已建成；我先巡查灣口，確認港灣狀況。": {
     "zh": "涅里奧 灣口、沙灘與岬角的航標都已建成；我先巡查灣口，確認港灣狀況。",
     "en": "Narrator: Neriolo: The lighthouses at the bay, sand beach, and cape are all built; I will first inspect the bay to confirm the bay's condition."
+  },
+  "深綠樹冠間有紅色果實，是園中的另一棵特殊樹。 所在地：東林空地 · 樹上果實 0 份 · 已照料 0 次": {
+    "zh": "深綠樹冠間有紅色果實，是園中的另一棵特殊樹。 所在地：東林空地 · 樹上果實 0 份 · 已照料 0 次",
+    "en": "Deep green canopy with red fruits, it's another special tree in the garden. Location: East Forest Open Space · Fruit on the tree 0 pieces · Already cared for 0 times"
+  },
+  "深綠樹冠間有紅色果實，是園中的另一棵特殊樹。 所在地：東林空地 · 樹上果實 6 份 · 已照料 0 次": {
+    "zh": "深綠樹冠間有紅色果實，是園中的另一棵特殊樹。 所在地：東林空地 · 樹上果實 6 份 · 已照料 0 次",
+    "en": "The red fruits in the green canopy are on another special tree in the garden. Location: East Ling Empty Field · Fruit on the tree: 6 pieces · Already cared for: 0 times"
   },
   "淺水河岸": {
     "zh": "淺水河岸",
@@ -3167,6 +3779,10 @@ window.FutureLabSectionStrings = {
     "zh": "港城建設進度",
     "en": "Progress of Hongcheng Construction"
   },
+  "濕路模擬所需拉力為3525牛頓，17人可提供4080牛頓，至少需15人。我先安排裝載石材，後續搬運仍要留意實際狀況。": {
+    "zh": "濕路模擬所需拉力為3525牛頓，17人可提供4080牛頓，至少需15人。我先安排裝載石材，後續搬運仍要留意實際狀況。",
+    "en": "Wet road simulation requires 3525 Newtons of tensile strength, 17 people can provide 4080 Newtons, at least 15 people are needed. I first arrange to load the stone, and subsequent moving still need to pay attention to actual conditions."
+  },
   "灌溉泵站": {
     "zh": "灌溉泵站",
     "en": "Irrigation Pump Station"
@@ -3174,6 +3790,10 @@ window.FutureLabSectionStrings = {
   "灌溉泵站 · 氾濫平原 · 完工 · 提議在農田興建灌溉泵站，並視合作結果協助施工。": {
     "zh": "灌溉泵站 · 氾濫平原 · 完工 · 提議在農田興建灌溉泵站，並視合作結果協助施工。",
     "en": "Water Pump Station · Floodplain · Completed · Propose building a water pump station in the fields, and assist with construction based on the cooperation results."
+  },
+  "灑水遭拒，因為尚未派遣人手。請規劃同事先分配灑水人力，再請運輸同事重新嘗試並估算阻力；石材運抵後仍需至少四人協作安放。": {
+    "zh": "灑水遭拒，因為尚未派遣人手。請規劃同事先分配灑水人力，再請運輸同事重新嘗試並估算阻力；石材運抵後仍需至少四人協作安放。",
+    "en": "Watering was refused because personnel haven't been dispatched yet. Please plan for colleagues to first allocate watering personnel, then please the transport team to try again and estimate the resistance; after stone delivery, still need at least four people to collaborate in placement."
   },
   "營地": {
     "zh": "營地",
@@ -3219,6 +3839,10 @@ window.FutureLabSectionStrings = {
     "zh": "現代醫院",
     "en": "Modern Hospital"
   },
+  "現代醫院 · 河階營地 · 完工 · 準備河階營地興建現代醫院，並等待原石恢復以支援鐵路車站。": {
+    "zh": "現代醫院 · 河階營地 · 完工 · 準備河階營地興建現代醫院，並等待原石恢復以支援鐵路車站。",
+    "en": "Modern Hospital · River Terrace Camp · Completed · Prepare the river terrace camp for a modern hospital, and wait for original stone to be restored to support the railway station."
+  },
   "現實 1 分鐘＝世界 1 天": {
     "zh": "現實 1 分鐘＝世界 1 天",
     "en": "Reality 1 minute = World 1 day"
@@ -3235,6 +3859,10 @@ window.FutureLabSectionStrings = {
     "zh": "生命樹",
     "en": "The Tree of Life"
   },
+  "生活耗損已改為每12次行動結算；居民可用石料修復損壞設施，再投入木石與工時升級住屋、水井、菜園。": {
+    "zh": "生活耗損已改為每12次行動結算；居民可用石料修復損壞設施，再投入木石與工時升級住屋、水井、菜園。",
+    "en": "Living costs have been changed to be calculated every 12 actions; residents can repair damaged facilities using stone, then invest stone, labor, and time to upgrade homes, water wells, and gardens."
+  },
   "生活與對話": {
     "zh": "生活與對話",
     "en": "Daily life and dialogue"
@@ -3246,6 +3874,10 @@ window.FutureLabSectionStrings = {
   "留言會公開。每個來源每 30 秒可送 1 則。": {
     "zh": "留言會公開。每個來源每 30 秒可送 1 則。",
     "en": "Messages will be public. Each source can send 1 message every 30 seconds."
+  },
+  "當住所可用、飲水與存糧足以支應全村兩天，居民便可商議大型工程。從金字塔的基址、神廟的柱廊，到就地鑿刻的獅身人面像，每項提案都涉及選址、材料與人力分配。": {
+    "zh": "當住所可用、飲水與存糧足以支應全村兩天，居民便可商議大型工程。從金字塔的基址、神廟的柱廊，到就地鑿刻的獅身人面像，每項提案都涉及選址、材料與人力分配。",
+    "en": "When the residence is available, water and grain are sufficient to support the village for two days, residents can discuss large-scale projects. From the base of the pyramid, the columns of the temple, to the carved lion statues, each proposal involves site selection, material use, and labor allocation."
   },
   "發展產業": {
     "zh": "發展產業",
@@ -3266,6 +3898,10 @@ window.FutureLabSectionStrings = {
   "目前世界": {
     "zh": "目前世界",
     "en": "Current world"
+  },
+  "目前：空橋。切換視角不會換場景。": {
+    "zh": "目前：空橋。切換視角不會換場景。",
+    "en": "Currently: Empty Bridge. Switching perspective will not change the scene."
   },
   "目標：由工地協調、搬運與砌築工班，合作建立小型金字塔。": {
     "zh": "目標：由工地協調、搬運與砌築工班，合作建立小型金字塔。",
@@ -3315,6 +3951,18 @@ window.FutureLabSectionStrings = {
     "zh": "石材仍在路上，請運輸同事確認路況後繼續搬運；待運抵且雪橇停止，我再調派至少四人協助安放。",
     "en": "The stone is still on the road, please confirm the road conditions and continue moving; once it arrives and the snowmobile stops, I will assign at least four people to assist in placing the stone."
   },
+  "石材仍在路上，這段拖運已完成；請運輸同事繼續確認路況與搬運進度。等石材運抵、雪橇停止後，請規劃同事調派至少四人協助安放。": {
+    "zh": "石材仍在路上，這段拖運已完成；請運輸同事繼續確認路況與搬運進度。等石材運抵、雪橇停止後，請規劃同事調派至少四人協助安放。",
+    "en": "Stone is still on the road, this segment hauling completed; please transport colleagues continue to confirm road condition and moving progress. Wait for stone to arrive and sleigh to stop, then plan to assign at least four people to assist in placement."
+  },
+  "石材仍在途中，直路未受阻、路面濕潤；依目前模擬，17人的拉力足夠。我帶隊繼續拖運，並留意隊員與路況變化。": {
+    "zh": "石材仍在途中，直路未受阻、路面濕潤；依目前模擬，17人的拉力足夠。我帶隊繼續拖運，並留意隊員與路況變化。",
+    "en": "Stone is still on the way, straight road not blocked, road wet; according to current simulation, 17 people's tensile strength is sufficient. I lead the team to continue hauling, and pay attention to team member and road condition changes."
+  },
+  "石材仍在途中，直路未受阻且路面濕潤；依目前模擬，17人的拉力足夠。我帶隊繼續拖運，留意路況變化。": {
+    "zh": "石材仍在途中，直路未受阻且路面濕潤；依目前模擬，17人的拉力足夠。我帶隊繼續拖運，留意路況變化。",
+    "en": "Stone is still on the way, straight road not blocked and road wet; according to current simulation, 17 people's tensile strength is sufficient. I lead the team to continue hauling, paying attention to road condition changes."
+  },
   "石材仍在途中，請運輸同事繼續留意路況；待運抵、雪橇停穩且至少四人到位後，我再安放基座石。": {
     "zh": "石材仍在途中，請運輸同事繼續留意路況；待運抵、雪橇停穩且至少四人到位後，我再安放基座石。",
     "en": "The stone is still on the way, please keep an eye on the road conditions; once it arrives, the snowmobile will be parked, and at least four people will be available for placing the base stone."
@@ -3323,9 +3971,33 @@ window.FutureLabSectionStrings = {
     "zh": "石材已上雪橇，路面濕潤且前方未見阻塞；模擬拉力有餘裕，我帶17人沿直路拖運，隨時留意狀況。",
     "en": "The stone has been loaded onto the snowmobile, the road is still wet, and there is no obstruction ahead; the simulated pulling force is sufficient, I will lead 17 people along the straight road to drag, and keep an eye on the situation at any time."
   },
+  "石材已接近工地，直路未受阻、路面仍濕潤；目前模擬顯示17人的拉力足夠。我帶隊繼續拖運，並留意隊員與路況。": {
+    "zh": "石材已接近工地，直路未受阻、路面仍濕潤；目前模擬顯示17人的拉力足夠。我帶隊繼續拖運，並留意隊員與路況。",
+    "en": "Stone is approaching the site, straight road not blocked, road still wet; currently simulated shows 17 people's tensile strength is sufficient. I lead the team to continue hauling, and pay attention to team members and road conditions."
+  },
+  "石材已接近工地，請運輸同事確認路況及隊員狀態後繼續拖運；抵達並停穩後，我會調派至少四人協助安放。": {
+    "zh": "石材已接近工地，請運輸同事確認路況及隊員狀態後繼續拖運；抵達並停穩後，我會調派至少四人協助安放。",
+    "en": "Stone is approaching the site, please transport colleagues confirm road condition and team member status before continuing hauling; arrive and stop, I will assign at least four people to assist in placement."
+  },
   "石材已裝上雪橇。": {
     "zh": "石材已裝上雪橇。",
     "en": "The stone has been loaded onto the snowmobile."
+  },
+  "石材已裝上雪橇，濕路估算拉力仍有餘裕；請運輸同事確認現場狀況後搬運。抵達且雪橇停止後，請規劃同事調派至少四人協助安放。": {
+    "zh": "石材已裝上雪橇，濕路估算拉力仍有餘裕；請運輸同事確認現場狀況後搬運。抵達且雪橇停止後，請規劃同事調派至少四人協助安放。",
+    "en": "Stone has been loaded onto the sleigh, wet road estimation shows tensile strength still has surplus; please transport colleagues confirm the site condition before moving. Arrive and stop, then plan to assign at least four people to assist in placement."
+  },
+  "石材已裝上雪橇，濕路估算顯示17人的拉力足夠。請運輸同事確認現場後搬運；抵達並停止後，我再調派至少四人協助安放。": {
+    "zh": "石材已裝上雪橇，濕路估算顯示17人的拉力足夠。請運輸同事確認現場後搬運；抵達並停止後，我再調派至少四人協助安放。",
+    "en": "Stone has been loaded onto the sleigh, wet road estimation shows 17 people's tensile strength is sufficient. Please transport colleagues confirm the site before moving; arrive and stop, then assign at least four people to assist in placement."
+  },
+  "石材已運抵且雪橇沒有移動；基座已量測，現有17人，符合至少四人協作條件。我下令安放首塊基座石，並留意安放結果。": {
+    "zh": "石材已運抵且雪橇沒有移動；基座已量測，現有17人，符合至少四人協作條件。我下令安放首塊基座石，並留意安放結果。",
+    "en": "Stone has been delivered and sleigh hasn't moved; base has been measured, currently 17 people, meeting at least four people working condition. I order to place the first base stone, and pay attention to placement results."
+  },
+  "石灰岩露頭 · 27 歲 · 測量員 · 第 72 天遷入 · 精力 0 · 為採石場獅身人面像補充維修用蘆葦，並視需要維護。": {
+    "zh": "石灰岩露頭 · 27 歲 · 測量員 · 第 72 天遷入 · 精力 0 · 為採石場獅身人面像補充維修用蘆葦，並視需要維護。",
+    "en": "Limestone Outcrop · 27 years old · Surveyor · Day 72 Moved In · Energy 0 · Supplement the sedge for the lion face stone at the quarry, and maintain as needed."
   },
   "石灰岩露頭 · 39 歲 · 精力 0 · 維護採石場的獅身人面像，讓既有設施保持可用。": {
     "zh": "石灰岩露頭 · 39 歲 · 精力 0 · 維護採石場的獅身人面像，讓既有設施保持可用。",
@@ -3366,6 +4038,14 @@ window.FutureLabSectionStrings = {
   "穩定儲水": {
     "zh": "穩定儲水",
     "en": "Stable Water Storage"
+  },
+  "空橋 · Michael": {
+    "zh": "空橋 · Michael",
+    "en": "Empty Bridge · Michael"
+  },
+  "空間地圖": {
+    "zh": "空間地圖",
+    "en": "Space Map"
   },
   "第 1 年 1 月 12 日 08:48": {
     "zh": "第 1 年 1 月 12 日 08:48",
@@ -3427,6 +4107,10 @@ window.FutureLabSectionStrings = {
     "zh": "第 152 天",
     "en": "152 Days"
   },
+  "第 1621 天": {
+    "zh": "第 1621 天",
+    "en": "Day 1621"
+  },
   "第 18 天 17:37 · 時間暫停": {
     "zh": "第 18 天 17:37 · 時間暫停",
     "en": "Day 18, 17:37 · Time Paused"
@@ -3451,6 +4135,10 @@ window.FutureLabSectionStrings = {
     "zh": "第 4 年 9 月 25 日 03:12",
     "en": "September 25, 2023 03:12"
   },
+  "第 5 年 7 月 1 日 02:00": {
+    "zh": "第 5 年 7 月 1 日 02:00",
+    "en": "May 1, Year 5, 02:00"
+  },
   "第 7 年 1 月 13 日 14:24": {
     "zh": "第 7 年 1 月 13 日 14:24",
     "en": "July 13, 2024 14:24"
@@ -3467,9 +4155,29 @@ window.FutureLabSectionStrings = {
     "zh": "第 7 年 3 月 17 日 21:36",
     "en": "July 17, 2021 21:36"
   },
+  "第一人稱": {
+    "zh": "第一人稱",
+    "en": "First Person"
+  },
   "第一塊石材的位置已指定，我先適量灑水，再查看阻力變化，估算搬運所需人力。": {
     "zh": "第一塊石材的位置已指定，我先適量灑水，再查看阻力變化，估算搬運所需人力。",
     "en": "The position of the first block of stone has been specified. I will first water the road in an appropriate amount, then check for resistance changes and estimate the manpower required for moving it."
+  },
+  "第一段拖運已完成，石材仍在路上。請運輸同事確認路況後繼續搬運；待石材運抵且雪橇停止，我再調派至少四人協助安放。": {
+    "zh": "第一段拖運已完成，石材仍在路上。請運輸同事確認路況後繼續搬運；待石材運抵且雪橇停止，我再調派至少四人協助安放。",
+    "en": "First segment hauling completed, stone still on the road. Please transport colleagues confirm road condition before continuing to move; wait for stone to arrive and sleigh to stop, then assign at least four people to assist in placement."
+  },
+  "第三人稱": {
+    "zh": "第三人稱",
+    "en": "Third Person"
+  },
+  "第三段拖運已完成，石材仍在路上。我會等石材運抵、雪橇停止，並確認至少四人到位後，再安放首塊基座石。": {
+    "zh": "第三段拖運已完成，石材仍在路上。我會等石材運抵、雪橇停止，並確認至少四人到位後，再安放首塊基座石。",
+    "en": "Third segment hauling completed, stone still on the road. I will wait for stone to arrive, sleigh to stop, and at least four people to be present before placing the first base stone."
+  },
+  "第三段拖運已完成，石材仍在途中。請運輸同事確認濕潤路況與隊員狀態後繼續；運抵並停穩後，我再調派至少四人協助安放。": {
+    "zh": "第三段拖運已完成，石材仍在途中。請運輸同事確認濕潤路況與隊員狀態後繼續；運抵並停穩後，我再調派至少四人協助安放。",
+    "en": "Third segment hauling completed, stone still on the way. Please transport colleagues confirm wet road conditions and team member status before continuing; arrive and stop, I will again assign at least four people to assist in placement."
   },
   "等待下一項決策": {
     "zh": "等待下一項決策",
@@ -3502,6 +4210,10 @@ window.FutureLabSectionStrings = {
   "網站定時更新保存紀錄；本機施工獨立運行。": {
     "zh": "網站定時更新保存紀錄；本機施工獨立運行。",
     "en": "Website will be periodically updated with save records; local construction runs independently."
+  },
+  "網站導覽": {
+    "zh": "網站導覽",
+    "en": "Website navigation"
   },
   "縮小": {
     "zh": "縮小",
@@ -3579,6 +4291,10 @@ window.FutureLabSectionStrings = {
     "zh": "舒展的金綠樹冠，結著淡金色果實。 所在地：野果林 · 樹上果實 0 份 · 已照料 1 次",
     "en": "A golden-green canopy that is spreading, bearing small golden fruits. Location: Wild Fruit Forest. Fruits: 0 pieces. Cared for: 1 time"
   },
+  "舒展的金綠樹冠，結著淡金色果實。 所在地：野果林 · 樹上果實 6 份 · 已照料 0 次": {
+    "zh": "舒展的金綠樹冠，結著淡金色果實。 所在地：野果林 · 樹上果實 6 份 · 已照料 0 次",
+    "en": "Stretching Golden Green Canopy, Bearing Light Golden Fruits. Location: Wild Fruit Forest · Fruit on Trees 6 Pieces · Already Cared For 0 Times"
+  },
   "航行標誌": {
     "zh": "航行標誌",
     "en": "Navigation Markers"
@@ -3606,6 +4322,10 @@ window.FutureLabSectionStrings = {
   "蘆葦河岸 · 31 歲 · 精力 3 · 休息恢復體力，再觀察聚落需求。": {
     "zh": "蘆葦河岸 · 31 歲 · 精力 3 · 休息恢復體力，再觀察聚落需求。",
     "en": "Sedge River Bank · 31 years old · Energy 3 · Rest to recover energy, then observe village needs."
+  },
+  "蘆葦河岸 · 34 歲 · 石匠 · 第 72 天遷入 · 精力 0 · 休息恢復體力，再考慮聚落需求。": {
+    "zh": "蘆葦河岸 · 34 歲 · 石匠 · 第 72 天遷入 · 精力 0 · 休息恢復體力，再考慮聚落需求。",
+    "en": "Sedge River Bank · 34 years old · Stonecutter · Day 72 Moved In · Energy 0 · Rest and recover strength, then consider village needs."
   },
   "行動：已休息": {
     "zh": "行動：已休息",
@@ -3655,6 +4375,14 @@ window.FutureLabSectionStrings = {
     "zh": "觀察一個世界慢慢長大",
     "en": "Observing a World Growing Slowly"
   },
+  "觀察者救援：第202天送達24份食物、24份飲水，另每人3份專用救援餐；不列為居民生產成果。": {
+    "zh": "觀察者救援：第202天送達24份食物、24份飲水，另每人3份專用救援餐；不列為居民生產成果。",
+    "en": "Observer Rescue: delivered 24 food and 24 water supplies, and 3 special rescue meals per person; it is not considered as a resident's production achievement."
+  },
+  "訂閱連線或額度檢查失敗，未送出決策。preflight: Subscription quota reserve/unknown。恢復後可按開始。": {
+    "zh": "訂閱連線或額度檢查失敗，未送出決策。preflight: Subscription quota reserve/unknown。恢復後可按開始。",
+    "en": "Subscription connection or quota check failed, not sent decision. preflight: Subscription quota reserve/unknown. Recovered, can click 'Start'."
+  },
   "記下想調整的畫面或行為": {
     "zh": "記下想調整的畫面或行為",
     "en": "Take notes on the scenes or behaviors to adjust"
@@ -3671,13 +4399,25 @@ window.FutureLabSectionStrings = {
     "zh": "路面完成適量灑水。",
     "en": "The road has been watered in an appropriate amount."
   },
+  "路面已灑水，17人仍由運輸組調度。請先依濕砂阻力估算搬運所需人力；確認可行後再運送，抵達後我會協調至少四人安放。": {
+    "zh": "路面已灑水，17人仍由運輸組調度。請先依濕砂阻力估算搬運所需人力；確認可行後再運送，抵達後我會協調至少四人安放。",
+    "en": "The road has been watered, 17 people still need to be scheduled by the transport team. Please estimate the required manpower based on the wet sand resistance first; confirm it's feasible before transportation, and after arrival, I will coordinate at least four people to place it."
+  },
   "路面已灑水，請運輸同事重新估算阻力與所需人力；石材運抵後，請規劃同事調配至少四人協助安放。": {
     "zh": "路面已灑水，請運輸同事重新估算阻力與所需人力；石材運抵後，請規劃同事調配至少四人協助安放。",
     "en": "The road has been watered. Please re-estimate the resistance and required manpower for the transportation team."
   },
+  "載入前進片段…": {
+    "zh": "載入前進片段…",
+    "en": "Loading Forward Segment..."
+  },
   "農田": {
     "zh": "農田",
     "en": "Field"
+  },
+  "農田 · 氾濫平原 · 完工 · 這片平原適合開闢農田，我提議大家一起種植，讓聚落有穩定的食物來源。": {
+    "zh": "農田 · 氾濫平原 · 完工 · 這片平原適合開闢農田，我提議大家一起種植，讓聚落有穩定的食物來源。",
+    "en": "Farmland · Floodplain · Completed · This plain is suitable for farming; I suggest planting together to provide a stable food source for the village."
   },
   "近看": {
     "zh": "近看",
@@ -3687,6 +4427,10 @@ window.FutureLabSectionStrings = {
     "zh": "送出留言",
     "en": "Send a message"
   },
+  "這座模擬聚落位於尼羅河岸。氾濫期間，河水阻斷通往平原的道路；水位回落後，居民便能下田耕作。地勢較高的河階用於居住與儲糧，沙漠邊緣的石灰岩露頭則提供建材。": {
+    "zh": "這座模擬聚落位於尼羅河岸。氾濫期間，河水阻斷通往平原的道路；水位回落後，居民便能下田耕作。地勢較高的河階用於居住與儲糧，沙漠邊緣的石灰岩露頭則提供建材。",
+    "en": "This simulated settlement is located on the banks of the Nile. During flooding, the river blocks the road to the plain; after the water level recedes, residents can go to the fields to farm. The higher river terraces are used for living and storing grain, and the limestone outcrops on the desert edge provide building materials."
+  },
   "這是擷取時的運行狀態。": {
     "zh": "這是擷取時的運行狀態。",
     "en": "This is the running state when retrieving."
@@ -3694,6 +4438,14 @@ window.FutureLabSectionStrings = {
   "連線中斷": {
     "zh": "連線中斷",
     "en": "Connection interrupted"
+  },
+  "運輸受力、支撐與建築工序採簡化模擬；坡道施工、完整人體接觸與整體結構應力尚未建模。服裝與工具仍待考古核對。": {
+    "zh": "運輸受力、支撐與建築工序採簡化模擬；坡道施工、完整人體接觸與整體結構應力尚未建模。服裝與工具仍待考古核對。",
+    "en": "Transportation load, support, and construction processes are simplified in simulation; slope construction, complete human contact, and overall structural stress have not been modeled. Clothing and tools are still pending archaeological verification."
+  },
+  "選擇故事視角": {
+    "zh": "選擇故事視角",
+    "en": "Select story perspective"
   },
   "重新整理留言": {
     "zh": "重新整理留言",
@@ -3759,6 +4511,10 @@ window.FutureLabSectionStrings = {
     "zh": "野果 ×5、木材 ×6",
     "en": "Fruit ×5, Wood ×6"
   },
+  "野果 ×6、種子 ×89、飲水 ×20、木材 ×8 住所 倉庫 蓄水池 農田": {
+    "zh": "野果 ×6、種子 ×89、飲水 ×20、木材 ×8 住所 倉庫 蓄水池 農田",
+    "en": "Wild Fruit ×6, Seeds ×89, Water ×20, Wood ×8. House, Warehouse, Water Tank, Farming Field"
+  },
   "野果 ×7、種子 ×119、飲水 ×20 住所 倉庫 蓄水池 農田": {
     "zh": "野果 ×7、種子 ×119、飲水 ×20 住所 倉庫 蓄水池 農田",
     "en": "Wild Fruit ×7, Seeds ×119, Water ×20 House Storage Reservoir Field"
@@ -3807,9 +4563,21 @@ window.FutureLabSectionStrings = {
     "zh": "鐵路車站 · 河階營地 · 完工 · 在河階營地提議興建鐵路車站，並準備基礎所需石材。",
     "en": "Railway Station · River Terrace Camp · Completed · Propose building a railway station in the River Terrace Camp, and prepare the required stone for the foundation."
   },
+  "閱讀這一幕": {
+    "zh": "閱讀這一幕",
+    "en": "Read This Scene"
+  },
+  "關於本站": {
+    "zh": "關於本站",
+    "en": "About This Site"
+  },
   "阿岑・工地協調": {
     "zh": "阿岑・工地協調",
     "en": "Cen · site coordinator"
+  },
+  "阿岑・工地協調：首塊基座石已安放，接著安排相鄰位置的石材。請運輸與砌築同事留意濕潤路面及人員狀態，逐塊確認結果。": {
+    "zh": "阿岑・工地協調：首塊基座石已安放，接著安排相鄰位置的石材。請運輸與砌築同事留意濕潤路面及人員狀態，逐塊確認結果。",
+    "en": "Achen Site Coordination: First base stone has been placed, followed by stones in adjacent positions. Please transport and brickwork colleagues pay attention to wet roads and personnel status, check each stone one by one."
   },
   "阿石・砌築領班": {
     "zh": "阿石・砌築領班",
@@ -3851,6 +4619,10 @@ window.FutureLabSectionStrings = {
     "zh": "顯示最近發佈的存檔",
     "en": "Showing the latest published snapshot"
   },
+  "食水與住處已備妥，可以商議大型工程。 住所可用，存糧 339 份、飲水 34 份，全村兩天各需 12 份。": {
+    "zh": "食水與住處已備妥，可以商議大型工程。 住所可用，存糧 339 份、飲水 34 份，全村兩天各需 12 份。",
+    "en": "Water and Shelter are ready, can discuss large projects. Shelter is available, 339 grain portions, 34 water portions, each village needs 12 portions per day."
+  },
   "食物 92 份 · 飲水 9 份": {
     "zh": "食物 92 份 · 飲水 9 份",
     "en": "Food 92 Portions · Water 9 Portions"
@@ -3874,6 +4646,14 @@ window.FutureLabSectionStrings = {
   "飲水 ×8": {
     "zh": "飲水 ×8",
     "en": "Drinking Water ×8"
+  },
+  "首塊基座石已安放，接著安排相鄰位置的石材。請運輸與砌築同事留意濕潤路面及人員狀態，逐塊確認結果。": {
+    "zh": "首塊基座石已安放，接著安排相鄰位置的石材。請運輸與砌築同事留意濕潤路面及人員狀態，逐塊確認結果。",
+    "en": "First base stone has been placed, followed by stones in adjacent positions. Please transport and brickwork colleagues pay attention to wet roads and personnel status, check each stone one by one."
+  },
+  "首頁": {
+    "zh": "首頁",
+    "en": "Home Page"
   },
   "馬洛": {
     "zh": "馬洛",
@@ -3906,6 +4686,10 @@ window.FutureLabSectionStrings = {
   "馬洛 我先返回營地，照料菜園並維護供水與住屋設施。": {
     "zh": "馬洛 我先返回營地，照料菜園並維護供水與住屋設施。",
     "en": "Marlo: I will first return to the camp, tend the garden, and maintain the water supply and housing facilities."
+  },
+  "馬洛 港灣標誌與海圖室均已完工，現有設施狀況良好；我會留意菜園、水量與設施耐久，待需要照料或出現新的港口發展機會時再行動。": {
+    "zh": "馬洛 港灣標誌與海圖室均已完工，現有設施狀況良好；我會留意菜園、水量與設施耐久，待需要照料或出現新的港口發展機會時再行動。",
+    "en": "Marlo's port marker and maritime room are completed; the current facilities are in good condition; I will keep an eye on the garden, water level, and facility durability, and take action when needed or when new port development opportunities arise."
   },
   "馬洛 營地水庫還有四份空間，我先補水，再照料菜園。": {
     "zh": "馬洛 營地水庫還有四份空間，我先補水，再照料菜園。",

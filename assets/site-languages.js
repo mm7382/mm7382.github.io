@@ -4,7 +4,121 @@ const PAGE_PATHS=["/yijian-web/cast/index.html", "/yijian-web/cast/", "/yijian-w
 /* One page-local translation bundle; shared preference across public pages. */
 (()=>{'use strict';
 const normalize=s=>String(s??'').replace(/\s+/g,' ').trim(), key='mal.siteLanguage.v1';
-const pageData=window.SitePageTranslations||{}, dictionary={...DICTIONARY,...window.FutureLabSectionStrings,...pageData.dictionary}, routes={...window.FutureLabSectionRoutes,...pageData.nativeRoutes};
+const sectionLabels = {
+  "本篇學習卡": {
+    "zh": "本篇學習卡",
+    "en": "Study card"
+  },
+  "Future Lab 教學筆記｜代理進化": {
+    "zh": "Future Lab 教學筆記｜代理進化",
+    "en": "Future Lab study notes | Agent evolution"
+  },
+  "AI 大腦資料夾範例": {
+    "zh": "AI 大腦資料夾範例",
+    "en": "Example AI knowledge base folder"
+  },
+  "Future Lab 版翻譯": {
+    "zh": "Future Lab 版翻譯",
+    "en": "Future Lab translation"
+  },
+  "Future Lab 操作 SOP": {
+    "zh": "Future Lab 操作 SOP",
+    "en": "Future Lab operating procedure"
+  },
+  "發布於 Future Lab，供學習與工作流程討論。": {
+    "zh": "發布於 Future Lab，供學習與工作流程討論。",
+    "en": "Published by Future Lab for learning and discussion about workflows."
+  },
+  "Future Lab teaching preview. 這份檔案目前先保留為預覽版本，待確認後再進行寄送。": {
+    "zh": "Future Lab teaching preview. 這份檔案目前先保留為預覽版本，待確認後再進行寄送。",
+    "en": "Future Lab lesson preview. This version is ready for review before distribution."
+  },
+  "Future Lab teaching preview. 目前為預覽版本，確認內容後再進行寄送。": {
+    "zh": "Future Lab teaching preview. 目前為預覽版本，確認內容後再進行寄送。",
+    "en": "Future Lab lesson preview. Review the content before distribution."
+  },
+  "Future Lab 說法：": {
+    "zh": "Future Lab 說法：",
+    "en": "Future Lab explanation:"
+  },
+  "Future Lab 應用案例": {
+    "zh": "Future Lab 應用案例",
+    "en": "Future Lab example"
+  },
+  "發布於 Future Lab，供 Git／GitHub 與 AI 程式工作流程學習。": {
+    "zh": "發布於 Future Lab，供 Git／GitHub 與 AI 程式工作流程學習。",
+    "en": "Published by Future Lab as a guide to Git, GitHub, and AI coding workflows."
+  },
+  "Future Lab · 迴圈工程 · 為 AI Agent 工作流程學習整理": {
+    "zh": "Future Lab · 迴圈工程 · 為 AI Agent 工作流程學習整理",
+    "en": "Future Lab · Loop engineering · Study notes for AI agent workflows"
+  },
+  "Future Lab · Grill Me／Matt Pocock 技能 · 有來源依據的課程": {
+    "zh": "Future Lab · Grill Me／Matt Pocock 技能 · 有來源依據的課程",
+    "en": "Future Lab · Grill Me and Matt Pocock skills · Source-based lesson"
+  },
+  "Future Lab · 工程筆記 | Future Lab · 教學草稿 · 本頁僅供審閱，尚未發佈至正式教學網站": {
+    "zh": "Future Lab · 工程筆記 | Future Lab · 教學草稿 · 本頁僅供審閱，尚未發佈至正式教學網站",
+    "en": "Future Lab · Engineering notes | Lesson draft for review"
+  },
+  "Future Lab 模板": {
+    "zh": "Future Lab 模板",
+    "en": "Future Lab template"
+  },
+  "Future Lab 問法：": {
+    "zh": "Future Lab 問法：",
+    "en": "Future Lab example questions:"
+  },
+  "全部 App": {
+    "zh": "全部 App",
+    "en": "All apps"
+  },
+  "時來－八字": {
+    "zh": "時來－八字",
+    "en": "Shilai – Bazi"
+  },
+  "時來－紫微": {
+    "zh": "時來－紫微",
+    "en": "Shilai – Ziwei"
+  },
+  "時來－星座": {
+    "zh": "時來－星座",
+    "en": "Shilai – Astrology"
+  },
+  "更多入門文章": {
+    "zh": "更多入門文章",
+    "en": "More beginner articles"
+  },
+  "閱讀本頁的繁體中文版": {
+    "zh": "閱讀本頁的繁體中文版",
+    "en": "繁中"
+  },
+  "中文版 (Traditional Chinese)": {
+    "zh": "中文版",
+    "en": "繁中"
+  },
+  "開發者 Developer：Wei Chun Chuang・": {
+    "zh": "開發者 Developer：Wei Chun Chuang・",
+    "en": "Developer: Wei Chun Chuang ·"
+  },
+  "本文作者": {
+    "zh": "本文作者",
+    "en": "Author"
+  },
+  "，文字以": {
+    "zh": "，文字以",
+    "en": " Text licensed under"
+  },
+  "授權，標明出處即可自由轉載與改寫。": {
+    "zh": "授權，標明出處即可自由轉載與改寫。",
+    "en": "with attribution required for reuse or adaptation."
+  },
+  "這些 App 是學習與反思的工具。醫療、法律、投資與其他重大決定，請諮詢合格的專業人士。": {
+    "zh": "這些 App 是學習與反思的工具。醫療、法律、投資與其他重大決定，請諮詢合格的專業人士。",
+    "en": "These apps are tools for learning and reflection. Consult a qualified professional for medical, legal, investment, or other major decisions."
+  }
+};
+const pageData=window.SitePageTranslations||{}, dictionary={...DICTIONARY,...sectionLabels,...window.FutureLabSectionStrings,...pageData.dictionary}, routes={...window.FutureLabSectionRoutes,...pageData.nativeRoutes};
 let current='zh-Hant';try{const q=new URL(location.href).searchParams.get('lang');current=(q||localStorage.getItem(key))==='en'?'en':'zh-Hant'}catch{}
 const pageAlternates=Object.fromEntries([...document.head.querySelectorAll('link[rel="alternate"][hreflang]')]
  .filter(link=>['en','zh-Hant'].includes(link.hreflang)&&new URL(link.href).origin===location.origin)
@@ -12,7 +126,7 @@ const pageAlternates=Object.fromEntries([...document.head.querySelectorAll('link
 const currentPath=location.pathname;
 const pairedGuide=currentPath.startsWith('/learn/')&&pageAlternates.en&&pageAlternates['zh-Hant'];
 if(pairedGuide){routes[currentPath]=pageAlternates;for(const path of Object.values(pageAlternates))routes[path]=pageAlternates;}
-const nativePage=window.FutureLabSectionRoutes?.[currentPath]||(pairedGuide?pageAlternates:null);
+const nativePage=routes[currentPath]||(pairedGuide?pageAlternates:null);
 if(nativePage){
  const url=new URL(location.href);
  const requested=url.searchParams.get('lang');
@@ -37,6 +151,7 @@ function translated(original){
  let value=translatedRaw(original);
  if(current==='en'&&location.pathname.startsWith('/ai-world/')&&/[㐀-鿿]/.test(value)){
   value=value.split(/( · )/).map(part=>part===' · '?part:translatedRaw(part)).join('');
+  value=value.replace(/(上午|下午)(\s*\d{1,2}:\d{2}(?::\d{2})?)/g,(_,period,time)=>time.trim()+(period==='上午'?' AM':' PM'));
  }
  if(value===original&&typeof original==='string'&&/未來實驗室|Future Lab/.test(original)){
   const previous=original.replace(/未來實驗室|Future Lab/g,'Michael Agent Lab');
@@ -57,7 +172,7 @@ function apply(root=document.body){if(!root||applying)return;applying=true;obser
  document.documentElement.lang=current;document.documentElement.dataset.siteLanguage=current;
  const title=document.querySelector('title');if(title){let p=textMemory.get(title);if(!p){p={source:title.textContent};textMemory.set(title,p)}title.textContent=translated(p.source)}
  for(const b of document.querySelectorAll('[data-language-choice]'))b.setAttribute('aria-pressed',String(b.dataset.languageChoice===current));
- for(const a of root.querySelectorAll('a[href]')){try{const href=a.getAttribute('href');if(a.hasAttribute('data-fixed-home')||href==='https://mm7382.github.io/pec-ai-agent-training/index.html?lang=zh-Hant')continue;if(href.startsWith('mailto:')){if(!mailMemory.has(a))mailMemory.set(a,href);if(current==='en'){const mail=new URL(mailMemory.get(a));mail.searchParams.set('subject','Project inquiry | Michael Agent Lab');mail.searchParams.set('body','Hello, I would like to discuss a project.\n\nDesired outcome:\nIntended users:\nExisting content or tools:\nPreferred timeline (if known):\nBudget range (if known):');a.href=mail.href}else a.setAttribute('href',mailMemory.get(a));continue}const u=new URL(href,location.href);if(u.origin===location.origin&&([...PAGE_PATHS,...(pageData.paths||[])].includes(u.pathname)||routes[u.pathname])){if(routes[u.pathname])u.pathname=routes[u.pathname][current];u.searchParams.set('lang',current);if(a.href!==u.href)a.href=u.href}}catch{}}
+ for(const a of root.querySelectorAll('a[href]')){try{const href=a.getAttribute('href');if(a.hasAttribute('data-fixed-home')&&new URL(href,location.href).pathname!=='/pec-ai-agent-training/index.html')continue;if(href.startsWith('mailto:')){if(!mailMemory.has(a))mailMemory.set(a,href);if(current==='en'){const mail=new URL(mailMemory.get(a));mail.searchParams.set('subject','Project inquiry | Michael Agent Lab');mail.searchParams.set('body','Hello, I would like to discuss a project.\n\nDesired outcome:\nIntended users:\nExisting content or tools:\nPreferred timeline (if known):\nBudget range (if known):');a.href=mail.href}else a.setAttribute('href',mailMemory.get(a));continue}const u=new URL(href,location.href);if(u.origin===location.origin&&(u.pathname==='/pec-ai-agent-training/index.html'||[...PAGE_PATHS,...(pageData.paths||[])].includes(u.pathname)||routes[u.pathname])){if(routes[u.pathname])u.pathname=routes[u.pathname][current];u.searchParams.set('lang',current);if(a.href!==u.href)a.href=u.href}}catch{}}
  }finally{applying=false;observer?.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label','title','alt']})}}
 function syncNative(){const select=document.querySelector('#reading-language');if(select){const value=current==='en'?'en':([...select.options].some(o=>o.value==='zh-Hant')?'zh-Hant':'zh');if(select.value!==value){select.value=value;select.dispatchEvent(new Event('change',{bubbles:true}))}const label=select.closest('label');if(label)label.hidden=true;else select.hidden=true}}
 function choose(value){current=value==='en'?'en':'zh-Hant';try{localStorage.setItem(key,current)}catch{}const route=routes[location.pathname];if(route&&location.pathname!==route[current]&&location.pathname!==route[current]+'index.html'){const u=new URL(location.href);u.pathname=route[current];u.searchParams.set('lang',current);location.assign(u.href);return}try{const u=new URL(location.href);u.searchParams.set('lang',current);history.replaceState(null,'',u)}catch{}syncNative();apply();document.dispatchEvent(new CustomEvent('site-language-change',{detail:{language:current}}))}
