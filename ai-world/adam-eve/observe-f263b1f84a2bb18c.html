@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>伊甸園｜AI 自主世界</title><script defer src="/assets/futurelab-section-strings.js?v=20261204b"></script><script defer src="/assets/site-languages.js?v=20261204-languages"></script>
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>伊甸園｜AI 自主世界</title><script defer src="/assets/futurelab-section-strings.js?v=20261204b"></script><script defer src="/ai-world/adam-eve/english.js?v=20261204-records"></script><script defer src="/assets/world-english.js?v=20261204-records"></script><script defer src="/assets/site-languages.js?v=20261204-world-english"></script>
 <style>
 :root{color-scheme:dark;--bg:#0e1814;--panel:#1b2b23;--line:#455749;--text:#f1edda;--muted:#b6c6b5}
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 system-ui,sans-serif}button,select,textarea{font:inherit}button,summary{cursor:pointer}button,select,textarea{background:#25392c;color:var(--text);border:1px solid #61765e;border-radius:7px;padding:5px 10px}button:focus-visible,summary:focus-visible{outline:3px solid #d3e5ab}
@@ -104,10 +104,28 @@ function inventory(items){
  const names={fruit:'野果',water:'飲水',wood:'木材',stone:'石材',seed:'種子',tool:'工具'};
  return Object.entries(items).filter(([,n])=>n>0).map(([k,n])=>(names[k]||k)+' ×'+n).join('、')||'無';
 }
+function englishEvent(h){
+ const t=text=>window.WorldEnglish.text(text);
+ const result=h.result;
+ const speaker=t(data.people[h.who]?.name||'世界');
+ const message=Array.isArray(result)?result.map(t).join(', '):((result.ok?'':'Blocked · ')+t(result.message));
+ return {speaker,message,quote:t(result.say),day:1+Math.floor(h.worldSecond/60)};
+}
+function eventLabel(h){
+ if(!window.WorldEnglish?.enabled)return historyText(h);
+ const e=englishEvent(h);
+ return 'Day '+e.day+' · #'+h.id+' · '+e.speaker+' · '+[e.quote,e.message].filter(Boolean).join(' · ');
+}
 function historyText(h){return '第 '+(Math.floor(h.worldSecond/60)+1)+' 天 · #'+h.id+' '+(data.people[h.who]?.name||'世界')+' · '+(Array.isArray(h.result)?h.result.join('、'):(h.result.say?'「'+h.result.say+'」 ':'')+(h.result.ok?'':'受阻 · ')+h.result.message)}
 function eventRow(parent,h){
  const article=document.createElement('article');article.className='event';
  const meta=document.createElement('small');meta.textContent='河谷 · 第 '+(1+Math.floor(h.worldSecond/60))+' 天 · #'+h.id;article.append(meta);
+ if(window.WorldEnglish?.enabled){
+  const e=englishEvent(h); meta.textContent='River valley · Day '+e.day+' · #'+h.id;
+  if(e.quote){const line=document.createElement('p');line.textContent=e.speaker+': '+e.quote;article.append(line)}
+  const narration=document.createElement('p');narration.className='narration';narration.textContent='Narration: '+e.speaker+' · '+e.message;
+  article.append(narration);parent.append(article);return;
+ }
  const result=h.result,name=data.people[h.who]?.name||'世界';
  if(result.say){const line=document.createElement('p');line.textContent=name+'　'+result.say;article.append(line)}
  const narration=document.createElement('p');narration.className='narration';narration.textContent='旁白　'+name+' · '+(Array.isArray(result)?result.join('、'):(result.ok?'':'受阻 · ')+result.message);article.append(narration);parent.append(article)
@@ -123,9 +141,20 @@ function showCard(title,summary,src){
  if(src)$('portrait').src=src;$('preview').showModal();
 }
 $('close').onclick=()=>$('preview').close();
-function showHistory(){const query=$('search').value.trim();const found=data.history.filter(h=>(!$('filter').value||h.who===$('filter').value)&&historyText(h).includes(query));$('total').textContent=found.length+' 則紀錄';$('history').replaceChildren();for(const h of found.slice().reverse())eventRow($('history'),h)}
+let edenVisible=200;
+function showHistory(){
+ const query=$('search').value.trim().toLowerCase();
+ const found=data.history.filter(h=>(!$('filter').value||h.who===$('filter').value)&&eventLabel(h).toLowerCase().includes(query));
+ $('total').textContent=found.length+' 則紀錄';
+ const list=$('history');list.replaceChildren();
+ for(const h of found.slice(-edenVisible).reverse())eventRow(list,h);
+ if(found.length>edenVisible){
+  const more=document.createElement('button');more.type='button';more.textContent=window.WorldEnglish?.enabled?'Show 200 older records':'載入前 200 筆紀錄';
+  more.onclick=()=>{edenVisible+=200;showHistory();list.querySelector('button')?.focus()};list.append(more);
+ }
+}
 let cursor=null;
-function replay(delta=0){const list=data.history;cursor=list.length?clamp((cursor??(list.length-1))+delta,0,list.length-1):null;$('prev').disabled=cursor===null||cursor===0;$('next').disabled=cursor===null||cursor===list.length-1;$('entry').textContent=cursor===null?'等待第一筆生活紀錄。':historyText(list[cursor])}
+function replay(delta=0){const list=data.history;cursor=list.length?clamp((cursor??(list.length-1))+delta,0,list.length-1):null;$('prev').disabled=cursor===null||cursor===0;$('next').disabled=cursor===null||cursor===list.length-1;$('entry').textContent=cursor===null?'等待第一筆生活紀錄。':eventLabel(list[cursor])}
 $('prev').onclick=()=>replay(-1);$('next').onclick=()=>replay(1);$('search').oninput=showHistory;
 function wallClock(){$('wall').textContent='現實時間 · '+new Date().toLocaleTimeString('zh-TW',{hour12:false})}wallClock();setInterval(wallClock,1000);
 const facilityArt=JSON.parse($('facility-art').textContent);
@@ -282,7 +311,16 @@ if(!$('highlights').childElementCount)$('highlights').textContent='尚無建築�
 replay();const old=$('filter').value;$('filter').replaceChildren(new Option('所有紀錄',''));for(const id of ids)$('filter').add(new Option(data.people[id].name,id));$('filter').value=old;showHistory()}
 $('filter').onchange=showHistory;$('save').onclick=()=>{try{localStorage.setItem('adam-eve-notes', $('note').value);$('feedback').textContent='已儲存'}catch{$('feedback').textContent='瀏覽器無法儲存，請複製標註'}};try{$('note').value=localStorage.getItem('adam-eve-notes')||''}catch{}
 $('toggle').onclick=async()=>{try{const r=await fetch(data.status==='running'?'/pause':'/start',{method:'POST',headers:{'X-World':'eden'}});if(!r.ok)throw Error((await r.json()).error);await refresh()}catch(e){$('reason').textContent=e.message}};
-async function refresh(){if(refreshing)return;refreshing=true;try{const r=await fetch(publicLive?relay+'/state':'/state',{cache:'no-store',signal:AbortSignal.timeout(3500)});if(!r.ok)throw Error();const current=await r.json();if(!current.people?.adam||!current.people?.eve||!Number.isFinite(current.state?.seconds))throw Error();if(publicLive && (current.world!=='adam-eve'||!Number.isFinite(Date.parse(current.updated))))throw Error();data=current;connected=true;render();
+async function refresh(){if(refreshing)return;refreshing=true;try{const r=await fetch(publicLive?relay+'/state':'/state',{cache:'no-store',signal:AbortSignal.timeout(3500)});if(!r.ok)throw Error();const current=await r.json();if(!current.people?.adam||!current.people?.eve||!Number.isFinite(current.state?.seconds))throw Error();if(publicLive && (current.world!=='adam-eve'||!Number.isFinite(Date.parse(current.updated))))throw Error();window.WorldEnglish?.merge(current.english);
+ if(publicLive){
+  const oldRows=data.history;
+  const last=oldRows.at(-1)?.id||0;
+  const newRows=current.history.filter(row=>row.id>last);
+  if(Date.parse(current.updated)>=Date.parse(data.updated)){
+   data={...current,history:oldRows.concat(newRows)};
+  }
+ }else{data=current}
+ connected=true;render();
  const fresh=Date.now()-Date.parse(data.updated)<20000;
  $('connection').textContent=publicLive?(fresh?'公開觀察已連線':'直播中斷 · 最後快照'):'本機已連線';
  if(publicLive&&!fresh)$('state').textContent='等待更新'}catch{connected=false;$('connection').textContent='服務離線 · 最後快照';$('state').textContent='連線中斷';$('toggle').disabled=true}finally{refreshing=false}}
@@ -381,5 +419,6 @@ async function showVisitorCounts(){
  box.title='全站匿名裝置估計，本機預覽不計入。更新於 '+new Date(lastTraffic.fetchedAt).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'});
 }
 showVisitorCounts();setInterval(()=>{if(!document.hidden)showVisitorCounts()},60000);
-$('connection').textContent='離線快照';render();if(local||publicLive){refresh();setInterval(refresh,publicLive?5000:2000)}
+document.addEventListener('site-language-change',()=>{window.WorldEnglish?.merge(data.english);render()});
+$('connection').textContent='離線快照';render();if(local||publicLive&&new URLSearchParams(location.search).get('live')==='1'){refresh();setInterval(refresh,publicLive?5000:2000)}
 </script></html>

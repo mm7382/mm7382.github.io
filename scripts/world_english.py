@@ -89,6 +89,32 @@ def save_cache(cache):
     temporary.write_text(json.dumps(cache, ensure_ascii=False, separators=(',', ':')))
     os.replace(temporary, CACHE/'translations.json')
 
+def apply_templates(texts, known):
+    token = re.compile(r'\{([a-zA-Z][a-zA-Z0-9_]*)\}')
+    templates = []
+    for source, target in known.items():
+        matches = list(token.finditer(source))
+        if not matches or any(m[0] not in target for m in matches):
+            continue
+        end, parts = 0, []
+        for m in matches:
+            parts.extend((re.escape(source[end:m.start()]), '(.+?)'))
+            end = m.end()
+        parts.append(re.escape(source[end:]))
+        templates.append((len(source), re.compile(''.join(parts)), target, [m[0] for m in matches]))
+    templates.sort(reverse=True, key=lambda row: row[0])
+    for text in set(texts)-known.keys():
+        for _, pattern, target, names in templates:
+            match = pattern.fullmatch(text)
+            if not match:
+                continue
+            output = target
+            for name, value in zip(names, match.groups(), strict=True):
+                output = output.replace(name, known.get(value, value))
+            if not HAN.search(output):
+                known[text] = output
+                break
+
 def translate(texts, existing=None, persist=True):
     import fcntl
     CACHE.mkdir(parents=True, exist_ok=True)
@@ -98,8 +124,10 @@ def translate(texts, existing=None, persist=True):
         known = dict(cache)
         known.update(GLOSSARY)
         known.update(existing or {})
+        apply_templates(texts, known)
         todo = sorted(set(texts)-known.keys(), key=lambda s:(len(s),s))
         if todo:
+            print(f'Machine translating {len(todo)} uncached phrases',file=__import__('sys').stderr,flush=True)
             translator, source, target, convert = model()
             for group in batched(todo, 192):
                 tokens = source.encode([convert.convert(text) for text in group], out_type=str)
