@@ -155,7 +155,12 @@ def main():
         value = json.load(sys.stdin)
         value.pop('english', None)
         texts = set(strings(value))
-        print(json.dumps(translate(texts), ensure_ascii=False, separators=(',', ':')))
+        english = translate(texts)
+        required = set(strings(value.get('history', [])))
+        if not required.issubset(english):
+            print('Public dialogue translation incomplete; keep the previous published snapshot.', file=sys.stderr)
+            raise SystemExit(1)
+        print(json.dumps(english, ensure_ascii=False, separators=(',', ':')))
         return
     parser = argparse.ArgumentParser()
     parser.add_argument('--site', type=Path, default=Path(__file__).resolve().parents[1])
