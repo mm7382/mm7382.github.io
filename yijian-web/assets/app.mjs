@@ -27,7 +27,7 @@ const data = (name, localized = false) => {
       name,
       fetch(`/yijian-web/assets/data/${name}.json`)
         .then((r) => {
-          if (!r.ok) throw Error("內容暫時無法載入，請重新整理後再試。");
+          if (!r.ok) throw Error((isEnglish() ? "The content could not be loaded. Please refresh and try again." : "內容暫時無法載入，請重新整理後再試。"));
           return r.json();
         })
         .catch((e) => {
@@ -44,6 +44,18 @@ const lineName = (i, bit) =>
     : i === 5
       ? "上" + (bit ? "九" : "六")
       : (bit ? "九" : "六") + names[i];
+const RULE_EN = {
+  "零動爻：讀本卦卦辭": "No changing line: read the judgment of the original hexagram.",
+  "一動爻：讀本卦該爻辭": "One changing line: read that line's text in the original hexagram.",
+  "二動爻：讀本卦兩爻辭，以上爻為主": "Two changing lines: read both line texts in the original hexagram, the upper one first.",
+  "三動爻：讀本卦與之卦卦辭，本卦為主": "Three changing lines: read the judgments of both hexagrams, the original one first.",
+  "四動爻：讀之卦兩不變爻辭，以下爻為主": "Four changing lines: read the two unchanged line texts in the resulting hexagram, the lower one first.",
+  "五動爻：讀之卦唯一不變爻辭": "Five changing lines: read the one unchanged line text in the resulting hexagram.",
+  "六動爻：乾用九": "Six changing lines in Qian: read the \u201cuse nine\u201d text.",
+  "六動爻：坤用六": "Six changing lines in Kun: read the \u201cuse six\u201d text.",
+};
+const ruleLabel = (name) => (isEnglish() ? (RULE_EN[name] ?? name) : name);
+const lineLabel = (i, bit) => (isEnglish() ? `Line ${i + 1} \u00b7 ${bit ? "yang" : "yin"}` : lineName(i, bit));
 const diagram = (bits, moving = []) =>
   `<div class="hexagram" role="img" aria-label="由下往上：${[...bits].map((b) => (b === "1" ? "陽" : "陰")).join("")}">${[
     ...bits,
@@ -55,7 +67,7 @@ const diagram = (bits, moving = []) =>
     .reverse()
     .join("")}</div>`;
 const hexLink = (h) =>
-  `<a href="/yijian-web/hexagrams/${h.number}/">第 ${h.number} 卦・${esc(h.name)}</a>`;
+  `<a href="/yijian-web/hexagrams/${h.number}${isEnglish() ? "/en/" : "/"}">${isEnglish() ? `Hexagram ${h.number} · ` : `第 ${h.number} 卦・`}${esc(h.name)}</a>`;
 const search = $("#hex-search");
 if (search)
   search.addEventListener("input", () => {
@@ -78,7 +90,7 @@ for (const q of $$("[data-question]"))
     });
 function source(h) {
   const s = h.sourceVersion;
-  return `<p class="source">來源：<a href="${esc(s.pageURL)}">${esc(s.primarySource)}</a>；${esc(s.revision)}；取得日期 ${esc(s.retrievedDate)}。<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>。</p>`;
+  return `<p class="source">${isEnglish()?"Source: ":"來源："}<a href="${esc(s.pageURL)}">${esc(s.primarySource)}</a>${isEnglish()?"; ":"；"}${esc(s.revision)}${isEnglish()?"; retrieved ":"；取得日期 "}${esc(s.retrievedDate)}${isEnglish()?". ":"。"}<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>。</p>`;
 }
 function lineDetail(l, title) {
   return `<section><h3>${title}：${esc(l.original)}</h3>${paragraphs(l.ancientContext)}${paragraphs(l.plainLanguage)}${paragraphs(l.lifeTranslation)}${paragraphs(l.reflectionPrompt)}</section>`;
@@ -109,7 +121,7 @@ async function showResult(values, topic, save = false) {
       guidance?.hexagrams[String(primary.number)]?.topics?.[topic]?.[
         topicCase(r.reading)
       ];
-    let body = `<section><p class="eyebrow">本次解讀</p><h2>${esc(base.name)}${changed ? " → " + esc(changed.name) : (isEnglish()?" · No changing lines":"・無動爻")}</h2><div class="split"><div><h3>本卦</h3>${diagram(base.linesBinary, r.movingLineIndices)}${hexLink(base)}</div>${changed ? `<div><h3>之卦</h3>${diagram(changed.linesBinary)}${hexLink(changed)}</div>` : ""}</div><p>${isEnglish()?"Bottom line to top: ":"由初爻到上爻："}${values.join(isEnglish()?", ":"、")}${isEnglish()?". Changing lines: ":"。動爻："}${r.movingLineIndices.length ? r.movingLineIndices.map((i) => isEnglish()?`Line ${i + 1}`:`第 ${i + 1} 爻`).join(isEnglish()?", ":"、") : (isEnglish()?"None":"無")}.</p><p class="notice">${esc(r.reading.ruleName)}</p><h3>${isEnglish()?"Primary reading: ":"主讀："}${esc(primary.name)}</h3>${paragraphs(primary.coreMessage)}${paragraphs(primary.trendReason)}</section>`;
+    let body = `<section><p class="eyebrow">${isEnglish()?"This reading":"本次解讀"}</p><h2>${esc(base.name)}${changed ? " → " + esc(changed.name) : (isEnglish()?" · No changing lines":"・無動爻")}</h2><div class="split"><div><h3>${isEnglish()?"Original hexagram":"本卦"}</h3>${diagram(base.linesBinary, r.movingLineIndices)}${hexLink(base)}</div>${changed ? `<div><h3>${isEnglish()?"Resulting hexagram":"之卦"}</h3>${diagram(changed.linesBinary)}${hexLink(changed)}</div>` : ""}</div><p>${isEnglish()?"Bottom line to top: ":"由初爻到上爻："}${values.join(isEnglish()?", ":"、")}${isEnglish()?". Changing lines: ":"。動爻："}${r.movingLineIndices.length ? r.movingLineIndices.map((i) => isEnglish()?`Line ${i + 1}`:`第 ${i + 1} 爻`).join(isEnglish()?", ":"、") : (isEnglish()?"None":"無")}.</p><p class="notice">${esc(ruleLabel(r.reading.ruleName))}</p><h3>${isEnglish()?"Primary reading: ":"主讀："}${esc(primary.name)}</h3>${paragraphs(primary.coreMessage)}${paragraphs(primary.trendReason)}</section>`;
     if (special)
       body += `<section><h3>${esc(special.original)}</h3>${paragraphs(special.plainLanguage)}${paragraphs(special.lifeTranslation)}</section>`;
     else if (r.reading.indices.length)
@@ -122,14 +134,14 @@ async function showResult(values, topic, save = false) {
         )
         .join("");
     else
-      body += `<section><h3>卦辭與白話</h3>${paragraphs(primary.originalJudgment)}${paragraphs(primary.ancientContext)}${paragraphs(primary.plainLanguage)}${paragraphs(primary.judgmentGuidance)}</section>`;
-    body += `<section><h3>所選主題的反思</h3>${isEnglish()?"<p class=notice>The English reflection uses the app’s existing English topic notes.</p>":""}${entry ? "<h4>現在的狀況</h4>" + paragraphs(entry.situation) + "<h4>建議怎麼做</h4>" + paragraphs(entry.advice) + "<h4>別做什麼</h4>" + paragraphs(entry.avoid) : paragraphs(primary.topicRules[topic] ?? primary.topicRules.general)}</section>`;
+      body += `<section><h3>${isEnglish()?"Judgment and plain language":"卦辭與白話"}</h3>${paragraphs(primary.originalJudgment)}${paragraphs(primary.ancientContext)}${paragraphs(primary.plainLanguage)}${paragraphs(primary.judgmentGuidance)}</section>`;
+    body += `<section><h3>${isEnglish()?"Reflection on the topic you chose":"所選主題的反思"}</h3>${isEnglish()?"<p class=notice>The English reflection uses the app’s existing English topic notes.</p>":""}${entry ? (isEnglish()?"<h4>Where things stand</h4>":"<h4>現在的狀況</h4>") + paragraphs(entry.situation) + (isEnglish()?"<h4>Worth considering</h4>":"<h4>建議怎麼做</h4>") + paragraphs(entry.advice) + (isEnglish()?"<h4>Best avoided</h4>":"<h4>別做什麼</h4>") + paragraphs(entry.avoid) : paragraphs(primary.topicRules[topic] ?? primary.topicRules.general)}</section>`;
     if (changed)
-      body += `<section><h3>${r.reading.secondaryHexagramNumber ? (isEnglish()?"Secondary judgment":"次讀卦辭") : (isEnglish()?"Resulting hexagram notes":"之卦補充")}：${esc(changed.name)}</h3>${paragraphs(changed.originalJudgment)}${paragraphs(changed.plainLanguage)}${hexLink(changed)}</section>`;
-    body += `<details><summary>查看本卦全部六爻</summary>${base.lines.map((l) => lineDetail(l, isEnglish()?"Line "+(l.index+1):"第 " + (l.index + 1) + " 爻")).join("")}</details>${source(primary)}`;
+      body += `<section><h3>${r.reading.secondaryHexagramNumber ? (isEnglish()?"Secondary judgment":"次讀卦辭") : (isEnglish()?"Resulting hexagram notes":"之卦補充")}${isEnglish()?": ":"："}${esc(changed.name)}</h3>${paragraphs(changed.originalJudgment)}${paragraphs(changed.plainLanguage)}${hexLink(changed)}</section>`;
+    body += `<details><summary>${isEnglish()?"See all six lines of the original hexagram":"查看本卦全部六爻"}</summary>${base.lines.map((l) => lineDetail(l, isEnglish()?"Line "+(l.index+1):"第 " + (l.index + 1) + " 爻")).join("")}</details>${source(primary)}`;
     if (save) {
       const ok = store.add({ values: [...values], topic });
-      body += `<p class="notice">${ok ? "已保存在目前瀏覽器。最多保留最近 100 筆，可到「我的紀錄」查看或清除。" : esc(store.error)}</p>`;
+      body += `<p class="notice">${ok ? (isEnglish() ? "Saved in this browser only. The last 100 castings are kept; you can view or clear them on the records page." : "已保存在目前瀏覽器。最多保留最近 100 筆，可到「我的紀錄」查看或清除。") : esc(store.error)}</p>`;
     }
     result.innerHTML = body;
     if(save) result.focus();
@@ -144,15 +156,21 @@ if ($("#cast-form")) {
   let busy = false;
   const throwButton = $("#throw-coins");
   const redraw = () => {
-    $("#cast-lines").innerHTML = `<div class="cast-board" aria-label="由下往上完成六爻">${[5, 4, 3, 2, 1, 0]
+    $("#cast-lines").innerHTML = `<div class="cast-board" aria-label="${isEnglish()?"Complete the six lines from the bottom up":"由下往上完成六爻"}">${[5, 4, 3, 2, 1, 0]
       .map((i) => {
         const v = values[i], filled = v !== undefined;
-        return `<div class="cast-slot${filled ? " is-filled" : ""}${i === values.length - 1 ? " is-new" : ""}"><small>第 ${i + 1} 爻</small><span class="cast-stroke">${filled ? (v % 2 ? "━━━━━" : "━━　━━") : "· · ·"}</span><em>${filled ? `${lineName(i, v % 2)} · ${v}${v === 6 || v === 9 ? " 動爻" : ""}` : "待擲"}</em></div>`;
+        return `<div class="cast-slot${filled ? " is-filled" : ""}${i === values.length - 1 ? " is-new" : ""}"><small>${isEnglish()?`Line ${i + 1}`:`第 ${i + 1} 爻`}</small><span class="cast-stroke">${filled ? (v % 2 ? "━━━━━" : "━━　━━") : "· · ·"}</span><em>${filled ? `${lineLabel(i, v % 2)} · ${v}${v === 6 || v === 9 ? (isEnglish() ? " changing" : " 動爻") : ""}` : (isEnglish() ? "not thrown" : "待擲")}</em></div>`;
       }).join("")}</div>`;
     throwButton.textContent =
-      values.length === 6 ? "六爻已完成" : `擲第${["一", "二", "三", "四", "五", "六"][values.length]}爻`;
+      values.length === 6
+        ? (isEnglish() ? "All six lines done" : "六爻已完成")
+        : isEnglish()
+          ? `Throw line ${values.length + 1}`
+          : `擲第${["一", "二", "三", "四", "五", "六"][values.length]}爻`;
     throwButton.disabled = values.length === 6 || busy;
-    $("#throw-status").textContent = `已完成 ${values.length} / 6 爻`;
+    $("#throw-status").textContent = isEnglish()
+      ? `${values.length} of 6 lines thrown`
+      : `已完成 ${values.length} / 6 爻`;
   };
   throwButton.addEventListener("click", async () => {
     if (busy || values.length === 6) return;
@@ -163,7 +181,7 @@ if ($("#cast-form")) {
       if (values.length === 6)
         await showResult(values, $("#topic").value, true);
     } catch (e) {
-      $("#cast-error").textContent = "無法產生銅錢結果，請使用自己擲出的數字。";
+      $("#cast-error").textContent = (isEnglish() ? "The coin result could not be generated. Please enter the numbers you threw yourself." : "無法產生銅錢結果，請使用自己擲出的數字。");
     } finally {
       busy = false;
       redraw();
