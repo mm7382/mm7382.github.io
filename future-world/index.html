@@ -412,7 +412,7 @@ const povAssets={
   ...Object.fromEntries(Object.entries(illustratedStories).map(([key,chapter])=>[
     key,Object.fromEntries(Object.entries(lenses).map(([lens,name])=>[
       lens,{
-        ...illustratedScene(chapter.media+'-'+lens,chapter.pages[name].map(page=>page.title)),
+        ...illustratedScene(chapter.media+'-'+lens,chapter.pages[name].map(page=>page.title),['Art','Workshop'].includes(key)?'20261204-art2':undefined),
         films:originalPovAssets[key]?.[lens]?.films
       }
     ]))
