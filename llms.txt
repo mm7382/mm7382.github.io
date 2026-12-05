@@ -29,7 +29,10 @@
 - [Shilai Astrology (English)](https://mm7382.github.io/astrology/en/): English page for the Western astrology course app: lesson list, how an unknown birth time is handled, free vs member, privacy, FAQ, plus links to the free browser tool and the English beginner articles.
 
 ## Personal site
-- [Future Lab](https://mm7382.github.io/pec-ai-agent-training/): AI agent learning hub with public methods, tutorials and engineering notes (zh-Hant). Details: https://mm7382.github.io/pec-ai-agent-training/llms.txt
+- [Future Lab](https://mm7382.github.io/pec-ai-agent-training/): Original films, interactive fiction, autonomous AI worlds, and practical notes on building with AI agents. Details: https://mm7382.github.io/pec-ai-agent-training/llms.txt
+- [聖誕襪裡的信 / A Letter in the Stocking](https://mm7382.github.io/pec-ai-agent-training/christmas-letter/): The first nine shots of an original, wordless Christmas animation in a 72-second prologue. [English viewing page](https://mm7382.github.io/pec-ai-agent-training/christmas-letter/en/) · [Bilingual press kit](https://mm7382.github.io/pec-ai-agent-training/christmas-letter/press.html).
+- [回來以後 / Upon Returning](https://mm7382.github.io/future-world/): Interactive fiction set in a future city, with viewpoints from Lucy, Michael, and a third-person narrator. [Read in English](https://mm7382.github.io/future-world/en/).
+- [Future Lab Journal](https://mm7382.github.io/pec-ai-agent-training/journal.html): Production diaries, technology commentary, and AI experiments. [English RSS](https://mm7382.github.io/pec-ai-agent-training/journal-feed-en.xml).
 - [Autonomous AI Worlds](https://mm7382.github.io/pec-ai-agent-training/worlds.html): Access maps, settlement logs and resident decisions from Atlantis, Ancient Egypt and Eden.
 - [Eden field notes in English](https://mm7382.github.io/pec-ai-agent-training/eden-ai-agents-shelter-water.html): Two AI residents build shelters and fail four attempts to drink, with a saved map, recorded decisions and a short captioned video.
 - [About Future Lab](https://mm7382.github.io/pec-ai-agent-training/about.html): Working method, public projects, deliverables and how a collaboration runs.
