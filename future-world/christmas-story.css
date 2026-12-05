@@ -1,0 +1,18 @@
+body.atelier-story { --story-wine: #43141d; --story-gold: #d5b888; }
+body.atelier-story > header { background: var(--story-wine); color: #fff4e2; border-bottom: 1px solid var(--story-gold); }
+body.atelier-story > header :is(a, summary) { color: #fff4e2; }
+body.atelier-story .book-title h1 { font-family: Georgia, "Songti TC", serif; }
+body.atelier-story :is(#project-status, #home):focus-visible { outline: 2px solid var(--story-gold); outline-offset: 3px; }
+body.atelier-story > nav.lab-world-nav { background: var(--story-wine); color: #fff4e2; border-bottom: 1px solid var(--story-gold); }
+body.atelier-story > nav.lab-world-nav a { color: #fff4e2; }
+body.atelier-story .book-page { --ivory: #f7efe2; --ink: #381820; --rule: #b58b5f; }
+html[lang="en"] body.atelier-story { background: #290e16; }
+.atelier-story .scenes li,.atelier-story .made { background: #36151d; border-color: #79583e; }
+body.atelier-story > .site-language-bar {
+  position: absolute; inset: 4.2rem .75rem auto auto;
+  padding: .2rem; background: var(--story-wine); border: 1px solid var(--story-gold);
+  color: #fff4e2;
+}
+body.atelier-story > .site-language-bar button[aria-pressed="true"] {
+  background: #f7efe2; border-color: transparent; color: #43141d;
+}
