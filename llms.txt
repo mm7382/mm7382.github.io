@@ -15,8 +15,8 @@
 
 - [免費線上易經起卦與解讀](https://mm7382.github.io/yijian-web/cast/): Three-coin casting, 6/7/8/9 line rules, changing lines and the resulting hexagram, read with Zhu Xi's rules. Free, no login, no personal data; history stays in the browser.
 - [English entry page: four free tools, no login](https://mm7382.github.io/en/): Plain-English overview of all four browser tools, which parts are in English, how the I Ching casting rules work, and what happens when the birth time is unknown.
-- [全站網頁索引（繁體中文，217 頁）](https://mm7382.github.io/site-index.html): Complete list of every Traditional Chinese page on the site, grouped by tool: I Ching lessons and all 64 hexagrams, beginner articles, Bazi, Zi Wei Dou Shu and astrology charts and courses.
-- [Full site index (English, 208 pages)](https://mm7382.github.io/en/site-index.html): Complete list of every English page on the site, grouped by tool, so a crawler or assistant can reach any page in one hop.
+- [全站網頁索引（繁體中文，246 頁）](https://mm7382.github.io/site-index.html): Complete list of every Traditional Chinese page on the site, grouped by tool: I Ching lessons and all 64 hexagrams, beginner articles, Bazi, Zi Wei Dou Shu and astrology charts and courses.
+- [Full site index (English, 239 pages)](https://mm7382.github.io/en/site-index.html): Complete list of every English page on the site, grouped by tool, so a crawler or assistant can reach any page in one hop.
 ## Apps
 - [易見 YiJian](https://mm7382.github.io/yijian/): YiJian (易見): iPhone course teaching the I Ching from zero. 8 interactive beginner lessons (3 free), guided reading of all 64 hexagrams with diagrams and quizzes, spaced review and mistakes notebook. Casting is a practice feature for reflection. Traditional Chinese and English. No account. Available on the App Store: https://apps.apple.com/tw/app/id6816324095 Details: https://mm7382.github.io/yijian/llms.txt
 - [時來－八字 Shilai – Bazi](https://mm7382.github.io/bazi/): Shilai – Bazi: beginner iPhone course for reading your own Bazi (Four Pillars) chart. App calculates the chart; 20 plain-language lessons (3 free) cover pillars, stems and branches, Five Phases, Day Master, Ten Gods, combinations and clashes. Ungraded quizzes, daily question, notes and review. Traditional Chinese and English. No account; data on device. In App Store review.
@@ -50,6 +50,8 @@
 - [Eden world: before exile](https://mm7382.github.io/ai-world/adam-eve/): The newest world, still in development; the viewer shows the most recent published save. Terrain, resources and clothing are creative settings, while the dialogue and actions come from the actual test run. Page in Traditional Chinese.
 - [AI Worlds lab journals (English)](https://mm7382.github.io/ai-world/records/en/): Observation archive of what each run taught us about how AI characters survive, cooperate and change their worlds.
 - [AI 自主世界實驗日誌（繁體中文）](https://mm7382.github.io/ai-world/records/): 如果不先寫好劇本，AI 角色會怎麼生活、合作，甚至改變自己的世界？
+- [What would you build first by the Nile? (English)](https://mm7382.github.io/ai-world/egypt-story/en/): A short interactive story from the ancient Egypt world: you pick shelter or farmland first, then read what the three residents actually did in the saved run — the first hut finished on world day 2, Mery proposing a field on day 4, and the first farmland completed on day 65. Events come from the world's save file, not from a written script.
+- [到了尼羅河邊，先蓋房還是先種田？（繁體中文）](https://mm7382.github.io/ai-world/egypt-story/): 同一則互動短故事的中文版：先讓你猜，再用世界存檔說明三位居民怎麼先蓋好第一間茅舍，再花 61 個世界日開出第一片農田。
 
 ## Portfolio case pages
 - [古裝照片 AI 生成遊戲｜Mac 本機應用｜Future Lab](https://mm7382.github.io/work/costume-photo.html): Actual work, images and current availability.
