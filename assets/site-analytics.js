@@ -251,6 +251,7 @@
   const toolCampaigns={
    '/pec-ai-agent-training/ai-agent-workflow-kit.html':'workflow_kit',
    '/pec-ai-agent-training/ai-task-brief.html':'ai_task_brief',
+   '/pec-ai-agent-training/ai-task-brief-en.html':'ai_task_brief',
   };
   const toolCampaign=toolCampaigns[path];
   if(toolCampaign){
@@ -261,7 +262,21 @@
   }
   const nileStory=nileStoryAttribution(path);
   if(nileStory)return nileStory;
-  if(['/pec-ai-agent-training/eden-ai-agents-shelter-water.html','/pec-ai-agent-training/journal-ai-world-lab-civilization-test.html','/pec-ai-agent-training/eden-decision-replay.html','/pec-ai-agent-training/eden-decision-replay-en.html'].includes(path)){
+  const isEdenReplay = /^\/pec-ai-agent-training\/eden-decision-replay(?:-en)?\.html$/.test(path);
+  if(isEdenReplay){
+   const params=new URLSearchParams(location.search);
+   const source=params.get('utm_source');
+   const campaign=params.get('utm_campaign');
+   if(params.get('utm_medium')==='referral'){
+    if(campaign==='eden_replay'&&['endless','still_online'].includes(source)){
+     return {source,medium:'referral',campaign};
+    }
+    if(campaign==='eden_replay_result'&&source==='reader_share'){
+     return {source,medium:'referral',campaign};
+    }
+   }
+  }
+  if(isEdenReplay||['/pec-ai-agent-training/eden-ai-agents-shelter-water.html','/pec-ai-agent-training/journal-ai-world-lab-civilization-test.html'].includes(path)){
    const params=new URLSearchParams(location.search);
    if(params.get('utm_source')==='reader_share'&&params.get('utm_campaign')==='eden_field_notes'){
     return {source:'reader_share',medium:'referral',campaign:'eden_field_notes'};
