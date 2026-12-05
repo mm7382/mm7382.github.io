@@ -248,6 +248,17 @@
     return {source:'short_video',medium:'social',campaign:'christmas_prologue'};
    }
   }
+  const toolCampaigns={
+   '/pec-ai-agent-training/ai-agent-workflow-kit.html':'workflow_kit',
+   '/pec-ai-agent-training/ai-task-brief.html':'ai_task_brief',
+  };
+  const toolCampaign=toolCampaigns[path];
+  if(toolCampaign){
+   const params=new URLSearchParams(location.search);
+   if(params.get('utm_source')==='reader_share'&&params.get('utm_medium')==='referral'&&params.get('utm_campaign')===toolCampaign){
+    return {source:'reader_share',medium:'referral',campaign:toolCampaign};
+   }
+  }
   const nileStory=nileStoryAttribution(path);
   if(nileStory)return nileStory;
   if(['/pec-ai-agent-training/eden-ai-agents-shelter-water.html','/pec-ai-agent-training/journal-ai-world-lab-civilization-test.html','/pec-ai-agent-training/eden-decision-replay.html','/pec-ai-agent-training/eden-decision-replay-en.html'].includes(path)){
