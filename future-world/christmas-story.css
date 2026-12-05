@@ -16,3 +16,28 @@ body.atelier-story > .site-language-bar {
 body.atelier-story > .site-language-bar button[aria-pressed="true"] {
   background: #f7efe2; border-color: transparent; color: #43141d;
 }
+
+/* Keep the city image immersive and give the controls a separate reading surface. */
+html body.atelier-story .book-page {
+  background:#f8eee0; color:#421722; border-top:1px solid #b28a56;
+}
+html body.atelier-story .book-title h1 {
+  color:#541722; letter-spacing:.04em; text-wrap:balance;
+}
+html body.atelier-story .story-pov {
+  border-color:#b28a56; background:#f8eee0; color:#421722;
+}
+html body.atelier-story .story-pov-options button {
+  border-color:#b28a56; background:#f8eee0; color:#421722;
+}
+html body.atelier-story .story-pov-options button[aria-pressed=true] {
+  border-color:#541722; background:#541722; color:#fff2dc;
+}
+html[lang=en] body.atelier-story {
+  background:#f8eee0; color:#3e2930;
+}
+html[lang=en] body.atelier-story :is(.lede,.cta .note,.made,.scenes p,footer) { color:#55413f; }
+html[lang=en] body.atelier-story :is(h1,h2,h3,.views strong,.eyebrow) { color:#541722; }
+html[lang=en] body.atelier-story :is(.made,.scenes li) { background:#f2e4d2; border-color:#ba9666; }
+html[lang=en] body.atelier-story :is(.made a,.lede a,footer a) { color:#541722; }
+html[lang=en] body.atelier-story .cta .primary { background:#541722; color:#fff2dc; }
