@@ -291,7 +291,7 @@
   let starting = false;
   let playing = false;
   const music = new Audio();
-  music.src = '/assets/future-lab-jingle-bells.m4a';
+  music.src = '/assets/future-lab-silent-night.m4a';
   music.loop = true;
   music.preload = 'none';
 
@@ -302,6 +302,14 @@
   button.style.cssText = 'position:fixed;z-index:19;bottom:calc(.65rem + env(safe-area-inset-bottom));left:calc(.65rem + env(safe-area-inset-left));min-height:44px;padding:.45rem .75rem;border:1px solid #d5b888;border-radius:4px;background:#43141d;color:#fff4e2;font:600 .82rem/1.25 system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 8px #0003';
   document.body.append(button);
 
+  const credit = document.createElement('p');
+  credit.id = 'christmas-music-credit';
+  credit.dataset.userContent = '';
+  credit.style.cssText = 'margin:0;padding:.45rem 4vw;color:#f6e9d2;background:#380f18;text-align:center;font:400 .75rem/1.5 system-ui';
+  credit.innerHTML = '<a style="color:inherit" href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100075">“Silent Night” · Kevin MacLeod (incompetech.com)</a> · <a style="color:inherit" rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> <span></span>';
+  const changes = credit.lastElementChild;
+  (document.querySelector('.lab-traffic-footer,footer') || button).after(credit);
+
   function canPlay() {
    return enabled && pageActive && !document.hidden &&
     !Array.from(document.querySelectorAll('video, audio')).some(media =>
@@ -310,6 +318,8 @@
 
   function updateButton() {
    const english = document.documentElement.lang.toLowerCase().startsWith('en');
+   const creditNote = english ? '(level and fades adjusted)' : '（已調整音量與淡入淡出）';
+   if (changes.textContent !== creditNote) changes.textContent = creditNote;
    const label = english ? (enabled ? 'Music on' : 'Music off') : (enabled ? '聖誕配樂 開' : '聖誕配樂 關');
    if (button.textContent !== label) button.textContent = label;
    button.setAttribute('aria-pressed', String(enabled));
