@@ -290,17 +290,19 @@
   let pageActive = true;
   let starting = false;
   let playing = false;
+  let needsGesture = false;
   const music = new Audio();
-  music.src = '/assets/future-lab-deck-the-halls.m4a';
+  music.hidden = true;
   music.loop = true;
-  music.preload = 'none';
+  music.preload = enabled ? 'auto' : 'none';
+  music.src = '/assets/future-lab-deck-the-halls.m4a';
 
   const button = document.createElement('button');
   button.type = 'button';
   button.id = 'christmas-chimes';
   button.dataset.userContent = '';
   button.style.cssText = 'position:fixed;z-index:19;bottom:calc(.65rem + env(safe-area-inset-bottom));left:calc(.65rem + env(safe-area-inset-left));min-height:44px;padding:.45rem .75rem;border:1px solid #d5b888;border-radius:4px;background:#43141d;color:#fff4e2;font:600 .82rem/1.25 system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 8px #0003';
-  document.body.append(button);
+  document.body.append(music, button);
 
   const credit = document.createElement('p');
   credit.id = 'christmas-music-credit';
@@ -313,20 +315,23 @@
   function canPlay() {
    return enabled && pageActive && !document.hidden &&
     !Array.from(document.querySelectorAll('video, audio')).some(media =>
-     !media.paused && !media.ended && !media.muted && media.volume > 0);
+     media !== music && !media.paused && !media.ended && !media.muted && media.volume > 0);
   }
 
   function updateButton() {
    const english = document.documentElement.lang.toLowerCase().startsWith('en');
    const creditNote = english ? '(level and fades adjusted)' : '（已調整音量與淡入淡出）';
    if (changes.textContent !== creditNote) changes.textContent = creditNote;
-   const label = english ? (enabled ? 'Music on' : 'Music off') : (enabled ? '聖誕配樂 開' : '聖誕配樂 關');
+   const shouldStart = enabled && music.paused && canPlay();
+   const label = shouldStart
+    ? (english ? 'Play Christmas music' : '播放聖誕配樂')
+    : english ? (enabled ? 'Music on' : 'Music off') : (enabled ? '聖誕配樂 開' : '聖誕配樂 關');
    if (button.textContent !== label) button.textContent = label;
    button.setAttribute('aria-pressed', String(enabled));
    button.dataset.playback = !enabled ? 'off' : playing && !music.paused ? 'playing' : 'waiting';
    const title = english
-    ? (enabled ? 'Mute Christmas music' : 'Play Christmas music')
-    : (enabled ? '關閉聖誕配樂' : '播放聖誕配樂');
+    ? (enabled && !shouldStart ? 'Mute Christmas music' : 'Play Christmas music')
+    : (enabled && !shouldStart ? '關閉聖誕配樂' : '播放聖誕配樂');
    if (button.title !== title) button.title = title;
   }
 
@@ -334,9 +339,13 @@
    if (!canPlay()) {
     music.pause();
     playing = false;
-   } else if (music.paused && (!starting || userGesture === true)) {
+   } else if (music.paused && (userGesture === true || (!starting && !needsGesture))) {
     starting = true;
-    music.play().catch(() => {}).finally(() => {
+    music.play().then(() => {
+     needsGesture = false;
+    }, error => {
+     if (error.name === 'NotAllowedError') needsGesture = true;
+    }).finally(() => {
      starting = false;
      updateButton();
     });
@@ -355,8 +364,11 @@
    });
   }
   button.addEventListener('click', () => {
-   enabled = !enabled;
-   try { localStorage.setItem(key, enabled ? 'on' : 'off'); } catch {}
+   // A blocked autoplay must use this gesture to start, without saving "off".
+   if (!enabled || !music.paused || !canPlay()) {
+    enabled = !enabled;
+    try { localStorage.setItem(key, enabled ? 'on' : 'off'); } catch {}
+   }
    syncPlayback(true);
   });
   for (const event of ['touchend', 'click', 'keydown']) {
@@ -365,7 +377,7 @@
    }, true);
   }
   for (const event of ['play', 'pause', 'ended', 'volumechange', 'emptied']) {
-   document.addEventListener(event, syncPlayback, true);
+   document.addEventListener(event, e => { if (e.target !== music) syncPlayback(); }, true);
   }
   document.addEventListener('visibilitychange', syncPlayback);
   addEventListener('pagehide', () => {
