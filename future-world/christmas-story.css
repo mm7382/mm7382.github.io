@@ -41,3 +41,30 @@ html[lang=en] body.atelier-story :is(h1,h2,h3,.views strong,.eyebrow) { color:#5
 html[lang=en] body.atelier-story :is(.made,.scenes li) { background:#f2e4d2; border-color:#ba9666; }
 html[lang=en] body.atelier-story :is(.made a,.lede a,footer a) { color:#541722; }
 html[lang=en] body.atelier-story .cta .primary { background:#541722; color:#fff2dc; }
+
+/* The immersive story uses a subtle evergreen border as the seasonal cue. */
+html[lang=en] body.atelier-story .hero {
+  border:1px solid #ac8554; border-radius:0;
+}
+html body.atelier-story :is(.book-page,.hero) {
+  box-shadow:inset 0 0 0 1px #a9784a55;
+}
+html body.atelier-story .book-page::after {
+  border-color:#b28a56;
+}
+html body.atelier-story :is(.book-title,.cta) {
+  position:relative;
+}
+html body.atelier-story :is(.book-title,.cta)::after {
+  content:""; display:block; position:absolute; pointer-events:none;
+  width:clamp(2rem,6vw,5rem); height:1px; bottom:-.4rem; left:0;
+  background:#91642f;
+}
+html body.atelier-story :is(.book-title,.cta)::after {
+  width:.82rem; height:1.65rem; top:0; bottom:auto; right:auto; left:-1rem;
+  background:linear-gradient(95deg,#481018,#9f2e39 48%,#501019);
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);
+}
+@media(max-width:480px) {
+  html body.atelier-story :is(.book-title,.cta)::after { left:-.55rem; width:.43rem; height:1.05rem; }
+}
