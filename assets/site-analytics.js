@@ -1,5 +1,6 @@
 /* Anonymous site-wide counts. No form values, search queries, or full referrer URLs. */
 (()=>{'use strict';
+ if(document.currentScript?.hasAttribute('data-chimes-only'))return;
  if(window.__malSiteAnalytics)return;window.__malSiteAnalytics=true;
  const labPage=location.pathname.startsWith('/pec-ai-agent-training/');
  if(labPage&&!document.getElementById('future-lab-typography')){
@@ -266,4 +267,138 @@
  window.MALAnalytics={flush,isExcluded:excluded,setExcluded:value=>{try{localStorage.setItem(excludedKey,String(!!value))}catch{}},recordAction:()=>{},recordSearch:()=>{}};
  const addNotice=()=>{if(document.querySelector('.mal-privacy-notice'))return;const f=document.createElement('footer');f.className='mal-privacy-notice';f.style.cssText='padding:20px;margin-top:24px;text-align:center;font:12px/1.7 system-ui;color:inherit';const a=document.createElement('a');a.href='/pec-ai-agent-training/privacy.html';a.textContent='匿名流量統計與隱私說明';f.append(a);document.body.append(f)};
  if(!labPage)afterDocument(addNotice);
+})();
+
+/* Seasonal audio for the Future Lab Christmas pages. Independent of analytics. */
+(() => {
+ 'use strict';
+ const lab = '/pec-ai-agent-training/';
+ const story = '/future-world/';
+ const page = location.pathname.replace(/\/index\.html$/, '/');
+ const pages = new Set([
+  lab, ...['works', 'worlds', 'learning', 'journal', 'about', 'services',
+   'yijian-app', 'ziwei-app', 'costume', 'privacy'].map(name => lab + name + '.html'),
+  lab + 'christmas-letter/', lab + 'christmas-letter/en/', story, story + 'en/'
+ ]);
+ if (!pages.has(page)) return;
+ const AudioEngine = window.AudioContext || window.webkitAudioContext;
+ if (!AudioEngine) return;
+
+ function mount() {
+  if (document.getElementById('christmas-chimes')) return;
+  const key = 'futureLab.christmasChimes';
+  let enabled = true;
+  try { enabled = localStorage.getItem(key) !== 'off'; } catch {}
+  let context, gain, timer, nextPhrase;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.id = 'christmas-chimes';
+  button.dataset.userContent = '';
+  button.style.cssText = 'position:fixed;z-index:19;bottom:calc(.65rem + env(safe-area-inset-bottom));left:calc(.65rem + env(safe-area-inset-left));min-height:44px;padding:.45rem .75rem;border:1px solid #d5b888;border-radius:4px;background:#43141d;color:#fff4e2;font:600 .82rem/1.25 system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 8px #0003';
+  document.body.append(button);
+
+  // A quiet original bell phrase with space between notes and a silent tail.
+  const phrase = [[0,72],[.65,76],[1.3,79],[2.6,76],[4,74],[4.65,77],
+   [5.3,81],[6.65,77],[8,76],[8.65,79],[9.3,84],[10.65,79],[12,74],[13.3,72]];
+  function schedule() {
+   const now = context.currentTime;
+   if (nextPhrase < now) nextPhrase = now + .08;
+   if (nextPhrase > now + .2) return;
+   for (const [offset, note] of phrase) {
+    const start = nextPhrase + offset;
+    const pitch = 440 * 2 ** ((note - 69) / 12);
+    for (const [ratio, peak, decay] of [[1,.14,1.5],[2.01,.045,.75],[3.9,.016,.3]]) {
+     const bell = context.createOscillator();
+     const envelope = context.createGain();
+     bell.frequency.value = pitch * ratio;
+     envelope.gain.setValueAtTime(0, start);
+     envelope.gain.linearRampToValueAtTime(peak, start + .014);
+     envelope.gain.exponentialRampToValueAtTime(.0001, start + decay);
+     bell.connect(envelope).connect(gain);
+     bell.start(start);
+     bell.stop(start + decay);
+    }
+   }
+   nextPhrase += 17;
+  }
+
+  function canPlay() {
+   return enabled && !document.hidden &&
+    !Array.from(document.querySelectorAll('video, audio')).some(media =>
+     !media.paused && !media.ended && !media.muted && media.volume > 0);
+  }
+
+  function sync() {
+   const playing = Boolean(context?.state === 'running' && canPlay());
+   const english = document.documentElement.lang.toLowerCase().startsWith('en');
+   const label = english ? (enabled ? 'Bells on' : 'Bells off') : (enabled ? '聖誕鈴聲 開' : '聖誕鈴聲 關');
+   if (button.textContent !== label) button.textContent = label;
+   button.setAttribute('aria-pressed', String(enabled));
+   button.dataset.playback = !enabled ? 'off' : playing ? 'playing' : 'waiting';
+   const title = english
+    ? (enabled ? 'Mute Christmas bells' : 'Play Christmas bells')
+    : (enabled ? '關閉聖誕鈴聲' : '播放聖誕鈴聲');
+   if (button.title !== title) button.title = title;
+   if (!context) return;
+   const now = context.currentTime;
+   gain.gain.cancelScheduledValues(now);
+   gain.gain.setTargetAtTime(playing ? .22 : 0, now, .04);
+   if (!playing) {
+    clearInterval(timer);
+    timer = undefined;
+   } else if (timer === undefined) {
+    nextPhrase ??= now + .08;
+    schedule();
+    timer = setInterval(schedule, 125);
+   }
+  }
+
+  function start() {
+   if (!canPlay()) return;
+   if (!context) {
+    try {
+     context = new AudioEngine();
+     gain = context.createGain();
+     gain.gain.value = 0;
+     gain.connect(context.destination);
+     context.addEventListener('statechange', sync);
+    } catch { return; }
+   }
+   if (context.state !== 'running') context.resume().then(sync, sync);
+   else sync();
+  }
+
+  button.addEventListener('click', () => {
+   enabled = !enabled;
+   try { localStorage.setItem(key, enabled ? 'on' : 'off'); } catch {}
+   sync();
+   start();
+  });
+  for (const event of ['click', 'keydown']) {
+   document.addEventListener(event, e => {
+    if (e.isTrusted && !button.contains(e.target) && context?.state !== 'running') start();
+   }, true);
+  }
+  for (const event of ['play', 'pause', 'ended', 'volumechange', 'emptied']) {
+   document.addEventListener(event, () => { sync(); start(); }, true);
+  }
+  document.addEventListener('visibilitychange', () => { sync(); start(); });
+  addEventListener('pagehide', () => {
+   clearInterval(timer);
+   timer = undefined;
+   if (context?.state === 'running') context.suspend().catch(() => {});
+  });
+  addEventListener('pageshow', start);
+  addEventListener('storage', e => {
+   if (e.key !== key) return;
+   enabled = e.newValue !== 'off';
+   sync();
+   start();
+  });
+  new MutationObserver(sync).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+  sync();
+  start();
+ }
+ if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, {once:true});
+ else mount();
 })();
