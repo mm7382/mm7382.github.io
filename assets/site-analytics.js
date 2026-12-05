@@ -330,11 +330,11 @@
    if (button.title !== title) button.title = title;
   }
 
-  function syncPlayback() {
+  function syncPlayback(userGesture = false) {
    if (!canPlay()) {
     music.pause();
     playing = false;
-   } else if (music.paused && !starting) {
+   } else if (music.paused && (!starting || userGesture === true)) {
     starting = true;
     music.play().catch(() => {}).finally(() => {
      starting = false;
@@ -357,11 +357,11 @@
   button.addEventListener('click', () => {
    enabled = !enabled;
    try { localStorage.setItem(key, enabled ? 'on' : 'off'); } catch {}
-   syncPlayback();
+   syncPlayback(true);
   });
-  for (const event of ['click', 'keydown']) {
+  for (const event of ['touchend', 'click', 'keydown']) {
    document.addEventListener(event, e => {
-    if (e.isTrusted && !button.contains(e.target)) syncPlayback();
+    if (e.isTrusted && !button.contains(e.target)) syncPlayback(true);
    }, true);
   }
   for (const event of ['play', 'pause', 'ended', 'volumechange', 'emptied']) {
