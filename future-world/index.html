@@ -238,6 +238,7 @@ body[data-viewpoint="Michael"].reading-steady:not(.scene-film-open) main {grid-t
 </style>
 <script defer src="/assets/futurelab-section-strings.js?v=20261204b"></script><script defer src="/assets/site-languages.js?v=20261204-languages"></script><link rel="stylesheet" href="/future-world/christmas-story.css?v=20261205">
 <script defer data-chimes-only src="/assets/site-analytics.js?v=20261205-chimes"></script>
+<link rel="stylesheet" href="mobile-reading.css?v=20261206-full-photo">
 </head>
 <body data-viewpoint="Michael" class="atelier-story"><header><nav class="site-nav" aria-label="網站導覽">
 <button type="button" id="open-space-map" aria-haspopup="dialog" aria-controls="space-map">空間地圖</button>
@@ -253,7 +254,12 @@ body[data-viewpoint="Michael"].reading-steady:not(.scene-film-open) main {grid-t
   <button type="button" id="bridge-play" hidden>▶ 她也停了下來</button>
   <video id="pov-video" controls controlslist="nodownload" playsinline preload="none" hidden></video>
   <div id="pov-empty" hidden>這個視角的畫面尚未製作</div>
-</section></div>
+</section><button type="button" id="full-scene-photo" data-user-content hidden><span lang="zh-Hant">放大照片 ↗</span><span lang="en">Enlarge photo ↗</span></button></div>
+<dialog id="full-photo-dialog" aria-label="完整照片">
+  <div class="full-photo-top"><button type="button" id="full-photo-close">關閉</button></div>
+  <img id="full-photo-image" alt="">
+  <div class="full-photo-bottom"><a id="full-photo-original" target="_blank" rel="noopener">開啟原圖 ↗</a></div>
+</dialog>
 <div class="story-pov">
 <span class="story-pov-label">故事視角</span>
 <div class="story-pov-options" role="group" aria-label="選擇故事視角">
@@ -486,10 +492,10 @@ const gravityPages={
   ]
 };
 const dualScenes={
-  Garden:{label:'無名花園',pages:{...gardenPages,第三人稱:window.FW_GARDEN_OBSERVER},perspective:'Michael',positions:{Michael:0,Lucy:0,第三人稱:0}},
-  Gravity:{label:'輕重庭園',pages:gravityPages,perspective:'Michael',positions:{Michael:0,Lucy:0}},
+  Garden:{label:'無名花園',pages:{...gardenPages,第三人稱:window.FW_GARDEN_OBSERVER},perspective:'Michael'},
+  Gravity:{label:'輕重庭園',pages:gravityPages,perspective:'Michael'},
   ...Object.fromEntries(Object.entries(illustratedStories).map(([key,chapter])=>[
-    key,{...chapter,perspective:key==='Lucy'?'Lucy':'第三人稱',positions:{Michael:0,Lucy:0,第三人稱:0}}
+    key,{...chapter,perspective:key==='Lucy'?'Lucy':'第三人稱'}
   ]))
 };
 function syncPerspective() {
@@ -565,16 +571,58 @@ const isStudyFilmGallery=()=>activeViewpoint==='Lucy'&&mediaLens==='third';
 let activePovFilm=0;
 const bridgePhotoForReading=()=>bridgePhotoStarts.findLastIndex(start=>start<=reading().index);
 function alignReadingLens(name,lens){
-  const scene=dualScenes[name];
-  if(!scene||!lens)return;
-  const next=lenses[lens];
-  if(!Object.hasOwn(scene.pages,next))return;
-  if(scene.perspective===next)return;
-  scene.positions[scene.perspective]=states[name].index;
-  scene.perspective=next;
-  states[name].index=scene.positions[next];
-  states[name].detail=false;
+  const scene=dualScenes[name], next=lenses[lens];
+  if(scene&&next&&Object.hasOwn(scene.pages,next))scene.perspective=next;
 }
+function restartSceneReading(name){
+  states[name].index=0;
+  states[name].detail=false;
+  activePovPhoto=0;
+  activePovFilm=0;
+  for(const id of ['art-walk','gravity-walk']){
+    const walk=$(id);
+    if(walk.hasAttribute('src'))walk.removeAttribute('src');
+  }
+}
+function switchStoryLens(lens,name=activeViewpoint){
+  const restart=lens!==mediaLens;
+  mediaLens=lens;
+  return selectViewpoint(name,{restart});
+}
+function shownScenePhoto(){
+  if(document.body.classList.contains('scene-film-open')||
+     !$('pov-video').hidden||['art-walk','gravity-walk'].some(id=>!$(id).hidden))return null;
+  return Array.from(document.querySelectorAll('#scene img[src]')).find(img=>
+    !img.hidden&&img.naturalWidth>0&&img.getClientRects().length&&getComputedStyle(img).visibility!=='hidden')||null;
+}
+function syncFullPhoto(){
+  const button=$('full-scene-photo'), hidden=!shownScenePhoto();
+  if(button.hidden!==hidden)button.hidden=hidden;
+}
+const fullPhotoDialog=$('full-photo-dialog');
+$('full-scene-photo').onclick=()=>{
+  const photo=shownScenePhoto();
+  if(!photo)return;
+  const en=document.documentElement.lang==='en';
+  $('full-photo-close').textContent=en?'Close':'關閉';
+  $('full-photo-original').textContent=en?'Open original ↗':'開啟原圖 ↗';
+  fullPhotoDialog.setAttribute('aria-label',en?'Full photograph':'完整照片');
+  $('full-photo-image').src=photo.currentSrc||photo.src;
+  $('full-photo-image').alt=photo.alt;
+  $('full-photo-original').href=photo.currentSrc||photo.src;
+  fullPhotoDialog.showModal();
+};
+$('full-photo-close').onclick=()=>fullPhotoDialog.close();
+fullPhotoDialog.addEventListener('close',()=>{
+  $('full-photo-image').removeAttribute('src');
+  $('full-scene-photo').focus({preventScroll:true});
+});
+for(const img of document.querySelectorAll('#scene img')){
+  img.addEventListener('load',syncFullPhoto);
+  img.addEventListener('error',syncFullPhoto);
+}
+new MutationObserver(syncFullPhoto).observe($('scene'),{subtree:true,attributes:true,attributeFilter:['hidden','src']});
+window.addEventListener('resize',syncFullPhoto,{passive:true});
 function closePovFilm(){
   $('study-youtube').hidden=true;
   const player=$('pov-video');
@@ -589,7 +637,7 @@ function syncStoryBar(){
   document.querySelectorAll('[data-story-lens]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.storyLens===lens)));
   const storyName=sceneNames[activeViewpoint];
   const asset=sceneAsset(activeViewpoint,lens);
-  $('story-pov-note').textContent=laterStories[activeViewpoint]?'目前：'+storyName+'。三個視角皆可閱讀。':asset?'目前：'+storyName+'。切換視角不會換場景。':
+  $('story-pov-note').textContent=laterStories[activeViewpoint]?'目前：'+storyName+'。三個視角皆可閱讀。':asset?'目前：'+storyName+'。切換視角會從這一幕開頭讀起。':
     '目前：'+storyName+'。這個視角還沒有畫面，可切到其他視角。';
 }
 const scenePhotos=asset=>asset?.photo?[{src:asset.photo,alt:asset.alt},...(asset.extraPhotos||[])]:[];
@@ -701,16 +749,15 @@ function syncView(){const lucy=activeViewpoint==='Lucy', art=activeViewpoint==='
  $('gravity-opening').hidden=!gravity||!$('invitation').hidden;
  $('lucy-opening').hidden=!lucy||!$('invitation').hidden;
 if(!lucy)$('reading-viewpoint').textContent=`感知 / ${activeViewpoint} 視角`;$('show-invitation').textContent=lucy?'再讀心聲':'閱讀這一幕';$('reading-forward').hidden=true;$('lucy-next').hidden=true;$('scene-film-start').hidden=!lucy&&!meet;$('scene-film-start').textContent=meet?'▶ 並肩看城':'看這一幕';$('room-nav').hidden=bridge;$('next-art').hidden=!meet;$('next-workshop').hidden=!art;$('next-gravity').hidden=!workshop;$('next-garden').hidden=!gravity;$('garden-perspective').hidden=!dualScenes[activeViewpoint]||!!mediaLens;$('stop-space-map').hidden=!bridge||!entered;renderReading();renderPovMedia();}
-async function selectViewpoint(name){document.dispatchEvent(new Event('study-view-changing'));const mine=++token;document.querySelectorAll('dialog[open]').forEach(d=>d.close());states[activeViewpoint].entered=entered;switching=true;$('invitation').hidden=true;$('show-invitation').hidden=true;$('stop-space-map').hidden=true;document.body.classList.add('switching');
+async function selectViewpoint(name,{restart=false}={}){document.dispatchEvent(new Event('study-view-changing'));const mine=++token;document.querySelectorAll('dialog[open]').forEach(d=>d.close());states[activeViewpoint].entered=entered;switching=true;$('invitation').hidden=true;$('show-invitation').hidden=true;$('stop-space-map').hidden=true;document.body.classList.add('switching');
  if(roomImages[name]&&!mediaLens){try{await roomImages[name].decode();}catch(e){if(mine===token){switching=false;document.body.classList.remove('switching');$('status').textContent='房間尚未載入，請再試一次。';syncView();if(entered)showReading();}return;}}
- if(mine!==token)return;activeViewpoint=name;if(!mediaLens&&name==='Lucy')mediaLens='lucy';if(!mediaLens&&(name==='Garden'||illustratedStories[name]))mediaLens='third';alignReadingLens(name,mediaLens);const target=new URL(location.href);if(mediaLens)target.searchParams.set('pov',mediaLens);else target.searchParams.delete('pov');target.hash=viewHashes[name];history.replaceState(null,'',target);entered=name!=='Michael'||states.Michael.entered;states[name].entered=entered;syncView();await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));if(mine!==token)return;switching=false;document.body.classList.remove('switching');$('status').textContent=laterStories[name]?'已開啟'+sceneNames[name]:name==='Gravity'?'已進入輕重庭園':name==='Garden'?'已進入無名花園':name==='Workshop'?'已進入工作室':name==='Art'?'已進入藝術房間':name==='Meet'?'已進入兩人相遇':name==='Lucy'?'房間停點 · 靜態視角':entered?'已停下 · 依你的步調閱讀':'空橋已在眼前。';if(name==='Lucy'||usesReadingGallery()||laterStories[name])showReading();else if(entered)hideReading();document.dispatchEvent(new Event('story-view-ready'));}
+ if(mine!==token)return;activeViewpoint=name;if(!mediaLens&&name==='Lucy')mediaLens='lucy';if(!mediaLens&&(name==='Garden'||illustratedStories[name]))mediaLens='third';alignReadingLens(name,mediaLens);if(restart)restartSceneReading(name);const target=new URL(location.href);if(mediaLens)target.searchParams.set('pov',mediaLens);else target.searchParams.delete('pov');target.hash=viewHashes[name];history.replaceState(null,'',target);entered=name!=='Michael'||states.Michael.entered;states[name].entered=entered;syncView();await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));if(mine!==token)return;switching=false;document.body.classList.remove('switching');$('status').textContent=laterStories[name]?'已開啟'+sceneNames[name]:name==='Gravity'?'已進入輕重庭園':name==='Garden'?'已進入無名花園':name==='Workshop'?'已進入工作室':name==='Art'?'已進入藝術房間':name==='Meet'?'已進入兩人相遇':name==='Lucy'?'房間停點 · 靜態視角':entered?'已停下 · 依你的步調閱讀':'空橋已在眼前。';if(name==='Lucy'||usesReadingGallery()||laterStories[name])showReading();else if(entered)hideReading();if(restart){$('reading-content').scrollTop=0;window.scrollTo(0,0);}syncFullPhoto();document.dispatchEvent(new Event('story-view-ready'));}
 $('hide-invitation').onclick=hideReading;$('show-invitation').onclick=showReading;$('reading-prev').onclick=()=>{if(entered&&!switching&&reading().index>0){reading().index--;reading().detail=false;renderReading(true);}};$('reading-next').onclick=()=>{if(entered&&!switching&&reading().index<pages().length-1){reading().index++;reading().detail=false;renderReading(true);}};$('reading-detail-toggle').onclick=()=>{if(!entered||switching)return;reading().detail=!reading().detail;renderReading();};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());document.querySelectorAll('[data-story-lens]').forEach(b=>b.addEventListener('click',()=>{
   if(switching)return;
   const lens=b.dataset.storyLens;
   if(lens===mediaLens)return;
-  mediaLens=lens;
-  selectViewpoint(activeViewpoint);
+  switchStoryLens(lens);
 }));
 window.__stopPoint={snapshot:()=>({entered,playing:false,switching,movementPlayed:false,michaelMovementPlayed:false,viewpoint:activeViewpoint,availableViewpoints:['Michael','Lucy','third'],scene:activeViewpoint==='Michael'?'bridge':activeViewpoint==='Lucy'?'lucy-room-stop':activeViewpoint==='Meet'?'meeting':activeViewpoint==='Workshop'?'workshop':activeViewpoint==='Garden'?'nameless-garden':activeViewpoint==='Gravity'?'gravity-garden':'art-room',sceneType:(activeViewpoint==='Gravity'||activeViewpoint==='Art')?'illustrated-walk':'static-illustration',developmentStatus:'coming-soon',releaseType:'preview',lucyMovementStatus:'coming-soon',characterAnimationStatus:'coming-soon',pageIndex:reading().index,pageCount:pages().length,detailOpen:reading().detail,frameCount:activeViewpoint==='Gravity'?5:activeViewpoint==='Art'?6:0,renderResolution:null,stillResolution:activeViewpoint==='Michael'?[1536,736]:activeViewpoint==='Lucy'?[1536,768]:[1672,941],stopImageVisible:false,roomImageVisible:!room.hidden,artImageVisible:!artScene.hidden,workshopImageVisible:!workshopScene.hidden,openDialog:document.querySelector('dialog[open]')?.id||null,videoTime:0,ready:activeViewpoint==='Michael'?$('lm-city').complete&&$('lm-city').naturalWidth>0:activeViewpoint==='Lucy'?room.complete&&room.naturalWidth>0:(roomImages[activeViewpoint]?.naturalWidth>0||activeViewpoint==='Meet'||activeViewpoint==='Gravity')})};
 renderReading();
@@ -719,6 +766,7 @@ renderReading();
 for(const id of ['invitation','show-invitation'])$('book-reading').append($(id));
 syncView();
 hideReading();
+syncFullPhoto();
 document.querySelector('.book-page').append($('pov-controls'));
 if(location.hash.toLowerCase()==='#study-door'&&!mediaLens)mediaLens='michael';
 const initialView=viewFromHash();
@@ -743,12 +791,7 @@ $('next-garden').onclick=()=>selectViewpoint('Garden');
 $('garden-perspective').onclick=()=>{
   const scene=dualScenes[activeViewpoint];
   if(!scene||switching)return;
-  scene.positions[scene.perspective]=reading().index;
-  scene.perspective=scene.perspective==='Michael'?'Lucy':'Michael';
-  reading().index=scene.positions[scene.perspective];
-  syncPerspective();
-  showReading();
-  $('reading-content').scrollTop=0;
+  switchStoryLens(scene.perspective==='Michael'?'lucy':'michael');
 };
 (() => {
   const map = $('space-map'), opener = $('open-space-map'), player=$('pov-video');
@@ -801,8 +844,8 @@ $('garden-perspective').onclick=()=>{
   for(const from of [opener,$('stop-space-map'),$('pov-switch')])from.addEventListener('click',showMap);
   map.addEventListener('close',()=>{if(!navigating)restoreFocus.focus({preventScroll:true});});
   for(const stop of stops)stop.addEventListener('click',async()=>{
-    navigating=true; mediaLens=pendingLens;
-    try { await selectViewpoint(stop.dataset.view); opener.focus({preventScroll:true}); }
+    navigating=true;
+    try { await switchStoryLens(pendingLens,stop.dataset.view); opener.focus({preventScroll:true}); }
     finally { navigating=false; }
   });
   $('pov-photo').addEventListener('error',()=>{

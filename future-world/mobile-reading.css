@@ -1,0 +1,68 @@
+/* Flow-based illustrations on phones: a photo's intrinsic ratio sets its height. */
+#full-scene-photo[hidden],
+html[lang="en"] #full-scene-photo [lang="zh-Hant"],
+html:not([lang="en"]) #full-scene-photo [lang="en"] {display:none!important}
+#full-scene-photo {
+  display:none;min-height:44px;padding:.4rem .85rem;margin:0;
+  align-items:center;justify-content:center;align-self:flex-end;
+  color:#fff3dc;background:#38141e;border:1px solid #b28a56;border-radius:0;
+  font:600 .84rem/1.3 system-ui;cursor:pointer;
+}
+#full-photo-dialog {
+  border:0;padding:0;position:fixed;inset:0;margin:auto;max-width:none;
+  width:100%;max-height:none;height:100%;border-radius:0;
+  background:#111;color:#fff;
+}
+#full-photo-dialog[open] {display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#full-photo-dialog::backdrop {background:#111}
+#full-photo-dialog .full-photo-top {display:flex;justify-content:flex-end;padding:max(.35rem,env(safe-area-inset-top)) max(.65rem,env(safe-area-inset-right)) .35rem}
+#full-photo-dialog :is(button,a) {padding:.65rem;min-height:44px;color:#fff;background:#242424;border:1px solid #888;text-decoration:none;font:600 .9rem system-ui}
+#full-photo-dialog img {display:block;min-height:0;width:100%;height:100%;object-fit:contain}
+#full-photo-dialog .full-photo-bottom {text-align:center;padding:.55rem .8rem max(.7rem,env(safe-area-inset-bottom))}
+@media(max-width:720px), (max-height:520px) and (pointer:coarse) {
+  html:has(> body.atelier-story > main #scene), body.atelier-story:has(> main #scene) {
+    height:auto; min-height:100dvh;overflow-y:auto;
+  }
+  html:has(> body.atelier-story > main #scene) {overflow-anchor:none;scrollbar-gutter:auto}
+  body.atelier-story:has(> main #scene) {display:flex;flex-direction:column;}
+  body.atelier-story:has(> main #scene) > header {
+    position:relative;inset:auto;order:-2;min-width:0;pointer-events:auto;
+  }
+  body.atelier-story:has(> main #scene) > .site-language-bar {
+    position:relative;inset:auto;order:-1;align-self:stretch;
+    margin:0;padding:.14rem max(.7rem,env(safe-area-inset-right));
+  }
+  body.atelier-story:has(> main #scene) > .site-language-bar button {min-height:44px}
+  body.atelier-story:has(> main #scene) > main {
+    position:relative;inset:auto;display:flex;flex-direction:column;width:100%;min-height:0;
+  }
+  body.atelier-story main > #scene {
+    position:relative;inset:auto;display:flex;flex-direction:column;
+    height:auto;min-height:0;width:100%;aspect-ratio:auto;overflow:hidden;background:#080909;
+  }
+  body.atelier-story main > #scene > #pov-media {
+    position:relative;inset:auto;display:block;width:100%;min-height:0;
+  }
+  body.atelier-story #scene :is(#lm-city,#lucy-room,#art-scene,#workshop-scene,#garden-scene,#pov-photo):not([hidden]) {
+    position:relative;inset:auto;min-height:0;width:100%;height:auto;
+    max-width:none;max-height:none;aspect-ratio:auto;object-fit:contain;object-position:center;
+  }
+  body.atelier-story #scene #pov-photo:not([hidden]) {display:block;}
+  body.atelier-story:is([data-viewpoint="Lucy"],[data-viewpoint="Art"],[data-viewpoint="Workshop"],[data-viewpoint="Garden"]) #scene > #lm-city {display:none}
+  body.atelier-story #scene:has(> iframe:not([hidden])) > img {display:none}
+  body.atelier-story #scene:has(> iframe:not([hidden])) #full-scene-photo {display:none}
+  body.atelier-story #scene > :is(#art-walk,#gravity-walk):not([hidden]) {
+    position:relative;inset:auto;display:block;width:100%;height:calc(56.25vw + 9.5rem);
+  }
+  body.atelier-story #scene #pov-empty:not([hidden]) {
+    position:relative;inset:auto;min-height:7.5rem;height:auto;display:grid;width:100%;
+  }
+  body.atelier-story #scene #pov-video:not([hidden]),
+  body.atelier-story #scene #lucy-cut:not([hidden]) {
+    position:relative;inset:auto;min-height:0;width:100%;height:auto;aspect-ratio:16/9;
+  }
+  body.scene-film-open #scene > img,body.scene-film-open #full-scene-photo {display:none!important}
+  #full-scene-photo:not([hidden]) {display:inline-flex;}
+  body.atelier-story #space-map .map-thumb img {object-fit:contain}
+  html[lang="en"] body.atelier-story .scenes img {aspect-ratio:auto;height:auto;object-fit:contain}
+}
