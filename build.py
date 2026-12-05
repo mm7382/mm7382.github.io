@@ -168,7 +168,15 @@ def llms():
         lines.append(f"- [{a['name']} {a['en']}]({BASE}/{a['slug']}/): {a['llms']}")
     import re, glob
     lines += [
-        "", "## Personal site",
+        "",
+        "## Free AI workflow resources / 免費 AI 工作流程資源",
+        "",
+        "- [AI 任務交辦產生器 / AI Task Brief Builder](https://mm7382.github.io/pec-ai-agent-training/ai-task-brief.html): Free browser tool for writing a five-field task brief and copying Markdown. No account. [English](https://mm7382.github.io/pec-ai-agent-training/ai-task-brief.html?lang=en).",
+        "- [怎麼把 AI 交辦寫成可驗收的任務？](https://mm7382.github.io/pec-ai-agent-training/journal-ai-task-brief-example.html): A worked example that turns a mobile-navigation request into measurable checks. [English](https://mm7382.github.io/pec-ai-agent-training/journal-ai-task-brief-example-en.html).",
+        "- [AI Agent 實作工具包 / AI Agent Workflow Kit](https://mm7382.github.io/pec-ai-agent-training/ai-agent-workflow-kit.html): Downloadable Markdown templates for task briefs, code review and human-reviewed shared memory. [English](https://mm7382.github.io/pec-ai-agent-training/ai-agent-workflow-kit.html#english).",
+        "- [Claude Code 與 Codex 共用記憶範本](https://mm7382.github.io/pec-ai-agent-training/journal-one-brain-many-agents.html#shared-memory-template-zh): Starter note and three checks for a shared project decision. [English template and case study](https://mm7382.github.io/pec-ai-agent-training/journal-one-brain-many-agents-deep-dive.html#reviewed-memory-template).",
+        "",
+        "## Personal site",
         "- [Future Lab](https://mm7382.github.io/pec-ai-agent-training/): AI agent learning hub with public methods, tutorials and engineering notes (zh-Hant). Details: https://mm7382.github.io/pec-ai-agent-training/llms.txt",
         "- [About Future Lab](https://mm7382.github.io/pec-ai-agent-training/about.html): Working method, public projects, deliverables and how a collaboration runs.",
         "- [Which tasks suit an AI agent?](https://mm7382.github.io/pec-ai-agent-training/ai-agent-workflow-fit.html): Four questions to judge whether one task is ready for an AI agent pilot.",

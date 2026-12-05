@@ -28,6 +28,13 @@
 - [Shilai Zi Wei (English)](https://mm7382.github.io/ziwei/en/): English page for the Zi Wei Dou Shu (Purple Star Astrology) course app: lesson list, how sources are labelled, free vs member, privacy, FAQ, plus links to the free browser tool and the English beginner articles.
 - [Shilai Astrology (English)](https://mm7382.github.io/astrology/en/): English page for the Western astrology course app: lesson list, how an unknown birth time is handled, free vs member, privacy, FAQ, plus links to the free browser tool and the English beginner articles.
 
+## Free AI workflow resources / 免費 AI 工作流程資源
+
+- [AI 任務交辦產生器 / AI Task Brief Builder](https://mm7382.github.io/pec-ai-agent-training/ai-task-brief.html): Free browser tool for writing a five-field task brief and copying Markdown. No account. [English](https://mm7382.github.io/pec-ai-agent-training/ai-task-brief.html?lang=en).
+- [怎麼把 AI 交辦寫成可驗收的任務？](https://mm7382.github.io/pec-ai-agent-training/journal-ai-task-brief-example.html): A worked example that turns a mobile-navigation request into measurable checks. [English](https://mm7382.github.io/pec-ai-agent-training/journal-ai-task-brief-example-en.html).
+- [AI Agent 實作工具包 / AI Agent Workflow Kit](https://mm7382.github.io/pec-ai-agent-training/ai-agent-workflow-kit.html): Downloadable Markdown templates for task briefs, code review and human-reviewed shared memory. [English](https://mm7382.github.io/pec-ai-agent-training/ai-agent-workflow-kit.html#english).
+- [Claude Code 與 Codex 共用記憶範本](https://mm7382.github.io/pec-ai-agent-training/journal-one-brain-many-agents.html#shared-memory-template-zh): Starter note and three checks for a shared project decision. [English template and case study](https://mm7382.github.io/pec-ai-agent-training/journal-one-brain-many-agents-deep-dive.html#reviewed-memory-template).
+
 ## Personal site
 - [Future Lab](https://mm7382.github.io/pec-ai-agent-training/): Original films, interactive fiction, autonomous AI worlds, and practical notes on building with AI agents. Details: https://mm7382.github.io/pec-ai-agent-training/llms.txt
 - [聖誕襪裡的信 / A Letter in the Stocking](https://mm7382.github.io/pec-ai-agent-training/christmas-letter/): The first nine shots of an original, wordless Christmas animation in a 72-second prologue. [English viewing page](https://mm7382.github.io/pec-ai-agent-training/christmas-letter/en/) · [Bilingual press kit](https://mm7382.github.io/pec-ai-agent-training/christmas-letter/press.html).
