@@ -291,7 +291,7 @@
   let starting = false;
   let playing = false;
   const music = new Audio();
-  music.src = '/assets/future-lab-silent-night.m4a';
+  music.src = '/assets/future-lab-deck-the-halls.m4a';
   music.loop = true;
   music.preload = 'none';
 
@@ -306,7 +306,7 @@
   credit.id = 'christmas-music-credit';
   credit.dataset.userContent = '';
   credit.style.cssText = 'margin:0;padding:.45rem 4vw;color:#f6e9d2;background:#380f18;text-align:center;font:400 .75rem/1.5 system-ui';
-  credit.innerHTML = '<a style="color:inherit" href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100075">“Silent Night” · Kevin MacLeod (incompetech.com)</a> · <a style="color:inherit" rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> <span></span>';
+  credit.innerHTML = '<a style="color:inherit" href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100368">“Deck the Halls B” · Kevin MacLeod (incompetech.com)</a> · <a style="color:inherit" rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> <span></span>';
   const changes = credit.lastElementChild;
   (document.querySelector('.lab-traffic-footer,footer') || button).after(credit);
 
