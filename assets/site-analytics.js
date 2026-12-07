@@ -262,6 +262,7 @@
    '/pec-ai-agent-training/ai-task-brief-en.html':'ai_task_brief',
    '/pec-ai-agent-training/experiments/pyramid/visual-v2.html':'pyramid_replay',
    '/pec-ai-agent-training/ai-task-brief-challenge.html':'task_brief_challenge',
+   '/pec-ai-agent-training/journal-i-swear-beyond-words-en.html':'feelings_beyond_words',
   };
   const shareCampaign=shareCampaigns[path];
   if(shareCampaign){
