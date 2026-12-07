@@ -199,17 +199,19 @@
  session.lastSeen=now;write(sessionKey,session);
  let viewedAt=new Date().toISOString();
  const skybridgeArticle=['/pec-ai-agent-training/journal-dienach-3906.html','/pec-ai-agent-training/journal-dienach-3906-en.html'].includes(location.pathname);
- let skybridgeOpened=false;
- function recordSkybridge(event){
+ const beginnerQuiz=location.pathname==='/learn/first-lesson-quiz.html';
+ let outboundOpened=false;
+ const quizStoreLinks='a[href="https://apps.apple.com/tw/app/id6816324095"],a[href="https://apps.apple.com/tw/app/id6821574290"]';
+ const outboundSelector=beginnerQuiz?quizStoreLinks:'#dienach-skybridge a[data-track-skybridge]';
+ function recordOutbound(event){
   if(!event.isTrusted||event.defaultPrevented||(event.type==='auxclick'&&event.button!==1))return;
-  const link=event.target.closest?.('#dienach-skybridge a[data-track-skybridge]');
-  if(!link)return;
-  skybridgeOpened=true;
+  if(!event.target.closest?.(outboundSelector))return;
+  outboundOpened=true;
   flush();
  }
- if(skybridgeArticle){
-  document.addEventListener('click',recordSkybridge);
-  document.addEventListener('auxclick',recordSkybridge);
+ if(skybridgeArticle||beginnerQuiz){
+  document.addEventListener('click',recordOutbound);
+  document.addEventListener('auxclick',recordOutbound);
  }
 
 
@@ -246,6 +248,12 @@
    }
    if(params.get('utm_source')==='short_video'&&params.get('utm_campaign')==='christmas_prologue'){
     return {source:'short_video',medium:'social',campaign:'christmas_prologue'};
+   }
+  }
+  if(beginnerQuiz){
+   const params=new URLSearchParams(location.search);
+   if(params.get('utm_source')==='rss'&&params.get('utm_medium')==='referral'&&params.get('utm_campaign')==='first_lesson_quiz'){
+    return {source:'rss',medium:'referral',campaign:'first_lesson_quiz'};
    }
   }
   const shareCampaigns={
@@ -292,11 +300,11 @@
   return guideAttribution();
  }
  function flush(){if(sent||blocked())return;sent=true;session.lastSeen=Date.now();write(sessionKey,session);
-  const payload={type:'page_summary',occurredAt:viewedAt,page:{path:window.location.pathname,title:window.location.pathname},detail:{visitorId:visitor.id,sessionId:session.id,referrer:session.referrer,utm:trafficAttribution(),contentType:'other',...(skybridgeArticle?{outboundClicks:Number(skybridgeOpened)}:{})},userAgent:navigator.userAgent,language:navigator.language};
+  const payload={type:'page_summary',occurredAt:viewedAt,page:{path:window.location.pathname,title:window.location.pathname},detail:{visitorId:visitor.id,sessionId:session.id,referrer:session.referrer,utm:trafficAttribution(),contentType:'other',...(skybridgeArticle||beginnerQuiz?{outboundClicks:Number(outboundOpened)}:{})},userAgent:navigator.userAgent,language:navigator.language};
   try{fetch(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(payload),keepalive:true}).catch(()=>{})}catch{}
  }
- window.addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(!skybridgeArticle&&document.visibilityState==='hidden')flush()});
- window.addEventListener('pageshow',e=>{if(e.persisted){sent=false;skybridgeOpened=false;viewedAt=new Date().toISOString()}});
+ window.addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(!skybridgeArticle&&!beginnerQuiz&&document.visibilityState==='hidden')flush()});
+ window.addEventListener('pageshow',e=>{if(e.persisted){sent=false;outboundOpened=false;viewedAt=new Date().toISOString()}});
  window.MALAnalytics={flush,isExcluded:excluded,setExcluded:value=>{try{localStorage.setItem(excludedKey,String(!!value))}catch{}},recordAction:()=>{},recordSearch:()=>{}};
  const addNotice=()=>{if(document.querySelector('.mal-privacy-notice'))return;const f=document.createElement('footer');f.className='mal-privacy-notice';f.style.cssText='padding:20px;margin-top:24px;text-align:center;font:12px/1.7 system-ui;color:inherit';const a=document.createElement('a');a.href='/pec-ai-agent-training/privacy.html';a.textContent='匿名流量統計與隱私說明';f.append(a);document.body.append(f)};
  if(!labPage)afterDocument(addNotice);
