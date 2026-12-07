@@ -258,8 +258,10 @@
   const shareCampaign=shareCampaigns[path];
   if(shareCampaign){
    const params=new URLSearchParams(location.search);
-   if(params.get('utm_source')==='reader_share'&&params.get('utm_medium')==='referral'&&params.get('utm_campaign')===shareCampaign){
-    return {source:'reader_share',medium:'referral',campaign:shareCampaign};
+   const source=params.get('utm_source');
+   const allowed=source==='reader_share'||(shareCampaign==='task_brief_challenge'&&['reader_embed','github'].includes(source));
+   if(allowed&&params.get('utm_medium')==='referral'&&params.get('utm_campaign')===shareCampaign){
+    return {source,medium:'referral',campaign:shareCampaign};
    }
   }
   const nileStory=nileStoryAttribution(path);
