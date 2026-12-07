@@ -248,16 +248,17 @@
     return {source:'short_video',medium:'social',campaign:'christmas_prologue'};
    }
   }
-  const toolCampaigns={
+  const shareCampaigns={
    '/pec-ai-agent-training/ai-agent-workflow-kit.html':'workflow_kit',
    '/pec-ai-agent-training/ai-task-brief.html':'ai_task_brief',
    '/pec-ai-agent-training/ai-task-brief-en.html':'ai_task_brief',
+   '/pec-ai-agent-training/experiments/pyramid/visual-v2.html':'pyramid_replay',
   };
-  const toolCampaign=toolCampaigns[path];
-  if(toolCampaign){
+  const shareCampaign=shareCampaigns[path];
+  if(shareCampaign){
    const params=new URLSearchParams(location.search);
-   if(params.get('utm_source')==='reader_share'&&params.get('utm_medium')==='referral'&&params.get('utm_campaign')===toolCampaign){
-    return {source:'reader_share',medium:'referral',campaign:toolCampaign};
+   if(params.get('utm_source')==='reader_share'&&params.get('utm_medium')==='referral'&&params.get('utm_campaign')===shareCampaign){
+    return {source:'reader_share',medium:'referral',campaign:shareCampaign};
    }
   }
   const nileStory=nileStoryAttribution(path);
