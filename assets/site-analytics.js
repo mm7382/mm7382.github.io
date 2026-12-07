@@ -259,6 +259,9 @@
   if(shareCampaign){
    const params=new URLSearchParams(location.search);
    const source=params.get('utm_source');
+   if(shareCampaign==='task_brief_challenge'&&source==='review_article'&&params.get('utm_medium')==='internal'&&params.get('utm_campaign')===shareCampaign){
+    return {source,medium:'internal',campaign:shareCampaign};
+   }
    const allowed=source==='reader_share'||(shareCampaign==='task_brief_challenge'&&['reader_embed','github','rss','handout'].includes(source));
    if(allowed&&params.get('utm_medium')==='referral'&&params.get('utm_campaign')===shareCampaign){
     return {source,medium:'referral',campaign:shareCampaign};
