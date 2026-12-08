@@ -268,6 +268,13 @@
     return {source:'rss',medium:'referral',campaign:appFeedCampaign};
    }
   }
+  if(path==='/pec-ai-agent-training/journal.html'){
+   const params=new URLSearchParams(location.search);
+   const source=params.get('utm_source');
+   if(['vocus','medium','github'].includes(source)&&params.get('utm_medium')==='referral'&&params.get('utm_campaign')==='daily_journal'){
+    return {source,medium:'referral',campaign:'daily_journal'};
+   }
+  }
   const shareCampaigns={
    '/pec-ai-agent-training/ai-agent-workflow-kit.html':'workflow_kit',
    '/pec-ai-agent-training/ai-task-brief.html':'ai_task_brief',
