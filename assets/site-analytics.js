@@ -202,14 +202,15 @@
  const beginnerQuiz=location.pathname==='/learn/first-lesson-quiz.html';
  const appPages={
   '/pec-ai-agent-training/yijian-app.html':{web:'/yijian-web/',id:'6816324095'},
-  '/pec-ai-agent-training/ziwei-app.html':{web:'/ziwei-web/',id:'6821574290'}
+  '/pec-ai-agent-training/ziwei-app.html':{web:'/ziwei-web/',id:'6821574290'},
+  '/learn/en/how-to-read-hexagram-lines.html':{store:'us',id:'6816324095'}
  };
  const appPage=appPages[location.pathname];
  const tracksOutbound=skybridgeArticle||beginnerQuiz||Boolean(appPage);
  let outboundOpened=false;
  const quizStoreLinks='a[href="https://apps.apple.com/tw/app/id6816324095"],a[href="https://apps.apple.com/tw/app/id6821574290"]';
  const outboundSelector=appPage
-  ? 'a[href="https://apps.apple.com/tw/app/id'+appPage.id+'"]'
+  ? 'a[href="https://apps.apple.com/'+(appPage.store||'tw')+'/app/id'+appPage.id+'"]'
   : beginnerQuiz?quizStoreLinks:'#dienach-skybridge a[data-track-skybridge]';
  function recordOutbound(event){
   if(!event.isTrusted||event.defaultPrevented||(event.type==='auxclick'&&event.button!==1))return;
@@ -308,7 +309,7 @@
     return {source:'reader_share',medium:'referral',campaign:'eden_field_notes'};
    }
   }
-  if(appPage&&document.referrer){
+  if(appPage?.web&&document.referrer){
    const from=new URL(document.referrer);
    if(from.origin===location.origin&&from.pathname.startsWith(appPage.web)){
     return {source:'app_web',medium:'internal',campaign:'app_web_to_ios'};
