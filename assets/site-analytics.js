@@ -203,7 +203,7 @@
  const appPages={
   '/pec-ai-agent-training/yijian-app.html':{web:'/yijian-web/',id:'6816324095'},
   '/pec-ai-agent-training/ziwei-app.html':{web:'/ziwei-web/',id:'6821574290'},
-  '/learn/en/how-to-read-hexagram-lines.html':{store:'us',id:'6816324095'}
+  '/learn/en/how-to-read-hexagram-lines.html':{store:'us',id:'6816324095',feedCampaign:'yijian_english_lesson'}
  };
  const appPage=appPages[location.pathname];
  const tracksOutbound=skybridgeArticle||beginnerQuiz||Boolean(appPage);
@@ -259,10 +259,11 @@
     return {source:'short_video',medium:'social',campaign:'christmas_prologue'};
    }
   }
-  if(beginnerQuiz){
+  const appFeedCampaign=beginnerQuiz?'first_lesson_quiz':appPage?.feedCampaign;
+  if(appFeedCampaign){
    const params=new URLSearchParams(location.search);
-   if(params.get('utm_source')==='rss'&&params.get('utm_medium')==='referral'&&params.get('utm_campaign')==='first_lesson_quiz'){
-    return {source:'rss',medium:'referral',campaign:'first_lesson_quiz'};
+   if(params.get('utm_source')==='rss'&&params.get('utm_medium')==='referral'&&params.get('utm_campaign')===appFeedCampaign){
+    return {source:'rss',medium:'referral',campaign:appFeedCampaign};
    }
   }
   const shareCampaigns={
