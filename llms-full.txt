@@ -2222,7 +2222,7 @@ Birth-year transformations come from the stem of your birth year and sit permane
 
 ### Practise with an app
 
-To find those four stars on your own chart, SHILAI Ziwei is an iPhone course app that teaches you to read Zi Wei Dou Shu, and it is now available on the App Store. If you would rather not install an app, the free web version, SHILAI Ziwei on the web, needs no login: it lays out the twelve-palace chart and comes with 36 lessons, one of which covers the Four Transformations.
+To find those four stars on your own chart, SHILAI Ziwei: Chart & Learn is an iPhone course app that teaches you to read Zi Wei Dou Shu, and it is now available on the U.S. App Store. If you would rather not install an app, the free web version, SHILAI Ziwei on the web, needs no login: it lays out the twelve-palace chart and comes with 36 lessons, one of which covers the Four Transformations.
 
 More beginner guides・中文版 (Traditional Chinese)
 
@@ -2515,7 +2515,7 @@ Zi Wei Dou Shu has many schools, and one star can be described very differently 
 
 ### Criterion 3: Does it explain how the chart is built?
 
-A Zi Wei chart is based on the lunar birth date and the two-hour birth period. The Life Palace is fixed first, and the stars are then placed into the twelve palaces by rule. Some details differ between schools, such as how leap months are handled and how hour boundaries are treated. A learning app need not make you build the chart by hand, but it should state the rules it uses, and if the birth time is missing it should say the chart cannot be built rather than filling in a time.
+A Zi Wei chart is based on the lunar birth date and the two-hour birth period. The Life Palace is fixed first, and the stars are then placed into the twelve palaces by rule. Some details differ between schools, such as how leap months are handled and how hour boundaries are treated. A learning app need not make you build the chart by hand, but it should state the rules it uses, and if the birth time is missing it should explain whether a provisional chart is available, which time it uses, and what may change.
 
 ### Criterion 4: Does it present fixed verdicts?
 
@@ -2538,13 +2538,13 @@ Try the free content for a few days, then ask yourself: Can I point to my Life a
 - Do I need to build the chart myself to learn Zi Wei Dou Shu?: 
 Not necessarily. You can let a tool build the twelve-palace chart and focus on reading, but choose one that explains its rules so you know why each star sits where it does.
 - Can I learn without my birth time?: 
-You can learn the concepts, such as the twelve palaces, the Life and Body Palaces and the major stars. Building your own chart requires the birth hour.
+You can learn the twelve palaces, the Life and Body Palaces, and the major stars. The actual birth hour is needed for a confirmed chart; a provisional chart can be used for practice.
 - What do people most often overlook when choosing a Zi Wei app?: 
 Sources and privacy. Check whether explanations show their source layer, whether an account is required and whether data is uploaded.
 
 ### Practise with an app
 
-To be upfront about my own app against these criteria: SHILAI Ziwei builds your twelve-palace chart from your birth details and teaches you to read it through lessons. The three free lessons cover palaces, branches and stars; the Life and Body Palaces; and finding the major stars in your Life Palace, and they can be finished before entering a birthday. Each lesson follows four steps (everyday question, illustrated explanation, your own chart, practice question), with notes and a mistakes notebook. Every explanation is labelled as classical passage, plain-language restatement or the project's own wording, with classical lines taken only from volumes 1–3 of the Ziwei Doushu Quanshu, and it gives no fortune verdicts. Without a birth time, the app says plainly that a chart cannot be built. No account is needed and nothing is uploaded to a server. Preview the twelve-palace chart and the first three free lessons at Future Lab to see how the app fits these criteria.
+To be upfront about my own app against these criteria: SHILAI Ziwei builds your twelve-palace chart from your birth details and teaches you to read it through lessons. The three free lessons cover palaces, branches and stars; the Life and Body Palaces; and finding the major stars in your Life Palace, and they can be finished before entering a birthday. Each lesson follows four steps (everyday question, illustrated explanation, your own chart, practice question), with notes and a mistakes notebook. Every explanation is labelled as classical passage, plain-language restatement or the project's own wording, with classical lines taken only from volumes 1–3 of the Ziwei Doushu Quanshu, and it gives no fortune verdicts. If the birth time is unknown, the app uses noon for a provisional chart and labels the time as provisional throughout. No account is needed and nothing is uploaded to a server. Preview the twelve-palace chart and the first three free lessons at Future Lab to see how the app fits these criteria.
 
 More beginner guides・中文版 (Traditional Chinese)
 
@@ -3093,7 +3093,7 @@ No. Both the Life and Body Palaces need the birth hour; if the hour is uncertain
 
 ### Practise with an app
 
-The second free lesson in SHILAI Ziwei is exactly "The Life Palace and the Body Palace". The app builds your twelve-palace chart from your birth details so you can find both positions on your own chart, and the first three lessons can be finished without entering a birthday. Every explanation is labelled as classical passage, plain-language restatement or the project's own wording, with classical lines taken only from volumes 1–3 of the Ziwei Doushu Quanshu. The app is coming soon.
+The second free lesson in SHILAI Ziwei: Chart & Learn is exactly "The Life Palace and the Body Palace". The app builds your twelve-palace chart from your birth details so you can find both positions on your own chart, and the first three lessons can be finished without entering a birthday. Every explanation is labelled as classical passage, plain-language restatement or the project's own wording, with classical lines taken only from volumes 1–3 of the Ziwei Doushu Quanshu. The iPhone app is available on the U.S. App Store.
 
 More beginner guides・中文版 (Traditional Chinese)
 
@@ -3306,7 +3306,7 @@ That is an empty palace. A common approach is to borrow the opposite palace's ma
 
 ### Practise with an app
 
-The third free lesson in SHILAI Ziwei is "Finding the major stars in your Life Palace". The app builds your twelve-palace chart from your birth details so you can learn the stars on your own chart, and the first three lessons can be finished without entering a birthday. Every explanation is labelled as classical passage, plain-language restatement or the project's own wording, with classical lines taken only from volumes 1–3 of the Ziwei Doushu Quanshu, and it gives no fortune verdicts. The app is coming soon.
+The third free lesson in SHILAI Ziwei: Chart & Learn is "Finding the major stars in your Life Palace". The app builds your twelve-palace chart from your birth details so you can learn the stars on your own chart, and the first three lessons can be finished without entering a birthday. Every explanation is labelled as classical passage, plain-language restatement or the project's own wording, with classical lines taken only from volumes 1–3 of the Ziwei Doushu Quanshu, and it gives no fortune verdicts. The iPhone app is available on the U.S. App Store.
 
 For a deeper, star-by-star reference, see The fourteen major stars: a reference table.
 
@@ -3830,7 +3830,7 @@ No. Chart tools print the grade for you. At the start it is enough to recognise 
 
 ### Practise with an app
 
-To see these labels on your own chart, SHILAI Ziwei is an iPhone course app that teaches you to read Zi Wei Dou Shu, and it is now available on the App Store. If you would rather not install an app, the free web version, SHILAI Ziwei on the web, needs no login: it lays out the twelve-palace chart with its stars and comes with 36 lessons you can read in order.
+To see these labels on your own chart, SHILAI Ziwei: Chart & Learn is an iPhone course app that teaches you to read Zi Wei Dou Shu, and it is now available on the U.S. App Store. If you would rather not install an app, the free web version, SHILAI Ziwei on the web, needs no login: it lays out the twelve-palace chart with its stars and comes with 36 lessons you can read in order.
 
 More beginner guides・中文版 (Traditional Chinese)
 
@@ -4899,7 +4899,7 @@ Broadly yes, though some have alternative names: the Friends Palace is also call
 
 ### Practise with an app
 
-To practise on your own chart, SHILAI Ziwei builds your twelve-palace chart from your birth details and teaches you to read it through lessons. The three free lessons cover palaces, branches and stars; the Life and Body Palaces; and finding the major stars in your Life Palace, and you can finish them before entering a birthday. Every explanation is labelled as classical passage, plain-language restatement or the project's own wording. The app is coming soon.
+To practise on your own chart, SHILAI Ziwei: Chart & Learn builds your twelve-palace chart from your birth details and teaches you to read it through lessons. The three free lessons cover palaces, branches and stars; the Life and Body Palaces; and finding the major stars in your Life Palace, and you can finish them before entering a birthday. Every explanation is labelled as classical passage, plain-language restatement or the project's own wording. The iPhone app is available on the U.S. App Store.
 
 More beginner guides・中文版 (Traditional Chinese)
 
@@ -4960,7 +4960,7 @@ Usually it is easier to get started, because stems, branches and the Five Phases
 
 ### Practise with an app
 
-I have made a learning tool for each, so you can follow whichever you choose: Shilai – Bazi calculates the four pillars and teaches through twenty plain-language lessons starting from the pillars, stems, branches and the Five Phases, with the first three free; it is in App Store review. SHILAI Ziwei builds a twelve-palace chart, and its three free lessons can be finished before entering a birthday; it is coming soon. Neither needs an account, and every explanation shows its source layer.
+I have made a learning tool for each, so you can follow whichever you choose: Shilai – Bazi calculates the four pillars and teaches through twenty plain-language lessons starting from the pillars, stems, branches and the Five Phases, with the first three free; it is in App Store review. SHILAI Ziwei: Chart & Learn builds a twelve-palace chart, and its three free lessons can be finished before entering a birthday; the iPhone app is available on the U.S. App Store. Neither needs an account, and every explanation shows its source layer.
 
 More beginner guides・中文版 (Traditional Chinese)
 
