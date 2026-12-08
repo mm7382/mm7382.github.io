@@ -200,16 +200,24 @@
  let viewedAt=new Date().toISOString();
  const skybridgeArticle=['/pec-ai-agent-training/journal-dienach-3906.html','/pec-ai-agent-training/journal-dienach-3906-en.html'].includes(location.pathname);
  const beginnerQuiz=location.pathname==='/learn/first-lesson-quiz.html';
+ const appPages={
+  '/pec-ai-agent-training/yijian-app.html':{web:'/yijian-web/',id:'6816324095'},
+  '/pec-ai-agent-training/ziwei-app.html':{web:'/ziwei-web/',id:'6821574290'}
+ };
+ const appPage=appPages[location.pathname];
+ const tracksOutbound=skybridgeArticle||beginnerQuiz||Boolean(appPage);
  let outboundOpened=false;
  const quizStoreLinks='a[href="https://apps.apple.com/tw/app/id6816324095"],a[href="https://apps.apple.com/tw/app/id6821574290"]';
- const outboundSelector=beginnerQuiz?quizStoreLinks:'#dienach-skybridge a[data-track-skybridge]';
+ const outboundSelector=appPage
+  ? 'a[href="https://apps.apple.com/tw/app/id'+appPage.id+'"]'
+  : beginnerQuiz?quizStoreLinks:'#dienach-skybridge a[data-track-skybridge]';
  function recordOutbound(event){
   if(!event.isTrusted||event.defaultPrevented||(event.type==='auxclick'&&event.button!==1))return;
   if(!event.target.closest?.(outboundSelector))return;
   outboundOpened=true;
   flush();
  }
- if(skybridgeArticle||beginnerQuiz){
+ if(tracksOutbound){
   document.addEventListener('click',recordOutbound);
   document.addEventListener('auxclick',recordOutbound);
  }
@@ -300,13 +308,19 @@
     return {source:'reader_share',medium:'referral',campaign:'eden_field_notes'};
    }
   }
+  if(appPage&&document.referrer){
+   const from=new URL(document.referrer);
+   if(from.origin===location.origin&&from.pathname.startsWith(appPage.web)){
+    return {source:'app_web',medium:'internal',campaign:'app_web_to_ios'};
+   }
+  }
   return guideAttribution();
  }
  function flush(){if(sent||blocked())return;sent=true;session.lastSeen=Date.now();write(sessionKey,session);
-  const payload={type:'page_summary',occurredAt:viewedAt,page:{path:window.location.pathname,title:window.location.pathname},detail:{visitorId:visitor.id,sessionId:session.id,referrer:session.referrer,utm:trafficAttribution(),contentType:'other',...(skybridgeArticle||beginnerQuiz?{outboundClicks:Number(outboundOpened)}:{})},userAgent:navigator.userAgent,language:navigator.language};
+  const payload={type:'page_summary',occurredAt:viewedAt,page:{path:window.location.pathname,title:window.location.pathname},detail:{visitorId:visitor.id,sessionId:session.id,referrer:session.referrer,utm:trafficAttribution(),contentType:'other',...(tracksOutbound?{outboundClicks:Number(outboundOpened)}:{})},userAgent:navigator.userAgent,language:navigator.language};
   try{fetch(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(payload),keepalive:true}).catch(()=>{})}catch{}
  }
- window.addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(!skybridgeArticle&&!beginnerQuiz&&document.visibilityState==='hidden')flush()});
+ window.addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(!tracksOutbound&&document.visibilityState==='hidden')flush()});
  window.addEventListener('pageshow',e=>{if(e.persisted){sent=false;outboundOpened=false;viewedAt=new Date().toISOString()}});
  window.MALAnalytics={flush,isExcluded:excluded,setExcluded:value=>{try{localStorage.setItem(excludedKey,String(!!value))}catch{}},recordAction:()=>{},recordSearch:()=>{}};
  const addNotice=()=>{if(document.querySelector('.mal-privacy-notice'))return;const f=document.createElement('footer');f.className='mal-privacy-notice';f.style.cssText='padding:20px;margin-top:24px;text-align:center;font:12px/1.7 system-ui;color:inherit';const a=document.createElement('a');a.href='/pec-ai-agent-training/privacy.html';a.textContent='匿名流量統計與隱私說明';f.append(a);document.body.append(f)};
