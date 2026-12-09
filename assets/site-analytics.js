@@ -313,6 +313,12 @@
      return {source,medium:'referral',campaign};
     }
    }
+   if(document.referrer){
+    const from=new URL(document.referrer);
+    if(from.origin===location.origin&&['/pec-ai-agent-training/','/pec-ai-agent-training/index.html'].includes(from.pathname)){
+     return {source:'future_lab_home',medium:'internal',campaign:'eden_replay'};
+    }
+   }
   }
   if(isEdenReplay||['/pec-ai-agent-training/eden-ai-agents-shelter-water.html','/pec-ai-agent-training/journal-ai-world-lab-civilization-test.html'].includes(path)){
    const params=new URLSearchParams(location.search);
