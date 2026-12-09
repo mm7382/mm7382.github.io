@@ -306,6 +306,16 @@
   }
   const nileStory=nileStoryAttribution(path);
   if(nileStory)return nileStory;
+  const isAppExercise=/^\/pec-ai-agent-training\/i-ching-vs-ziwei(?:-en)?\.html$/.test(path);
+  if(isAppExercise&&document.referrer){
+   const from=new URL(document.referrer);
+   const guide=from.pathname.match(/^\/learn\/(en\/)?2027-(i-ching|ziwei)-year-guide\.html$/);
+   if(from.origin===location.origin&&guide){
+    const app=guide[2]==='i-ching'?'yijian':'ziwei';
+    const language=guide[1]?'en':'zh';
+    return {source:app+'_guide_'+language,medium:'internal',campaign:'app_exercise'};
+   }
+  }
   const isEdenReplay = /^\/pec-ai-agent-training\/eden-decision-replay(?:-en)?\.html$/.test(path);
   if(isEdenReplay){
    const params=new URLSearchParams(location.search);
