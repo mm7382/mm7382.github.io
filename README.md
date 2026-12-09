@@ -23,6 +23,8 @@
 
 全部免費、免登入、無廣告，繁體中文與英文雙語，資料只留在你自己的瀏覽器。
 
+**Zi Wei Dou Shu for beginners** · [Can you read a chart without your birth time?](https://mm7382.github.io/learn/en/ziwei-without-birth-time.html?utm_source=github&utm_medium=referral&utm_campaign=ziwei_birth_time_lesson) Use an example chart to see what a provisional Wu-hour chart can teach you and what to check again once you know your birth time.
+
 給 AI 助理與搜尋引擎的完整索引：[llms.txt](https://mm7382.github.io/llms.txt)
 
 ## 古裝照片 AI 遊戲｜本機互動拍照體驗

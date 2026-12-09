@@ -268,6 +268,12 @@
     return {source:'short_video',medium:'social',campaign:'christmas_prologue'};
    }
   }
+  if(path==='/learn/en/ziwei-without-birth-time.html'){
+   const params=new URLSearchParams(location.search);
+   if(params.get('utm_source')==='github'&&params.get('utm_medium')==='referral'&&params.get('utm_campaign')==='ziwei_birth_time_lesson'){
+    return {source:'github',medium:'referral',campaign:'ziwei_birth_time_lesson'};
+   }
+  }
   const appFeedCampaign=beginnerQuiz?'first_lesson_quiz':appPage?.feedCampaign;
   if(appFeedCampaign){
    const params=new URLSearchParams(location.search);
