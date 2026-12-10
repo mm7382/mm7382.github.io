@@ -77,6 +77,7 @@
 ## Learning articles (zh-Hant + en)
 - [相位是什麼？合相、對分、三分、四分、六分怎麼看｜What are aspects in a birth chart?](https://mm7382.github.io/learn/aspects.html)
 - [八字入門：四柱、天干地支與五行怎麼看｜Bazi for beginners](https://mm7382.github.io/learn/bazi-four-pillars.html)
+- [易經初九、六二、上六是什麼？六爻名稱對照與練習](https://mm7382.github.io/learn/i-ching-line-names.html): 用泰卦把爻位、陰陽名稱與擲幣時的動爻分開理解。
 - [動爻、本卦與之卦是什麼？｜What are changing lines, the primary hexagram and the resulting hexagram?](https://mm7382.github.io/learn/changing-lines.html)
 - [六十四卦是什麼？卦名、上下卦與卦序一次看懂｜What are the sixty-four hexagrams? Names, trigrams and order explained](https://mm7382.github.io/learn/sixty-four-hexagrams.html)
 - [乾卦是什麼意思？易經第一卦的卦辭與六爻白話解說｜What does the Qian hexagram mean? The first hexagram of the I Ching in plain words](https://mm7382.github.io/learn/qian-hexagram.html)
