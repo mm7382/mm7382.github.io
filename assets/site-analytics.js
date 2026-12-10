@@ -210,11 +210,14 @@
   '/ziwei-web/learn/':{id:'6821574290'}
  };
  const appPage=appPages[location.pathname.replace(/\/index\.html$/, '/')];
- const tracksOutbound=skybridgeArticle||beginnerQuiz||Boolean(appPage);
+ const isAppExercise=/^\/pec-ai-agent-training\/i-ching-vs-ziwei(?:-en)?\.html$/.test(location.pathname);
+ const tracksOutbound=skybridgeArticle||beginnerQuiz||isAppExercise||Boolean(appPage);
  let outboundOpened=false;
  const quizStoreLinks='a[href="https://apps.apple.com/tw/app/id6816324095"],a[href="https://apps.apple.com/tw/app/id6821574290"]';
+ const englishExerciseStoreLinks='a[href="https://apps.apple.com/app/id6816324095"],a[href="https://apps.apple.com/app/id6821574290"]';
  const outboundSelector=appPage
   ? 'a[href="https://apps.apple.com/'+(appPage.store||'tw')+'/app/id'+appPage.id+'"]'
+  : isAppExercise?quizStoreLinks+','+englishExerciseStoreLinks
   : beginnerQuiz?quizStoreLinks:'#dienach-skybridge a[data-track-skybridge]';
  function recordOutbound(event){
   if(!event.isTrusted||event.defaultPrevented||(event.type==='auxclick'&&event.button!==1))return;
@@ -313,7 +316,13 @@
   }
   const nileStory=nileStoryAttribution(path);
   if(nileStory)return nileStory;
-  const isAppExercise=/^\/pec-ai-agent-training\/i-ching-vs-ziwei(?:-en)?\.html$/.test(path);
+  if(isAppExercise){
+   const params=new URLSearchParams(location.search);
+   const source=params.get('utm_source');
+   if(['9to5mac','12rooms'].includes(source)&&params.get('utm_medium')==='referral'&&params.get('utm_campaign')==='app_exercise'){
+    return {source,medium:'referral',campaign:'app_exercise'};
+   }
+  }
   if(isAppExercise&&document.referrer){
    const from=new URL(document.referrer);
    const guide=from.pathname.match(/^\/learn\/(en\/)?2027-(i-ching|ziwei)-year-guide\.html$/);
