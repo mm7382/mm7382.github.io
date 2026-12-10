@@ -337,6 +337,9 @@
    const params=new URLSearchParams(location.search);
    const source=params.get('utm_source');
    const campaign=params.get('utm_campaign');
+   if(source==='yokily'&&campaign==='eden_replay'&&params.get('utm_medium')==='game_directory'){
+    return {source,medium:'game_directory',campaign};
+   }
    if(params.get('utm_medium')==='referral'){
     if(campaign==='eden_replay'&&['endless','still_online'].includes(source)){
      return {source,medium:'referral',campaign};
