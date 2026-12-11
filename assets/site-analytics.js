@@ -214,7 +214,16 @@
  };
  const appPage=appPages[location.pathname.replace(/\/index\.html$/, '/')];
  const isAppExercise=/^\/pec-ai-agent-training\/i-ching-vs-ziwei(?:-en)?\.html$/.test(location.pathname);
- const tracksOutbound=skybridgeArticle||beginnerQuiz||isAppExercise||Boolean(appPage);
+ // Each journal source has one measured next step, in either language.
+ const journalBase='/pec-ai-agent-training/';
+ const sourcePage=location.pathname.slice(journalBase.length);
+ let journalTarget;
+ if(location.pathname.startsWith(journalBase)){
+  if(sourcePage==='journal.html')journalTarget=/^journal-[\w-]+\.html$/;
+  else if(/^journal-is-the-future-written(?:-en)?\.html$/.test(sourcePage))journalTarget=/^\/future-world\/(?:en\/)?$/;
+  else if(/^journal-connector-fit(?:-en)?\.html$/.test(sourcePage))journalTarget=/^pec-training\/learn-sculta(?:-en)?\.html$/;
+ }
+ const tracksOutbound=Boolean(journalTarget)||skybridgeArticle||beginnerQuiz||isAppExercise||Boolean(appPage);
  let outboundOpened=false;
  const quizStoreLinks='a[href="https://apps.apple.com/tw/app/id6816324095"],a[href="https://apps.apple.com/tw/app/id6821574290"]';
  const englishExerciseStoreLinks='a[href="https://apps.apple.com/app/id6816324095"],a[href="https://apps.apple.com/app/id6821574290"]';
@@ -224,7 +233,14 @@
   : beginnerQuiz?quizStoreLinks:'#dienach-skybridge a[data-track-skybridge]';
  function recordOutbound(event){
   if(!event.isTrusted||event.defaultPrevented||(event.type==='auxclick'&&event.button!==1))return;
-  if(!event.target.closest?.(outboundSelector))return;
+  if(journalTarget){
+   const link=event.target.closest?.('main a[href]');
+   if(!link)return;
+   const target=new URL(link.href);
+   if(target.origin!==location.origin)return;
+   const path=target.pathname.startsWith(journalBase)?target.pathname.slice(journalBase.length):target.pathname;
+   if(!journalTarget.test(path))return;
+  }else if(!event.target.closest?.(outboundSelector))return;
   outboundOpened=true;
   flush();
  }
