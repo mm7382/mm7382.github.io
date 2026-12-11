@@ -86,6 +86,7 @@
 - [周易和易經有什麼不同？連山、歸藏與十翼一次說清楚｜Zhou Yi or Yi Jing: what is the difference? The Three Changes and the Ten Wings](https://mm7382.github.io/learn/zhouyi-vs-yijing.html)
 - [易經、八字、紫微、占星術語中英對照表｜Chinese divination glossary: I Ching, Bazi, Zi Wei and astrology terms](https://mm7382.github.io/learn/glossary.html)
 - [2027 水星逆行日期：三次水逆的起訖時間與星座｜Mercury Retrograde 2027 Dates: All Three Periods and Their Signs](https://mm7382.github.io/learn/mercury-retrograde-2027.html)
+- [2027 火星逆行日期：1 月 10 日到 4 月 1 日，從處女座退回獅子座｜Mars Retrograde 2027 Dates: January 10 to April 1, Virgo Back Into Leo](https://mm7382.github.io/learn/mars-retrograde-2027.html)
 - [彗星會逆行嗎？「逆行軌道」和占星的「行星逆行」是兩回事｜Do Comets Go Retrograde? Retrograde Orbits vs Planetary Retrogrades](https://mm7382.github.io/learn/comet-retrograde.html): 兩個中文都叫「逆行」、英文都叫 retrograde 的概念，其實是兩件事。占星的行星逆行是 apparent retrograde motion（星曆記為 Rx）：行星沒有真的倒退，是地球與該行星相對速度造成的視覺現象，有可計算的會合週期，水星到冥王星都會，每次幾週到幾個月後結束。天文學的逆行軌道是 retrograde orbit：天體真實的繞行方向與太陽系多數天體相反（多數天體從黃道北邊看是逆時針），是固定性質，不會結束，寫在軌道傾角裡——傾角大於 90 度即為逆行。哈雷彗星傾角約 162 度（相當於相對黃道傾斜約 18 度但反向繞行），約七十六年回到太陽附近一次，下一次約 2061 年，是最常被引用的逆行軌道例子。占星不收彗星，因為多數彗星週期極長或只來一次、亮度與可見性不穩定，沒有規律節奏可排入星曆；星曆不存在 Comet Rx 這個標記。唯一的邊界案例是凱龍星，同時登記為小行星 2060 與彗星 95P，占星會使用並標記它的逆行，但理由是它有穩定可算的軌道週期，不是因為它是彗星。彗星出現不預示事件：歷史上的凶兆說法是把罕見天象與記得住的事件事後配對。教學文章，不是事件預測。
 - [三枚銅錢起卦怎麼做？擲六次的規則與記錄方式｜How do you cast an I Ching hexagram with three coins?](https://mm7382.github.io/learn/coin-casting.html)
 - [易經要怎麼問問題？問卦前把問題寫清楚的五個原則｜How do you ask the I Ching a question?](https://mm7382.github.io/learn/ask-the-i-ching-a-question.html)
@@ -446,6 +447,7 @@
 - [Zhou Yi or Yi Jing: what is the difference? The Three Changes and the Ten Wings](https://mm7382.github.io/learn/en/zhouyi-vs-yijing.html)
 - [Chinese divination glossary: I Ching, Bazi, Zi Wei and astrology terms](https://mm7382.github.io/learn/en/glossary.html)
 - [Mercury Retrograde 2027 Dates: All Three Periods and Their Signs](https://mm7382.github.io/learn/en/mercury-retrograde-2027.html)
+- [Mars Retrograde 2027 Dates: January 10 to April 1, Virgo Back Into Leo](https://mm7382.github.io/learn/en/mars-retrograde-2027.html)
 - [Do Comets Go Retrograde? Retrograde Orbits vs Planetary Retrogrades](https://mm7382.github.io/learn/en/comet-retrograde.html)
 - [Zi Wei Dou Shu for beginners: the twelve palaces and the Life Palace](https://mm7382.github.io/learn/en/ziwei-twelve-palaces.html)
 - [Can you learn Zi Wei Dou Shu without a birth time?](https://mm7382.github.io/learn/en/ziwei-without-birth-time.html): An English sample-chart exercise and an explanation of the provisional Wu-hour setting in the iPhone app.
