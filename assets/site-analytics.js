@@ -206,7 +206,7 @@
   '/learn/i-ching-line-names.html':{id:'6816324095'},
   '/learn/en/how-to-read-hexagram-lines.html':{store:'us',id:'6816324095',feedCampaign:'yijian_english_lesson'},
   '/learn/en/hexagram-63-vs-64.html':{store:'us',id:'6816324095'},
-  '/learn/en/ziwei-without-birth-time.html':{store:'us',id:'6821574290'},
+  '/learn/en/ziwei-without-birth-time.html':{store:'us',id:'6821574290',feedCampaign:'ziwei_birth_time_rss'},
   '/learn/ziwei-without-birth-time.html':{id:'6821574290'},
   '/learn/ziwei-monthly/2026-12.html':{id:'6821574290'},
   '/learn/ziwei-monthly/2026-12-en.html':{store:'us',id:'6821574290'},
