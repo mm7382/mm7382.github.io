@@ -211,6 +211,7 @@
   '/learn/ziwei-without-birth-time.html':{id:'6821574290'},
   '/learn/ziwei-monthly/2026-12.html':{id:'6821574290'},
   '/learn/ziwei-monthly/2026-12-en.html':{store:'us',id:'6821574290'},
+  '/yijian-web/cast/en/':{store:'us',id:'6816324095'},
   '/yijian-web/lessons/1/en/':{store:'us',id:'6816324095'},
   '/ziwei-web/':{store:'us',id:'6821574290'},
   '/ziwei-web/learn/L01/':{id:'6821574290'},

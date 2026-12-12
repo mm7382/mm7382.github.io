@@ -55,7 +55,7 @@
    "@id": "https://mm7382.github.io/yijian-web/cast/en/#faq",
    "mainEntity": [
     {"@type": "Question", "name": "Do I need an account to cast a hexagram here?",
-     "acceptedAnswer": {"@type": "Answer", "text": "No. There is no sign-in, no email field and no payment. You choose a topic, throw the coins six times and read the result. Nothing is sent to a server."}},
+     "acceptedAnswer": {"@type": "Answer", "text": "No. There is no sign-in, no email field and no payment. You choose a topic, throw the coins six times and read the result. Your casting details stay in this browser. The site counts visits and App Store clicks anonymously."}},
     {"@type": "Question", "name": "Where are my castings stored?",
      "acceptedAnswer": {"@type": "Answer", "text": "In your own browser only. They are not synced to another device, and clearing your browser data clears them. There is no account to recover them from."}},
     {"@type": "Question", "name": "Can I use coins I threw myself instead of the button?",
@@ -72,6 +72,11 @@
 }
 </script>
 <script type="module" src="/yijian-web/assets/app.mjs?v=5"></script>
+<style>
+#cast-app-continue { display: none; }
+#cast-error:empty + #result:has(> section > h2) + #cast-app-continue { display: block; }
+</style>
+<script defer src="/assets/site-analytics.js?v=20261212-yijian-english-cast-store"></script>
 </head>
 <body class="museum-interior">
 <a class="skip" href="#main">Skip to content</a>
@@ -103,6 +108,7 @@
 </form>
 <p id="cast-error" role="alert"></p>
 <div id="result" tabindex="-1"></div>
+<p class="notice" id="cast-app-continue">Want to keep learning on iPhone? <a href="https://apps.apple.com/us/app/id6816324095">Open Yijian in the App Store</a>.</p>
 
 <section id="rules">
 <h2>Zhu Xi's seven rules: which text do you read first?</h2>
@@ -148,7 +154,7 @@
 <section>
 <h2>What this page does not do</h2>
 <ul>
-<li>It does not ask for your name, birth date, email or payment, and it sends nothing to a server.</li>
+<li>It does not ask for your name, birth date, email or payment. Your casting details stay in this browser. The site counts visits and App Store clicks anonymously.</li>
 <li>It does not keep a copy of your castings anywhere but this browser, so clearing your browser data clears them and there is no account to restore them from.</li>
 <li>It does not predict events. The I Ching is being used here as a prompt for reflection; for medical, legal, financial or other major decisions, consult a qualified professional.</li>
 <li>It does not need coins. If you have real coins, throwing them yourself and typing the six numbers in is the more traditional way to do it.</li>
