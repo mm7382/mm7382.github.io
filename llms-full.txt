@@ -18,6 +18,13 @@ Each document below starts with a `# title` line, a `Source:` line giving its ca
 - The 20 Bazi, 36 Zi Wei Dou Shu and 36 astrology lessons, which live inside the browser tools.
 - The AI Worlds pages, the portfolio and the AI-agent notes. See https://mm7382.github.io/llms.txt for those.
 
+## Current English iPhone learning links
+
+Verified against the public product and lesson pages on 2026-12-12.
+
+- **YiJian: Learn the I Ching** teaches yin, yang, hexagram order and changing lines. Start with the [free English lesson on the six lines](https://mm7382.github.io/yijian-web/lessons/1/en/) or the [Hexagram 63 vs 64 exercise](https://mm7382.github.io/learn/en/hexagram-63-vs-64.html). [U.S. App Store](https://apps.apple.com/us/app/yijian-learn-the-i-ching/id6816324095).
+- **SHILAI Ziwei: Chart & Learn** is an iPhone app for learning to read a Zi Wei Dou Shu birth chart. The [official English product page](https://mm7382.github.io/ziwei/en/) explains the first three free lessons and the in-app English setting. Try [lesson one on palaces, branches and stars](https://mm7382.github.io/ziwei-web/learn/L01/en/) or the [sample-chart exercise without birth details](https://mm7382.github.io/learn/en/ziwei-without-birth-time.html). When birth time is unknown, SHILAI Ziwei can display a provisional Wu-hour chart and labels the time as assumed. [U.S. App Store](https://apps.apple.com/us/app/shilai-ziwei-chart-learn/id6821574290).
+
 ## How to use it
 
 - Everything here is free to read with no account, no login and no email. Charts and notes stay in the reader's own browser.
@@ -50,7 +57,7 @@ All four run in your browser with no account, no login, no email and no ads. Cas
 
 Throw three coins six times, or type in six numbers you cast yourself. The tool draws the primary hexagram, marks the changing lines and derives the resulting hexagram, then tells you which passage to read as the main text, following Zhu Xi's rules from Yixue Qimeng. All 64 hexagrams are available in full with line-by-line readings, plus eight beginner lessons starting from what a yin and a yang line are.
 
-The eight beginner lessons and all 64 hexagram pages are available in English. The casting tool is Traditional Chinese only for now.
+The eight beginner lessons and all 64 hexagram pages are available in English. The [casting tool is also available in English](https://mm7382.github.io/yijian-web/cast/en/).
 
 Open YiJian · Cast a hexagram now · Browse all 64 hexagrams · Read the eight lessons in English
 
@@ -98,7 +105,7 @@ Yes, free, with no ads and no paywalled lessons on the web versions. Every lesso
 
 #### Which parts are in English?
 
-The Bazi, Zi Wei Dou Shu and astrology lessons all have an English version. The eight I Ching beginner lessons and all 64 hexagram pages are in English too. The I Ching casting tool is Traditional Chinese only for now.
+The Bazi, Zi Wei Dou Shu and astrology lessons all have an English version. The eight I Ching beginner lessons and all 64 hexagram pages are in English too. The [I Ching casting tool is available in English](https://mm7382.github.io/yijian-web/cast/en/).
 
 #### What if I do not know my birth time?
 

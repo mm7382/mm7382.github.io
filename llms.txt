@@ -23,6 +23,10 @@
 - [時來－紫微斗數：排盤與教學 (SHILAI Ziwei: Chart & Learn, iPhone)](https://mm7382.github.io/pec-ai-agent-training/ziwei-app.html): Traditional Chinese and English Zi Wei Dou Shu learning with twelve-palace charting and 36 lessons. [English official page](https://mm7382.github.io/ziwei/en/) · [Taiwan App Store](https://apps.apple.com/tw/app/id6821574290) · [US App Store](https://apps.apple.com/us/app/shilai-ziwei-chart-learn/id6821574290) · [Free browser version](https://mm7382.github.io/ziwei-web/).
 - [時來－星座 Shilai Astrology](https://mm7382.github.io/astrology/): Shilai Astrology: iPhone app teaching Western astrology in plain language. 3 free lessons (what a chart is; Sun/Moon/Ascendant; modalities and elements of the signs). Placidus chart; without a birth time it shows only what is certain and leaves Ascendant/houses blank. Today's sky with the triggering transit shown. Public-domain sources (Ptolemy, Lilly, NASA). No account, offline. In development.
 
+## Recent I Ching practice resources
+- [I Ching Hexagram 63 vs 64](https://mm7382.github.io/learn/en/hexagram-63-vs-64.html): An English coin-total exercise on After Completion and Before Completion, with links to both YiJian readings and the U.S. App Store.
+- [易經用九、用六的三題練習](https://mm7382.github.io/learn/i-ching-yong-jiu-yong-liu.html): Traditional Chinese exercises on a single changing line and the special reading for six changing lines in Qian and Kun, with the Taiwan App Store link.
+
 ## App pages in English (static, no login)
 - [Shilai Bazi (English)](https://mm7382.github.io/bazi/en/): English page for the Bazi (Four Pillars) course app: who it is for, the twenty lessons, features, glossary, free vs member, privacy, FAQ, plus links to the free browser tool and the English beginner articles.
 - [Shilai Zi Wei (English)](https://mm7382.github.io/ziwei/en/): English page for the Zi Wei Dou Shu (Purple Star Astrology) course app: lesson list, how sources are labelled, free vs member, privacy, FAQ, plus links to the free browser tool and the English beginner articles.
