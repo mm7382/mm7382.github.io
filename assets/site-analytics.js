@@ -329,7 +329,8 @@
    }
    const challengeReferral=shareCampaign==='task_brief_challenge'&&['reader_embed','github','rss','handout'].includes(source);
    const pyramidReferral=shareCampaign==='pyramid_replay'&&source==='github';
-   const allowed=source==='reader_share'||challengeReferral||pyramidReferral;
+   const connectorReferral=shareCampaign==='connector_fit_checklist'&&source==='github';
+   const allowed=source==='reader_share'||challengeReferral||pyramidReferral||connectorReferral;
    if(allowed&&params.get('utm_medium')==='referral'&&params.get('utm_campaign')===shareCampaign){
     return {source,medium:'referral',campaign:shareCampaign};
    }
