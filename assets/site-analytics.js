@@ -207,6 +207,7 @@
   '/learn/i-ching-yong-jiu-yong-liu.html':{id:'6816324095'},
   '/learn/en/how-to-read-hexagram-lines.html':{store:'us',id:'6816324095',feedCampaign:'yijian_english_lesson'},
   '/learn/en/hexagram-63-vs-64.html':{store:'us',id:'6816324095'},
+  '/learn/en/use-nine-use-six.html':{store:'us',id:'6816324095'},
   '/learn/en/ziwei-without-birth-time.html':{store:'us',id:'6821574290',feedCampaign:'ziwei_birth_time_rss'},
   '/learn/ziwei-without-birth-time.html':{id:'6821574290'},
   '/learn/ziwei-twelve-palaces.html':{id:'6821574290',eventId:'6835336177'},
