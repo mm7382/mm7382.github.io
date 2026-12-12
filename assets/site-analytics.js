@@ -286,6 +286,9 @@
    if(params.get('utm_source')==='github'&&params.get('utm_medium')==='referral'&&params.get('utm_campaign')==='stocking_readme'){
     return {source:'github',medium:'referral',campaign:'stocking_readme'};
    }
+   if(params.get('utm_source')==='reader_share'&&params.get('utm_medium')==='referral'&&params.get('utm_campaign')==='stocking_reader_copy'){
+    return {source:'reader_share',medium:'referral',campaign:'stocking_reader_copy'};
+   }
   }
   if(/^\/pec-ai-agent-training\/christmas-letter\/(?:index\.html)?$/.test(path)){
    const params=new URLSearchParams(location.search);
