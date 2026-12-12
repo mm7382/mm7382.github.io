@@ -209,6 +209,7 @@
   '/learn/en/hexagram-63-vs-64.html':{store:'us',id:'6816324095'},
   '/learn/en/ziwei-without-birth-time.html':{store:'us',id:'6821574290',feedCampaign:'ziwei_birth_time_rss'},
   '/learn/ziwei-without-birth-time.html':{id:'6821574290'},
+  '/learn/ziwei-twelve-palaces.html':{id:'6821574290',eventId:'6835336177'},
   '/learn/ziwei-monthly/2026-12.html':{id:'6821574290'},
   '/learn/ziwei-monthly/2026-12-en.html':{store:'us',id:'6821574290'},
   '/yijian-web/cast/en/':{store:'us',id:'6816324095'},
@@ -232,8 +233,9 @@
  let outboundOpened=false;
  const quizStoreLinks='a[href="https://apps.apple.com/tw/app/id6816324095"],a[href="https://apps.apple.com/tw/app/id6821574290"]';
  const englishExerciseStoreLinks='a[href="https://apps.apple.com/app/id6816324095"],a[href="https://apps.apple.com/app/id6821574290"]';
+ const appStoreUrl=appPage?'https://apps.apple.com/'+(appPage.store||'tw')+'/app/id'+appPage.id:'';
  const outboundSelector=appPage
-  ? 'a[href="https://apps.apple.com/'+(appPage.store||'tw')+'/app/id'+appPage.id+'"]'
+  ? 'a[href="'+appStoreUrl+'"]'+(appPage.eventId?',a[href="'+appStoreUrl+'?eventid='+appPage.eventId+'"]':'')
   : isAppExercise?quizStoreLinks+','+englishExerciseStoreLinks
   : beginnerQuiz?quizStoreLinks:'#dienach-skybridge a[data-track-skybridge]';
  function recordOutbound(event){

@@ -114,7 +114,7 @@
   }
  ]
 }</script>
-<script defer src="/assets/site-analytics.js?v=20261030"></script>
+<script defer src="/assets/site-analytics.js?v=20261212-ziwei-starter-event"></script>
 <script>(()=>{let l='zh-Hant';try{l=(new URL(location.href).searchParams.get('lang')||localStorage.getItem('mal.siteLanguage.v1'))==='en'?'en':'zh-Hant'}catch{}document.documentElement.lang=l;const r=null;if(r&&location.pathname!==r[l]&&location.pathname!==r[l]+'index.html'){const u=new URL(location.href);u.pathname=r[l];u.searchParams.set('lang',l);location.replace(u.href)}})();</script><style>[data-language-secondary]{display:none!important}</style><script defer src="/assets/i18n-pages/cf97c862702a60b0.js?v=20261102b"></script><script defer src="/assets/site-languages.js?v=20261102b"></script><script>(()=>{let l='zh-Hant';try{l=(new URL(location.href).searchParams.get('lang')||localStorage.getItem('mal.siteLanguage.v1'))==='en'?'en':'zh-Hant'}catch{}document.documentElement.lang=l;const r=null;if(r&&location.pathname!==r[l]&&location.pathname!==r[l]+'index.html'){const u=new URL(location.href);u.pathname=r[l];u.searchParams.set('lang',l);location.replace(u.href)}})();</script><style>[data-language-secondary]{display:none!important}</style><script defer src="/assets/i18n-pages/cf97c862702a60b0.js?v=20261102b"></script><script defer src="/assets/site-languages.js?v=20261102b"></script></head>
 <body>
 <main class="wrap">
@@ -148,7 +148,22 @@
 <h2>常見問題</h2>
 <dl><dt>紫微斗數用國曆還是農曆？</dt><dd>傳統排盤使用農曆的年、月、日與時辰。現在的軟體多半是輸入國曆生日後自動換算。</dd><dt>命宮沒有主星是不是比較差？</dt><dd>不是。空宮是常見的情況，讀法是借對宮的主星參看，再加上命宮內其他星曜一起理解。</dd><dt>十二宮的名稱各家都一樣嗎？</dt><dd>大致相同，但有些宮位有別稱，例如交友宮也叫僕役宮，官祿宮也叫事業宮。</dd></dl>
 <h2>想用 App 練習？</h2>
-<p>想在自己的命盤上練習，<a href="/ziwei/">時來－紫微</a>會依出生資料排出十二宮命盤，再用課程帶你自己讀。前三堂免費：宮位、地支與星曜，命宮與身宮，找出命宮的主星，而且不用先填生日就能上完。每句解釋都標明是古籍原文、白話轉述或本專案自撰。App 即將上架。</p>
+<p>想在自己的命盤上練習，<a href="/ziwei/">時來－紫微</a>會依出生資料排出十二宮命盤，再用課程帶你自己讀。前三堂免費：宮位、地支與星曜，命宮與身宮，找出命宮的主星，而且不用先填生日就能上完。每句解釋都標明是古籍原文、白話轉述或本專案自撰。</p>
+<p><a id="ziwei-starter-store" href="https://apps.apple.com/tw/app/id6821574290">在 App Store 開始免費前三堂</a></p>
+<script>
+(() => {
+  const start = Date.parse('2026-11-18T16:00:00Z');
+  const end = Date.parse('2026-12-16T16:00:00Z');
+  const now = Date.now();
+  if (now < start || now >= end) return;
+
+  const link = document.getElementById('ziwei-starter-store');
+  const event = new URL(link.href);
+  event.searchParams.set('eventid', '6835336177');
+  link.href = event.href;
+  link.textContent = '在 App Store 查看 7 天紫微入門挑戰（前三堂免費，第 4 堂起需會員）';
+})();
+</script>
 <p class="muted"><a href="/learn/">更多入門文章</a>・<a href="/learn/en/ziwei-twelve-palaces.html">English version</a></p>
 
 <p class="muted">本文作者 <a href="/learn/about.html">Wei Chun Chuang</a>，文字以 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant" rel="license">CC BY 4.0</a> 授權，標明出處即可自由轉載與改寫。</p>
