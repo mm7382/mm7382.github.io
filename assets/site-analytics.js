@@ -201,7 +201,7 @@
  const skybridgeArticle=['/pec-ai-agent-training/journal-dienach-3906.html','/pec-ai-agent-training/journal-dienach-3906-en.html'].includes(location.pathname);
  const beginnerQuiz=location.pathname==='/learn/first-lesson-quiz.html';
  const appPages={
-  '/pec-ai-agent-training/yijian-app.html':{web:'/yijian-web/',id:'6816324095'},
+  '/pec-ai-agent-training/yijian-app.html':{web:'/yijian-web/',id:'6816324095',alternateStore:'us'},
   '/pec-ai-agent-training/ziwei-app.html':{web:'/ziwei-web/',id:'6821574290'},
   '/learn/i-ching-line-names.html':{id:'6816324095'},
   '/learn/i-ching-yong-jiu-yong-liu.html':{id:'6816324095'},
@@ -242,8 +242,11 @@
  const quizStoreLinks='a[href="https://apps.apple.com/tw/app/id6816324095"],a[href="https://apps.apple.com/tw/app/id6821574290"]';
  const englishExerciseStoreLinks='a[href="https://apps.apple.com/app/id6816324095"],a[href="https://apps.apple.com/app/id6821574290"]';
  const appStoreUrl=appPage?'https://apps.apple.com/'+(appPage.store||'tw')+'/app/id'+appPage.id:'';
+ const alternateStoreUrl=appPage?.alternateStore
+  ? 'https://apps.apple.com/'+appPage.alternateStore+'/app/id'+appPage.id
+  : '';
  const outboundSelector=appPage
-  ? 'a[href="'+appStoreUrl+'"]'+(appPage.eventId?',a[href="'+appStoreUrl+'?eventid='+appPage.eventId+'"]':'')
+  ? 'a[href="'+appStoreUrl+'"]'+(appPage.eventId?',a[href="'+appStoreUrl+'?eventid='+appPage.eventId+'"]':'')+(alternateStoreUrl?',a[href="'+alternateStoreUrl+'"]':'')
   : isAppExercise?quizStoreLinks+','+englishExerciseStoreLinks
   : beginnerQuiz?quizStoreLinks:'#dienach-skybridge a[data-track-skybridge]';
  function recordOutbound(event){
