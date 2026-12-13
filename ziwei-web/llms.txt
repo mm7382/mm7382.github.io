@@ -4,7 +4,10 @@
 
 - [免費排盤與導讀](https://mm7382.github.io/ziwei-web/): Twelve palaces, Life and Body palaces, major and minor stars, transformations, six original-app reading topics, yearly/monthly layers and seven daily guides.
 - [三十六堂完整課程](https://mm7382.github.io/ziwei-web/learn/): All 24 core lessons and 12 workshops from the original app, with English pages, diagrams, exercises, notes and review.
-- [English course index](https://mm7382.github.io/ziwei-web/learn/en/)
+- [Free English course index](https://mm7382.github.io/ziwei-web/learn/en/?lang=en): All 36 web lessons and workshops in English.
+- [Start with a sample chart without a birth time](https://mm7382.github.io/learn/en/ziwei-without-birth-time.html): Find the Life Palace and learn how the provisional Wu-hour chart is labelled.
+- [Practise the opposite palace and two trines](https://mm7382.github.io/learn/en/ziwei-twelve-palaces.html#four-positions-practice): Use a fictional chart to find all four positions, then check your answers.
+- [SHILAI Ziwei: Chart & Learn for iPhone](https://mm7382.github.io/ziwei/en/): The first three iPhone lessons are free. Use the English setting in the app. [U.S. App Store](https://apps.apple.com/us/app/shilai-ziwei-chart-learn/id6821574290).
 
 If birth time is unknown, the chart uses a clearly marked provisional noon time. It is for learning the layout and must not be treated as a certain personal chart. The app does not make event predictions or compatibility scores. Calculations run in the browser. Saved people, notes and progress stay in that browser, and can be cleared on the site. Personal records are not published or indexed.
 

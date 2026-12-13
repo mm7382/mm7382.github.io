@@ -453,7 +453,7 @@
 - [Mercury Retrograde 2027 Dates: All Three Periods and Their Signs](https://mm7382.github.io/learn/en/mercury-retrograde-2027.html)
 - [Mars Retrograde 2027 Dates: January 10 to April 1, Virgo Back Into Leo](https://mm7382.github.io/learn/en/mars-retrograde-2027.html)
 - [Do Comets Go Retrograde? Retrograde Orbits vs Planetary Retrogrades](https://mm7382.github.io/learn/en/comet-retrograde.html)
-- [Zi Wei Dou Shu for beginners: the twelve palaces and the Life Palace](https://mm7382.github.io/learn/en/ziwei-twelve-palaces.html)
+- [Zi Wei Dou Shu for beginners: the twelve palaces and the Life Palace](https://mm7382.github.io/learn/en/ziwei-twelve-palaces.html): Includes a [four-positions practice chart](https://mm7382.github.io/learn/en/ziwei-twelve-palaces.html#four-positions-practice) to identify the opposite palace and two trines.
 - [Can you learn Zi Wei Dou Shu without a birth time?](https://mm7382.github.io/learn/en/ziwei-without-birth-time.html): An English sample-chart exercise and an explanation of the provisional Wu-hour setting in the iPhone app.
 - [Zi Wei Dou Shu vs Bazi: how they differ and which to learn first](https://mm7382.github.io/learn/en/ziwei-vs-bazi.html)
 
