@@ -220,6 +220,7 @@
   '/yijian-web/lessons/1/en/':{store:'us',id:'6816324095'},
   '/ziwei-web/':{store:'us',id:'6821574290'},
   '/ziwei-web/learn/L01/':{id:'6821574290'},
+  '/ziwei-web/learn/L01/en/':{store:'us',id:'6821574290'},
   '/ziwei-web/learn/':{id:'6821574290'}
  };
  const appPage=appPages[location.pathname.replace(/\/index\.html$/, '/')];
