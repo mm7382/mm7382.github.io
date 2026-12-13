@@ -221,7 +221,7 @@
   '/yijian-web/cast/':{id:'6816324095'},
   '/yijian-web/cast/en/':{store:'us',id:'6816324095'},
   '/yijian-web/lessons/1/en/':{store:'us',id:'6816324095'},
-  '/ziwei-web/':{store:'us',id:'6821574290'},
+  '/ziwei-web/':{store:'us',id:'6821574290',alternateStore:'tw'},
   '/ziwei-web/learn/L01/':{id:'6821574290'},
   '/ziwei-web/learn/L01/en/':{store:'us',id:'6821574290'},
   '/ziwei-web/learn/':{id:'6821574290'}
