@@ -333,6 +333,13 @@
     return {source,medium:'referral',campaign:'daily_journal'};
    }
   }
+  if(/^\/pec-ai-agent-training\/same-lucy(?:-en)?\.html$/.test(path)){
+   const params=new URLSearchParams(location.search);
+   const source=params.get('utm_source');
+   if(['reader_share','rss'].includes(source)&&params.get('utm_medium')==='referral'&&params.get('utm_campaign')==='same_lucy'){
+    return {source,medium:'referral',campaign:'same_lucy'};
+   }
+  }
   const shareCampaigns={
    '/pec-ai-agent-training/ai-agent-workflow-kit.html':'workflow_kit',
    '/pec-ai-agent-training/ai-task-brief.html':'ai_task_brief',
