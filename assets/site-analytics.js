@@ -208,6 +208,7 @@
   '/learn/en/i-ching-casting-worksheet.html':{store:'us',id:'6816324095',feedCampaign:'yijian_en_casting_worksheet_rss'},
   '/learn/i-ching-casting-worksheet.html':{id:'6816324095',feedCampaign:'yijian_casting_worksheet_rss'},
   '/learn/en/how-to-read-hexagram-lines.html':{store:'us',id:'6816324095',feedCampaign:'yijian_english_lesson'},
+  '/learn/yijian-beginner.html':{id:'6816324095',alternateStore:'cn'},
   '/learn/en/yijian-beginner.html':{store:'us',id:'6816324095'},
   '/learn/en/hexagram-63-vs-64.html':{store:'us',id:'6816324095'},
   '/learn/en/use-nine-use-six.html':{store:'us',id:'6816324095',feedCampaign:'yijian_use_nine_rss'},
