@@ -4,6 +4,17 @@
 <link rel="alternate" hreflang="zh-Hant" href="https://mm7382.github.io/future-world/">
 <link rel="alternate" hreflang="en" href="https://mm7382.github.io/future-world/en/">
 <link rel="alternate" hreflang="x-default" href="https://mm7382.github.io/future-world/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="未來實驗室">
+<meta property="og:title" content="回來以後｜走進一座未來城市">
+<meta property="og:description" content="從玻璃空橋到 Lucy 的書房，切換三種視角，探索一個從夢境延伸出來的未來世界。">
+<meta property="og:url" content="https://mm7382.github.io/future-world/">
+<meta property="og:image" content="https://mm7382.github.io/future-world/lm-city.webp?v=20261204-hd">
+<meta property="og:image:width" content="2254">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="從玻璃空橋望向層層露台與細長塔樓相連的未來城市">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="reader.css?v=14">
 </head><body>
 <main>
@@ -14,7 +25,7 @@
 </header>
 <section id="scene" aria-label="故事畫面">
 <button id="photo" aria-label="閱讀下一段"><img id="pov-photo" alt=""></button>
-<canvas aria-hidden="true"></canvas>
+<canvas aria-hidden="true"></canvas><div id="curtain" hidden><small>獻給在心裡，替一個人留著位置的你</small><b>回來以後</b></div>
 <button id="expand">放大照片 ↗</button>
 <button id="film" hidden>▶ 片段</button>
 <button id="restore" hidden>顯示文字</button>
@@ -28,8 +39,8 @@
 </main>
 <dialog id="space-map"><div class="bar"><h2>空間地圖</h2><button aria-label="關閉">✕</button></div>
 <p id="progress"></p><div id="tiles"></div>
-<nav><a href="/pec-ai-agent-training/index.html?lang=zh-Hant">回首頁</a><a href="/pec-ai-agent-training/works.html?lang=zh-Hant">作品</a><a href="en/" lang="en">English</a></nav></dialog>
-<dialog id="player"><button aria-label="關閉影片">✕</button><video controls playsinline></video></dialog>
+<nav><a href="https://mm7382.github.io/pec-ai-agent-training/index.html?lang=zh-Hant">回首頁</a><a href="https://mm7382.github.io/pec-ai-agent-training/works.html?lang=zh-Hant">作品</a><a href="en/" lang="en">English</a></nav></dialog>
+<dialog id="player"><button aria-label="關閉影片">✕</button><video controls playsinline></video><a id="fallback" href="https://youtu.be/aNTbm2Q0bU4" target="_blank" rel="noopener" hidden>改用 YouTube 播放</a><p id="video-error" hidden>影片暫時無法播放，請關閉後繼續閱讀。</p></dialog>
 <aside hidden><button id="resume"></button><button id="dismiss" aria-label="略過">✕</button></aside>
 <script src="narrative.js?v=14"></script><script src="later-stories.js?v=14"></script><script src="score.js?v=14"></script><script src="reader.js?v=14"></script>
 </body></html>

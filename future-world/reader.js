@@ -27,6 +27,7 @@ function src(c,l,n){
  return (special||'assets/scene-sequences/'+(c.media==='afterglow'?c.media:c.media+'-'+l+'-'+String(n+1).padStart(2,'0')))+'.webp?v=1214';
 }
 function go(i,n,l=lens,save=true){
+ if(main.classList.contains('clean'))clean(false);
  if(i<0||i>last)return;
  chapter=i;lens=Object.hasOwn(lenses,l)?l:'michael';
  page=Math.max(0,Math.min(pages().length-1,Math.floor(+n)||0));
@@ -55,7 +56,7 @@ function next(){
  else if(chapter<last)go(chapter+1,0);
  else{stop();go(0,0)}
 }
-function prev(){if(page)go(chapter,page-1);else if(chapter)go(chapter-1,chapters[chapter-1].pages.Michael.length-1)}
+function prev(){if(loading)return;if(page)go(chapter,page-1);else if(chapter)go(chapter-1,chapters[chapter-1].pages.Michael.length-1)}
 function stop(){clearTimeout(timer);auto=false;pressed('auto',false);$('auto').textContent='▷ 自動'}
 function pressed(id,value){$(id).setAttribute('aria-pressed',String(value))}
 function schedule(){
@@ -76,6 +77,7 @@ function schedule(){
 function render(save){
  clearTimeout(timer);
  const c=current(),p=pages()[page],end=chapter===last,finalPage=page===pages().length-1;
+ function updatePage(){
  $('title').textContent=c.label;
  $('number').textContent=end?'FIN':String(chapter+1).padStart(2,'0');
  $('count').textContent=end?'回來以後':(page+1)+' / '+pages().length;
@@ -88,25 +90,31 @@ function render(save){
  $('reading-prev').disabled=!chapter&&!page;
  $('reading-next').textContent=end?'從頭閱讀':finalPage?(chapter===last-1?'尾聲 →':'下一幕 →'):'下一段 →';
  $('auto').hidden=end;
+ $('curtain').hidden=!end;
  if(end)stop();
- const film=films[c.media]?.find(f=>f[0]===page);
+ const film=c.media==='meet'&&page===0&&lens!=='third'
+   ?[0,'https://github.com/mm7382/pec-ai-agent-training/releases/download/site-tour-media-v2/future-world-bridge-'+lens+'-pov',lens==='lucy'?'先等一下':'她在等我']
+   :films[c.media]?.find(f=>f[0]===page);
  $('film').hidden=!film;
  if(film){
   $('film').textContent='▶ '+film[2];
-  $('film').onclick=()=>{stop();player.showModal();video.src=film[1]+'.mp4';video.play().catch(()=>{})};
+  $('film').onclick=()=>{stop();$('video-error').hidden=true;$('fallback').hidden=film[1]!=='study-rain';player.showModal();video.src=film[1]+'.mp4';video.play().catch(()=>{})};
  }
  FWScore.scene(c.hash.slice(1),page);
+ }
  const ticket=++serial,img=new Image();
- loading=true;
+ document.querySelector('canvas').width=1;
+ loading=true;main.setAttribute('aria-busy','true');
  img.id='pov-photo';img.alt=p.title||c.label+' · '+lenses[lens]+' · '+(page+1);
  img.src=src(c,lens,page);
- $('photo').ariaLabel=img.alt+'，'+$('reading-next').textContent;
+
  img.decode().then(()=>{
   if(ticket!==serial)return;
-  loading=false;
+  loading=false;main.removeAttribute('aria-busy');updatePage();
+  $('photo').ariaLabel=main.classList.contains('clean')?'顯示文字':img.alt+'，'+$('reading-next').textContent;
   $('pov-photo').replaceWith(img);
   $('photo').style.setProperty('--back','url("'+img.src+'")');
-  if(!reduced.matches)img.animate([{opacity:.35},{opacity:1}],{duration:440});
+  if(!reduced.matches)img.animate([{opacity:.6},{opacity:1}],{duration:380});
   animateScene(c.media,page,ticket);
   const key=chapter+'/'+lens+'/'+page;
   visited.add(key);
@@ -115,10 +123,11 @@ function render(save){
    try{localStorage.setItem(storageKey,JSON.stringify(saved))}catch{}
   }
   if(!finalPage)new Image().src=src(c,lens,page+1);
+  else if(!end)new Image().src=src(chapters[chapter+1],lens,0);
   schedule();
- }).catch(err=>{
+ },err=>{
   if(ticket!==serial)return;
-  loading=false;stop();console.warn(err);
+  loading=false;main.removeAttribute('aria-busy');updatePage();stop();console.warn(err);
   $('pov-photo').replaceWith(img);$('photo').style.removeProperty('--back');
   img.alt='照片未能載入，點此重試';$('photo').ariaLabel=img.alt;
  });
@@ -140,7 +149,8 @@ function clean(on){
  main.classList.toggle('clean',on);$('restore').hidden=!on;resume.hidden=true;
  if(!on&&expanded&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});
  expanded=false;
- if(on)$('restore').focus();else $('hide').focus();
+ $('photo').ariaLabel=on?'顯示文字':$('pov-photo').alt+'，'+$('reading-next').textContent;
+ if(on){stop();$('restore').focus()}else $('hide').focus();
 }
 $('hide').onclick=()=>clean(true);$('restore').onclick=()=>clean(false);
 $('expand').onclick=()=>{clean(true);expanded=true;main.requestFullscreen?.().catch(()=>{})};
@@ -191,12 +201,12 @@ function animateScene(room,n,ticket){
    canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);
   }
   ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);
-  if(t>8)return;
-  const alpha=Math.min(1,t*2,(8-t)*1.3);
+  if(t>5)return;
+  const alpha=Math.min(1,t*2,(5-t)*1.5);
   ctx.save();ctx.globalAlpha=alpha;
   if(exchange){
    // Orbital paths cross at different depths. The nearer stone passes the other.
-   const u=Math.min(1,t/5),a=Math.PI*(3*u*u-2*u*u*u);
+   const u=Math.min(1,t/3.6),a=Math.PI*(3*u*u-2*u*u*u);
    ctx.fillStyle='rgba(4,20,26,.88)';ctx.fillRect(0,0,w,h);
    for(const side of [1,-1]){
     const depth=1-.2*side*Math.sin(a),x=w*(.5+.165*side*Math.cos(a)),y=h*(.46-.04*side*Math.sin(a)),r=Math.min(w,h)*.063*depth;
@@ -207,7 +217,7 @@ function animateScene(room,n,ticket){
     ctx.beginPath();ctx.ellipse(x,y,r,1.18*r,.24*side*Math.sin(a),0,Math.PI*2);ctx.fillStyle=g;ctx.fill();
    }
   }else if(sleep){
-   const amount=Math.min(1,Math.max(0,(t-1)/3))**2;
+   const amount=Math.min(1,Math.max(0,(t-.5)/2.6))**2;
    ctx.fillStyle='#080b0e';
    for(const y of [0,h]){
     ctx.beginPath();ctx.ellipse(w/2,y,w*.85,h*.63*amount,0,0,Math.PI*2);ctx.fill();
@@ -240,3 +250,14 @@ function animateScene(room,n,ticket){
  requestAnimationFrame(draw);
 }
 route();
+video.onerror=()=>{$('video-error').hidden=!video.hasAttribute('src')};
+let chromeTimer;
+function showTools(){
+ main.classList.remove('quiet');
+ clearTimeout(chromeTimer);
+ if(main.classList.contains('cinema')&&!reduced.matches){
+  chromeTimer=setTimeout(()=>main.classList.add('quiet'),4200);
+ }
+}
+for(const event of ['pointerdown','pointermove','keydown','focusin'])document.addEventListener(event,showTools,{passive:true});
+$('mode').addEventListener('click',showTools);
