@@ -99,7 +99,7 @@
  ]
 }</script>
 <script src="/assets/guide-language.js?v=20261204" defer></script>
-<script defer src="/assets/site-analytics.js?v=20261213-ziwei-monthly-archive"></script>
+<script defer src="/assets/site-analytics.js?v=20261215-ziwei-monthly-event"></script>
 </head>
 <body>
 <main class="wrap">
@@ -119,7 +119,21 @@
 
 <h2>2027 年 1 月號《雪渡星津》</h2>
 <p>在 iPhone 的時來紫微開啟「月刊」，選 2027 年 1 月號。全期有繁中與英文，六章從工作、感情、交友、財務、健康談到行動練習，更新後可離線閱讀。</p>
-<p><a class="app-cta-btn" href="https://apps.apple.com/tw/app/id6821574290">在台灣 App Store 查看時來紫微與 1 月號更新</a></p>
+<p><a id="ziwei-monthly-store" class="app-cta-btn" href="https://apps.apple.com/tw/app/id6821574290">在台灣 App Store 查看時來紫微與 1 月號更新</a></p>
+<script>
+(() => {
+  const start = Date.parse('2026-12-15T00:00:00Z');
+  const end = Date.parse('2027-01-14T15:59:00Z');
+  const now = Date.now();
+  if (now < start || now >= end) return;
+
+  const link = document.getElementById('ziwei-monthly-store');
+  const event = new URL(link.href);
+  event.searchParams.set('eventid', '6843914459');
+  link.href = event.href;
+  link.textContent = '在台灣 App Store 查看免費紫微月刊活動';
+})();
+</script>
 
 <h2 id="issues">網頁版期數</h2>
 <p>下表是可直接在網頁免費閱讀的期數，提供繁中與英文。</p>

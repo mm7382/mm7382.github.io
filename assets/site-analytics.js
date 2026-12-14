@@ -216,7 +216,7 @@
   '/learn/ziwei-without-birth-time.html':{id:'6821574290'},
   '/learn/ziwei-twelve-palaces.html':{id:'6821574290',eventId:'6835336177'},
   '/learn/en/ziwei-twelve-palaces.html':{store:'us',id:'6821574290',feedCampaign:'ziwei_four_positions_rss'},
-  '/learn/ziwei-monthly/':{id:'6821574290'},
+  '/learn/ziwei-monthly/':{id:'6821574290',eventId:'6843914459'},
   '/learn/ziwei-monthly/index-en.html':{store:'us',id:'6821574290'},
   '/learn/ziwei-monthly/2026-12.html':{id:'6821574290'},
   '/learn/ziwei-monthly/2026-12-en.html':{store:'us',id:'6821574290'},
