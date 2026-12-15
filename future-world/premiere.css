@@ -16,7 +16,7 @@ header nav{margin-left:auto}
 #short-film{background:#0a1a23;color:#f7eacd;padding:12px}
 #short-film .bar{background:inherit;top:-12px}
 #short-film canvas{display:block;position:relative;width:100%;height:auto;aspect-ratio:16/9;max-height:68dvh;object-fit:contain}
-#more,#narrate{white-space:nowrap}
+#more{white-space:nowrap}
 #reels{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
 #reels button,#card,#unlock,#bonus,#again,#short-film #replay{background:#234940;color:#fff;margin:4px 2px}
 #extras h3{font-family:var(--serif);margin-bottom:8px}

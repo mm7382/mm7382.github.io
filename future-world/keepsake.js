@@ -199,18 +199,18 @@
   }
   async function share(){
     if(!cardFile)return;
-    try{await navigator.share({files:[cardFile],title:'回來以後 · '+active.label})}
+    try{await navigator.share({files:[cardFile],title:'回來以後 · '+active.label});window.dispatchEvent(new Event('postcard:shared'))}
     catch(err){if(err.name!=='AbortError')el('status').textContent='請先下載 PNG，再從相簿分享。'}
   }
   async function copy(){
-    try{await navigator.clipboard.writeText(el('url').value);el('status').textContent='已複製這一段的公開連結。'}
+    try{await navigator.clipboard.writeText(el('url').value);window.dispatchEvent(new Event('postcard:copied'));el('status').textContent='已複製這一段的公開連結。'}
     catch{el('url').hidden=false;el('url').select();el('status').textContent='請手動複製上方連結。'}
   }
   window.Keepsake={open(data){
     if(!dialog)init();
     active={...data};photo=null;preview.width=1;preview.height=1;
     const url=new URL('https://mm7382.github.io/future-world/');
-    url.hash=new URL(data.url,location.href).hash;
+    url.hash=new URL(data.url,location.href).hash;url.searchParams.set('via','card');
     url.searchParams.set('pov',data.lens);url.searchParams.set('page',data.page+1);
     el('url').value=url.href;el('url').hidden=true;
     el('quote').value=Array.from(data.text.trim()).slice(0,60).join('');

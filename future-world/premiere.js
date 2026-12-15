@@ -5,58 +5,13 @@ function notice(text){
  $('notice').textContent=text;$('notice').hidden=false;
  clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('notice').hidden=true,4500);
 }
-const Voice=(()=>{
- const synth=window.speechSynthesis;
- let enabled=false,audio=null,sequence=0,speaking=false,watch;
- function cancel(){
-  sequence++;clearTimeout(watch);
-  if(audio){audio.pause();audio=null}
-  if(speaking&&synth)synth.cancel();
-  speaking=false;
- }
- function say(text,id,who,done=()=>{}){
-  cancel();if(document.hidden)return;let stamp=sequence;
-  speaking=true;
-  function finish(){
-   if(stamp!==sequence)return;
-   clearTimeout(watch);speaking=false;audio=null;done();
-  }
-  function unavailable(){
-   if(stamp!==sequence)return;
-   if(enabled){enabled=false;pressed('narrate',false);$('narrate').textContent='朗讀';notice('裝置尚無台灣中文語音，請在系統中加入後再試。')}
-   finish();
-  }
-  function system(){
-   if(stamp!==sequence)return;
-   const voices=synth?.getVoices().filter(v=>/^zh[-_]TW$/i.test(v.lang)&&v.localService);
-   if(!voices?.length)return unavailable();
-   const u=new SpeechSynthesisUtterance(text);
-   const pattern={lucy:/Meijia|美佳|Yating|HsiaoYu|Flo/i,michael:/Eddy|Hanhan|YunJhe|Zhiwei/i,third:/Reed|Yun-Jhe|Grandpa/i};
-   u.voice=voices.find(v=>pattern[who].test(v.name))||voices[{lucy:0,michael:1,third:2}[who]%voices.length];
-   u.lang='zh-TW';u.pitch={michael:.85,lucy:1.07,third:.96}[who];u.rate=who==='lucy'?.88:.93;
-   u.onend=finish;u.onerror=unavailable;synth.speak(u);
-  }
-  watch=setTimeout(()=>{if(sequence===stamp){cancel();done()}},Math.max(14000,text.length*800));
-  return system();
-
- }
- function read(text,suffix=''){
-  if(enabled&&!main.classList.contains('clean')&&!document.querySelector('dialog[open]'))say(text,current().media+'-'+lens+'-'+page+suffix,lens);
- }
- $('narrate').onclick=()=>{
-  enabled=!enabled;pressed('narrate',enabled);$('narrate').textContent=enabled?'停讀':'朗讀';
-  if(enabled)read(pages()[page].text);else cancel();
- };
- synth?.getVoices();
- return {cancel,say,page:read,busy:()=>speaking,active:()=>enabled};
-})();
 const openingText=['你還記得我嗎？','沒關係。','這一次，我們可以重新認識。'];
 const introVideo=opening.querySelector('video'),introLine=opening.querySelector('p');
 let introTimers=[],soundBefore=false;
 function intro(){
- stop();Voice.cancel();soundBefore=$('sound').getAttribute('aria-pressed')==='true';
+ stop();soundBefore=$('sound').getAttribute('aria-pressed')==='true';
  introVideo.removeAttribute('src');introVideo.load();
- opening.classList.remove('playing');introLine.textContent='一座城市，兩個人，三種看見彼此的方式。';
+ opening.classList.remove('playing');introLine.textContent='她問我還記不記得她。那是我第一次見到她。';
  opening.showModal();
 }
 $('start').onclick=()=>{
@@ -67,7 +22,6 @@ $('start').onclick=()=>{
  function line(i){
   introLine.textContent=openingText[i];
   if(!reduced.matches)introLine.animate([{opacity:0},{opacity:1}],{duration:700});
-  Voice.say(openingText[i],'intro-lucy-'+i,'lucy');
  }
  line(0);
  introTimers=[setTimeout(()=>{
@@ -80,7 +34,7 @@ $('start').onclick=()=>{
 };
 $('skip').onclick=()=>opening.close();
 opening.onclose=()=>{
- introTimers.forEach(clearTimeout);introVideo.pause();introVideo.getAnimations().forEach(a=>a.cancel());Voice.cancel();FWScore.set(soundBefore);
+ introTimers.forEach(clearTimeout);introVideo.pause();introVideo.getAnimations().forEach(a=>a.cancel());FWScore.set(soundBefore);
  $('start').hidden=false;
  try{localStorage.setItem('returning.intro','seen')}catch{}
 
@@ -88,7 +42,6 @@ opening.onclose=()=>{
 $('again').onclick=()=>{map.close();intro()};
 for(const d of [extras,hiddenStory])d.querySelector('.bar button').onclick=()=>d.close();
 function syncFeatures(c,p){
- if(!document.querySelector('dialog[open]'))Voice.page(p.text);
  $('bonus').textContent=unlocked()?'✧ 在你離開以後':'三視角隱藏章節';
 }
 const memories=[
@@ -102,7 +55,7 @@ function unlocked(){
  return chapters.slice(0,last).every((c,i)=>allLenses.every(l=>c.pages[lenses[l]].every((_,j)=>visited.has(i+'/'+l+'/'+j))));
 }
 function extraMenu(){
- stop();Voice.cancel();resume.hidden=true;
+ stop();resume.hidden=true;
 $('notes').replaceChildren();
  for(const [media,n,name,secret] of memories){
   const i=chapters.findIndex(c=>c.media===media);
@@ -138,11 +91,10 @@ let letter=0;
 function readLetter(n){
  letter=n;
  const [photo,words]=letters[n],img=hiddenStory.querySelector('img');
- img.src='assets/scene-sequences/'+photo+'.webp?v=1214';img.alt='Lucy 的記憶 · 第 '+(n+1)+' 幕';
+ img.src='assets/scene-sequences/'+photo+'.webp?v=1215r1';img.alt='Lucy 的記憶 · 第 '+(n+1)+' 幕';
  hiddenStory.querySelector('p').textContent=words;
  hiddenStory.querySelector('span').textContent=(n+1)+' / '+letters.length;
  $('back').disabled=!n;$('forth').textContent=n===letters.length-1?'合上信 →':'下一段 →';
- if(Voice.active())Voice.say(words,'letter-lucy-'+n,'lucy');
 }
 function bonus(){
  if(!unlocked())return;
@@ -151,21 +103,15 @@ function bonus(){
 $('unlock').onclick=bonus;
 $('back').onclick=()=>readLetter(letter-1);
 $('forth').onclick=()=>letter===letters.length-1?hiddenStory.close():readLetter(letter+1);
-hiddenStory.onclose=()=>Voice.cancel();
-for(const id of ['map','film'])$(id).addEventListener('click',()=>Voice.cancel());
-function restoreReading(){
- if(!document.hidden&&!loading&&!Voice.busy()&&!document.querySelector('dialog[open]'))Voice.page(pages()[page].text);
-}
-document.addEventListener('close',()=>setTimeout(restoreReading,0),true);
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden){
-  Voice.cancel();
+  
   if(opening.open&&opening.classList.contains('playing')){
    introTimers.forEach(clearTimeout);introVideo.pause();introVideo.getAnimations().forEach(a=>a.cancel());FWScore.set(false);
    opening.classList.remove('playing');introLine.textContent='序幕已暫停，可重新播放或直接閱讀。';
   }
 
- }else restoreReading();
+ }
 });
 const arriving=!location.hash&&!new URL(location.href).searchParams.has('page');
 let firstVisit=arriving&&(!saved.last||(!saved.last.i&&!saved.last.n));

@@ -14,9 +14,9 @@ const chapters=[
  }}
 ];
 const films={bridge:[[0,'forward-2m','走上空橋'],[4,'bridge-lucy-stops','她也停了下來']],study:[[0,'study-rain','雨停在畫紙上'],[2,'study','她沒有催他']],meet:[[4,'bridge-city-together','並肩看城']]};
-const storageKey='upon-returning.reader.1';
+const trialMode=new URLSearchParams(location.search).has('trial');const storageKey='upon-returning.reader.1';
 let saved={};
-try{saved=JSON.parse(localStorage.getItem(storageKey))||{}}catch{}
+try{saved=JSON.parse((trialMode?null:localStorage.getItem(storageKey)))||{}}catch{}
 const visited=new Set(Array.isArray(saved.visited)?saved.visited:[]);
 let chapter=0,page=0,lens='michael',serial=0,auto=false,timer,expanded=false,loading=false;
 const last=chapters.length-1, current=()=>chapters[chapter], pages=()=>current().pages[lenses[lens]];
@@ -28,7 +28,7 @@ function src(c,l,n){
   (c.media==='bridge'&&!special)||c.media==='meet'||
   (c.media==='art'&&n===0)||(c.media==='study'&&n===2)
  );
- return (special||'assets/scene-sequences/'+(c.media==='afterglow'?c.media:c.media+'-'+l+'-'+String(n+1).padStart(2,'0')))+'.webp?v='+(updated?'1215':'1214');
+ return (special||'assets/scene-sequences/'+(c.media==='afterglow'?c.media:c.media+'-'+l+'-'+String(n+1).padStart(2,'0')))+'.webp?v='+'1215r1';
 }
 function go(i,n,l=lens,save=true){
  if(main.classList.contains('clean'))clean(false);
@@ -72,14 +72,14 @@ function schedule(){
  const start=performance.now();
  function tick(){
   let t=(performance.now()-start)/ms;
-  if(t>=1){if(Voice.busy()){timer=setTimeout(tick,180);return}next();return}
+  if(t>=1){next();return}
   if(distance>1)article.scrollTop=distance*Math.min(1,Math.max(0,(t-.22)/.55));
   timer=setTimeout(tick,80);
  }
  tick();
 }
 function render(save){
- Voice.cancel();
+ 
  clearTimeout(timer);
  const c=current(),p=pages()[page],end=chapter===last,finalPage=page===pages().length-1;
  function updatePage(){
@@ -90,7 +90,7 @@ function render(save){
  for(const l in lenses)pressed('choose-'+l,l===lens);
  $('reading-text').textContent=p.text;
  $('detail').hidden=!p.detail;
- $('detail').onclick=()=>{$('reading-text').textContent+='\n'+p.detail;$('detail').hidden=true;Voice.page(p.detail,'-detail');schedule()};
+ $('detail').onclick=()=>{$('reading-text').textContent+='\n'+p.detail;$('detail').hidden=true;schedule()};
  article.scrollTop=0;
  $('reading-prev').disabled=!chapter&&!page;
  $('reading-next').textContent=end?'從頭閱讀':finalPage?(chapter===last-1?'尾聲 →':'下一幕 →'):'下一段 →';
@@ -126,7 +126,7 @@ function render(save){
   syncFeatures(c,p);
   if(save){
    saved={last:{i:chapter,n:page,l:lens},visited:[...visited]};
-   try{localStorage.setItem(storageKey,JSON.stringify(saved))}catch{}
+   try{!trialMode&&localStorage.setItem(storageKey,JSON.stringify(saved))}catch{}
   }
   if(!finalPage)new Image().src=src(c,lens,page+1);
   else if(!end)new Image().src=src(chapters[chapter+1],lens,0);
@@ -156,7 +156,7 @@ function clean(on){
  if(!on&&expanded&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});
  expanded=false;
  $('photo').ariaLabel=on?'顯示文字':$('pov-photo').alt+'，'+$('reading-next').textContent;
- if(on){Voice.cancel();stop();$('restore').focus()}else{$('hide').focus();restoreReading()}
+ if(on){stop();$('restore').focus()}else{$('hide').focus();}
 }
 $('hide').onclick=()=>clean(true);$('restore').onclick=()=>clean(false);
 $('expand').onclick=()=>{clean(true);expanded=true;main.requestFullscreen?.().catch(()=>{})};
