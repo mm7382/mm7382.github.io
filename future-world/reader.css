@@ -117,3 +117,11 @@ main[aria-busy=true] #photo{cursor:progress}
 .clean #curtain{display:none}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){#curtain{animation:none}}
+
+/* Keep the subject inside the portrait crop. Fullscreen keeps the full frame. */
+@media(max-width:740px) and (min-height:541px){
+ main:not(.clean):not(.cinema) #photo img[src*="meet-michael-02"],
+ main:not(.clean):not(.cinema) #photo img[src*="art-michael-01"]{object-position:12% center}
+ main:not(.clean):not(.cinema) #photo img[src*="meet-michael-04"],
+ main:not(.clean):not(.cinema) #photo img[src*="study-michael-03"]{height:min(100%,60vw)}
+}

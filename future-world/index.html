@@ -15,13 +15,13 @@
 <meta property="og:image:height" content="1080">
 <meta property="og:image:alt" content="從玻璃空橋望向層層露台與細長塔樓相連的未來城市">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="reader.css?v=14">
+<link rel="stylesheet" href="reader.css?v=1215"><link rel="stylesheet" href="premiere.css?v=15"><link rel="stylesheet" href="keepsake.css?v=15">
 </head><body>
 <main>
 <header>
 <button id="map" aria-haspopup="dialog">☷　空間地圖</button>
-<h1>回來以後</h1>
-<nav><button id="sound" aria-pressed="false">♫ 配樂</button><button id="mode" aria-pressed="false">電影模式</button></nav>
+<h1>回來以後</h1><button id="more" aria-haspopup="dialog">探索與分享</button>
+<nav><button id="narrate" aria-pressed="false">朗讀</button><button id="sound" aria-pressed="false">♫ 配樂</button><button id="mode" aria-pressed="false">電影模式</button></nav>
 </header>
 <section id="scene" aria-label="故事畫面">
 <button id="photo" aria-label="閱讀下一段"><img id="pov-photo" alt=""></button>
@@ -38,9 +38,24 @@
 </footer>
 </main>
 <dialog id="space-map"><div class="bar"><h2>空間地圖</h2><button aria-label="關閉">✕</button></div>
-<p id="progress"></p><div id="tiles"></div>
+<button id="again">重看序幕</button><button id="bonus">隱藏章節</button><p id="progress"></p><div id="tiles"></div>
 <nav><a href="https://mm7382.github.io/pec-ai-agent-training/index.html?lang=zh-Hant">回首頁</a><a href="https://mm7382.github.io/pec-ai-agent-training/works.html?lang=zh-Hant">作品</a><a href="en/" lang="en">English</a></nav></dialog>
 <dialog id="player"><button aria-label="關閉影片">✕</button><video controls playsinline></video><a id="fallback" href="https://youtu.be/aNTbm2Q0bU4" target="_blank" rel="noopener" hidden>改用 YouTube 播放</a><p id="video-error" hidden>影片暫時無法播放，請關閉後繼續閱讀。</p></dialog>
 <aside hidden><button id="resume"></button><button id="dismiss" aria-label="略過">✕</button></aside>
-<script src="narrative.js?v=14"></script><script src="later-stories.js?v=14"></script><script src="score.js?v=14"></script><script src="reader.js?v=14"></script>
+<dialog id="opening" aria-label="回來以後序幕">
+ <video muted playsinline preload="none" poster="lm-city.webp" src="forward-2m.mp4"></video>
+ <div id="opening-copy"><small>U P O N　R E T U R N I N G</small><h2>回來以後</h2><p>一座城市，兩個人，三種看見彼此的方式。</p>
+ <button id="start">▶　播放序幕</button></div>
+ <button id="skip">直接閱讀 →</button>
+</dialog>
+<dialog id="extras"><div class="bar"><h2>故事之外</h2><button aria-label="關閉">✕</button></div>
+<button id="card">探索物件與製作明信片　→</button>
+<h3>同一刻的祕密</h3><div id="notes"></div>
+<button id="unlock"></button>
+</dialog>
+<dialog id="hidden-story" aria-label="在你離開以後"><div class="bar"><h2>在你離開以後</h2><button aria-label="關閉">✕</button></div>
+<img alt=""><p aria-live="polite"></p><nav><button id="back">上一段</button><span></span><button id="forth">下一段 →</button></nav></dialog>
+<div id="notice" role="status" hidden></div>
+<script src="keepsake.js?v=15"></script>
+<script src="narrative.js?v=14"></script><script src="later-stories.js?v=14"></script><script src="score.js?v=14"></script><script src="reader.js?v=1215"></script><script src="premiere.js?v=1215"></script>
 </body></html>

@@ -24,7 +24,11 @@ const map=$('space-map'),player=$('player'),video=player.querySelector('video'),
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 function src(c,l,n){
  const special=c.media==='bridge'&&l==='michael'&&({0:'lm-city',1:'bridge-michael-step',6:'bridge-michael-lucy-direction'})[n];
- return (special||'assets/scene-sequences/'+(c.media==='afterglow'?c.media:c.media+'-'+l+'-'+String(n+1).padStart(2,'0')))+'.webp?v=1214';
+ const updated=l==='michael'&&(
+  (c.media==='bridge'&&!special)||c.media==='meet'||
+  (c.media==='art'&&n===0)||(c.media==='study'&&n===2)
+ );
+ return (special||'assets/scene-sequences/'+(c.media==='afterglow'?c.media:c.media+'-'+l+'-'+String(n+1).padStart(2,'0')))+'.webp?v='+(updated?'1215':'1214');
 }
 function go(i,n,l=lens,save=true){
  if(main.classList.contains('clean'))clean(false);
@@ -32,7 +36,7 @@ function go(i,n,l=lens,save=true){
  chapter=i;lens=Object.hasOwn(lenses,l)?l:'michael';
  page=Math.max(0,Math.min(pages().length-1,Math.floor(+n)||0));
  const url=new URL(location.href);
- url.hash=current().hash;url.searchParams.set('pov',lens);url.searchParams.set('page',page+1);
+ url.searchParams.delete('intro');url.hash=current().hash;url.searchParams.set('pov',lens);url.searchParams.set('page',page+1);
  history.replaceState(null,'',url);
  if(save)resume.hidden=true;
  render(save);
@@ -68,13 +72,14 @@ function schedule(){
  const start=performance.now();
  function tick(){
   let t=(performance.now()-start)/ms;
-  if(t>=1){next();return}
+  if(t>=1){if(Voice.busy()){timer=setTimeout(tick,180);return}next();return}
   if(distance>1)article.scrollTop=distance*Math.min(1,Math.max(0,(t-.22)/.55));
   timer=setTimeout(tick,80);
  }
  tick();
 }
 function render(save){
+ Voice.cancel();
  clearTimeout(timer);
  const c=current(),p=pages()[page],end=chapter===last,finalPage=page===pages().length-1;
  function updatePage(){
@@ -85,7 +90,7 @@ function render(save){
  for(const l in lenses)pressed('choose-'+l,l===lens);
  $('reading-text').textContent=p.text;
  $('detail').hidden=!p.detail;
- $('detail').onclick=()=>{$('reading-text').textContent+='\n'+p.detail;$('detail').hidden=true;schedule()};
+ $('detail').onclick=()=>{$('reading-text').textContent+='\n'+p.detail;$('detail').hidden=true;Voice.page(p.detail,'-detail');schedule()};
  article.scrollTop=0;
  $('reading-prev').disabled=!chapter&&!page;
  $('reading-next').textContent=end?'從頭閱讀':finalPage?(chapter===last-1?'尾聲 →':'下一幕 →'):'下一段 →';
@@ -118,6 +123,7 @@ function render(save){
   animateScene(c.media,page,ticket);
   const key=chapter+'/'+lens+'/'+page;
   visited.add(key);
+  syncFeatures(c,p);
   if(save){
    saved={last:{i:chapter,n:page,l:lens},visited:[...visited]};
    try{localStorage.setItem(storageKey,JSON.stringify(saved))}catch{}
@@ -150,7 +156,7 @@ function clean(on){
  if(!on&&expanded&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});
  expanded=false;
  $('photo').ariaLabel=on?'顯示文字':$('pov-photo').alt+'，'+$('reading-next').textContent;
- if(on){stop();$('restore').focus()}else $('hide').focus();
+ if(on){Voice.cancel();stop();$('restore').focus()}else{$('hide').focus();restoreReading()}
 }
 $('hide').onclick=()=>clean(true);$('restore').onclick=()=>clean(false);
 $('expand').onclick=()=>{clean(true);expanded=true;main.requestFullscreen?.().catch(()=>{})};
@@ -167,6 +173,7 @@ $('map').onclick=()=>{
   img.alt='';img.loading='lazy';img.src=src(c,lens,0);
   name.textContent=(i===last?'✧':String(i+1).padStart(2,'0'))+'　'+c.label;
   state.textContent=(i===chapter?'目前 · ':'')+(count===list.length?'已讀完':count?'已讀 '+count+' / '+list.length:'未讀');
+  b.title=Object.entries(lenses).map(([id,title])=>title+' '+list.filter((_,j)=>visited.has(i+'/'+id+'/'+j)).length+'/'+list.length).join(' · ');
   if(i===chapter)b.setAttribute('aria-current','step');
   b.append(img,name,state);b.onclick=()=>{map.close();go(i,i===chapter?page:Math.max(0,list.findIndex((_,j)=>!visited.has(i+'/'+lens+'/'+j))))};tiles.append(b);
  });
@@ -176,7 +183,7 @@ $('map').onclick=()=>{
 for(const d of [map,player])d.querySelector('button').onclick=()=>d.close();
 player.onclose=()=>{video.pause();video.removeAttribute('src');video.load()};
 document.addEventListener('keydown',e=>{
- if(map.open||player.open||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(document.querySelector("dialog[open]")||e.altKey||e.ctrlKey||e.metaKey)return;
  if(e.key==='ArrowRight')next();
  if(e.key==='ArrowLeft')prev();
  if(e.key==='Escape'){clean(false);stop()}
@@ -249,7 +256,6 @@ function animateScene(room,n,ticket){
  }
  requestAnimationFrame(draw);
 }
-route();
 video.onerror=()=>{$('video-error').hidden=!video.hasAttribute('src')};
 let chromeTimer;
 function showTools(){
