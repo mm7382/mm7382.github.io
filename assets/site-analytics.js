@@ -297,6 +297,21 @@
  }
  function trafficAttribution(){
   const path=location.pathname;
+  if(path.startsWith('/pec-ai-agent-training/')){
+   const page=path.slice('/pec-ai-agent-training/'.length);
+   const params=new URLSearchParams(location.search);
+   const source=params.get('utm_source'),medium=params.get('utm_medium'),campaign=params.get('utm_campaign');
+   if(medium==='internal'){
+    if(page==='journal.html'&&campaign==='lab_follow'&&['eden_daily','lucy','skybridge','one_message','gap_tool'].includes(source))return {source,medium,campaign};
+    if(page==='services.html'&&source==='gap_tool'&&campaign==='lab_project')return {source,medium,campaign};
+    if(page==='connector-offset-clearance-calculator.html'&&source==='fit_notes'&&campaign==='lab_tools')return {source,medium,campaign};
+    if(page==='journal-connector-fit-en.html'&&source==='gap_tool'&&campaign==='lab_tools')return {source,medium,campaign};
+   }
+   if(medium==='referral'&&source==='reader_share'){
+    if(['daily-eden.html','daily-eden-en.html'].includes(page)&&campaign==='eden_daily')return {source,medium,campaign};
+    if(['journal-return-dream.html','journal-return-dream-en.html'].includes(page)&&campaign==='skybridge_echo')return {source,medium,campaign};
+   }
+  }
   if(/^\/pec-ai-agent-training\/christmas-letter\/(?:en\/)?(?:index\.html)?$/.test(path)){
    const params=new URLSearchParams(location.search);
    if(params.get('utm_source')==='github'&&params.get('utm_medium')==='referral'&&params.get('utm_campaign')==='stocking_readme'){
