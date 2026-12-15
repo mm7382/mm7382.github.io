@@ -125,3 +125,18 @@ main[aria-busy=true] #photo{cursor:progress}
  main:not(.clean):not(.cinema) #photo img[src*="meet-michael-04"],
  main:not(.clean):not(.cinema) #photo img[src*="study-michael-03"]{height:min(100%,60vw)}
 }
+
+.resume-offer {
+ display:grid;
+ gap:8px;
+ right:max(12px,2vw);
+ width:min(340px,calc(100% - 24px));
+ padding:12px;
+ box-sizing:border-box;
+ background:#10191af5;
+}
+.resume-offer p {margin:0;line-height:1.5;color:#fff5e5}
+.resume-actions {display:flex;flex-wrap:wrap;gap:8px}
+.resume-actions button {min-height:44px;border:1px solid #e0cba680}
+.resume-actions #resume {background:#f1d6a2;color:#15222b;border-color:#f1d6a2}
+.resume-actions button:focus-visible {outline:2px solid #fff;outline-offset:2px}

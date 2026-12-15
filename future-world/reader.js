@@ -20,7 +20,7 @@ try{saved=JSON.parse((trialMode?null:localStorage.getItem(storageKey)))||{}}catc
 const visited=new Set(Array.isArray(saved.visited)?saved.visited:[]);
 let chapter=0,page=0,lens='michael',serial=0,auto=false,timer,expanded=false,loading=false;
 const last=chapters.length-1, current=()=>chapters[chapter], pages=()=>current().pages[lenses[lens]];
-const map=$('space-map'),player=$('player'),video=player.querySelector('video'),resume=document.querySelector('aside');
+const map=$('space-map'),player=$('player'),video=player.querySelector('video'),resume=document.querySelector('.resume-offer');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 function src(c,l,n){
  const special=c.media==='bridge'&&l==='michael'&&({0:'lm-city',1:'bridge-michael-step',6:'bridge-michael-lucy-direction'})[n];
@@ -35,10 +35,15 @@ function go(i,n,l=lens,save=true){
  if(i<0||i>last)return;
  chapter=i;lens=Object.hasOwn(lenses,l)?l:'michael';
  page=Math.max(0,Math.min(pages().length-1,Math.floor(+n)||0));
- const url=new URL(location.href);
- url.searchParams.delete('intro');url.hash=current().hash;url.searchParams.set('pov',lens);url.searchParams.set('page',page+1);
- history.replaceState(null,'',url);
- if(save)resume.hidden=true;
+ if(save){
+  const url=new URL(location.href);
+  url.searchParams.delete('intro');
+  url.hash=current().hash;
+  url.searchParams.set('pov',lens);
+  url.searchParams.set('page',page+1);
+  history.replaceState(null,'',url);
+  resume.hidden=true;
+ }
  render(save);
 }
 function route(){
@@ -46,10 +51,20 @@ function route(){
  const hash=({'#study-door':'#lucy','#city-together':'#meeting'})[location.hash]||location.hash;
  const i=chapters.findIndex(c=>c.hash===hash);
  const previous=saved.last;
- const offer=i<0&&previous&&chapters[previous.i]&&(previous.i||previous.n);
+ const savedLens=previous && Object.hasOwn(lenses,previous.l) ? lenses[previous.l] : null;
+ const savedPages=savedLens && Number.isInteger(previous.i) ? chapters[previous.i]?.pages[savedLens] : null;
+ const atEntry=!location.hash && !q.has('pov') && (!q.has('page') || q.get('page')==='1')
+  && !q.has('postcard') && q.get('via')!=='card' && q.get('intro')!=='1';
+ const offer=atEntry && savedPages && Number.isInteger(previous.n)
+  && previous.n>=0 && previous.n<savedPages.length
+  && (previous.i!==0 || previous.n!==0 || previous.l!=='michael');
  if(offer){
-  $('resume').textContent='接續閱讀 · '+chapters[previous.i].label+' 第 '+(previous.n+1)+' 段';
-  $('resume').onclick=()=>go(previous.i,previous.n,previous.l);
+  $('resume-location').textContent=chapters[previous.i].label+' · '+savedLens+' · 第 '+(previous.n+1)+' 段';
+  $('resume').onclick=()=>{
+   go(previous.i,previous.n,previous.l);
+   $('reading-text').closest('article').focus({preventScroll:true});
+  };
+  if($('opening').open)$('opening').close();
   resume.hidden=false;
  }
  go(Math.max(0,i),Number(q.get('page'))-1,q.get('pov')||'michael',!offer);
@@ -138,10 +153,10 @@ function render(save){
   img.alt='照片未能載入，點此重試';$('photo').ariaLabel=img.alt;
  });
 }
-$('photo').onclick=()=>{if(!$('pov-photo').naturalWidth&&!loading)render(true);else if(main.classList.contains('clean'))clean(false);else next()};
+$('photo').onclick=()=>{if(!$('pov-photo').naturalWidth&&!loading)render(resume.hidden);else if(main.classList.contains('clean'))clean(false);else next()};
 $('reading-prev').onclick=prev;$('reading-next').onclick=next;
 for(const key in lenses)$('choose-'+key).onclick=()=>go(chapter,page,key);
-$('dismiss').onclick=()=>resume.hidden=true;
+$('dismiss').onclick=()=>{go(0,0,'michael');$('reading-text').closest('article').focus({preventScroll:true})};
 $('auto').onclick=()=>{if(auto)return stop();auto=true;pressed('auto',true);$('auto').textContent='Ⅱ 暫停';schedule()};
 $('sound').onclick=()=>{
  const on=FWScore.set($('sound').getAttribute('aria-pressed')!=='true');

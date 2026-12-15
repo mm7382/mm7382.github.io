@@ -15,7 +15,7 @@
 <meta property="og:image:height" content="1080">
 <meta property="og:image:alt" content="從玻璃空橋望向層層露台與細長塔樓相連的未來城市">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="reader.css?v=1215r2"><link rel="stylesheet" href="premiere.css?v=1215r2"><link rel="stylesheet" href="keepsake.css?v=1215r2">
+<link rel="stylesheet" href="reader.css?v=resume-20261215"><link rel="stylesheet" href="premiere.css?v=1215r2"><link rel="stylesheet" href="keepsake.css?v=1215r2">
 <link rel="stylesheet" href="reading.css?v=1215r2"><script>if(['','#michael'].includes(location.hash)&&[null,'1'].includes(new URLSearchParams(location.search).get('page'))&&[null,'michael'].includes(new URLSearchParams(location.search).get('pov'))){const firstImage=document.createElement('link');firstImage.rel='preload';firstImage.as='image';firstImage.href='lm-city.webp?v=1215r2';document.head.append(firstImage)}</script></head><body>
 <main>
 <header>
@@ -41,7 +41,13 @@
 <button id="again">重看序幕</button><button id="bonus">隱藏章節</button><p id="progress"></p><div id="tiles"></div>
 <nav><a href="https://mm7382.github.io/pec-ai-agent-training/index.html?lang=zh-Hant">回首頁</a><a href="https://mm7382.github.io/pec-ai-agent-training/works.html?lang=zh-Hant">作品</a><a href="en/" lang="en">English</a></nav></dialog>
 <dialog id="player"><button aria-label="關閉影片">✕</button><video controls playsinline></video><a id="fallback" href="https://youtu.be/aNTbm2Q0bU4" target="_blank" rel="noopener" hidden>改用 YouTube 播放</a><p id="video-error" hidden>影片暫時無法播放，請關閉後繼續閱讀。</p></dialog>
-<aside hidden><button id="resume"></button><button id="dismiss" aria-label="略過">✕</button></aside>
+<aside class="resume-offer" aria-label="上次閱讀進度" hidden>
+ <p id="resume-location"></p>
+ <div class="resume-actions">
+  <button id="resume" aria-describedby="resume-location">接續閱讀</button>
+  <button id="dismiss">從頭閱讀</button>
+ </div>
+</aside>
 <dialog id="opening" aria-label="回來以後序幕">
  <video muted playsinline preload="none" poster="lm-city.webp" src="forward-2m.mp4"></video>
  <div id="opening-copy"><small>未來實驗室　·　旗艦互動影像小說</small><h2>回來以後</h2><p>她問我還記不記得她。那是我第一次見到她。</p>
@@ -57,5 +63,5 @@
 <img alt=""><p aria-live="polite"></p><nav><button id="back">上一段</button><span></span><button id="forth">下一段 →</button></nav></dialog>
 <div id="notice" role="status" hidden></div>
 <script src="keepsake.js?v=1215r2"></script>
-<script src="narrative.js?v=14"></script><script src="later-stories.js?v=14"></script><script src="score.js?v=14"></script><script src="reader.js?v=1215r2"></script><script src="premiere.js?v=1215r2"></script>
+<script src="narrative.js?v=14"></script><script src="later-stories.js?v=14"></script><script src="score.js?v=14"></script><script src="reader.js?v=resume-20261215"></script><script src="premiere.js?v=1215r2"></script>
 <script src="reading.js?v=1215r2"></script></body></html>
