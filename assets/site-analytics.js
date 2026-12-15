@@ -205,6 +205,7 @@
   '/pec-ai-agent-training/ziwei-app.html':{web:'/ziwei-web/',id:'6821574290'},
   '/learn/i-ching-line-names.html':{id:'6816324095'},
   '/learn/winter-solstice-hexagram-24.html':{id:'6816324095',feedCampaign:'yijian_winter_solstice_rss'},
+  '/learn/en/winter-solstice-hexagram-24.html':{store:'us',id:'6816324095'},
   '/learn/i-ching-yong-jiu-yong-liu.html':{id:'6816324095'},
   '/learn/en/i-ching-casting-worksheet.html':{store:'us',id:'6816324095',feedCampaign:'yijian_en_casting_worksheet_rss'},
   '/learn/i-ching-casting-worksheet.html':{id:'6816324095',feedCampaign:'yijian_casting_worksheet_rss'},
