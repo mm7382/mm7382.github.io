@@ -28,7 +28,7 @@ function src(c,l,n){
   (c.media==='bridge'&&!special)||c.media==='meet'||
   (c.media==='art'&&n===0)||(c.media==='study'&&n===2)
  );
- return (special||'assets/scene-sequences/'+(c.media==='afterglow'?c.media:c.media+'-'+l+'-'+String(n+1).padStart(2,'0')))+'.webp?v='+'1215r1';
+ return (special||'assets/scene-sequences/'+(c.media==='afterglow'?c.media:c.media+'-'+l+'-'+String(n+1).padStart(2,'0')))+'.webp?v='+'1215r2';
 }
 function go(i,n,l=lens,save=true){
  if(main.classList.contains('clean'))clean(false);

@@ -194,7 +194,7 @@
   function download(){
     if(!cardFile)return;
     const link=document.createElement('a'),url=URL.createObjectURL(cardFile);
-    link.download=cardFile.name;link.href=url;document.body.append(link);link.click();link.remove();
+    link.download=cardFile.name;link.href=url;document.body.append(link);link.click();link.remove();window.dispatchEvent(new Event('postcard:download'))
     setTimeout(()=>URL.revokeObjectURL(url),60000);
   }
   async function share(){
