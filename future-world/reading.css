@@ -20,3 +20,32 @@
 .partner{margin:18px 0 0}.partner a{color:inherit;text-underline-offset:4px}
 @media(max-height:740px){#opening h2{font-size:34px}#opening p{margin:6px 0;font-size:16px}#start{margin-top:6px}#opening .cast{margin-top:4px}#opening-copy{padding:10px}#opening .reading-choice{font-size:13px;bottom:1vh}}
 @media(max-height:510px){#opening .cast{display:none}}
+#space-map .reading-choice small{display:block;font-size:12px;line-height:1.5}
+html:lang(en) :is(article,h1,h2,#title,#count,#number,#opening p,#opening small){letter-spacing:normal}
+html:lang(en) #opening h2{margin:.2em 0;letter-spacing:.02em;font-size:clamp(32px,7vw,88px)}
+html:lang(en) article{line-height:1.52}
+html:lang(en) #curtain b{letter-spacing:.04em}
+@media(max-width:840px),(max-height:540px){
+ html:lang(en) h1{display:none}
+ html:lang(en) header{justify-content:space-between;font-size:13px}
+ html:lang(en) header nav{margin:0}
+ html:lang(en) header button,html:lang(en) .actions button{padding-inline:6px}
+ html:lang(en) .meta>div:first-child{gap:8px}
+ html:lang(en) #title{font-size:16px}
+ html:lang(en) .actions{font-size:13px}
+}
+@media(max-width:375px),(max-height:540px){
+ html:lang(en) header button,html:lang(en) .actions button{padding-inline:4px;font-size:12px}
+}
+@media(max-height:720px){
+ html:lang(en) #opening .reading-choice{display:none}
+}
+.reader-note{border-top:1px solid var(--line);padding-block:1rem;margin-top:1.2rem}
+.reader-note summary{cursor:pointer;font:600 1.1rem/1.5 var(--serif)}
+.reader-note a{display:inline-block;text-decoration:underline;padding:0}
+#extras #card+button{text-decoration:underline;text-underline-offset:.25em}
+/* Keep the outer frame of the glass detail out of the picture. */
+#scene img.glass-detail{clip-path:inset(7% 0);transform:scale(1.16)}
+@media(max-width:740px) and (min-height:541px){
+ main:not(.cinema):not(.clean) #scene img{object-fit:contain}
+}

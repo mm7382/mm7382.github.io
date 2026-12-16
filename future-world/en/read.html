@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><base href="../"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:,"><meta name="description" content="She asked if I remembered her. It was the first time I’d ever seen her. Read all fourteen scenes of this interactive visual novel through three pairs of eyes."><title>Upon Returning | Future Lab</title>
+<link rel="canonical" href="https://mm7382.github.io/future-world/en/read.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Future Lab">
+<meta property="og:title" content="Upon Returning | A place by the window">
+<meta property="og:description" content="She asked if I remembered her. It was the first time I’d ever seen her. Read all fourteen scenes of this interactive visual novel through three pairs of eyes.">
+<meta property="og:url" content="https://mm7382.github.io/future-world/en/read.html">
+<meta property="og:image" content="https://mm7382.github.io/future-world/lm-city.webp?v=20261204-hd">
+<meta property="og:image:width" content="2254">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="The glass skybridge above a city of terraces and spires">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="reader.css?v=resume-20261215"><link rel="stylesheet" href="premiere.css?v=1215r2"><link rel="stylesheet" href="keepsake.css?v=1215r2">
+<link rel="stylesheet" href="reading.css?v=1216"><script>if(['','#michael'].includes(location.hash)&&[null,'1'].includes(new URLSearchParams(location.search).get('page'))&&[null,'michael'].includes(new URLSearchParams(location.search).get('pov'))){const firstImage=document.createElement('link');firstImage.rel='preload';firstImage.as='image';firstImage.href='lm-city.webp?v=1215r2';document.head.append(firstImage)}</script><script src="channels.js?v=1216"></script></head><body>
+<main>
+<header>
+<button id="map" aria-haspopup="dialog">☷　Scenes</button>
+<h1>Upon Returning</h1><button id="more" aria-haspopup="dialog">Share & more</button>
+<nav><button id="sound" aria-pressed="false">♫ Music</button><button id="mode" aria-pressed="false">Cinema</button></nav>
+</header>
+<section id="scene" aria-label="Story image">
+<button id="photo" aria-label="Read on"><img id="pov-photo" alt=""></button>
+<canvas aria-hidden="true"></canvas><div id="curtain" hidden><small>For everyone still saving a seat for someone</small><b>Upon Returning</b></div>
+<button id="expand">Enlarge ↗</button>
+<button id="film" hidden>▶ Film</button>
+<button id="restore" hidden>Show text</button>
+</section>
+<footer class="book-page" aria-label="Read and navigate">
+<div class="meta"><div><span id="number"></span><strong id="title"></strong><span id="count"></span></div>
+<div id="lenses" aria-label="Viewpoint"><button id="choose-michael">Michael</button><button id="choose-lucy">Lucy</button><button id="choose-third">Observer</button></div></div>
+<article tabindex="0" aria-live="polite"><div id="reading-text"></div><button id="detail" hidden>More</button></article>
+<div class="actions"><button id="hide">Hide</button><button id="auto" aria-pressed="false">▷ Auto</button><span></span><button id="reading-prev">Back</button><button id="reading-next">Next →</button></div>
+</footer>
+</main>
+<dialog id="space-map"><div class="bar"><h2>Scenes</h2><button aria-label="Close">✕</button></div>
+<button id="again">Replay prologue</button><button id="bonus">Hidden chapter</button><p id="progress"></p><div id="tiles"></div>
+<nav><a href="https://mm7382.github.io/pec-ai-agent-training/index.html?lang=en">Home</a><a href="https://mm7382.github.io/pec-ai-agent-training/works.html?lang=en">Works</a><a id="language" href="./" lang="zh-Hant">繁體中文</a></nav></dialog>
+<dialog id="player"><button aria-label="Close film">✕</button><video controls playsinline></video><a id="fallback" href="https://youtu.be/aNTbm2Q0bU4" target="_blank" rel="noopener" hidden>Watch on YouTube</a><p id="video-error" hidden>Video unavailable. Close to keep reading.</p></dialog>
+<aside class="resume-offer" aria-label="Last page read" hidden>
+ <p id="resume-location"></p>
+ <div class="resume-actions">
+  <button id="resume" aria-describedby="resume-location">Resume</button>
+  <button id="dismiss">Start again</button>
+ </div>
+</aside>
+<dialog id="opening" aria-label="Upon Returning prologue">
+ <video muted playsinline preload="none" poster="lm-city.webp" src="forward-2m.mp4"></video>
+ <div id="opening-copy"><small>Future Lab　·　An interactive visual novel</small><h2>Upon Returning</h2><p>She asked if I remembered her. It was the first time I’d ever seen her.</p>
+ <button id="start">▶　Play prologue</button><nav class="cast" aria-label="Choose a viewpoint"><a href="en/read.html?via=michael&amp;pov=michael&amp;page=1#michael">Follow Michael</a><a href="en/read.html?via=lucy&amp;pov=lucy&amp;page=1#michael">Follow Lucy</a><a href="en/read.html?via=third&amp;pov=third&amp;page=1#michael">Observe</a></nav></div>
+ <a class="edition" lang="en" href="en/">Read in English</a><button id="skip">Start reading →</button>
+</dialog>
+<dialog id="extras"><div class="bar"><h2>Beyond the story</h2><button aria-label="Close">✕</button></div>
+<button id="card">Explore objects and make a postcard　→</button>
+<p class="partner"><a href="en/window.html">Share Half a Step with a friend →</a></p>
+<h3>What the others saw</h3><div id="notes"></div>
+<button id="unlock"></button><p class="partner"><a id="partner" href="/pec-ai-agent-training/services.html?lang=en" target="_blank" rel="noopener">Collaborate with Future Lab ↗</a></p>
+</dialog>
+<dialog id="hidden-story" aria-label="After You Left"><div class="bar"><h2>After You Left</h2><button aria-label="Close">✕</button></div>
+<img alt=""><p aria-live="polite"></p><nav><button id="back">Back</button><span></span><button id="forth">Next →</button></nav></dialog>
+<div id="notice" role="status" hidden></div>
+<script src="qr.js?v=1"></script>
+<script src="en/story.js?v=1216"></script><script src="score.js?v=14"></script><script src="reader.js?v=1216"></script><script src="keepsake.js?v=1216"></script><script src="premiere.js?v=1216"></script>
+<script src="reading.js?v=1216"></script></body></html>

@@ -64,7 +64,7 @@ input {width:100%;font:inherit;padding:8px}
  .turn .next {padding:0 10px}
 }
 </style>
-</head>
+<script src="../channels.js?v=1216"></script></head>
 <body>
 <header><a href="./">Upon Returning</a><a href="skybridge.html">← The Skybridge</a></header>
 <main>
@@ -72,7 +72,7 @@ input {width:100%;font:inherit;padding:8px}
   <img id="still" width="1920" height="1080" alt="Rain suspended outside Lucy’s study" fetchpriority="high">
   <figcaption class="tools">
    <button id="copy">Copy this moment’s link</button>
-   <a id="postcard" href="../?via=en&amp;postcard=1#lucy">Postcard · 中文 ↗</a>
+   <a id="postcard" href="read.html?postcard=1#lucy">Postcard ↗</a>
   </figcaption>
   <input hidden readonly id="link" aria-label="Link to this moment">
   <p role="status" id="notice"></p>
@@ -90,7 +90,7 @@ input {width:100%;font:inherit;padding:8px}
    <button id="back">← Previous</button>
    <a id="first" href="skybridge.html">← Scene 1</a>
    <button class="next" id="next">Next →</button>
-   <a class="next" hidden id="continue" href="../?via=en#meeting">Scene 3 in Chinese →</a>
+   <a class="next" hidden id="continue" href="read.html#meeting">Scene 3 · The Meeting →</a>
   </nav>
   <noscript>This chapter uses JavaScript to switch viewpoints. <a href="skybridge.html">Read The Skybridge</a></noscript>
  </article>
@@ -163,9 +163,9 @@ function render() {
  byId('first').hidden = page !== 1;
  byId('next').hidden = page === count;
  byId('continue').hidden = page !== count;
- byId('continue').href = chinesePage('meeting', 1);
+ byId('continue').href = 'read.html?pov='+voice+'&page=1#meeting';
  byId('chinese').href = chinesePage('lucy', page);
- byId('postcard').href = chinesePage('lucy', page).replace('#lucy','&postcard=1#lucy');
+ byId('postcard').href = 'read.html?pov='+voice+'&page='+page+'&postcard=1#lucy';
  const still = byId('still');
  const image = new Image();
  image.fetchPriority = 'high';

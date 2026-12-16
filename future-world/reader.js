@@ -1,7 +1,9 @@
 'use strict';
 const $=id=>document.getElementById(id), main=document.querySelector('main'),article=document.querySelector('article');
-const lenses={michael:'Michael',lucy:'Lucy',third:'第三人稱'};
-const chapters=[
+const english=document.documentElement.lang==='en';
+const lang=(zh,en)=>english?en:zh;
+const lenses={michael:'Michael',lucy:'Lucy',third:lang('第三人稱','Observer')};
+const chapters=english?window.englishChapters:[
  {label:'空橋',media:'bridge',hash:'#michael',pages:window.FW_BRIDGE},
  ...['Lucy','Meet','Art','Workshop'].map(k=>window.FW_EARLY[k]),
  {label:'輕重庭園',media:'gravity',hash:'#gravity-garden',pages:window.FW_GRAVITY},
@@ -13,7 +15,7 @@ const chapters=[
  第三人稱:[{text:'城裡又架起幾座新橋。Lucy 胸前的白石輕輕碰了一下桌沿。她看著畫裡的兩個人。\n這一次，橋上的他回過頭來了。'}]
  }}
 ];
-const films={bridge:[[0,'forward-2m','走上空橋'],[4,'bridge-lucy-stops','她也停了下來']],study:[[0,'study-rain','雨停在畫紙上'],[2,'study','她沒有催他']],meet:[[4,'bridge-city-together','並肩看城']]};
+const films={bridge:[[0,'forward-2m',lang('走上空橋',"Walk the bridge")],[4,'bridge-lucy-stops',lang('她也停了下來',"She stops, too")]],study:[[0,'study-rain',lang('雨停在畫紙上',"Rain on paper")],[2,'study',lang('她沒有催他',"She waits")]],meet:[[4,'bridge-city-together',lang('並肩看城',"Side by side")]]};
 const trialMode=new URLSearchParams(location.search).has('trial');const storageKey='upon-returning.reader.1';
 let saved={};
 try{saved=JSON.parse((trialMode?null:localStorage.getItem(storageKey)))||{}}catch{}
@@ -59,7 +61,7 @@ function route(){
   && previous.n>=0 && previous.n<savedPages.length
   && (previous.i!==0 || previous.n!==0 || previous.l!=='michael');
  if(offer){
-  $('resume-location').textContent=chapters[previous.i].label+' · '+savedLens+' · 第 '+(previous.n+1)+' 段';
+  $('resume-location').textContent=chapters[previous.i].label+' · '+savedLens+lang(' · 第 '," · Page ")+(previous.n+1)+lang(' 段',"");
   $('resume').onclick=()=>{
    go(previous.i,previous.n,previous.l);
    $('reading-text').closest('article').focus({preventScroll:true});
@@ -76,13 +78,13 @@ function next(){
  else{stop();go(0,0)}
 }
 function prev(){if(loading)return;if(page)go(chapter,page-1);else if(chapter)go(chapter-1,chapters[chapter-1].pages.Michael.length-1)}
-function stop(){clearTimeout(timer);auto=false;pressed('auto',false);$('auto').textContent='▷ 自動'}
+function stop(){clearTimeout(timer);auto=false;pressed('auto',false);$('auto').textContent=lang('▷ 自動',"▷ Auto")}
 function pressed(id,value){$(id).setAttribute('aria-pressed',String(value))}
 function schedule(){
  clearTimeout(timer);
  if(!auto||loading)return;
  if(chapter===last){stop();return}
- const ms=2500+Math.max(4500,article.innerText.length*260);
+ const ms=2500+Math.max(4500,article.innerText.length*(english?75:260));
  const distance=article.scrollHeight-article.clientHeight;
  const start=performance.now();
  function tick(){
@@ -100,20 +102,20 @@ function render(save){
  function updatePage(){
  $('title').textContent=c.label;
  $('number').textContent=end?'FIN':String(chapter+1).padStart(2,'0');
- $('count').textContent=end?'回來以後':(page+1)+' / '+pages().length;
- document.title=c.label+' · '+lenses[lens]+'｜回來以後';
+ $('count').textContent=end?lang('回來以後',"Upon Returning"):(page+1)+' / '+pages().length;
+ document.title=c.label+' · '+lenses[lens]+lang('｜回來以後'," · Upon Returning");
  for(const l in lenses)pressed('choose-'+l,l===lens);
  $('reading-text').textContent=p.text;
  $('detail').hidden=!p.detail;
  $('detail').onclick=()=>{$('reading-text').textContent+='\n'+p.detail;$('detail').hidden=true;schedule()};
  article.scrollTop=0;
  $('reading-prev').disabled=!chapter&&!page;
- $('reading-next').textContent=end?'從頭閱讀':finalPage?(chapter===last-1?'尾聲 →':'下一幕 →'):'下一段 →';
+ $('reading-next').textContent=end?lang('從頭閱讀',"Restart"):finalPage?(chapter===last-1?lang('尾聲 →',"Epilogue →"):lang('下一幕 →',"Next scene →")):lang('下一段 →',"Next →");
  $('auto').hidden=end;
  $('curtain').hidden=!end;
  if(end)stop();
  const film=c.media==='meet'&&page===0&&lens!=='third'
-   ?[0,'https://github.com/mm7382/pec-ai-agent-training/releases/download/site-tour-media-v2/future-world-bridge-'+lens+'-pov',lens==='lucy'?'先等一下':'她在等我']
+   ?[0,'https://github.com/mm7382/pec-ai-agent-training/releases/download/site-tour-media-v2/future-world-bridge-'+lens+'-pov',lens==='lucy'?lang('先等一下',"Wait a moment"):lang('她在等我',"She’s waiting for me")]
    :films[c.media]?.find(f=>f[0]===page);
  $('film').hidden=!film;
  if(film){
@@ -125,13 +127,17 @@ function render(save){
  const ticket=++serial,img=new Image();
  document.querySelector('canvas').width=1;
  loading=true;main.setAttribute('aria-busy','true');
- img.id='pov-photo';img.alt=p.title||c.label+' · '+lenses[lens]+' · '+(page+1);
+ img.id='pov-photo';
+ if(c.media==='workshop'&&page===3&&lens==='third')img.classList.add('glass-detail');img.alt=p.title||c.label+' · '+lenses[lens]+' · '+(page+1);
  img.src=src(c,lens,page);
+ const alternate=new URL(english?'./':'en/read.html',document.baseURI);
+ alternate.hash=c.hash;alternate.searchParams.set('pov',lens);alternate.searchParams.set('page',page+1);
+ $('language').href=alternate.href;
 
  img.decode().then(()=>{
   if(ticket!==serial)return;
   loading=false;main.removeAttribute('aria-busy');updatePage();
-  $('photo').ariaLabel=main.classList.contains('clean')?'顯示文字':img.alt+'，'+$('reading-next').textContent;
+  $('photo').ariaLabel=main.classList.contains('clean')?lang('顯示文字',"Show text"):img.alt+lang('，',', ')+$('reading-next').textContent;
   $('pov-photo').replaceWith(img);
   $('photo').style.setProperty('--back','url("'+img.src+'")');
   if(!reduced.matches)img.animate([{opacity:.6},{opacity:1}],{duration:380});
@@ -150,27 +156,27 @@ function render(save){
   if(ticket!==serial)return;
   loading=false;main.removeAttribute('aria-busy');updatePage();stop();console.warn(err);
   $('pov-photo').replaceWith(img);$('photo').style.removeProperty('--back');
-  img.alt='照片未能載入，點此重試';$('photo').ariaLabel=img.alt;
+  img.alt=lang('照片未能載入，點此重試',"Photo unavailable. Tap to retry.");$('photo').ariaLabel=img.alt;
  });
 }
 $('photo').onclick=()=>{if(!$('pov-photo').naturalWidth&&!loading)render(resume.hidden);else if(main.classList.contains('clean'))clean(false);else next()};
 $('reading-prev').onclick=prev;$('reading-next').onclick=next;
 for(const key in lenses)$('choose-'+key).onclick=()=>go(chapter,page,key);
 $('dismiss').onclick=()=>{go(0,0,'michael');$('reading-text').closest('article').focus({preventScroll:true})};
-$('auto').onclick=()=>{if(auto)return stop();auto=true;pressed('auto',true);$('auto').textContent='Ⅱ 暫停';schedule()};
+$('auto').onclick=()=>{if(auto)return stop();auto=true;pressed('auto',true);$('auto').textContent=lang('Ⅱ 暫停',"Ⅱ Pause");schedule()};
 $('sound').onclick=()=>{
  const on=FWScore.set($('sound').getAttribute('aria-pressed')!=='true');
- pressed('sound',on);$('sound').textContent=on?'♫ 靜音':'♫ 配樂';
+ pressed('sound',on);$('sound').textContent=on?lang('♫ 靜音',"♫ Mute"):lang('♫ 配樂',"♫ Music");
 };
 $('mode').onclick=()=>{
  const cinema=main.classList.toggle('cinema');pressed('mode',cinema);
- $('mode').textContent=cinema?'閱讀模式':'電影模式';schedule();
+ $('mode').textContent=cinema?lang('閱讀模式',"Read"):lang('電影模式',"Cinema");schedule();
 };
 function clean(on){
  main.classList.toggle('clean',on);$('restore').hidden=!on;resume.hidden=true;
  if(!on&&expanded&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});
  expanded=false;
- $('photo').ariaLabel=on?'顯示文字':$('pov-photo').alt+'，'+$('reading-next').textContent;
+ $('photo').ariaLabel=on?lang('顯示文字',"Show text"):$('pov-photo').alt+lang('，',', ')+$('reading-next').textContent;
  if(on){stop();$('restore').focus()}else{$('hide').focus();}
 }
 $('hide').onclick=()=>clean(true);$('restore').onclick=()=>clean(false);
@@ -183,16 +189,16 @@ $('map').onclick=()=>{
   if(i===last&&!visited.has((last-1)+'/'+lens+'/7')&&chapter!==last)return;
   const list=c.pages[lenses[lens]],count=list.filter((_,j)=>visited.has(i+'/'+lens+'/'+j)).length;
   if(count===list.length&&i<last)complete++;
-  if(i===last-1){let note=document.createElement('p');note.textContent='地球結尾 · 建議讀完前面各幕再開啟。';tiles.append(note)}
+  if(i===last-1){let note=document.createElement('p');note.textContent=lang('地球結尾 · 建議讀完前面各幕再開啟。',"Back on Earth contains the ending. Read the earlier scenes first.");tiles.append(note)}
   const b=document.createElement('button'),img=new Image(),name=document.createElement('b'),state=document.createElement('small');
   img.alt='';img.loading='lazy';img.src=src(c,lens,0);
   name.textContent=(i===last?'✧':String(i+1).padStart(2,'0'))+'　'+c.label;
-  state.textContent=(i===chapter?'目前 · ':'')+(count===list.length?'已讀完':count?'已讀 '+count+' / '+list.length:'未讀');
+  state.textContent=(i===chapter?lang('目前 · ',"Here · "):'')+(count===list.length?lang('已讀完',"Read"):count?lang('已讀 ',"Read ")+count+' / '+list.length:lang('未讀',"Unread"));
   b.title=Object.entries(lenses).map(([id,title])=>title+' '+list.filter((_,j)=>visited.has(i+'/'+id+'/'+j)).length+'/'+list.length).join(' · ');
   if(i===chapter)b.setAttribute('aria-current','step');
   b.append(img,name,state);b.onclick=()=>{map.close();go(i,i===chapter?page:Math.max(0,list.findIndex((_,j)=>!visited.has(i+'/'+lens+'/'+j))))};tiles.append(b);
  });
- $('progress').textContent=lenses[lens]+'　·　已讀完 '+complete+' / 14 幕';
+ $('progress').textContent=lenses[lens]+lang('　·　已讀完 '," · Completed ")+complete+lang(' / 14 幕'," / 14 scenes");
  map.showModal();
 };
 for(const d of [map,player])d.querySelector('button').onclick=()=>d.close();

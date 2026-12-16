@@ -1,0 +1,27 @@
+:root{color-scheme:dark;background:#10191d;color:#fff7e9;font:18px/1.7 Georgia,"Songti TC",serif}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1250px;padding:0 5vw 4rem}
+header{display:flex;justify-content:space-between;align-items:center;min-height:76px;border-bottom:1px solid #cfb48652}
+header a{color:inherit;text-decoration:none}
+header,button,a,span,small{font:500 15px/1.5 system-ui,sans-serif}
+a,button{display:inline-flex;align-items:center;min-height:44px;color:#f2d19c;text-underline-offset:6px;text-decoration-thickness:1px}
+a:hover,button:hover{color:white}
+a:focus-visible,button:focus-visible{outline:3px solid #f2d19c;outline-offset:5px}
+.intro,footer{max-width:43rem;text-align:center;margin:clamp(2rem,5vw,4rem) auto;text-wrap:balance}
+span{font-size:13px;letter-spacing:.2em;color:#e6c086}
+h1,h2{font-weight:400;line-height:1.12}
+h1{font-size:clamp(2.6rem,6vw,5.5rem);margin:.25em 0}
+h2{font-size:1.6rem;color:#eed8b4;margin:0}
+p{margin:.8rem 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,4rem)}
+section,section div{display:flex;flex-direction:column}
+section div{padding:1.2rem 0;flex:1}
+section a{margin-top:auto}
+img{width:100%;height:auto;border-radius:3px}
+footer{border-top:1px solid #cfb48652;padding-top:2rem}
+.read,button{padding:0 1rem;border:1px solid #efd39f;border-radius:3px;margin:4px;background:none;cursor:pointer;text-decoration:none}
+.read{background:#efd39f;color:#151d21}
+.read:hover{background:white;color:#151d21}
+small{color:#c4c4bf;font-size:13px}
+#notice{overflow-wrap:anywhere}
+@media(max-width:700px){.pair{grid-template-columns:1fr}header a{font-size:13px}.intro{margin:1.6rem auto}section div{padding:1rem 0 0}}
