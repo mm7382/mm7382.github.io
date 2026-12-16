@@ -1,23 +1,36 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Half a Step | Upon Returning</title><meta name="description" content="She freed the hand nearest him. He stepped aside. Read a moment from both sides of a window in the sky.">
+<title>Half a Step | Upon Returning</title><meta name="description" content="Two people stop by the same window. One of them moves half a step. Whose side would you read first?">
 <link rel="canonical" href="https://mm7382.github.io/future-world/en/window.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://mm7382.github.io/future-world/window.html">
 <link rel="alternate" hreflang="en" href="https://mm7382.github.io/future-world/en/window.html">
-<meta property="og:title" content="Half a Step | Upon Returning"><meta property="og:description" content="She freed the hand nearest him. He stepped aside. Read a moment from both sides of a window in the sky.">
+<meta property="og:title" content="Half a Step | Upon Returning"><meta property="og:description" content="Two people stop by the same window. One of them moves half a step. Whose side would you read first?">
 <meta property="og:image" content="https://mm7382.github.io/future-world/assets/scene-sequences/meet-third-05.webp">
 <meta property="og:url" content="https://mm7382.github.io/future-world/en/window.html"><meta property="og:type" content="article">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../window.css?v=1216"><script src="../channels.js?v=1216"></script>
-</head><body>
-<header><a href="./">Future Lab　/　Upon Returning</a><a href="../window.html" lang="zh-Hant">繁體中文</a></header>
+<style>
+[hidden]{display:none!important}
+#together{display:block;text-align:center;border-top:1px solid #cfb48652;padding:1.2rem 0;margin:0 0 1.3rem}
+#together :is(button,a){display:inline-flex;margin:.25rem}
+#single{max-width:43rem;margin:0 auto 1.2rem;text-align:center}
+#single :is(button,a){margin:.25rem}
+#copy-status{display:block;overflow-wrap:anywhere}
+.pair.one-voice{grid-template-columns:minmax(0,1fr);max-width:730px;margin-inline:auto}
+</style></head><body>
+<header><a href="./">Future Lab　/　Upon Returning</a><a id="club-language" href="../window.html" lang="zh-Hant">繁體中文</a></header>
 <main>
 <div class="intro"><span>SCENE 03　/　THE MEETING</span>
-<h1>Half a Step</h1><p>She freed the hand nearest him. He stepped aside. Read a moment from both sides of a window in the sky.</p></div>
+<h1>Half a Step</h1><p>Two people stop by the same window. One of them moves half a step. Whose side would you read first?</p></div>
+<section id="together" aria-labelledby="together-title">
+<h2 id="together-title">Read with a friend</h2><p>You each get one viewpoint. Before you compare, tell each other what you think the other person was about to do.</p>
+<a class="read" href="?via=club&amp;voice=michael">Start as Michael →</a> <a class="read" href="?via=club&amp;voice=lucy">Start as Lucy →</a>
+</section>
 <div class="pair"><section><img src="../assets/scene-sequences/meet-michael-05.webp" alt="Through Michael’s eyes" width="1920" height="1080"><div><h2>Michael</h2><p>We each took half a step and ended up at the same window. The city was still far away. Suddenly every question I’d been so eager to ask could wait.</p><a href="read.html?pov=michael&amp;page=5#meeting">Keep reading as Michael →</a></div></section><section><img src="../assets/scene-sequences/meet-lucy-05.webp" alt="Through Lucy’s eyes" width="1920" height="1080"><div><h2>Lucy</h2><p>I heard him step into the light and realized how close we stood. I folded the drawing to free the hand nearest him. Slowly I let it fall to my side.</p><a href="read.html?pov=lucy&amp;page=5#meeting">Keep reading as Lucy →</a></div></section></div>
+<div id="single" hidden><button id="invite" type="button" data-michael="Send your friend Lucy’s side" data-lucy="Send your friend Michael’s side"></button><a id="reveal" href="?via=club">Reveal both viewpoints →</a><small id="copy-status" role="status"></small></div>
 <footer>
-<p>He thought she wanted a better view. She was waiting for him to take her hand.</p>
+<p id="both-summary">He thought she wanted a better view. She was waiting for him to take her hand.</p>
 <a class="read" href="read.html?page=1">Read from the beginning →</a>
 <button id="pass">Share this moment</button>
 <p id="notice" role="status"></p>
@@ -32,4 +45,48 @@ document.querySelector('#pass').onclick=async()=>{
    else{await navigator.clipboard.writeText(link);note.textContent='Link copied.' }
  }catch(e){if(e.name!=='AbortError')note.textContent=link}
 }
+</script>
+<script>
+(() => {
+  const query = new URLSearchParams(location.search);
+  const voice = query.get('voice');
+  if (voice !== 'michael' && voice !== 'lucy') return;
+
+  const other = voice === 'michael' ? 'lucy' : 'michael';
+  const source = query.get('via') === 'friend' ? 'friend' : 'club';
+  const byId = id => document.getElementById(id);
+  const readBoth = new URL(window.location.pathname, window.location.origin);
+  readBoth.searchParams.set('via', source);
+  const invitation = new URL(readBoth.href);
+  invitation.searchParams.set('voice', other);
+
+  byId('together').hidden = true;
+  byId('both-summary').hidden = true;
+  byId('pass').hidden = true;
+  byId('single').hidden = false;
+  byId('reveal').href = readBoth.href;
+  const pair = document.querySelector('.pair');
+  pair.classList.add('one-voice');
+  pair.children[voice === 'michael' ? 1 : 0].hidden = true;
+  const otherLanguage = new URL(byId('club-language').href);
+  otherLanguage.searchParams.set('via', source);
+  otherLanguage.searchParams.set('voice', voice);
+  byId('club-language').href = otherLanguage.href;
+
+  const button = byId('invite');
+  button.textContent = button.dataset[voice];
+  button.addEventListener('click', async () => {
+    const status = byId('copy-status');
+    try {
+      if (navigator.share) {
+        await navigator.share({title: document.title, url: invitation.href});
+      } else {
+        await navigator.clipboard.writeText(invitation.href);
+        status.textContent = document.documentElement.lang === 'en' ? 'Invitation copied.' : '已複製共讀邀請。';
+      }
+    } catch (error) {
+      if (error.name !== 'AbortError') status.textContent = invitation.href;
+    }
+  });
+})();
 </script></body></html>
