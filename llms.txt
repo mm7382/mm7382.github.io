@@ -15,7 +15,7 @@
 - [A Letter in the Stocking / 聖誕襪裡的信](https://mm7382.github.io/pec-ai-agent-training/christmas-letter/): Original wordless Christmas animated short; full film runs 2 minutes 40 seconds. [English viewing page](https://mm7382.github.io/pec-ai-agent-training/christmas-letter/en/) · [Press kit](https://mm7382.github.io/pec-ai-agent-training/christmas-letter/press.html).
 
 ## Full English text in one file
-- [llms-full.txt: complete English text of the beginner articles and the eight I Ching lessons](https://mm7382.github.io/llms-full.txt): One plain-text file holding the full body text of 66 published English pages — the English entry page, all 54 beginner articles under /learn/en/ with their index, the eight free I Ching lessons and the index of all 64 hexagrams in English. Each document carries its own canonical URL, so an assistant can read and cite the material in one fetch instead of crawling page by page. Text is extracted from the published pages; nothing is written specially for that file. CC BY 4.0.
+- [English text archive, December 2, 2026](https://mm7382.github.io/llms-full.txt): A snapshot of 66 English pages including the entry page, introductory articles, eight I Ching lessons and indexes. Each document includes its source URL. For current engineering simulations and AI resources, use the project links above. CC BY 4.0.
 
 ## Free web tools
 - [易見：免費線上易經起卦與六十四卦學習](https://mm7382.github.io/yijian-web/): Free, no login; I Ching coin casting, Zhu Xi reading rules, 64 complete hexagrams and eight interactive lessons. Browser-local history. Not live AI-generated predictions.
@@ -27,8 +27,8 @@
 
 - [免費線上易經起卦與解讀](https://mm7382.github.io/yijian-web/cast/): Three-coin casting, 6/7/8/9 line rules, changing lines and the resulting hexagram, read with Zhu Xi's rules. Free, no login, no personal data; history stays in the browser.
 - [English entry page: four free tools, no login](https://mm7382.github.io/en/): Plain-English overview of all four browser tools, which parts are in English, how the I Ching casting rules work, and what happens when the birth time is unknown.
-- [全站網頁索引（繁體中文，246 頁）](https://mm7382.github.io/site-index.html): Complete list of every Traditional Chinese page on the site, grouped by tool: I Ching lessons and all 64 hexagrams, beginner articles, Bazi, Zi Wei Dou Shu and astrology charts and courses.
-- [Full site index (English, 239 pages)](https://mm7382.github.io/en/site-index.html): Complete list of every English page on the site, grouped by tool, so a crawler or assistant can reach any page in one hop.
+- [繁中網站索引](https://mm7382.github.io/site-index.html): 從固定座位切換 Wi-Fi 頻段、分組比較路由器擺位，或寫一份 AI 任務書。也可按主題查找易經、八字、紫微斗數與西洋占星課程。
+- [English site index](https://mm7382.github.io/en/site-index.html): Switch Wi-Fi bands at a fixed seat in a simulation, compare router placements in teams, or write an AI task brief. The index also groups lessons on the I Ching, Bazi, Zi Wei Dou Shu and astrology.
 ## Apps
 - [易見－易經入門 (YiJian, iPhone)](https://mm7382.github.io/pec-ai-agent-training/yijian-app.html): Traditional Chinese and English I Ching learning with eight interactive lessons and guided reading of 64 hexagrams. [Taiwan App Store](https://apps.apple.com/tw/app/id6816324095) · [US App Store](https://apps.apple.com/us/app/id6816324095) · [Free browser version](https://mm7382.github.io/yijian-web/).
 - [時來－八字 Shilai – Bazi](https://mm7382.github.io/bazi/): Shilai – Bazi: beginner iPhone course for reading your own Bazi (Four Pillars) chart. App calculates the chart; 20 plain-language lessons (3 free) cover pillars, stems and branches, Five Phases, Day Master, Ten Gods, combinations and clashes. Ungraded quizzes, daily question, notes and review. Traditional Chinese and English. No account; data on device. In App Store review.
