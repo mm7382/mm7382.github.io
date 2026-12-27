@@ -1,0 +1,19 @@
+{
+  "ci": {
+    "collect": {
+      "staticDistDir": "_site",
+      "url": ["http://localhost:8080/", "http://localhost:8080/en/"],
+      "numberOfRuns": 3,
+      "settings": {"chromeFlags": "--headless"}
+    },
+    "assert": {
+      "assertions": {
+        "http-status-code": ["error", {"minScore": 1, "aggregationMethod": "worst"}],
+        "categories:performance": ["error", {"minScore": 0.75, "aggregationMethod": "median"}],
+        "categories:accessibility": ["error", {"minScore": 0.9, "aggregationMethod": "median"}],
+        "categories:seo": ["error", {"minScore": 0.9, "aggregationMethod": "median"}]
+      }
+    },
+    "upload": {"target": "filesystem", "outputDir": ".lighthouseci/reports"}
+  }
+}
