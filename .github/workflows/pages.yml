@@ -40,10 +40,61 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
+  links:
+    name: Lychee homepage link report
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Prepare the candidate pages
+        run: |
+          mkdir _site link-report
+          git archive HEAD | tar -x -C _site
+          rm -rf _site/.github
+          python3 .github/homepage-links.py _site link-report
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory _site > "$RUNNER_TEMP/futurelab-preview.log" 2>&1 &
+          echo "PREVIEW_PID=$!" >> "$GITHUB_ENV"
+          curl --fail --silent --show-error --retry 5 --retry-connrefused http://127.0.0.1:8765/ -o /dev/null
+      - name: Check homepage links (report only)
+        id: lychee
+        continue-on-error: true
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          lycheeVersion: v0.24.2
+          args: >-
+            --no-progress --include-fragments=anchor-only --max-concurrency 8
+            --timeout 15 --max-retries 1
+            link-report/links-zh.txt link-report/links-en.txt
+          output: link-report/results.md
+          fail: false
+      - name: Save the link report
+        if: always() && !cancelled()
+        env:
+          SCAN_EXIT: ${{ steps.lychee.outputs.exit_code }}
+        run: |
+          mkdir -p link-report
+          {
+            echo '### Future Lab 首頁連結檢查'
+            echo '127.0.0.1:8765 代表待發布的 Future Lab 版本。教學站和外部連結使用線上網址。'
+            echo "Lychee 結果：${SCAN_EXIT:-未完成}"
+          } | tee link-report/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v6
+        if: always() && !cancelled()
+        continue-on-error: true
+        with:
+          name: homepage-link-report
+          path: link-report/
+          retention-days: 14
+      - name: Stop the preview
+        if: always()
+        run: |
+          if [[ -n "${PREVIEW_PID:-}" ]]; then kill "$PREVIEW_PID" 2>/dev/null || true; fi
   deploy:
     name: Publish to GitHub Pages
-    if: github.ref == 'refs/heads/main'
-    needs: audit
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.audit.result == 'success' }}
+    needs: [audit, links]
     runs-on: ubuntu-latest
     permissions:
       pages: write
