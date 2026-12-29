@@ -9376,7 +9376,7 @@ root.dataset.ready='true';root.dataset.engine=gl&&!forceSoft?'gpu':'cpu';
 <span class="eyeline">OPTIMUS　/　GEN 2</span>
 <h1 id="hallName27">人形機器人架構室</h1>
 <p data-pitch>從頭部鏡頭到腳底感測器，點開你想看的部位。拆下外殼，沿著電力和訊號，看看各個裝置如何配合。</p>
-<button class="start27" data-view="whole">探索 3D 整機</button>
+<a class="start27" style="text-decoration:none" href="optimus-3d.html">探索 3D 整機</a>
 <nav class="short27"><button data-view="demo">動作示範</button><button data-view="sight">感測器分布</button><button data-view="occlusion">視野與遮擋</button></nav>
 </div></div>
 <nav class="guideNav" aria-label="Sections"></nav><section id="sections27"><div class="eyehd"><h2>探索八大系統</h2><small>選一個問題，直接打開對應零件。</small></div>
@@ -9429,10 +9429,10 @@ root.dataset.ready='true';root.dataset.engine=gl&&!forceSoft?'gpu':'cpu';
  function render(value){
    en=value;dlg.lang=en?'en':'zh-Hant';const tr=(t,e)=>en?e:t;
    $('.guideNav').setAttribute('aria-label',tr('參觀主題','Explore the lab'));$('.halltop a').href=en?'/en/':'/';$('[data-lng]').textContent=tr('English','繁體中文');
-   $('[data-exit]').textContent=tr('進入模型','View model');
+   $('[data-exit]').textContent=tr('回到實驗','Simulation');
    $('#hallName27').textContent=tr('人形機器人架構室','Humanoid Robotics Lab');
-   $('[data-pitch]').textContent=tr('從頭部鏡頭到腳底感測器，點開你想看的部位。拆下外殼，沿著電力和訊號，看看各個裝置如何配合。','Open the shell, inspect the parts and trace power and signals from head to toe. The 3D controls are in Chinese.');
-   $('.start27').textContent=tr('探索 3D 整機','Explore the 3D model');
+   $('[data-pitch]').textContent=tr('從頭部鏡頭到腳底感測器，點開你想看的部位。拆下外殼，沿著電力和訊號，看看各個裝置如何配合。','Open the shell, inspect the parts and trace power and signals from head to toe. Explore in English or Chinese. Motion and sensor labs use Chinese.');
+   $('.start27').href='optimus-3d.html'+(en?'?lang=en':'');$('.start27').textContent=tr('探索 3D 整機','Explore the 3D model');
    const links=tr(['動作示範','感測器分布','視野與遮擋'],['Motion demo','Sensors','Blind spots']);
    dlg.querySelectorAll('.short27 button').forEach((b,i)=>b.textContent=links[i]);
 
@@ -9477,6 +9477,11 @@ root.dataset.ready='true';root.dataset.engine=gl&&!forceSoft?'gpu':'cpu';
  dlg.addEventListener('click',e=>{
    const el=e.target.closest('[data-view]');if(!el)return;
    const key=el.dataset.view;if(!routes.has(key))return;
+   if(tab===1&&el.closest('.routes27')||tab===0&&el.closest('.routes27')&&key!=='vision'){
+     const spec={plan:['torso',1,1],power:['torso',3,4],sense:['foot',1,1],arm:['shoulder',2,2],touch:['finger',3,4],knee:['knee',2,2]};
+     const [part,layer,item]=tab===0&&spec[key]?spec[key]:[key.replace(/^part-/,''),1,1];
+     location.assign('optimus-3d.html?'+(en?'lang=en&':'')+'part='+part+'&step='+layer+'&item='+item);return
+   }
    dlg.close();show.focus({preventScroll:true});if(guide())history.pushState(null,'','#lab-'+key);send(key);window.scrollTo(0,0)
  });
  function follow(){
