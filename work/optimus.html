@@ -111,6 +111,20 @@ html:has(#tour27[open]){overflow:hidden}
 @media(max-width:590px){#tour27 .guideNav{justify-content:space-between;gap:4px}#tour27 .guideNav button{font-size:clamp(13px,3.82vw,16px)}}
 #tour27 .hero27 h1{letter-spacing:-.018em}#tour27 .guideNav button{min-height:48px}
 </style>
+<script>if(parent!==window){let mode=new URLSearchParams(location.search).get('surface');if(['motion','sensor','field'].includes(mode))document.documentElement.dataset.surface=mode}</script>
+<style>
+html[data-surface] .fl-release,html[data-surface] .fl-tip,html[data-surface] #tour27,html[data-surface] #show27{display:none!important}
+html[data-surface=motion],html[data-surface=motion] body,html[data-surface=motion] #oplab{margin:0!important;padding:0!important;overflow:hidden!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important}
+html[data-surface=motion] #oplab #ax,html[data-surface=motion] #oplab #ax .ax-layout,html[data-surface=motion] #oplab #ax .ax-visual,html[data-surface=motion] #oplab #ax #ax-stage{display:block!important;position:fixed!important;inset:0!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;border:none!important;margin:0!important;padding:0!important;overflow:hidden!important;transform:none!important}
+html[data-surface=motion] #oplab #ax :is(header,#ax-read,#ax-dock,#ax-player16,#ax-homebar,.ax-id,.ax-tools,#ax-hint){display:none!important}
+html[data-surface=motion] #oplab #ax #ax-model,html[data-surface=motion] #oplab #ax #ax-ink{width:100%!important;height:100%!important;inset:0!important}
+html[data-surface=motion] #oplab #ax #ax-grab17{max-width:108px;font-size:11px;padding:4px 7px}
+html[data-surface=motion] #oplab #ax #ax-pins button{font-size:11px;min-height:29px;padding:4px 6px;line-height:1.2}
+html[data-surface] .fl-english,html[data-surface] .fl-overlay{display:none!important}
+@media(max-width:355px){html[data-surface=motion] #oplab #ax #ax-pins button{font-size:10px;max-width:66px;min-width:0;min-height:24px;padding:2px 3px}html[data-surface=motion] #oplab #ax #ax-grab17 span{display:none}}
+html[data-surface=field] #oplab .sv-nav, html[data-surface=sensor] #oplab .op-head .ax-return,html[data-surface=sensor] #oplab [data-op="six"],html[data-surface=sensor] #oplab [data-op="head"]{display:none!important}
+html[data-surface] body{background:#0e151d}html[data-surface=motion] #oplab #ax #ax-pins button{border-color:#6a7c89;color:#f6f7f9;background:#0b111bdb}
+</style>
 </head>
 <body>
 <span id="guide" hidden></span><span id="guide-en" hidden></span>
@@ -8896,7 +8910,7 @@ function bridgeInk13(t){
  flowVisible=true;g.restore()
 }
 function overlay(t){
- flowVisible=false;lastFlow=t;
+ flowVisible=false;lastFlow=t;if(window.motionLab&&region)t=window.elapsed31||0;
  g.setTransform(pix,0,0,pix,0,0);g.clearRect(0,0,w,h);
  g.lineCap='round';g.lineJoin='round';
  if(inBay()&&level>.05){
@@ -8987,7 +9001,7 @@ function tick(t){
     id('slide').value=level;dirty=true
  }
  if(dirty||t-lastFlow>=31){if(dirty)paintA();overlay(t)}
- if(tween||frontTurn||((mod16.on&&mod16.run||onScreen&&!reduced.matches&&(flowVisible||!mod16.on&&!region&&labels))&&active&&!document.hidden))requestA(false)
+ if(tween||frontTurn||((mod16.on&&mod16.run||onScreen&&!reduced.matches&&((flowVisible&&(!window.motionLab||window.inspection31))||!mod16.on&&!region&&labels))&&active&&!document.hidden))requestA(false)
 }
 function resizeA(){
  if(!active)return;
@@ -9355,6 +9369,42 @@ function visit27(k){
  const [where,part]=lessons[k];
  open('home');openPart(where,-1,part);requestA();
 }
+
+// Embedded live viewport. Only exposed when hosted by this lab on the same origin.
+if(window.parent!==window && new URLSearchParams(location.search).get('surface')==='motion'){
+ const frameEnglish=new URLSearchParams(location.search).get('lang')==='en';
+ if(frameEnglish){
+  const names31={頭部:'Head',胸腔:'Chest',腰部:'Waist',左側:'L',右側:'R',手指:'Fingers',手肘:'Elbow',前臂:'Arm',肩膀:'Shoulder',髖關節:'Hip',膝關節:'Knee',腳踝:'Ankle',膝蓋:'Knee',手腕:'Wrist',手掌:'Hand',腳掌:'Foot',右:'R ',左:'L ',面罩:'Visor',側蓋:'Cap',護蓋:'Cover',外殼:'Shell',護殼:'Shell',胸甲:'Shell',三鏡:'Cameras',介面板:'Interface',線束:'Wires',後殼:'Cover',馬達:'Motor',電池:'Battery',散熱:'Cooling',配電:'Power',主控:'CPU',感測:'Sensor',螺桿:'Screw',推桿:'Rod',角度:'Angle',軸承:'Bearing',減速:'Gear',拉索:'Tendon',握力:'Grip',觸覺:'Touch'};
+  let translatePins=()=>{for(const el of pins.querySelectorAll('button,button *'))for(const t of el.childNodes)if(t.nodeType===3&&/[\u3400-\u9fff]/.test(t.data)){let str=t.data;for(let k of Object.keys(names31))str=str.replaceAll(k,names31[k]);if(t.data!==str)t.data=str}};
+  new MutationObserver(translatePins).observe(pins,{subtree:true,childList:true,characterData:true});id('grab17').querySelector('span').textContent='Drag cup'
+ }
+ const stop=()=>{setOrbit23(false);if(mod16.run){mod16.run=false;mod16.last=0;updateTime16(mod16.t,true);requestA()}};
+ window.motionLab={
+ setRunningClock(on,value){window.inspection31=on;window.elapsed31=value*1000;if(on&&region)requestA(false)},
+ read(){
+  const m=mod16,gait=m.pose?.gait?.phase,walk=walkText21[gait],ch=walk||chapters16[m.phase]||chapters16[0];
+  return {time:toTime21(m.t),duration:toTime21(D16),running:m.run,phase:m.phase,walk:walk?gait:-1,region,side,sel,layer:region?round(tween?tween.to:level):0,focus:ch[3],piece:walk?1:ch[4],grip:Math.round((m.pose?.grip||0)*100),ml:rig17.ml,distance:id('dist17').textContent,rate:m.rate,orbit:!!orbit23,
+   edge:pair,sequence:!!rig17.plan.step,returning:!!m.returning,ok:rig17.plan.ok}
+ },
+ snapshot(){return [...targets].map(([key,a])=>[key,a[0]/w,a[1]/h])},
+ start(){if(!mod16.on)open('cup');id('sample18').click();if(!mod16.run)toggle16()},
+ stop,play(){if(!mod16.run)toggle16()},
+ seek(seconds){seek16(fromTime21(clamp(seconds,0,toTime21(D16))))},
+ choose(k,d,n,idx){
+  if(!areas.includes(k))return;stop();
+  if(n===0){if(region)release16();return}
+  if(k!==region||d!==side)openPart(k,d,1);
+  showStep(n,idx)
+ },
+ toggle(idName){if(['center17','zoom16','orbit23','speed16','sample18','walk21','fixed18','auto18'].includes(idName))id(idName).click()},
+ water(value){fill17.value=value;fill17.dispatchEvent(new Event('input',{bubbles:true}))},
+ view(k){if(k==='turn'){setOrbit23(false);yaw+=PI;dirty=true;requestA()}else if(['plus','minus','front'].includes(k))actA(k).click()},
+ trace(arr){mod16.trace=true;mod16.flows=arr.slice();requestA()},
+ connect(a,b){if(region)showStep(4,b,menu.edges.findIndex(e=>e.from===a&&e.to===b))},
+ records(){return Object.fromEntries(areas.map(k=>[k,partsFor(k).edges]))}
+ };
+}
+
 root.addEventListener('fl-tour',e=>visit27(e.detail));
 return {open}
 })();
@@ -9431,7 +9481,7 @@ root.dataset.ready='true';root.dataset.engine=gl&&!forceSoft?'gpu':'cpu';
    $('.guideNav').setAttribute('aria-label',tr('參觀主題','Explore the lab'));$('.halltop a').href=en?'/en/':'/';$('[data-lng]').textContent=tr('English','繁體中文');
    $('[data-exit]').textContent=tr('回到實驗','Simulation');
    $('#hallName27').textContent=tr('人形機器人架構室','Humanoid Robotics Lab');
-   $('[data-pitch]').textContent=tr('從頭部鏡頭到腳底感測器，點開你想看的部位。拆下外殼，沿著電力和訊號，看看各個裝置如何配合。','Open the shell, inspect the parts and trace power and signals from head to toe. Explore in English or Chinese. Motion and sensor labs use Chinese.');
+   $('[data-pitch]').textContent=tr('從頭部鏡頭到腳底感測器，點開你想看的部位。拆下外殼，沿著電力和訊號，看看各個裝置如何配合。','Open the shell, inspect the parts and trace power and signals from head to toe. Explore the model in English or Chinese. Advanced experiments include Chinese labels.');
    $('.start27').href='optimus-3d.html'+(en?'?lang=en':'');$('.start27').textContent=tr('探索 3D 整機','Explore the 3D model');
    const links=tr(['動作示範','感測器分布','視野與遮擋'],['Motion demo','Sensors','Blind spots']);
    dlg.querySelectorAll('.short27 button').forEach((b,i)=>b.textContent=links[i]);
@@ -9477,6 +9527,11 @@ root.dataset.ready='true';root.dataset.engine=gl&&!forceSoft?'gpu':'cpu';
  dlg.addEventListener('click',e=>{
    const el=e.target.closest('[data-view]');if(!el)return;
    const key=el.dataset.view;if(!routes.has(key))return;
+   if(el.closest('.short27')||tab===2&&el.closest('.routes27')||key==='vision'){
+     const mode=key==='demo'?'demo':key==='power'?'wire':'sense';
+     const extra=key==='occlusion'?'&extra=person':key==='power'?'&part=torso&item=4':'';
+     location.assign('optimus-3d.html?'+(en?'lang=en&':'')+'mode='+mode+extra);return
+   }
    if(tab===1&&el.closest('.routes27')||tab===0&&el.closest('.routes27')&&key!=='vision'){
      const spec={plan:['torso',1,1],power:['torso',3,4],sense:['foot',1,1],arm:['shoulder',2,2],touch:['finger',3,4],knee:['knee',2,2]};
      const [part,layer,item]=tab===0&&spec[key]?spec[key]:[key.replace(/^part-/,''),1,1];
