@@ -201,6 +201,81 @@ header .home{margin-right:0}#sources{margin-left:auto}
  #trace32[data-power=yes] #stations32 i{flex:0 0 auto}
  #trace32 #pick32 button{padding-inline:5px}
 }
+
+#trace32.anatomy33{--line32:#a9e9f0}
+#trace32.anatomy33 #stations32{gap:2px}
+#trace32.anatomy33 #stations32 button{min-width:0;flex:1;padding:4px 2px;font-size:14px}
+#trace32.anatomy33 #stations32 button:before{display:none}
+#trace32.anatomy33 #stations32 button[aria-current=step]{box-shadow:inset 0 -2px #8de6ef}
+#trace32.anatomy33 #stations32 button:hover{color:white;background:#29404a}
+#trace32 #pick32 button{padding-inline:9px}
+@media(min-width:941px) and (max-width:1199px){
+ #trace32.anatomy33 #stations32 button{font-size:12px}
+ :lang(en) #trace32.anatomy33 #stations32 {display:grid;grid-template-columns:repeat(6,1fr)}
+}
+@media(max-width:940px){
+ #trace32.anatomy33 #stations32{display:grid;grid-template-columns:repeat(6,1fr);gap:2px}
+ #trace32.anatomy33 #stations32 button{background:#172735;border-radius:3px;font-size:13px}
+ #trace32.anatomy33 #stations32 button[aria-current=step]{background:#22414c}
+}
+@media(max-width:440px){#trace32 #pick32 button,#trace32 .undo32 button{padding-inline:5px}#trace32.anatomy33 #stations32 button{font-size:12px}}
+@media(max-width:375px){#trace32 #pick32 button,#trace32 .undo32 button{padding-inline:3px}#trace32.anatomy33 #stations32 button{font-size:11px}}
+
+#experiment33{display:grid;grid-template-columns:57% 43%;background:#101821;border-top:1px solid #35424a;color:#bbcad4;line-height:1.45}
+#experiment33 .switch33,#cuts33{display:flex;align-items:center;gap:12px;padding:9px clamp(14px,3.3vw,60px);font-size:13px}
+#experiment33 button{border:1px solid #394b5a;min-height:37px;border-radius:5px;font-size:14px;padding:6px 12px;line-height:1.3;color:#e3eef4}
+#experiment33 #fault33{display:flex;align-items:center;gap:8px;font-weight:650;white-space:nowrap;background:#291e25;border-color:#80515a;color:#ffb5a7}
+#experiment33 #fault33[aria-pressed=true],#experiment33 #fault33:hover{color:#201510;background:#ffa391;border-color:#ffa391}
+#experiment33 #heal33{margin-left:auto;color:#7de8c3;border-color:#386d62;white-space:nowrap}
+#experiment33 #heal33:hover{background:#1d443f}
+#diagnosis33{border-left:1px solid #364652;display:flex;align-items:center;gap:13px;padding:8px clamp(12px,2vw,34px);font-size:13px}
+#status33{color:#92ebc9;flex-shrink:0}
+#experiment33[data-alert=open] #diagnosis33{display:block;background:linear-gradient(100deg,#382329,#211c24)}
+#experiment33[data-alert=open] #status33{display:block;color:#ffaf98;margin-bottom:2px}
+#experiment33[data-test=on]{box-shadow:inset 3px 0 #ff9079}
+#experiment33[data-test=on] #hint33{color:#ffd5cd}
+#cuts33{grid-column:1/-1;gap:8px;flex-wrap:wrap;padding-top:6px;border-top:1px solid #392f39}
+#impact33{margin-right:5px;color:#ffb4a6;max-width:100%}
+#cuts33 button{min-height:32px;padding:4px 9px;font-size:13px;color:#ffb49f;background:#2f1f23;border-color:#784939}
+#cuts33 button:hover{background:#493039}
+#operation31[data-fault]:not([data-fault=""]){color:#ffad92}
+#cables31 .run31[data-state=open]{--flow:#ff8572!important;background:#3e2226;box-shadow:inset 2px 0 var(--flow)}
+#cables31 .run31[data-state=blocked]{--flow:#8898a9!important;background:#23303c4f}
+#cables31 .run31[data-state]:not([data-state=""]) svg circle,#cables31 .run31[data-state]:not([data-state=""]) svg path:nth-child(2){display:none}
+#cables31 .run31[data-state]:not([data-state=""]) svg path:first-child{stroke-dasharray:6 5;stroke-width:2;opacity:1}
+#cables31 .run31[data-state=open] button{color:#ffa291}
+#trace32 #stations32 button[data-affected=yes]{color:#ffb199;background:#40262c}
+#trace32 button:focus-visible,#experiment33 button:focus-visible{outline:2px solid #f6e3c3;outline-offset:2px}
+#experiment33 [hidden]{display:none}
+@media(max-width:1120px){
+ #experiment33 .switch33{padding-inline:14px;gap:9px}
+ #diagnosis33{font-size:12px;padding-inline:10px;gap:6px}
+}
+@media(max-width:800px){
+ #experiment33{grid-template-columns:1fr}
+ #experiment33 .switch33,#cuts33{padding:6px 10px;gap:7px;font-size:12px}
+ #experiment33 button{font-size:12px;padding:5px 8px}
+ #experiment33 #fault33{gap:4px}
+ #diagnosis33{border:0;padding:5px 10px 6px;gap:10px;line-height:1.4}
+ #experiment33[data-alert=open] #diagnosis33{padding:7px 10px}
+ #cuts33 button{font-size:12px}
+ #experiment33 #status33{white-space:nowrap}
+}
+
+#stage[data-stopped=yes] .pane.b{background:linear-gradient(145deg,#351b22b0,transparent 65%)}
+#stage[data-stopped=yes] #operation31{font-weight:650}
+#stage[data-stopped=yes] #local31{color:#ffc6b4}
+#experiment33[data-test=on] #fault33{box-shadow:0 0 14px #ff715d21}
+#transport31 button:disabled{opacity:.65}
+
+@media(max-width:1310px) and (min-width:1120px){html:lang(en) #trace32.anatomy33 #stations32 button{font-size:12px}}
+@media(max-width:350px){html:lang(en) #trace32.anatomy33 #stations32 button{font-size:10.5px;letter-spacing:-.25px;padding-inline:0}}
+#cables31 .run31[data-state=open] .stream31:hover{background:#533030;color:#ffe3db}
+#cuts33 button:focus-visible{outline:2px solid #ffdfb4}
+#experiment33[data-alert=healed] #diagnosis33{background:#12312d}
+#experiment33[data-test=on] #fault33:focus-visible{outline-color:white}
+#experiment33 button,#trace32 button{touch-action:manipulation}
+@media(prefers-reduced-motion:reduce){#trace32 *,#experiment33 *{animation:none!important;transition:none!important}}
 </style></head><body>
 <header><a class="brand" href="/" aria-label="Future Lab">FUTURE LAB</a><a class="home" href="optimus.html#guide"></a><nav id="tabs31" aria-label="Optimus">
 <button id="body31" data-mode="body"></button><button id="motion31" data-mode="demo"></button><button id="sensors31" data-mode="sense"></button><button id="wire31" data-mode="wire"></button></nav><button id="sources"></button><button id="lang"></button></header>
@@ -214,8 +289,13 @@ header .home{margin-right:0}#sources{margin-left:auto}
 <div id="operation31"></div><div id="circuit31"><div id="cables31"></div></div>
 <div id="tool"><button id="turn"></button><button id="minus" class="zoom">−</button><button id="plus" class="zoom">+</button><button id="reset">↺</button></div>
 <div id="inspect"><button id="prevPt" aria-label="Previous">‹</button><button id="local31"></button><button id="spinPart"></button><button id="nextPt" aria-label="Next">›</button></div><div id="tip"><span></span></div><div id="busy" role="status">載入 Optimus　/　Loading 3D model…</div></div>
+<section id="experiment33">
+ <div class="switch33"><button id="fault33" type="button" aria-pressed="false"><svg width="22" height="18" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M0 10h5m14 0h5M8 9l9-7"/><circle cx="6" cy="10" r="2.1"/><circle cx="18" cy="10" r="2.1"/></svg><span></span></button><span id="hint33"></span><button id="heal33" hidden></button></div>
+ <div id="diagnosis33" role="status" aria-live="polite" aria-atomic="true"><b id="status33"></b><span id="cause33"></span></div>
+ <div id="cuts33" hidden></div>
+</section>
 <section id="trace32" aria-label="追蹤路徑 / Trace" aria-live="off">
- <div class="ribbon32"><div id="pick32"><button id="signal32"></button><button id="power32"></button></div>
+ <div class="ribbon32"><div id="pick32"><button id="structure33"></button><button id="signal32"></button><button id="power32"></button></div>
  <div id="stations32"></div>
  <div class="undo32"><button id="back32"></button><button id="forward32"></button></div></div>
  <div class="caption32"><span id="link32"></span><span id="why32" aria-live="polite"></span><button id="both32"></button></div>
@@ -403,7 +483,7 @@ const T=THREE, V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z), G=()=>new T.Group(),PI=Mat
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),lerp=(x,y,t)=>x*(1-t)+y*t;
 const query=new URLSearchParams(location.search);
 let en=query.get('lang')==='en',tr=(z,e)=>en?e:z;
-let zone=Object.keys(sections).includes(query.get('part'))?query.get('part'):'knee',stage=clamp(parseInt(query.get('step'))||0,0,3),side=query.get('side')==='l'?'-':'+',pick=clamp((parseInt(query.get('item'))||1)-1,0,3);
+let zone=Object.keys(sections).includes(query.get('part'))?query.get('part'):'torso',stage=clamp(parseInt(query.get('step'))||0,0,3),side=query.get('side')==='l'?'-':'+',pick=clamp((parseInt(query.get('item'))||1)-1,0,3);
 const tinges=['#ffb066','#7bdfea'],sym=['●','◆','△'],keys=Object.keys(sections);
 const names=(k)=>sections[k][+en],sided=k=>!['head','torso','waist'].includes(k),regions=k=>sided(k)?k+side:k;
 const stageEl=$('#stage'),canvas=$('#view'),svg=$('#wire'),marks=$('#markers'),busy=$('#busy'),sel=$('#zone');
@@ -485,7 +565,7 @@ function renderNote(n,label,ev,msg,source){
 function updateNotes(){
  const row=sections[zone],line=row[4+Number(en)].split('|'),src=link[row[4].split('|')[2]],partKey=partsA[zone].split('|')[pick].split(':')[0].split(' ')[1].toLowerCase();
  const [pt,ev]=partLabel(0,pick),detailSrc=zone==='finger'&&pick<3?link.hand:src;
- $('#partGroup').textContent=names(zone)+'　/　0'+(pick+1)+'　·　04';$('#partName').textContent=pt;
+ $('#partGroup').textContent=deviceSide33(zone,side)+names(zone)+'　/　0'+(pick+1)+'　·　04';$('#partName').textContent=pt;
  proofNode($('#typeB'),ev);
  const force=zone==='foot',wire=zone==='head',power=zone==='torso';
  const description=guideText[partKey][+en]+(ev===2?tr(' 此零件的配置是教學假設。',' Its arrangement is illustrative.'):ev===1?tr(' 專利中的做法，尚未確認用於 Gen 2。',' This option is not confirmed for Gen 2.'):tr(' 影片可見此功能，圖中內構為推測。',' The film shows the function. Internal geometry is inferred.'));
@@ -516,9 +596,9 @@ function sync(){
  $('#advance').textContent=tr(['開始拆解','展開機構','全部展開','裝回整機'],['Open shell','Next layer','All parts','Reassemble'])[stage];
 
  $('h1').textContent=sections[zone][2+Number(en)];legends();updateNotes();
- $('#scope').textContent=tr('Future Lab 獨立教學重建。外觀參考 Tesla Optimus Gen 2 影片。證據標記對應文字敘述，內部形狀、比例、位置和拆解順序均為推測。配線、流向、運動速度與讀值僅示意工作原理。','Independent teaching model based on Tesla Optimus Gen 2 footage. Evidence tags refer to the statements. Internal shapes, proportions, placements and assembly order, wiring, speeds and readings are illustrative.');
+ $('#scope').textContent=tr('Future Lab 獨立教學重建。外觀參考 Tesla Optimus Gen 2 影片。證據標記對應文字敘述，內部形狀、比例、位置和拆解順序均為推測。配線、流向、運動速度與讀值僅示意工作原理。斷線實驗假設關節馬達與感測器共用支路，指腹觸覺獨立供電。動作暫停是教學設定，實機保護行為未確認。','Independent teaching model based on Tesla Optimus Gen 2 footage. Evidence tags refer to the statements. Internal shapes, proportions, placements and assembly order, wiring, speeds and readings are illustrative. This lab assumes a shared supply for a joint and its sensor, with independent tactile power. Motion is held for study. Actual protection logic is unknown.');
  $('#prevPt').ariaLabel=tr('上一件','Previous part');$('#nextPt').ariaLabel=tr('下一件','Next part');$('#spinPart').textContent=tr('轉動特寫','Turn part');
- renderControls31(); if(ready){let q=new URLSearchParams();if(screenMode!=='body')q.set('mode',screenMode);if(mounted&&showcase&&!showcase.running)q.set('at',showcase.time.toFixed(3));if(en)q.set('lang','en');if(route32&&stage){const {e,idx}=route32;q.set('trace',[e.a,e.b,e.kind,idx,lastHand32==='-'?'l':'r'].join('.'))}if(!mounted&&(zone!=='knee'||stage)||stage)q.set('part',zone);if(sided(zone)&&side==='-'&&(!mounted||stage))q.set('side','l');if(stage)q.set('step',stage);if(pick&&(!mounted||stage))q.set('item',pick+1);try{let dest=location.pathname+(q.size?'?'+q:'');if(dest!==location.pathname+location.search)history.replaceState(null,'',dest)}catch{}}
+ renderControls31(); if(ready){let q=new URLSearchParams();if(armed33)q.set('lab','fault');if(screenMode!=='body')q.set('mode',screenMode);if(mounted&&showcase&&!showcase.running)q.set('at',showcase.time.toFixed(3));if(en)q.set('lang','en');if(route32&&stage&&!route32.structural){const {e,idx}=route32;q.set('trace',[e.a,e.b,e.kind,idx,lastHand32==='-'?'l':'r'].join('.'))}if(!mounted&&(zone!=='torso'||stage)||stage)q.set('part',zone);if(sided(zone)&&side==='-'&&(!mounted||stage))q.set('side','l');if(stage)q.set('step',stage);if(pick&&(!mounted||stage))q.set('item',pick+1);try{let dest=location.pathname+(q.size?'?'+q:'');if(dest!==location.pathname+location.search)history.replaceState(null,'',dest)}catch{}}
 }
 function sourceBox(){
  $('#refs h2').textContent=tr('如何看證據','Reading the evidence');const c=$('#credits');c.replaceChildren();
@@ -662,10 +742,10 @@ function drawPane(v){
  if(v.on!==zone)equip(v);
  let q=clamp(mix,0,1),t=target(j),top=small?72:lerp(20,83,q),bottom=small?82:W<=1000?98:42;
  let h=H-top-bottom,cy=top+h*.5,wide=pw>430,extra=zone==='finger'||zone==='hand'||zone==='foot'||zone==='wrist';
- let s0=Math.min(h/1326,pw*.76/480),s1=Math.min(h*(route32?1.08:extra?1.84:1.46)/1326,pw*(small?.57:.46)/440);
+ let s0=Math.min(h/1326,pw*.76/480),s1=Math.min(h*(armed33||cuts33.size?1:route32?1.08:extra?1.84:1.46)/1326,pw*(small?.57:.46)/440);
  let scale=lerp(s0,s1,q)*zoom;
  robot.scale.setScalar(scale);robot.rotation.set(elev,rot,0,'YXZ');
- let center=V(0,660,0).lerp(t,q*clamp(zoom*.86,.82,1));if(route32&&zoom<=1.2)center.y=clamp(center.y,590,846);center.x*=small?.84:.78;
+ let center=V(0,660,0).lerp(t,q*clamp(zoom*.86,.82,1));if(armed33||cuts33.size)center.set(0,660,0);else if(route32&&zoom<=1.2)center.y=clamp(center.y,590,846);center.x*=small?.84:.78;
  let cx=lerp(pw*.5,pw*(small?.252:.236),q);robot.position.set(cx-pw*.5,H*.5-cy,0).sub(center.applyEuler(robot.rotation).multiplyScalar(scale));
  let chosen=regions(zone);
  for(let g of body.children){
@@ -792,7 +872,7 @@ const palette=['#ffc36e','#69dffc','#ff997b','#c0a4ff','#7df2ba'];
 const signals31=()=>tr(['電力','訊號','熱流','傳動','回授'],['Power','Signal','Heat','Drive','Feedback']);
 const mp=(i)=>['body','demo','sense','wire'][i];
 const units31=[
- ['head',0,'視覺相機','Vision','相機把影像送給主控，讓它估計杯子的位置。鏡頭位置和數量是示意。','Image data helps the computer locate the cup. Camera placement and count are illustrative.'],
+ ['head',0,'視覺相機','Vision','相機把影像送給主控，讓它估計物體的位置。鏡頭位置和數量是示意。','Image data helps the computer locate the object. Camera placement and count are illustrative.'],
  ['finger',3,'指腹觸覺','Touch','指尖回報接觸，協助調整握力。觸覺層的位置與數值為推測。','Fingertip contact informs grip control. Sensor shape and values are estimates.'],
  ['foot',0,'足底受力','Foot load','感知腳底承重和力矩，協助換腳。感測點位置未公開。','Force and torque inform support changes. Sensor location is unconfirmed.'],
  ['shoulder',2,'肩部角度','Shoulder','量測轉動位置，確認手臂是否依照指令移動。','Position feedback checks arm movement against the command.'],
@@ -820,13 +900,13 @@ const en32=id=>nodeNames32[id]?.[1]||partsA[keyZone32(id)].split('|')[keyItem32(
 const good32=id=>typeof id==='string'&&keys.includes(keyZone32(id))&&/^[0-3]$/.test(id.slice(-1));
 const mk32=(a,b,kind,zh,english,step=-1)=>({a,b,kind,zh,english,step});
 const lessons32=[
- mk32('head0','torso0',1,'相機擷取杯子影像，經介面板與頸部線束送往主控。','The camera sends frames through the interface and neck harness to the computer.',0),
- mk32('head0','torso0',1,'主控從影像估計杯子位置，規劃手臂要到哪裡。','The computer locates the cup in the image and plans a reach.',1),
- mk32('torso0','elbow0',1,'主控送出目標動作。驅動器調節馬達電流，前臂向杯子靠近。','The controller sends a target. A drive regulates motor current to move the forearm.',2),
+ mk32('head0','torso0',1,'相機擷取環境影像，經介面板與頸部線束送往主控。','The camera sends frames through the interface and neck harness to the computer.',0),
+ mk32('head0','torso0',1,'主控從影像估計目標位置，規劃手臂要到哪裡。','The computer locates the target in the image and plans a reach.',1),
+ mk32('torso0','elbow0',1,'主控送出目標動作。驅動器調節馬達電流，前臂依指令屈伸。','The controller sends a target. A drive regulates motor current to move the forearm.',2),
  mk32('elbow2','torso0',4,'手肘感測器回報負荷。主控結合關節位置，修正伸手動作。','The elbow sensor reports load. Joint position and load help refine the reach.',3),
  mk32('torso0','hand0',1,'主控另發抓握指令，手部驅動器開始收索。','The computer issues a separate grip command to the hand drive.',4),
  mk32('hand0','finger0',3,'收索機構拉緊指部拉索，張力讓指節彎曲。這一段傳遞的是力。','The winder pulls the tendon. Mechanical tension bends the finger.',5),
- mk32('finger2','finger3',3,'指節彎曲使指腹接觸杯壁，觸覺感測器將接觸變化轉為訊號。','The fingertip contacts the cup. Its tactile sensor converts contact changes into a signal.',6),
+ mk32('finger2','finger3',3,'指節彎曲使指腹接觸物體，觸覺感測器將接觸變化轉為訊號。','The fingertip contacts an object. Its tactile sensor converts contact changes into a signal.',6),
  mk32('finger3','torso0',4,'主控讀取指腹回授，調整下一次收索的力道。','The computer uses contact feedback to adjust the next grip command.',7)
 ];
 const ports32=['torso3','torso1','head0','torso0','elbow0','hand0','finger3'];
@@ -935,7 +1015,7 @@ function routeLines32(){
   else if(zone==='torso'){add(edge32('torso0','torso2',1))}
   else{
     const sensor=units31.find(v=>v[0]===zone);
-    add(edge32(sensor?zone+sensor[1]:'finger3','torso0',4));
+    if(sensor)add(edge32(zone+sensor[1],'torso0',4));
     if(zone!=='foot')add(edge32('torso0',zone+'0',1))
   }
  }
@@ -978,15 +1058,15 @@ function drawRail32(){
    const other=e.a===id?e.b:e.a;
    flip.textContent=(id===e.b?tr('回查','From '):tr('追到','Go to '))+nn32(other);
    flip.onclick=()=>cross32(e);
- }else{
-   title.textContent=tr('點線追蹤','Trace a line');
-   why.textContent=tr('點機身或右側的流線，拆開另一端。按「從相機開始」跟著機器人拿起水杯。','Tap a line on the body or the right to inspect an endpoint, or follow the grip sequence from the camera.')
  }
 }
 function cableDOM(){
- drawRail32();
+ drawRail32();showStructure33();
  if(mounted&&actor)actor.routes32(routeLines32().map(({a,b,kind})=>({a,b,kind})));
- const el=$('#cables31');el.replaceChildren();
+ const el=$('#cables31');
+ const selected=document.activeElement;
+ const old=selected?.matches('.stream31:focus-visible')?selected.closest('.run31')?.dataset:null;
+ el.replaceChildren();
  for(const e of routeLines32()){
   const {a,b,kind:i}=e;
   let row=document.createElement('div');row.className='run31';row.dataset.kind=i;row.dataset.from=a;row.dataset.to=b;row.style.setProperty('--flow',palette[i]);
@@ -996,7 +1076,8 @@ function cableDOM(){
   const label=signalWord32(e),dest=key32()===b?a:b;
   btn.title=label+' · '+nn32(a)+' → '+nn32(b)+' · '+tr('查看','Inspect ')+fullName32(dest);btn.ariaLabel=btn.title;
   btn.innerHTML='<span>'+label+'</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path stroke="currentColor" d="M0 5H98" opacity=".6"/><path stroke="currentColor" d="M88 1L98 5L88 9" fill="none" stroke-width="1.6"/><circle fill="currentColor" cx="10" cy="5" r="3.3"/><circle fill="currentColor" cx="60" cy="5" r="2.3"/></svg>';
-  btn.onclick=()=>cross32(e);row.append(target(a),btn,target(b));el.append(row)
+  btn.onclick=()=>chooseLine33(e);row.append(target(a),btn,target(b));el.append(row);
+  if(old&&old.from===a&&old.to===b&&Number(old.kind)===i)btn.focus({preventScroll:true})
  }
 }
 
@@ -1040,11 +1121,12 @@ function drawNetwork(){
  if(zone==='torso')cross.splice(0,3,{kind:1,a:['head',0],b:['torso',0]},{kind:1,a:['torso',0],b:['shoulder',0]},{kind:4,a:['finger',3],b:['torso',0]});
  if(zone==='head')cross.splice(0,3,{kind:0,a:['torso',1],b:['head',2]},{kind:1,a:['head',2],b:['torso',0]});
  if(['foot','finger'].includes(zone))cross.splice(1,1);
+ if(zone==='wrist')cross.splice(2,1);
  types=[...new Set([-1,...types,...cross.map(e=>e.kind)])].sort((a,b)=>a-b);
  if(!types.includes(filter))filter=-1;
  for(const i of types){
   let btn=document.createElement('button');btn.textContent=i<0?tr('全部','All'):signals31()[i];btn.setAttribute('aria-pressed',filter===i);
-  btn.onclick=()=>{filter=i;focusedEdge=null;drawNetwork();cableDOM();request()};set.append(btn)
+  btn.onclick=()=>{filter=i;focusedEdge=null;drawNetwork();cableDOM();renderFault33();request()};set.append(btn)
  }
  const active=focusedEdge==null?null:edges[focusedEdge];
  for(const [n,e] of [...edges,...cross].entries()){
@@ -1052,6 +1134,7 @@ function drawNetwork(){
    let a=e.a||[zone,e.from-1],b=e.b||[zone,e.to-1],btn=document.createElement('button');btn.style.setProperty('--flow',palette[e.kind]);
    btn.innerHTML='<span>'+toName(...a)+'</span><i>'+signals31()[e.kind]+' →</i><span>'+toName(...b)+'</span>';
    btn.setAttribute('aria-pressed',e===active);btn.onclick=()=>{
+    if(armed33&&canOpen33(e)){chooseLine33(edge32(key32(...a),key32(...b),e.kind));return}
     if(e.a){cross32(edge32(key32(...a),key32(...b),e.kind));return}
     jump32(edge32(key32(...a),key32(...b),e.kind),key32(...b));
 
@@ -1098,7 +1181,7 @@ function renderControls31(){
  $('#more').textContent=screenMode==='wire'?tr('收起接線','Hide wiring'):tr('展開接線','Show wiring');
  if(mounted)$('#tip span').textContent=stage?tr('姿勢已保留 · 播放可繼續','Pose held · Play to resume'):tr('點機身暫停拆解','Tap to pause & open');
  else if(small)$('#tip span').textContent=tr('點機身拆解 · 拖曳旋轉','Tap to open · Drag to orbit');
- sensorDOM();drawNetwork();cableDOM();mechanism31();
+ sensorDOM();drawNetwork();cableDOM();mechanism31();renderFault33();
 }
 function setMode31(next){
  clear32();
@@ -1125,7 +1208,7 @@ function startFilm(){
  f.onload=()=>{
    actor=f.contentWindow.motionLab;if(!actor){f.remove();surface31.hidden=true;$('#tip span').textContent=tr('動作載入失敗，請重試','Motion unavailable · Retry');return}
    screenMode='demo';mounted=true;driving=true;filter=-1;focusedEdge=null;lastRead='';
-   actor.start();actor.trace(flowMask);actor.listen32(onLive32);
+   actor.start();actor.trace(flowMask);actor.listen32(onLive32);if(cuts33.size)actor.stop();
    if(returnScene){
     const t=Number(query.get('at'));actor.seek(Number.isFinite(t)?t:0);
     if(stage)actor.choose(zone,side==='+'?-1:1,limit(stage),pick+1);
@@ -1134,9 +1217,10 @@ function startFilm(){
    }
    sampleFilm(true);request()
  };
- f.src='optimus.html?surface=motion&v=32'+(en?'&lang=en':'')+'#cup';surface31.append(f)
+ f.src='optimus.html?surface=motion&v=33'+(en?'&lang=en':'')+'#cup';surface31.append(f)
 }
 function playFilm(on){
+ if(on&&cuts33.size)return;
  if(on)clear32();
  if(!mounted)return;
  if(on){screenMode='demo';focusedEdge=null;actor.play()}else actor.stop();
@@ -1145,6 +1229,7 @@ function playFilm(on){
 let lastPoll=0;
 function sampleFilm(force=false){
  if(!actor||!mounted)return;
+ if(cuts33.size&&actor.read().running)actor.stop();
  const a=actor.read(),cut=!!a.region;
  const b=showcase,transition=!!b&&a.running!==b.running;
  if(transition&&!changing32)driving=a.running;
@@ -1171,7 +1256,7 @@ function sampleFilm(force=false){
  if(a.running&&a.time>=a.duration-.01&&a.time>0&&!a.returning)actor.stop();
  $('#seek31').max=a.duration;$('#seek31').value=a.time;
  clock31.textContent=a.time.toFixed(1)+(small?'s':' / '+a.duration.toFixed(1)+'s');
- $('#water31').value=a.ml;$('#ml31').textContent=a.ml+' mL';$('#grip31').textContent=a.distance+tr(' · 模擬握力 ',' · Grip ')+a.grip+'%';
+ $('#water31').value=a.ml;$('#ml31').textContent=a.ml+' mL';$('#grip31').textContent=a.distance+(problem33('finger','+')?tr(' · 握力未知',' · Grip unavailable'):tr(' · 模擬握力 ',' · Grip ')+a.grip+'%');
 }
 function monitor31(t){
  if(!mounted||!actor)return;
@@ -1216,8 +1301,9 @@ function pulse31(now){
  if(mounted&&actor)actor.setRunningClock(driving,tick);
  let drive=['elbow','knee','ankle'].includes(zone),rotary=['shoulder','hip','waist'].includes(zone);
  let kind=zone==='torso'&&pick===2?8:drive&&pick===0?1:rotary&&pick===0?2:drive&&pick===1?3:drive&&pick===3?4:rotary&&(pick===1||pick===3)?5:zone==='torso'&&[1,3].includes(pick)?7:6;
+ if(stopped33)kind=0;
  for(let mat of Object.values(detailMats)){mat.uniforms.demo.value=kind;mat.uniforms.elapsed.value=tick}
- const dots=$$('#cables31 circle');for(let [i,dot] of dots.entries())dot.setAttribute('cx',String(3+((i%2)*45+tick*44)%90));
+ const dots=$$('#cables31 circle');for(let [i,dot] of dots.entries())if(!dot.closest('.run31').dataset.state)dot.setAttribute('cx',String(3+((i%2)*45+tick*44)%90));
 }
 function annotate31(project,v,a,top,bottom,pw){
  linksBody32(project,v,a,top,bottom,pw);
@@ -1270,7 +1356,7 @@ function at32(pts,u){
 function onLive32(r){
  if(!r||!good32(r.a)||!good32(r.b))return;
  const e=edge32(r.a,r.b,r.kind);
- cross32(e,r.side||lastHand32,true)
+ chooseLine33(e,r.side||lastHand32,true)
 }
 let partCenters32=[];
 function staticPick32(evt){
@@ -1283,12 +1369,23 @@ function pathSVG32(e,start,end,bend=0,local=false){
  const [x,y,angle]=at32(pts,.64),[mx,my]=at32(pts,.08+.84*((tick*.61)%1));
  const hue=palette[e.kind],lit=route32?.e.a===e.a&&route32.e.b===e.b&&route32.e.kind===e.kind;
  const d=pts.map(([a,b],i)=>(i?'L':'M')+a.toFixed(1)+' '+b.toFixed(1)).join('');
- const tone=lit?2.9:2;
+ const tone=lit?2.9:2,state=lineState33(e);
+ if(state){
+  const red=state==='open',col=red?'#ff735e':'#899eac',[tx,ty]=at32(pts,.5);
+  wires+='<g data-ray="'+e.a+'-'+e.b+'" data-kind="'+e.kind+'" data-state="'+state+'"><path d="'+d+'" stroke="#091118dd" stroke-width="5" fill="none"/><path d="'+d+'" fill="none" stroke="'+col+'" stroke-dasharray="6 5" stroke-width="2.6"/>';
+  if(red)wires+='<g transform="translate('+tx+' '+ty+')"><circle r="8" fill="#411b24" stroke="#ff8468" stroke-width="1.4"/><path d="M-3 -3L3 3 M3 -3L-3 3" stroke="#fff" stroke-width="2"/></g>';
+  wires+='</g>';bodyHits32.push({points:pts,e,local});return
+ }
  wires+='<g data-ray="'+e.a+'-'+e.b+'" data-kind="'+e.kind+'"><path d="'+d+'" fill="none" stroke="#050b14ca" stroke-width="'+(tone+2.4)+'"/><path d="'+d+'" fill="none" stroke="'+hue+'" stroke-width="'+tone+'"/><path d="M-5 -3.7L2 0L-5 3.7" fill="none" stroke="'+hue+'" stroke-width="2.1" transform="translate('+x+' '+y+') rotate('+(angle*180/PI)+')"/><circle cx="'+mx+'" cy="'+my+'" r="'+(lit?4.2:3.5)+'" fill="'+hue+'" stroke="#0c1822" stroke-width=".8"/></g>';
  bodyHits32.push({points:pts,e,local})
 }
 function linksBody32(project,v,a,top,bottom,pw){
  bodyHits32=[];partCenters32=[];
+ for(const {k,d,issue} of impact33){
+  const {x,y}=project(target(0,k,d));if(x<2||x>pw-3||y<0||y>H)continue;
+  const c=['power','command','pull','cooling'].includes(issue)?'#ff755e':'#ffbf70';
+  wires+='<g data-impact="'+k+d+'" transform="translate('+x+' '+y+')"><circle r="'+(small?7:10)+'" fill="#44131b9c" stroke="'+c+'" stroke-width="1.7"/><path d="M0 -4V1M0 3V4.5" stroke="#fff" stroke-width="2.3"/></g>'
+ }
  const pos=id=>{
    const k=keyZone32(id),j=keyItem32(id);
    if(k===zone&&stage&&v.parts[j].visible&&mix>.55){
@@ -1330,7 +1427,7 @@ function linksBody32(project,v,a,top,bottom,pw){
    }
    return
  }
- if(screenMode==='wire'||screenMode==='sense'||route32){
+ if(screenMode==='wire'||screenMode==='sense'||route32||armed33||cuts33.size){
    if(!route32||screenMode==='wire'){
     for(const [n,e] of rawEdges[zone].entries()){
      if(focusedEdge!=null&&focusedEdge!==n)continue;
@@ -1345,6 +1442,251 @@ function linksBody32(project,v,a,top,bottom,pw){
    const e=routeLines32().find(e=>e.kind!==0&&e.kind!==3);if(e)addPath(e,lift)
  }
 }
+
+// Each entry describes one illustrated mechanism, not an as-built bill of materials.
+const sections33={
+ head:['頭部','Head','視覺模組','Vision','鏡組擷取不同方向的影像，介面板整理資料，再經頸部線束送給主控。','The cameras share an interface. A flexible neck harness carries images to the computer.'],
+ torso:['胸腔','Chest','供電與運算','Power & control','電池供電，配電板分開各支路，主控處理感測資料。散熱模組把熱帶走。','The battery feeds separate power branches. The computer processes sensor data while the cooler removes heat.'],
+ shoulder:['肩','Shoulder','旋轉致動','Rotary drive','馬達經減速機構放大力矩，輸出軸帶動上臂。角度感測器確認轉到哪裡。','A reducer trades speed for torque. The output shaft turns the upper arm and a sensor measures its angle.'],
+ elbow:['肘','Elbow','直線致動','Linear drive','馬達轉動滾柱螺桿，把旋轉變成推拉。連接頭偏離肘軸，推拉就能彎曲前臂。','A roller screw turns rotation into linear travel. An offset joint turns that push or pull into elbow rotation.'],
+ wrist:['腕','Wrist','連桿傳動','Linkage','連桿改變手掌方向，拉索從腕部穿過，把手指的驅動和轉腕分開。','Links orient the palm. A separate tendon path passes through the wrist to move the fingers.'],
+ hand:['掌','Palm','收索機構','Tendon drive','收索機構調整拉索長度。導槽把拉力分別帶到指根，讓馬達能遠離指尖。','A winder changes tendon length. Grooves guide each tendon to a finger, keeping the drive away from the fingertip.'],
+ finger:['指','Digits','拉索與觸覺','Flexion & touch','拉索繞過指節轉軸，拉緊時指節彎曲。指腹另有觸覺訊號，供主控調整握力。','Off-axis tendon tension flexes the finger. A separate tactile signal lets the controller regulate grip.'],
+ waist:['腰','Waist','軀幹轉向','Torso rotation','馬達經減速機構帶動轉盤，感測環回報轉角，讓上身能相對骨盆轉動。','A geared motor turns the torso relative to the pelvis. A sensor ring measures the rotation.'],
+ hip:['髖','Hip','支撐與擺腿','Leg support','減速機構提高輸出力矩，透過輸出軸轉動大腿。感測器回報角度，協助調整站姿。','A reducer increases torque at the hip shaft. The thigh rotates and angle feedback helps coordinate stance.'],
+ knee:['膝','Knee','推桿屈伸','Knee drive','馬達轉動螺桿，推桿改變膝蓋角度。推力感測器量到的是軸向負荷。','A motor-driven screw moves a pushrod to bend the knee. A load cell measures axial force.'],
+ ankle:['踝','Ankle','足部姿態','Foot orientation','螺桿推拉連桿，調整腳掌相對小腿的角度。推力回授協助分配負荷。','A screw drives a link to tilt the foot relative to the shin. Force feedback helps distribute load.'],
+ foot:['足','Foot','承重與感測','Load path','腳跟與前掌把地面作用力傳到承力架。力量感測器回報負荷，腳趾關節讓前掌可彎曲。','Heel and forefoot transfer load to a frame. A sensor reads ground force while the toe joint lets the forefoot bend.']
+};
+function showStructure33(){
+ const bar=$('#trace32'),rail=$('#stations32'),on=!route32||route32.structural===true;
+ bar.classList.toggle('anatomy33',on);
+ const b=$('#structure33');b.textContent=tr('構造','Parts');b.setAttribute('aria-pressed',on);
+ b.onclick=()=>{clear32();focusedEdge=null;filter=-1;sync();request()};
+ if(!on)return;
+ $('#signal32').setAttribute('aria-pressed','false');$('#power32').setAttribute('aria-pressed','false');$('#both32').hidden=true;bar.dataset.power='no';bar.style.setProperty('--line32','#88dfeb');
+ rail.replaceChildren();
+ for(const [k,item] of Object.entries(sections33)){
+  const node=document.createElement('button');node.dataset.section33=k;
+  node.textContent=item[+en];node.title=node.ariaLabel=names(k)+' · '+item[2+Number(en)];
+  if((stage||mounted)&&zone===k)node.setAttribute('aria-current','step');
+  node.onclick=()=>step(k,1,lastHand32,0);rail.append(node)
+ }
+ const open=stage||mounted;
+ $('#link32').textContent=open?names(zone)+' · '+sections33[zone][2+Number(en)]:tr('整機構造','Anatomy');
+ $('#why32').textContent=open?sections33[zone][4+Number(en)]:tr('選一個部位，從外殼拆到驅動、傳動與感測器。點流線可查看另一端。','Choose a region to inspect its drive, transmission and sensors. Tap a line to follow a connection.');
+ const prev=$('#back32'),next=$('#forward32');
+ prev.disabled=!stage;prev.textContent=tr('‹ 收回','‹ Close');prev.onclick=()=>step(zone,stage-1,side);
+ next.textContent=stage===3?tr('回整機','Whole'):!stage?tr('拆開'+names(zone)+' →','Open '+names(zone)):tr('下一層 →','Deeper →');
+ next.onclick=()=>step(zone,(stage+1)%4,side)
+}
+
+// The lab models independent power branches, commands and telemetry.
+// Broken contacts are stored separately. Derived failures never open another switch.
+const cuts33=new Map();
+let armed33=query.get('lab')==='fault',lastFault33=null,repaired33=false,impact33=[],stopped33=false,recovered33=[];
+const canOpen33=e=>[0,1,4].includes(e.kind);
+const drives33=['shoulder','elbow','wrist','hand','waist','hip','knee','ankle'];
+const axis33=e=>[keyZone32(e.a),keyZone32(e.b)].find(sided);
+const arm33=()=>sided(zone)?side:lastHand32;
+const cid33=(e,d=arm33())=>[e.a,e.b,e.kind,axis33(e)?d:''].join(':');
+const isCut33=(a,b,kind,d)=>cuts33.has(cid33({a,b,kind},d));
+const deviceSide33=(z,d)=>sided(z)?tr(d==='-'?'左':'右',d==='-'?'L ':'R '):'';
+function lineName33(e,d){
+ let name=id=>{
+  const k=keyZone32(id),prefix=deviceSide33(k,d);
+  if(sided(k)&&!nodeNames32[id])return prefix+names(k)+' '+nn32(id);
+  return prefix+nn32(id)
+ };
+ return name(e.a)+' → '+name(e.b)
+}
+function supplyOK33(id,d){
+ if(id==='torso3')return true;
+ if(isCut33('torso3','torso1',0,d))return false;
+ if(id==='torso1')return true;
+ const z=keyZone32(id);
+ if(z==='head'){
+  if(isCut33('torso1','head2',0,d))return false;
+  if(id==='head2')return true;
+  if(isCut33('head2','head1',0,d))return false;
+  return id==='head1'||!(isCut33('head1','head0',0,d)||isCut33('torso1','head0',0,d))
+ }
+ const dest=z==='torso'?id:z==='finger'?'finger3':z+'0';
+ return !isCut33('torso1',dest,0,d)
+}
+const computer33=()=>supplyOK33('torso0','+');
+function imageOK33(){
+ return supplyOK33('head0','+')&&computer33()&&
+  ![['head0','torso0'],['head0','head1'],['head1','head2'],['head2','torso0']].some(([a,b])=>isCut33(a,b,1,'+'))
+}
+function motor33(k,d){
+ if(!supplyOK33(k+'0',d))return 'power';
+ if(!computer33()||isCut33('torso0',k+'0',1,d))return 'command';
+ return ''
+}
+function feedback33(k,d){
+ const u=units31.find(t=>t[0]===k);
+ return u&&(!supplyOK33(k+u[1],d)||!computer33()||isCut33(k+u[1],'torso0',4,d)||isCut33(k+'3',k+'2',4,d))
+}
+function problem33(k,d,i=-1){
+ if(!cuts33.size)return '';
+ if(k==='torso'){
+  if(i!==3&&!supplyOK33('torso1',d))return 'power';
+  if((i===0||i===-1)&&!computer33())return 'power';
+  if(i===2||i===-1){
+   if(!supplyOK33('torso2',d))return 'cooling';
+   if(isCut33('torso0','torso2',1,d)||!computer33())return 'regulation'
+  }
+  if(i!==2&&[1,3].some(n=>(i<1||i===n)&&isCut33('torso'+n,'torso0',4,d)))return 'monitor';
+  return ''
+ }
+ if(k==='head'){
+  if(!supplyOK33('head0',d))return 'power';
+  if(!imageOK33())return 'video';
+  return ''
+ }
+ if(k==='finger'){
+  if(i!==3&&motor33('hand',d))return 'pull';
+  if(i<0||i===3)return !supplyOK33('finger3',d)?'touch':feedback33('finger',d)?'feedback':'';
+  return ''
+ }
+ if(k==='foot')return !supplyOK33('foot0',d)?'force':feedback33(k,d)?'feedback':'';
+ const drive=motor33(k,d);
+ if(i===2&&units31.some(u=>u[0]===k))return drive==='power'?'power':feedback33(k,d)?'feedback':'';
+ if(drive)return drive;
+ if(i<0&&feedback33(k,d))return 'feedback';
+ if(k==='hand'&&(feedback33('finger',d)||!supplyOK33('finger3',d)))return 'grip';
+ return ''
+}
+const issueNames33={
+ power:['失去供電','No power'],command:['收不到指令','No command'],feedback:['回授未知','Feedback unknown'],
+ monitor:['狀態未知','Status unknown'],video:['影像中斷','No video'],pull:['失去拉力','No tendon pull'],
+ force:['足底量測中斷','No foot data'],touch:['觸覺中斷','No touch data'],grip:['握力回授中斷','No grip feedback'],
+ cooling:['風扇失電','Fan unpowered'],regulation:['風扇調速中斷','Fan control lost']
+};
+const issue33=status=>issueNames33[status]?.[Number(en)]||'';
+function lineState33(e,d=arm33()){
+ if(!cuts33.size)return '';
+ if(cuts33.has(cid33(e,d)))return 'open';
+ const {a,b,kind:k}=e,u=keyZone32(a),v=keyZone32(b);
+ let ok=true;
+ if(k===0)ok=supplyOK33(a,d)&&supplyOK33(b,d);
+ if(k===1){
+  if(u==='head')ok=supplyOK33('head0',d)&&(a==='head0'&&b==='head1'||!isCut33('head0','head1',1,d)&&(a==='head1'||!isCut33('head1','head2',1,d)))&&(v!=='torso'||imageOK33());
+  else ok=computer33()&&supplyOK33(b,d)
+ }
+ if(k===4)ok=supplyOK33(a,d)&&(v!=='torso'||computer33())&&(v!=='torso'||!isCut33(u+'3',u+'2',4,d));
+ if(k===3)ok=u==='finger'?!motor33('hand',d):!drives33.includes(u)||!motor33(u,d);
+ if(k===2)ok=computer33();
+ return ok?'':'blocked'
+}
+function describe33(e,d){
+ const {a,b,kind:k}=e,u=keyZone32(a),v=keyZone32(b);
+ const label=z=>deviceSide33(z,d)+names(z);
+ if(k===0){
+  if(a==='torso3')return tr('配電板失去輸入，主控、感測器和所有驅動支路都斷電。電池本身仍有儲能。','The board loses input. Computing, sensors and drives lose power. The battery still stores energy.');
+  if(b==='torso0')return tr('主控失電，無法處理回授或下達指令。其他支路仍可供電。','The computer cannot process feedback or send commands. Separate branches can still have power.');
+  if(v==='head')return tr('鏡組失去電源，主控收不到新影像。關節供電不受這條支路影響。','The cameras lose power. No new frames reach the computer. Joint feeds are separate.');
+  if(b==='torso2')return tr('風扇失去電力，主動散熱停止。這裡不推算溫升或停機時間。','The fan loses power and forced cooling stops. Temperature and shutdown time are not simulated.');
+  if(v==='hand')return tr(label(v)+'的收索機構失電，手指失去主動拉力。觸覺另有電源。',label(v)+' cannot tension the tendons. Touch sensing uses a separate feed.');
+  if(v==='finger'||v==='foot')return tr(label(v)+'感測器失電，主控失去'+(v==='finger'?'接觸資訊，無法依觸覺修正握力。':'足底負荷資訊，平衡判斷受限。'),label(v)+' sensing loses power. '+(v==='finger'?'Touch-based grip adjustment':'Load-based balance feedback')+' is unavailable.');
+  return tr(label(v)+'驅動支路失電，馬達無法出力，同支路的感測器停止回報。',label(v)+' drive loses power. The motor cannot produce torque and its shared sensor feed stops.')
+ }
+ if(k===1){
+  if(u==='head')return tr('影像傳輸中斷。鏡組可以有電，主控卻收不到新畫面，無法更新視覺定位。','The cameras can have power, but the computer receives no new frames for visual positioning.');
+  if(b==='torso2')return tr('主控無法再調節風扇轉速。風扇供電與調速是兩條線。','Fan speed commands stop. Fan power travels on a separate wire.');
+  return tr(label(v)+'收不到新指令，示意馬達停止。'+(supplyOK33(b,d)?'供電仍在。':'供電也已中斷。')+(v==='hand'?'手指失去主動拉力。':feedback33(v,d)||!units31.some(r=>r[0]===v)?'':'感測器仍可回報。'),label(v)+' receives no new command. Its demo drive stops. '+(supplyOK33(b,d)?'The power feed is intact.':'The power feed is also open.'))
+ }
+ if(u==='torso')return tr('主控收不到支路狀態，讀值未知。回報線與供電線分開。','Telemetry is unavailable. The status line and power feed are separate.');
+ const reason={elbow:['負荷','load'],knee:['負荷','load'],ankle:['負荷','load'],finger:['接觸力','contact'],foot:['足底負荷','ground load']};
+ const what=(reason[u]||['轉角','angle'])[Number(en)];
+ return tr(label(u)+what+'未知，主控無法依這筆回授修正'+(u==='finger'?'握力':u==='foot'?'平衡':'動作')+'。量測中斷不代表數值為零。',label(u)+' '+what+' is unknown, not zero. The controller cannot use it for correction.')
+}
+function marked33(){
+ const out=[];
+ if(cuts33.size)for(const k of keys)for(const d of sided(k)?['+','-']:['+']){
+  let issue=problem33(k,d);if(issue)out.push({k,d,issue})
+ }
+ return out
+}
+function chooseLine33(e,d=arm33(),body=false){
+ if(!armed33||!canOpen33(e)){cross32(e,d,body);return}
+ const id=cid33(e,d),entry={e,d};
+ if(cuts33.has(id)){restore33(id);return}
+ cuts33.set(id,entry);lastFault33=entry;repaired33=false;
+ if(mounted){const anim=driving;actor.stop();sampleFilm(true);driving=anim}
+ const end=e.kind===4?e.a:e.b;
+ if(keyZone32(end)!==zone||!stage||sided(zone)&&d!==side||keyItem32(end)!==pick){
+   const structural=!route32||route32.structural;
+   jump32(e,end,-1,d);if(structural&&route32){route32.structural=true;sync();request()}
+ }else{sync();request()}
+}
+function restore33(id){
+ if(id&&!cuts33.has(id))return;
+ const before=marked33();
+ if(id){lastFault33=cuts33.get(id);cuts33.delete(id)}else{lastFault33=null;cuts33.clear()}
+ recovered33=before.filter(({k,d})=>!problem33(k,d));
+ repaired33=true;sync();request()
+}
+function renderFault33(){
+ const n=cuts33.size,ready=n===0,current=problem33(zone,arm33(),pick);
+ const panel=$('#experiment33'),tip=$('#hint33'),toggle=$('#fault33'),heal=$('#heal33');
+ panel.dataset.test=armed33?'on':'off';panel.dataset.alert=n?'open':repaired33?'healed':'ready';
+ toggle.setAttribute('aria-pressed',String(armed33));
+ toggle.querySelector('span').textContent=armed33?tr('返回追線','Trace lines'):tr('斷線實驗','Test faults');
+ tip.textContent=armed33?tr('點電力或訊號線切斷，再點接回。','Tap a wire to cut or reconnect.'):tr('點線追蹤 · 開啟實驗後可斷線','Trace a line or test a break.');
+ heal.hidden=ready;heal.textContent=tr('全部接回','Restore all');
+ const recovered=recovered33.length>3?tr(recovered33.length+' 個部位',recovered33.length+' regions'):recovered33.map(({k,d})=>deviceSide33(k,d)+names(k)).join(tr('、',', '));
+ const status=$('#status33'),why=$('#cause33'),list=$('#cuts33');list.replaceChildren();list.hidden=ready;
+ const marks=impact33=marked33();
+ stopped33=!!current&&!['monitor','grip','regulation'].includes(current);
+ stageEl.dataset.stopped=stopped33?'yes':'no';
+ if(stopped33)$('#local31').textContent=driving?tr('Ⅱ 停流線','Ⅱ Flow'):tr('▶ 看流線','▶ Flow');
+ if(armed33||n){
+  $('#tip span').textContent=armed33?tr('點線切斷 · 再點接回','Tap a line to cut / repair'):tr('點線追蹤 · 仍有斷線','Trace · Open lines');
+  if(stage||mounted||route32)$('#why32').textContent=tr('正常時，','Normal operation · ')+$('#why32').textContent.replace(/^(正常時，|Normal operation · )/,'')
+ }
+ for(const q of ['play31','rew31','seek31','water31','far31','center31'])$('#'+q).disabled=!!n;
+ if(mounted&&actor)actor.faults33(n?lineState33:null,marks);
+ if(n&&mounted)$('#play31').textContent=tr('已暫停','Held');
+ else if(mounted)$('#play31').textContent=showcase?.running?tr('Ⅱ 暫停','Ⅱ Pause'):tr('▶ 播放','▶ Play');
+ if(ready){
+  status.textContent=repaired33?tr('已恢復','Restored'):tr('線路接通','Connected');
+  why.textContent=repaired33?tr((recovered||'全部線路')+'已恢復。'+(mounted?'按播放繼續示範。':'可再點線測試。'),(recovered||'All wiring')+' restored. '+(mounted?'Press Play to resume.':'Try another line.')):armed33?tr('試著切斷手肘的指令線，觀察供電與回授。','Try cutting the elbow command. Check power and feedback.'):tr('教學模擬 · 支路與故障反應為工程推測','Teaching model · Wiring and fault responses are inferred.');
+ }else{
+  status.textContent=tr('模擬 · '+n+' 處斷線','Sim. · '+n+' open')+' · '+tr(marks.length+' 個部位受影響',marks.length+' affected');
+  const recent=Array.from(cuts33.values()).at(-1);
+  const item=repaired33?recent:lastFault33||recent;
+  why.textContent=(repaired33?tr(recovered?recovered+'已恢復。':'已接回，仍受其他斷線影響。',recovered?recovered+' restored. ':'Reconnected, still affected. '):'')+describe33(item.e,item.d)+(mounted?tr(' 示範動作暫停。',' Motion held.'):'');
+  for(let [id,{e,d}] of cuts33){
+   let btn=document.createElement('button');btn.dataset.cut33=id;
+   btn.textContent=lineName33(e,d)+' · '+signalWord32(e)+' ↺ '+tr('接回','Repair');btn.onclick=()=>restore33(id);list.append(btn)
+  }
+ }
+ panel.querySelector('#impact33')?.remove();
+ if(n){
+  const label=document.createElement('span');label.id='impact33';
+  label.textContent=tr('受影響','Affected')+' · '+(marks.length===21?tr('全機','Entire body'):marks.map(({k,d})=>deviceSide33(k,d)+names(k)).join(tr('、',', ')));
+  list.prepend(label)
+ }
+ for(const b of $$('#stations32 [data-section33]')){
+  const k=b.dataset.section33,failed=marks.some(m=>m.k===k);
+  if(failed){b.dataset.affected='yes';b.ariaLabel+=' · '+tr('受影響','Affected')}
+ }
+ const op=$('#operation31');op.dataset.fault=current;
+ if(!current&&zone==='torso'&&pick===0&&!imageOK33())op.textContent=tr('主控運作 · 影像缺失','Active · No video');
+ if(current)op.textContent=issue33(current)+' · '+tr('模擬','Sim.');
+ for(const row of $$('#cables31 .run31')){
+   const e={a:row.dataset.from,b:row.dataset.to,kind:+row.dataset.kind},fault=lineState33(e);
+   row.dataset.state=fault;
+   const stream=row.querySelector('.stream31');
+   if(fault==='open'){stream.querySelector('span').textContent=tr('斷 · ','× ')+signalWord32(e)}
+   if(fault==='blocked')stream.querySelector('span').textContent=tr('停 · ','– ')+signalWord32(e);
+   if(armed33&&canOpen33(e))stream.ariaLabel=stream.title=(fault==='open'?tr('接回','Reconnect '):tr('切斷','Cut '))+lineName33(e,arm33())+' · '+signalWord32(e)
+ }
+}
+$('#fault33').onclick=()=>{armed33=!armed33;repaired33=false;sync();request()};
+$('#heal33').onclick=()=>restore33();
 function choose(i,jump=false){
  if(!changing32)clear32();
  if(i<0||i>=4)return;
@@ -1365,7 +1707,7 @@ function step(k,n,s,part=Math.max(0,limit(n)-1)){
  else timeStart=performance.now();
  sync();request()
 }
-function reset(){clear32();if(mounted){actor.view('front');actor.seek(0);sampleFilm(true);return}detailRot=.34;detailElev=.21;detailZoom=1;rot=.28;elev=.045;zoom=1;step('knee',0,'+')}
+function reset(){cuts33.clear();armed33=false;lastFault33=null;repaired33=false;clear32();if(mounted){actor.view('front');actor.seek(0);sampleFilm(true);return}detailRot=.34;detailElev=.21;detailZoom=1;rot=.28;elev=.045;zoom=1;step('torso',0,'+')}
 function resizeBy(f){if(mounted){actor.view(f>1?'plus':'minus');return}zoom=clamp(zoom*f,.7,2.65);request()}
 function hit(e){
  const rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top,j=0,v=views[j];if(x>=split())return {detail:true};
@@ -1411,7 +1753,7 @@ canvas.onpointermove=e=>{
  else if(grab.moved){rot=grab.rot+dx*.011;elev=clamp(grab.elev+dy*.008,-1.14,1.14);request()}
 };
 canvas.onpointerleave=()=>{over='';request()};
-canvas.onpointerup=e=>{pointers.delete(e.pointerId);if(grab&&!grab.moved){if(grab.ray)cross32(grab.ray.e,lastHand32,true);else act(e)}grab=null};
+canvas.onpointerup=e=>{pointers.delete(e.pointerId);if(grab&&!grab.moved){if(grab.ray)chooseLine33(grab.ray.e,arm33(),true);else act(e)}grab=null};
 canvas.onpointercancel=e=>{pointers.delete(e.pointerId);grab=null};
 canvas.onwheel=e=>{if(!ready||e.ctrlKey)return;e.preventDefault();let f=Math.exp(clamp(-e.deltaY*.0015,-.23,.23));if(e.clientX-canvas.getBoundingClientRect().left>=split()){detailZoom=clamp(detailZoom*f,.55,2.5);request()}else resizeBy(f)};
 canvas.onkeydown=e=>{

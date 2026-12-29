@@ -62,6 +62,8 @@ html:has(#tour27[open]){overflow:hidden}
 #tour27 .start27:hover{background:#ffcd95}
 #tour27 .short27{display:flex;flex-wrap:wrap;gap:4px 24px;margin:12px 0 0}
 #tour27 .short27 button{min-height:44px;font-size:15px}
+#tour27 #testWiring33{min-height:44px;display:inline-flex;align-items:center;font-size:15px;color:var(--amber);text-decoration:none}
+#tour27 #testWiring33:hover,#tour27 #testWiring33:focus-visible{text-decoration:underline;text-underline-offset:4px}
 #tour27 .short27 button:after{content:' ↗';color:var(--amber)}
 #tour27 .eyehd{display:flex;align-items:baseline;gap:10px;justify-content:space-between;padding:17px 0 18px}
 #tour27 h2{font-size:clamp(23px,2vw,34px);letter-spacing:-.02em;line-height:1.25;margin:0}
@@ -8929,7 +8931,7 @@ function overlay(t){
    }
    g.restore()
  }
- if(mod16.on){paths16(t);handles17()}if(traceCB32)paintTrace32(t);
+ if(mod16.on){paths16(t);handles17()}if(traceCB32)paintTrace32(t);if(traceCB32)impactLive33();
  if(route13&&inBay())bridgeInk13(t);
  else if(region&&level>.5){
     let list=pair>=0?[menu.edges[pair]]:menu.edges.filter(e=>(e.from===sel||e.to===sel)&&max(e.from,e.to)<=Math.ceil(level));
@@ -8945,7 +8947,7 @@ function overlay(t){
      if(region==='torso'&&link==='2-4'&&w<495)bend=min(25,len*.15);
      const pt=(f,k=0)=>{k+=4*bend*f*(1-f);return [p[0]+dx*f-b*k,p[1]+dy*f+a*k]};
      let trail=Array.from({length:25},(_,j)=>pt(j/24));
-     if(traceCB32)liveLines32.push({points:trail,kind:e.kind,a:region+(e.from-1),b:region+(e.to-1),side:side<0?'+':'-',local:true});
+     if(traceCB32)liveLines32.push({points:trail,kind:e.kind,a:region+(e.from-1),b:region+(e.to-1),side:side<0?'+':'-',local:true});if(traceCB32&&lineFault33&&drawFault33(liveLines32.at(-1)))continue;
      path(g,trail,'#02111eef',5.5);path(g,trail,m,2.35);flowVisible=true;
      circle(g,...p,4.6,m,'#06182a',2);circle(g,...q,5,'#091628',m,1.2);
      for(let j=0;j<max(1,Math.floor(len/82));j++){
@@ -9404,6 +9406,29 @@ function at32(pts,u){
 }
 
 let traceCB32=null,liveLines32=[],extraLines32=[];
+let lineFault33=null, marks33=[];
+function drawFault33(link){
+ const state=lineFault33&&lineFault33(link,link.side);
+ if(!state)return false;
+ const pts=link.points,col=state==='open'?'#ff7863':'#95a6b4';
+ g.save();path(g,pts,'#08111c',7);g.setLineDash([5,4]);path(g,pts,col,2.6);g.setLineDash([]);
+ if(state==='open'){
+  const [x,y]=at32(pts,.5);g.translate(x,y);
+  circle(g,0,0,7,'#451d24',col,1.4);path(g,[[-3,-3],[3,3]],'#fff',1.8);path(g,[[3,-3],[-3,3]],'#fff',1.8)
+ }
+ g.restore();return true
+}
+function impactLive33(){
+ if(!lineFault33||!mod16.on)return;
+ for(const {k,d,issue} of marks33){
+  const s=d==='-'?1:-1;
+  let p=!limb(k)||s===side?anchor16(k):posed16(k,armMount13(k,s),s);
+  const [x,y]=project(p);
+  circle(g,x,y,w<430?6:8,'#431924cc',['power','command','pull','cooling'].includes(issue)?'#ff735e':'#ffc072',1.6);
+  path(g,[[x,y-3],[x,y+.5]],'#fff',1.9);circle(g,x,y+2.8,1,'#fff','#fff',.5)
+ }
+ if(!region)for(const link of liveLines32)drawFault33(link)
+}
 function record32(ps,pts,kind,offset){
  const q=mod16.pose.points,feet=mod16.pose.gait.feet;
  const lookup=new Map();
@@ -9438,6 +9463,7 @@ function paintTrace32(t){
    const points=curve32(p,q,bend),m=routeColor[kind];
    if(!points.length)continue;
    liveLines32.push({a,b,kind,points,local,side:side<0?'+':'-'});
+   if(drawFault33(liveLines32.at(-1)))continue;
    path(g,points,'#061021ea',5);path(g,points,m,2.2);flowVisible=true;
    let [x,y,r]=at32(points,.61);
    g.save();g.translate(x,y);g.rotate(r);path(g,[[-5,-3],[1,0],[-5,3]],m,2.3);g.restore();
@@ -9455,6 +9481,7 @@ if(window.parent!==window && new URLSearchParams(location.search).get('surface')
  }
  const stop=()=>{setOrbit23(false);if(mod16.run){mod16.run=false;mod16.last=0;updateTime16(mod16.t,true);requestA()}};
  window.motionLab={
+ faults33(resolve,marks){lineFault33=resolve;marks33=marks;requestA()},
  listen32(fn){traceCB32=fn;requestA()},
  paths32(){return liveLines32.map(({a,b,kind,side,points})=>({a,b,kind,side,points}))},
  routes32(r){extraLines32=r;requestA()},
@@ -9505,7 +9532,7 @@ root.dataset.ready='true';root.dataset.engine=gl&&!forceSoft?'gpu':'cpu';
 <h1 id="hallName27">人形機器人架構室</h1>
 <p data-pitch>從頭部鏡頭到腳底感測器，點開你想看的部位。拆下外殼，沿著電力和訊號，看看各個裝置如何配合。</p>
 <a class="start27" style="text-decoration:none" href="optimus-3d.html">探索 3D 整機</a>
-<nav class="short27"><button data-view="demo">動作示範</button><button data-view="sight">感測器分布</button><button data-view="occlusion">視野與遮擋</button></nav>
+<nav class="short27"><a id="testWiring33" href="optimus-3d.html?part=elbow&amp;step=1&amp;lab=fault">斷線實驗 ↗</a><button data-view="demo">動作示範</button><button data-view="sight">感測器分布</button><button data-view="occlusion">視野與遮擋</button></nav>
 </div></div>
 <nav class="guideNav" aria-label="Sections"></nav><section id="sections27"><div class="eyehd"><h2>探索八大系統</h2><small>選一個問題，直接打開對應零件。</small></div>
 <div class="routes27"></div></section>
@@ -9560,6 +9587,8 @@ root.dataset.ready='true';root.dataset.engine=gl&&!forceSoft?'gpu':'cpu';
    $('[data-exit]').textContent=tr('回到實驗','Simulation');
    $('#hallName27').textContent=tr('人形機器人架構室','Humanoid Robotics Lab');
    $('[data-pitch]').textContent=tr('從頭部鏡頭到腳底感測器，點開你想看的部位。拆下外殼，沿著電力和訊號，看看各個裝置如何配合。','Open the shell, inspect the parts and trace power and signals from head to toe. Explore the model in English or Chinese. Advanced experiments include Chinese labels.');
+   $('#testWiring33').href='optimus-3d.html?part=elbow&step=1&lab=fault'+(en?'&lang=en':'');
+   $('#testWiring33').textContent=tr('斷線實驗 ↗','Test wiring ↗');
    $('.start27').href='optimus-3d.html'+(en?'?lang=en':'');$('.start27').textContent=tr('探索 3D 整機','Explore the 3D model');
    const links=tr(['動作示範','感測器分布','視野與遮擋'],['Motion demo','Sensors','Blind spots']);
    dlg.querySelectorAll('.short27 button').forEach((b,i)=>b.textContent=links[i]);
