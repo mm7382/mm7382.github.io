@@ -817,6 +817,147 @@ body.rf75 #view{mask-image:none!important;touch-action:none}
 
 #rfLabels [data-device=pcb]{background:#211c18ed}
 
+
+
+#copper76{border-top:1px solid #46525b;margin-top:9px;font-size:14px;line-height:1.55;padding:0 2px}
+#copper76[hidden]{display:none!important}
+#copper76 summary{cursor:pointer;min-height:44px;padding:11px 0 7px;color:#ffd29d;font-weight:650}
+#copper76 summary:focus-visible,#copper76 button:focus-visible{outline:2px solid #ffda9c;outline-offset:2px}
+#copper76 p{margin:2px 0 7px;color:#d3dce2}
+#copper76 .compare76{display:grid;grid-template-columns:1fr 1fr;gap:7px 28px;align-items:start}
+#sizes76{display:flex;gap:7px}
+#sizes76 button{min-height:44px;padding:4px 6px;flex:1;display:flex;align-items:center;justify-content:center;gap:5px;font-size:14px;white-space:nowrap}
+#sizes76 button:before{content:"";width:var(--diam);height:var(--diam);border-radius:50%;background:radial-gradient(ellipse at 30% 28%,#fed298,#d77a49 52%,#8b402a);border:1px solid #ffcb88;box-sizing:border-box}
+#sizes76 button[aria-pressed=true]{background:#402f22;border-color:#ffbc78;color:#ffdbab}
+#copper76 .meter76{display:grid;grid-template-columns:auto minmax(25px,1fr) 78px;align-items:center;gap:9px;min-height:28px;font-size:14px}
+#copper76 .meter76 i{height:7px;border-radius:5px;background:linear-gradient(to right,var(--bar) var(--pct),#354450 var(--pct))}
+#copper76 .meter76 b{text-align:right;font-variant-numeric:tabular-nums;color:var(--bar)}
+#mass76{--bar:#ffbc80}#loss76{--bar:#88def7}
+#copper76 #math76{font-size:13px;color:#afc1cc}#math76 summary,#math76 a{color:#9cdef7;display:list-item}#math76 a{display:inline-block;padding:6px 0}
+@media(max-width:810px){#copper76 .compare76{grid-template-columns:minmax(0,1fr)}#sizes76 button{padding:4px 1px;font-size:13px;gap:4px}}
+
+
+#moment77{margin:12px 0;border-top:1px solid #3a4d5a;padding-top:13px}
+#moment77 h3{margin:0 0 4px;font-size:17px;line-height:1.45;color:#ffe0af}
+#moment77 p{margin:6px 0;font-size:14px;line-height:1.55}
+#moment77 .beam77{height:41px;margin-bottom:7px;position:relative;border-bottom:4px solid #84c3ce;background:linear-gradient(90deg,transparent calc(50% - 1px),#718994 50%,transparent calc(50% + 1px))}
+#moment77 .beam77 i{position:absolute;bottom:0;transform:translateX(-50%);font:700 33px/1.08 system-ui;color:#ffc373}
+#moment77 .positions77{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#moment77 button{min-height:44px;padding:5px 3px;line-height:1.3;font-size:14px;cursor:pointer;border:1px solid #506172;color:#ebf4fc;background:#1a2733;border-radius:7px}
+#moment77 button[aria-pressed=true]{background:#503727;color:#ffdeb0;border-color:#ffbf71}
+#moment77 .read77{margin:12px 0 9px;font-size:15px}
+#moment77 .read77 b{color:#ffcc8b;font-variant-numeric:tabular-nums}
+#moment77 .trace77{width:100%;color:#abf2df;border-color:#6cb6ad}
+#moment77 button:focus-visible{outline:2px solid #ffcf8a;outline-offset:2px}
+#moment77 .q1{color:#9dceff}#moment77 .q2{color:#ffd291}
+@media(max-width:390px){#moment77 button{font-size:13px}#moment77 h3{font-size:16px}}
+
+
+#ratio78{border-top:1px solid #405564;margin:12px 0;padding-top:12px}
+#ratio78 h3{font-size:17px;margin:0 0 6px;line-height:1.45;color:#ffe1ae}
+#ratio78 p{font-size:14px;line-height:1.55;margin:5px 0 9px}
+#ratio78 [role=group],#ratio78 .ends78{display:flex;gap:6px}
+#ratio78 button{cursor:pointer;flex:1;color:#deebf4;background:#182a36;border:1px solid #526777;min-height:44px;line-height:1.35;padding:5px;border-radius:7px;font-size:14px}
+#ratio78 button[aria-pressed=true]{background:#463020;color:#ffe3b6;border-color:#ffbf7a}
+#ratio78 button:focus-visible,#ratio78 summary:focus-visible{outline:2px solid #feb86f;outline-offset:2px}
+#ratio78 .test78{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;margin-top:10px}
+#ratio78 .test78 div{background:#0b1720;border-left:3px solid currentColor;color:#ffbd79;padding:6px 9px}
+#ratio78 .test78 [data-pass=true]{color:#83e9cf}
+#ratio78 b,#ratio78 small{display:block;line-height:1.5}
+#ratio78 small{font-size:13px}
+#ratio78 b{font-size:17px;font-variant-numeric:tabular-nums}
+#ratio78 .ends78 button{color:#a1efe4;border-color:#4d928e}
+#ratio78 summary{color:#a5def7;cursor:pointer;padding:10px 0;min-height:44px;font-size:14px}
+#ratio78 p.bound78{color:#ffca88;font-size:13px}
+
+
+#wrist79{border-top:1px solid #43535f;margin-top:11px;padding-top:12px;--warm:#ffc17d;--cool:#82e2de}
+#wrist79 h3{font-size:17px;line-height:1.45;margin:0 0 5px;color:#ffe1ae}
+#wrist79 p{line-height:1.52;margin:5px 0 8px;font-size:14px}
+#wrist79 .views79{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#0b161e;border:1px solid #364853;border-radius:10px;padding:5px 0}
+#wrist79 figure{padding:0 4px;margin:0;min-width:0;text-align:center;color:var(--warm)}
+#wrist79 figure+figure{border-left:1px solid #3b4f59;color:var(--cool)}
+#wrist79 figcaption{font-size:13px;font-weight:650}
+#wrist79 svg{display:block;width:100%;max-width:213px;height:auto;margin:auto;color:inherit}
+#wrist79 label{display:grid;grid-template-columns:1.6em minmax(65px,1fr) 4.9em;align-items:center;gap:7px;font-size:14px;line-height:1.4}
+#wrist79 input{margin:0;width:100%;min-width:0;min-height:44px;accent-color:#ffbd78;cursor:pointer}
+#wrist79 output{font-size:13px;font-variant-numeric:tabular-nums;text-align:right}
+#wrist79 .set79,#wrist79 .jump79{display:flex;gap:6px;flex-wrap:wrap}
+#wrist79 button{flex:1 0 auto;color:#e8f2f7;background:#1b2933;border:1px solid #546877;min-height:44px;padding:5px 7px;border-radius:7px;font-size:14px;cursor:pointer;line-height:1.4}
+#wrist79 button[aria-pressed=true]{color:#ffe1b9;border-color:#ffbb79;background:#513622}
+#wrist79 [role=status]{display:block;color:#d0edeb;min-height:3em}
+#wrist79 :focus-visible{outline:2px solid #ffd299;outline-offset:2px}
+#wrist79 summary{cursor:pointer;color:#b5e4ff;padding:10px 0;font-size:14px;min-height:44px}
+#wrist79 .jump79 button{border-color:#559b98;color:var(--cool)}
+#wrist79 .legend79{color:var(--warm);font-size:13px}
+
+#work80[hidden],#work80 [hidden]{display:none!important}
+#work80{border-block:1px solid #8f776050;background:#10171d;position:relative;z-index:1;--ink80:#ffd19a;--soft80:#a7c3c9}
+#bar80{display:flex;align-items:center;gap:22px;padding:6px clamp(12px,3vw,42px);background:linear-gradient(109deg,#241f1a,#131c22 56%,#13191c)}
+#bar80 strong{font-size:14px;letter-spacing:.07em;color:var(--ink80)}
+#bar80 nav{display:flex;gap:8px;flex:1}
+#bar80 button,#supply80{background:#0e151b;color:#d4e4ec;border-radius:7px;border:1px solid #48555e;min-height:40px;padding:5px 17px;font-size:14px;white-space:nowrap}
+#bar80 button[aria-pressed=true],#bar80 button:hover{background:#412e20;color:var(--ink80);border-color:#e2a96e}
+#work80 button{cursor:pointer}
+#work80 button:focus-visible,#work80 summary:focus-visible{outline:2px solid var(--ink80);outline-offset:2px}
+#panel80{display:grid;grid-template-columns:clamp(196px,21vw,306px) minmax(0,1fr);gap:25px;padding:13px clamp(12px,3vw,42px) 14px;border-top:1px solid #f9d8b718}
+#info80{display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left;line-height:1.48}
+#info80 span{color:#ffbd7c;font-size:12px}#info80 b{color:#f7f2eb;font-size:16px}#info80 small{color:#c2d0d9;font-size:13px}
+#info80 output{font-size:22px;font-weight:700;color:var(--ink80)}
+#live80>div,#live80>section,#power80 #copper76{margin:0;padding:0;border:0}
+#panel80 p{line-height:1.5;color:#dbe6ec;font-size:14px}
+#panel80 :is(.q2,.bound78,.legend79){color:#fed093}
+#panel80 :is(h3,#copper76>summary){font-size:16px;font-weight:680;color:#ffe4c2;padding-top:0;min-height:auto}
+#panel80 :is(summary,a){color:#a9e5f1;cursor:pointer;font-size:13px}
+#power80{position:relative}#supply80{color:#ffb3a4;border-color:#a76958;min-height:40px;margin-top:7px}#supply80[aria-pressed=true]{border-color:#73d7c9;color:#73d7c9}
+#moment77 .beam77{display:none}
+#work80 #moment77 .trace77{width:auto;padding-inline:15px}
+#work80 #moment77 summary{padding-block:9px}
+#work80 .read77,#work80 #ratio78 .test78{margin-top:9px}
+#work80 #moment77 .q1{color:#98c4f8}
+#work80 #copper76>summary{display:none}
+#work80 #copper76:not([open]){display:block}
+#work80 #ratio78 .ends78 button,#work80 #wrist79 .jump79 button{font-size:13px;min-height:36px}
+#work80 #wrist79 .views79{max-width:400px}
+@media(min-width:901px){
+ #power80{display:grid;grid-template-columns:1fr auto;align-items:start;gap:18px}
+ #supply80{order:1}
+ #work80 #wrist79{display:grid;grid-template-columns:minmax(230px,1fr) minmax(245px,1.3fr) minmax(190px,1.02fr);column-gap:18px;align-items:center}
+ #wrist79 h3,#wrist79 .legend79{grid-column:1}#wrist79 .views79{grid-area:1/2/4/3}
+ #wrist79 .inputs79{grid-area:1/3/3/4}#wrist79 .set79{grid-area:3/3}
+ #wrist79 [role=status]{grid-area:3/1}#wrist79 .jump79{grid-area:4/2/5/4}#wrist79 details{grid-column:1/-1}
+ #work80 :is(#moment77,#ratio78){display:grid;grid-template-columns:1fr 1fr;column-gap:18px;align-items:center}
+ #work80 :is(#moment77,#ratio78)>:is(h3,p:first-of-type,[role=group],.positions77){grid-column:1}
+ #ratio78 [role=status],#moment77 .read77{grid-area:1/2/4/3}
+ #work80 :is(.trace77,.ends78){grid-column:1}
+ #work80 :is(#moment77,#ratio78)>details{grid-column:1/-1}
+}
+@media(max-width:1100px){
+ #work80 #wrist79{column-gap:8px}#work80 #wrist79 button{font-size:12px}#panel80{gap:10px;padding-inline:14px}
+}
+@media(max-width:900px){
+ #bar80 strong{display:none}#bar80{padding:5px 9px;gap:6px}#bar80 nav{gap:5px}#bar80 button{font-size:13px;flex:1;min-height:42px;padding:4px 6px}
+ #bar80 #single80{flex:none;color:#aadce7}#bar80 button{min-width:0}
+ #panel80{display:block;padding:8px 12px}#info80{display:flex;flex-flow:row wrap;align-items:center;justify-content:space-between;margin-bottom:4px}
+ #info80 small{display:none}#info80 b{font-size:13px}#info80 output{font-size:16px}
+ #panel80 :is(h3,p,.legend79,.bound78){font-size:13px;margin-block:4px}
+ #work80 #wrist79{display:flex;flex-direction:column}#work80 #wrist79 .inputs79{order:-2}#work80 #wrist79 .set79{order:-1}
+ #work80 #wrist79 .views79{align-self:center;width:100%}#work80 #wrist79 h3,#work80 #wrist79 .legend79{display:none}
+ #work80 #wrist79 [role=status]{order:0}#work80 #wrist79 .views79{order:1}#work80 #wrist79 .jump79{order:2;margin-top:7px}#work80 #wrist79 details{order:3}
+ #power80 #supply80{margin:0 0 6px;width:100%}
+ #work80 #copper76 #assume76{font-size:13px}
+}
+@media(max-width:379px){#bar80 button{font-size:11px;padding-inline:3px}#bar80 nav{gap:3px}}
+@media(max-width:530px){
+ #desk #stage.learning80:not(.live){height:clamp(364px,47svh,480px)}
+}
+
+#work80 button:disabled{opacity:.6;cursor:default}
+#info80[data-blocked] small{display:block;color:#ffbd90}
+#work80 #info80 small{display:block;flex-basis:100%;font-size:13px;line-height:1.4}
+@media(min-width:901px){#work80 #info80 small{flex-basis:auto}}
+@media(max-width:760px){#stage.learning80 #operation31{top:72px}#panel80 #info80 small{font-size:12px}}
+@media(min-width:901px) and (max-width:1080px){#work80 #wrist79{grid-template-columns:1fr 1fr 1fr}#work80 #wrist79 .set79 button{padding-inline:4px}}
 </style></head><body>
 <header><a class="brand" href="/" aria-label="Future Lab">FUTURE LAB</a><a class="home" href="optimus.html#guide"></a><nav id="tabs31" aria-label="Optimus">
 <button id="body31" data-mode="body"></button><button id="motion31" data-mode="demo"></button><button id="sensors31" data-mode="sense"></button><button id="wire31" data-mode="wire"></button><button id="ai73" aria-controls="lab73" aria-expanded="false">AI</button><button id="radio75" aria-controls="radioPanel75" aria-pressed="false" disabled>通訊</button></nav><button id="sources"></button><button id="lang"></button></header>
@@ -865,6 +1006,34 @@ body.rf75 #view{mask-image:none!important;touch-action:none}
  <div id="rfGrip"><span></span><button id="rfAdjust"></button></div>
  <div id="rfEvidence"><div><strong></strong><em></em></div><p></p><a rel="noopener noreferrer" target="_blank"></a></div>
  <footer id="rfLegend"><div></div><small></small></footer>
+</section>
+<section id="work80" hidden aria-label="零件連動 · Mechanisms">
+ <div id="bar80">
+  <strong></strong>
+  <nav aria-label="選擇教具 · Choose a lesson">
+   <button data-lab80="power"></button><button data-lab80="foot"></button><button data-lab80="gear"></button><button data-lab80="wrist"></button>
+  </nav>
+  <button id="single80"></button>
+ </div>
+ <div id="panel80" hidden>
+  <div id="info80"><span></span><b></b><small></small></div>
+  <div id="live80"></div>
+  <aside id="power80" hidden>
+   <button id="supply80"></button>
+   <details id="copper76" open>
+ <summary></summary>
+ <div class="compare76">
+  <div><p id="assume76"></p><div id="sizes76" role="group"><button data-area="0.5"></button><button data-area="1"></button><button data-area="2"></button></div></div>
+  <div role="status" aria-atomic="true">
+   <div class="meter76" id="mass76"><span></span><i></i><b></b></div>
+   <div class="meter76" id="loss76"><span></span><i></i><b></b></div>
+   <p id="result76"></p>
+  </div>
+ </div>
+ <details id="math76"><summary></summary><p></p><a href="https://nvlpubs.nist.gov/nistpubs/Legacy/circ/nbscircular31e3.pdf#page=38" target="_blank" rel="noopener noreferrer">NIST · Copper Wire Tables ↗</a></details>
+</details>
+  </aside>
+ </div>
 </section>
 <section id="lab73" aria-labelledby="title73" hidden>
  <div class="loop73">
@@ -1638,7 +1807,7 @@ function drawDetail(){
   dialLayer.innerHTML=dial;previousDial=dialKey
  }
  lens.left=-pw*.5;lens.right=pw*.5;lens.top=H*.5;lens.bottom=-H*.5;lens.updateProjectionMatrix();
- gl.setViewport(left,0,pw,H);gl.setScissor(left,0,pw,H);gl.clear();pulse31();gl.render(detail,lens)
+ gl.setViewport(left,0,pw,H);gl.setScissor(left,0,pw,H);gl.clear();pulse31();if(practice80.active)practice80.draw(cx,cy,size,lens,left,pw);else gl.render(detail,lens)
 }
 // Throttle autonomous animation only. Consume the latest input on the next frame,
 // including a final move that arrives immediately before pointerup.
@@ -2665,7 +2834,7 @@ function renderControls31(){
  $('#more').textContent=screenMode==='wire'?tr('收起接線','Hide wiring'):tr('展開接線','Show wiring');
  if(mounted)$('#tip span').textContent=stage?tr('姿勢已保留 · 播放可繼續','Pose held · Play to resume'):tr('點機身暫停拆解','Tap to pause & open');
  else if(small)$('#tip span').textContent=tr('點機身拆解 · 拖曳旋轉','Tap to open · Drag to orbit');
- sensorDOM();drawNetwork();cableDOM();mechanism31();renderFault33();renderProbe35();showMap36();renderCase39();story36();status37();renderGrip73();radio75.render();
+ sensorDOM();drawNetwork();cableDOM();mechanism31();renderFault33();renderProbe35();showMap36();renderCase39();story36();status37();renderGrip73();radio75.render();practice80.render();
 }
 // A manual visit to anatomy may suspend one paused example. Keep only
 // plain data after removing the frame. The parent owns the current faults.
@@ -4053,7 +4222,7 @@ function hit(e){
 }
 function act(e){
  const h=hit(e);if(!h)return;
- if(h.detail){detailRot+=PI/4;request();return}
+ if(h.detail){if(practice80.active&&practice80.tap(e))return;detailRot+=PI/4;request();return}
  if(!h.key&&h.part!==undefined){choose(h.part);return}
  const k=h.key.replace(/[+-]$/,''),s=sided(k)?h.key.at(-1):side;
  if(!keys.includes(k))return;
@@ -4069,7 +4238,7 @@ canvas.onpointerdown=e=>{
  if(!ready||e.button!==0)return;
  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});canvas.setPointerCapture(e.pointerId);
  if(pointers.size>1){gap=distance();pinchDetail=!!grab?.detail;grab=null;return}
- grab={ray:staticPick32(e),x:e.clientX,y:e.clientY,rot,elev,detail:e.clientX-canvas.getBoundingClientRect().left>=split(),detailRot,detailElev,moved:false};over=''
+ grab={adjust80:practice80.active&&practice80.begin(e),ray:staticPick32(e),x:e.clientX,y:e.clientY,rot,elev,detail:e.clientX-canvas.getBoundingClientRect().left>=split(),detailRot,detailElev,moved:false};over=''
 };
 canvas.onpointermove=e=>{
  if(!ready)return;
@@ -4078,6 +4247,7 @@ canvas.onpointermove=e=>{
  if(!grab){if(e.pointerType==='mouse'){let r=staticPick32(e)||hit(e),k=r?.key||'';canvas.style.cursor=r?'pointer':'grab';if(k!==over){over=k;request()}}return}
  const dx=e.clientX-grab.x,dy=e.clientY-grab.y;
  if(Math.hypot(dx,dy)>5)grab.moved=true;
+ if(grab.moved&&grab.adjust80){grab.adjust80(dy);return}
  if(grab.moved&&grab.detail){detailRot=grab.detailRot+dx*.014;detailElev=grab.detailElev+dy*.012;requestPose()}
  else if(grab.moved){rot=grab.rot+dx*.011;elev=clamp(grab.elev+dy*.008,-1.14,1.14);requestPose()}
 };
@@ -4785,6 +4955,427 @@ const radio75=(()=>{
  $('#rfPower').onclick=()=>{flip();updateAddress()};$('#rfSend').onclick=()=>{if(level<1)select('pcb',2);send()};
  $('#rfAdjust').onclick=()=>{adjust73(true);status()};
  return {get active(){return active},open,leave,frame,render,updateAddress}
+})();
+// Kinematic teaching inserts share the original renderer, view, material palette and source meshes.
+function assembly80(state){
+ const stage3=new T.Scene(),root=G(),groups=new Map(),ray=new T.Raycaster(),built={};
+ stage3.add(root);
+ const glow=color=>new T.MeshBasicMaterial({color});
+ const amber=glow(0xffb153),blue=glow(0x68edfa),mint=glow(0xb5ffe0),red=glow(0xff896b);
+ const ball=new T.SphereGeometry(1,18,12),shaft=new T.CylinderGeometry(1,1,1,20),unit=V(0,1,0);
+ function make(parent,geometry,mat,i){
+  const o=new T.Mesh(geometry,mat);if(i!=null)o.userData.select80=i;parent.add(o);return o
+ }
+ function dot(parent,r,m,i){
+  const v=make(parent,ball,m,i);v.scale.setScalar(r);return v
+ }
+ function rod(parent,r,m,i){
+  const o=make(parent,shaft,m,i);
+  return (a,b)=>{const delta=b.clone().sub(a);o.position.lerpVectors(a,b,.5);o.scale.set(r,delta.length(),r);o.quaternion.setFromUnitVectors(unit,delta.normalize())}
+ }
+ function part(parent,i,w,k=zone){
+  const name=k+'_'+(i+1),model=box[meta.alias[name]||name].clone(),p=G();
+  model.traverse(o=>{if(o.isMesh){o.material=metal(o.userData.mat);o.visible=true}});
+  model.visible=true;
+  const bounds=new T.Box3().setFromObject(model),size=bounds.getSize(V());
+  model.position.sub(bounds.getCenter(V()));p.add(model);parent.add(p);p.userData.select80=i;
+  p.scale.setScalar(w/Math.max(size.x,size.y,size.z));return p
+ }
+ function mount(g){
+  const d=part(g,0,94),palm=part(g,3,91),joint=part(g,2,55);
+  d.position.set(0,58,0);joint.position.set(0,-44,0);
+  const ends=[-1,1].map(s=>{
+   const cable=rod(g,2.9,metal(4),1),collar=rod(g,4,metal(2),1),pin=dot(g,4.6,s<0?amber:blue,1),base=dot(g,4.1,metal(3),1);
+   return value=>{
+    const start=V(s*22,21,11),p=V();
+    // Attachment points are fixed on the moving plate. Sleeves telescope along the two guide axes.
+    p.copy(V(s*27,17,7).applyEuler(palm.rotation)).add(palm.position);
+    const q=V(s*22,-5-value*1.4,11);
+    collar(start,q);cable(q,p);base.position.copy(q);pin.position.copy(p)
+   }
+  });
+  const bearing=rod(g,6,metal(3),2);
+  return ()=>{
+   const [a,b]=state.blocked?[0,0]:state.travel;
+   const tilt=(a-b)*.020,flex=(a+b)*.022;
+   palm.rotation.set(flex,0,tilt,'ZXY');
+   joint.rotation.set(flex*.5,0,tilt);
+   palm.position.copy(V(0,-32,0).applyEuler(palm.rotation)).add(joint.position);
+   bearing(joint.position,palm.position);ends[0](a);ends[1](b)
+  }
+ }
+ function gearing(g){
+  const assembly=G();g.add(assembly);assembly.rotation.y=1.01;
+  const motor=part(assembly,0,106),gears=part(assembly,1,112),out=part(assembly,3,90);
+  motor.position.z=-70;gears.position.z=-4;out.position.z=65;
+  rod(assembly,7,metal(4),1)(V(0,0,-66),V(0,0,65));
+  const start=dot(assembly,5,blue,0),finish=dot(assembly,6,amber,3);
+  const guide=make(assembly,new T.TorusGeometry(38,1,7,64),metal(4),3);guide.position.z=100;
+  const arm=rod(assembly,2.1,amber,3);
+  return ()=>{
+   const elapsed=Math.max(0,tick-state.start),time=.05*state.ratio;
+   const progress=state.ratio===10||state.blocked?0:reduce.matches?1:Math.min(1,elapsed/time);
+   const turn=progress*PI/2;
+   out.rotation.z=turn;
+   start.position.set(-55*Math.sin(turn*state.ratio),55*Math.cos(turn*state.ratio),-45);
+   finish.position.set(-38*Math.sin(turn),38*Math.cos(turn),101);
+   arm(V(0,0,101),finish.position);
+   state.progress=progress
+  }
+ }
+ function foot(g){
+  const base=part(g,3,200),frame=part(g,1,151),cell=part(g,0,70);
+  base.position.y=-13;frame.position.y=11;cell.position.y=45;
+  const push=G();g.add(push);rod(push,3.2,amber,3)(V(0,-67,0),V(0,-40,0));
+  make(push,new T.ConeGeometry(9,18,20),amber,3).position.y=-32;
+  const centre=rod(g,1.6,blue,0);centre(V(0,-72,0),V(0,26,0));
+  const ring=make(push,new T.TorusGeometry(14,2,8,38),amber,3);ring.rotation.x=PI/2;ring.position.y=-24;
+  const ref=dot(g,4.4,blue,0);ref.position.set(0,63,0);
+  return ()=>{push.position.z=(state.place-1)*55}
+ }
+ function power(g){
+  const cell=part(g,3,127),board=part(g,1,137);cell.position.set(0,-39,0);board.position.set(0,67,0);
+  const leads=[-1,1].map(s=>{
+   const a=V(s*43,12,20),b=V(s*47,63,16),outer=V(s*89,32,25);
+   const points=[a,V(s*68,12,25),outer,V(s*77,60,22),b];
+   if(s===1)points.reverse();
+   const curve=new T.CatmullRomCurve3(points),wire=make(g,new T.TubeGeometry(curve,24,2.1,12,false),metal(8),1);
+   const pos=wire.geometry.attributes.position,raw=pos.array.slice(),centres=[];
+   for(let i=0;i<=24;i++)centres.push(curve.getPointAt(i/24));
+   wire.userData.feed80=true;const ends=[a,b].map(p=>{const t=dot(g,4.9,metal(10),1);t.position.copy(p);return t});
+   const lights=[0,.5].map(()=>dot(g,3.5,s<0?amber:mint,1));let prev;
+   return ()=>{
+    if(prev!==state.area){
+     for(let i=0;i<pos.count;i++){
+      const c=centres[Math.floor(i/13)],v=V().fromArray(raw,3*i).sub(c).multiplyScalar(Math.sqrt(state.area)).add(c);
+      pos.setXYZ(i,v.x,v.y,v.z)
+     }
+     pos.needsUpdate=true;wire.geometry.computeBoundingSphere();prev=state.area
+    }
+    for(const t of ends)t.material=state.cut?red:metal(10);
+    lights.forEach((m,i)=>{m.visible=!state.cut;if(m.visible)m.position.copy(curve.getPointAt(((reduce.matches ? .24 : tick*.67)+i*.5)%1))})
+   }
+  });
+  return ()=>leads.forEach(f=>f())
+ }
+ function draw(cx,cy,size,lens,left,pw){
+  const key=state.mode+':'+zone;
+  let obj=built[key];
+  if(!obj){
+   const g=G(),update=({wrist:mount,foot,gear:gearing,power})[state.mode](g);
+   obj=built[key]={g,update};root.add(g)
+  }
+  for(const k in built)built[k].g.visible=k===key;
+  obj.update();
+  const offset=state.mode==='foot'? .94:state.mode==='wrist'?-.61:state.mode==='gear'?-.32:0;
+  root.rotation.set(detailElev+(state.mode==='foot'?.11:0),detailRot+offset,0,'YXZ');
+  root.scale.setScalar(size*detailZoom/(state.mode==='gear'?239:state.mode==='power'?221:233));root.position.set(0,H*.5-cy,0);
+  gl.render(stage3,lens);
+  // Project the same physical landmarks used for ray selection, including after orbit and resize.
+  groups.clear();
+  obj.g.traverseVisible(o=>{
+   if(o.userData.select80==null)return;
+   const i=o.userData.select80,p=o.getWorldPosition(V());
+   if(!groups.has(i)||o.isGroup)groups.set(i,[cx+p.x,H/2-p.y])
+  });
+  if(state.mode==='gear'){
+   const pct=Math.round(state.progress*90);
+   const value=$('#work80 .turn80');
+   if(value&&value.textContent!==pct+'°')value.textContent=pct+'°'
+  }
+ }
+ function locate(e){
+  const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  ray.setFromCamera({x:(x-split())/(W-split())*2-1,y:1-2*y/H},lens);
+  const active=built[state.mode+':'+zone];if(!active)return false;
+  const crossing=ray.intersectObject(active.g,true).find(h=>h.object.visible);let hit=crossing?.object;
+  while(hit&&hit.userData.select80==null)hit=hit.parent;
+  let i=hit?.userData.select80;
+  if(i==null){
+   const near=[...groups].map(([i,[u,v]])=>[i,Math.hypot(x-u,y-v)]).sort((a,b)=>a[1]-b[1]);
+   if(near[0]?.[1]<15)i=near[0][0]
+  }
+  if(i==null)return null;
+  return {i,wire:!!hit?.userData.feed80,local:crossing&&root.worldToLocal(crossing.point.clone())}
+ }
+ function adjust(k,v){
+  const knob=$('#actuator79'+k);
+  if(!knob||state.blocked)return;
+  knob.value=Math.round(clamp(v,-10,10));
+  knob.dispatchEvent(new Event('input',{bubbles:true}))
+ }
+ function begin(e){
+  if(state.mode!=='wrist'||state.blocked||e.clientX-canvas.getBoundingClientRect().left<split())return;
+  const p=locate(e);if(!p?.local||p.i!==0)return;
+  const idx=+(p.local.x>0),v=state.travel[idx],k=idx?'B':'A';
+  return dy=>{if(state.mode==='wrist')adjust(k,v+dy/4)}
+ }
+ function select(e){
+  const p=locate(e);if(!p)return false;
+  const {i,local}=p;
+  if(state.mode==='power'&&p.wire){$('#supply80').click();return true}
+  if(state.mode==='gear'&&i===1&&pick===1){
+   const next={10:20,20:40,40:10}[state.ratio];$('#ratio78 [data-ratio="'+next+'"]').click();return true
+  }
+  if(state.mode==='wrist'&&local&&i===0&&pick===0){
+   const idx=+(local.x>0),value=state.travel[idx];adjust(idx?'B':'A',value===0?8:value>0?-8:0);return true
+  }
+  if(state.mode==='foot'&&local&&i===3)$$('.positions77 button')[local.z<-26?0:local.z>26?2:1].click();
+  choose(i,true);return true
+ }
+ return {draw,select,begin}
+}
+
+const practice80=(()=>{
+ const host=$('#work80'),panel=$('#panel80'),live=$('#live80'),single=$('#single80'),cut=$('#supply80');
+ const state={mode:'',area:1,cut:false,ratio:10,place:1,travel:[0,0],start:0,progress:0};
+ const names={power:['配電','Power'],foot:['足部受力','Foot load'],gear:['減速比','Gearing'],wrist:['手腕','Wrist']};
+ let isolated=false,rig=null,stamp='',topic='';
+ function move(k,v){
+  state[k]=v;if(k==='ratio')state.start=tick;
+  requestPose()
+ }
+ // Material comparison at the main feed. Lumped teaching load, independent of individual branch ratings.
+const copper76=(()=>{
+ const lesson=$('#copper76'),choices=$$('#sizes76 button');
+ let area=1,opened=false,previous='';
+ const put=(sel,s)=>{const el=$(sel);if(el.textContent!==s)el.textContent=s};
+ function update(){
+  const stamp=[area,opened,en].join('/');
+  if(stamp===previous)return;
+  previous=stamp;
+  const length=2,amps=opened?0:5,ohms=length/(58*area),grams=8.89*length*area,heat=amps*amps*ohms;
+  put('#copper76 > summary',tr('電池到配電板，銅線越粗越好嗎？ · 用料試算','Is thicker copper always better? · Battery to power board'));
+  put('#assume76',tr('教學假設・去回各 1 m，銅溫 20 °C。'+(opened?'總電源已斷，電流 0 A。':'固定用 5 A 比較。')+' 試著改變銅芯截面積。','Example · 1 m each way at 20 °C. '+(opened?'Main feed open, 0 A.':'Compare at a fixed 5 A.')+' Change the copper cross-section.'));
+  $('#sizes76').setAttribute('aria-label',tr('銅芯截面積','Copper cross-section'));
+  for(const b of choices){
+   const n=Number(b.dataset.area);b.textContent=n+' mm²';b.setAttribute('aria-pressed',String(n===area));
+   b.style.setProperty('--diam',(12*Math.sqrt(n))+'px')
+  }
+  function bar(key,title,value,pct){
+   put(key+' span',title);put(key+' b',value);$(key+' i').style.setProperty('--pct',pct+'%')
+  }
+  bar('#mass76',tr('銅重','Copper mass'),grams.toFixed(2)+' g',area*50);
+  bar('#loss76',tr('發熱損耗','Heat loss'),heat.toFixed(3)+' W',opened?0:50/area);
+  const result=opened?tr('電流停了，這段銅線不再因通電發熱。銅重沒變。接回總電源再比較。','No current means no resistive heating here. Copper mass stays the same. Reconnect the main feed to compare.'):
+   area===1?tr('以 1 mm² 為基準。選 2 mm²，看看少掉的熱要多用多少銅。','Start at 1 mm². Try 2 mm² to see how much more copper it takes to reduce heating.'):
+   area===2?tr('比 1 mm² 多用 17.78 g 銅，損耗減半。電池送出的能量較少變成線上的熱。','Compared with 1 mm², another 17.78 g of copper halves the loss. Less battery energy heats the wire.'):
+   tr('比 1 mm² 少用 8.89 g 銅，但損耗加倍。重量和發熱要一起考量。','Compared with 1 mm², saving 8.89 g of copper doubles the loss. Balance weight against heat.');
+  put('#result76',result);
+  put('#math76 summary',tr('怎麼算？哪些資料還不知道？','Calculation and limits'));
+  put('#math76 p',tr(
+   '公開材料資料｜20 °C 標準退火銅的密度為 8.89 g/cm³，電阻率約為 1/58 Ω·mm²/m。銅重＝密度 × 長度 × 截面積。電阻＝電阻率 × 長度 ÷ 截面積，本例為 '+(ohms*1000).toFixed(2)+' mΩ。發熱功率＝電流² × 電阻。兩條圖棒各自以本例最大值為滿格。只計銅芯，省略接頭、絕緣和溫升。支路切換不改變本例的固定負載。Optimus 實際線徑、電流、用料和成本未知，不能據此選線。銅重加倍也不代表線束價格加倍。',
+   'Published reference for standard annealed copper at 20 °C · density 8.89 g/cm³, resistivity ≈ 1/58 Ω·mm²/m. Mass = density × length × area. Resistance = resistivity × length / area, here '+(ohms*1000).toFixed(2)+' mΩ. Heating = current² × resistance. Each bar uses its own maximum. Copper only. Contacts, insulation and temperature rise are excluded. Switching branches does not change the fixed comparison load. Actual Optimus gauge, current, materials and costs are unknown. This example cannot size a wire or price a harness.'))
+ }
+ for(const b of choices)b.onclick=()=>{area=Number(b.dataset.area);move("area",area);update()};
+ return isOpen=>{lesson.hidden=false;opened=isOpen;update()}
+})();
+
+ // Two equal vertical loads can yield different moments. This is an isolated static example.
+function moment77(panel){
+ const lesson=document.createElement('div');
+ lesson.id='moment77';
+ lesson.innerHTML='<h3></h3><p></p><div class="beam77" aria-hidden="true"><i>↑</i></div><div class="positions77" role="group"></div><div class="read77" role="status" aria-atomic="true"><b></b><p></p></div><button class="trace77"></button><p class="q1"></p><p class="q2"></p><a target="_blank" rel="noopener noreferrer"></a>';
+ panel.append(lesson);
+ const find=s=>lesson.querySelector(s),row=find('.positions77'),marker=find('.beam77 i');
+ find('h3').textContent=tr('同樣的力，壓在腳跟和前掌有差嗎？','Same force. Heel or forefoot?');
+ find('p').textContent=tr('教學試算 · 讓 200 N 的地面支撐力垂直向上，改變它相對腳踝正下方的位置。','Example · Move a 200 N upward ground force relative to a point directly below the ankle.');
+ row.ariaLabel=tr('施力位置','Force position');
+ const labels=tr(['腳跟側','正下方','前掌側'],['Heel side','Centered','Forefoot']);
+ function show(i){
+  move("place",i);const cm=(i-1)*5,torque=200*cm/100;
+  const sign=n=>n>0?'+'+n:String(n);
+  marker.style.left=[17,50,83][i]+'%';
+  Array.from(row.children).forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));
+  find('.read77 b').textContent=tr('垂直力 200 N　力矩 ','Force 200 N · Moment ')+sign(torque)+' N·m';
+  find('.read77 p').textContent=tr(['偏向腳跟 5 cm，力矩為負。切到前掌，力一樣大，轉動趨勢卻相反。','力的作用線通過參考點，力矩為零。腳掌仍然承受 200 N。','偏向前掌 5 cm，力矩為正。只看總力，分不出壓力偏向前掌還是腳跟。'],['5 cm toward the heel. Moving to the forefoot reverses the turning effect without changing the load.','The force passes through the reference point. The moment is zero, but the foot still bears 200 N.','5 cm toward the forefoot. Total force alone cannot tell heel loading from forefoot loading.'])[i]
+ }
+ labels.forEach((name,i)=>{
+  const b=document.createElement('button');b.type='button';b.textContent=name;
+  b.onclick=()=>show(i);row.append(b)
+ });
+ show(state.place);
+ const trace=find('.trace77');
+ trace.textContent=tr('追線到主控和同側腳踝 →','Trace to computer and ankle →');
+ trace.onclick=()=>{
+
+  startProbe35();
+  $('#loop35').scrollIntoView({block:'nearest',behavior:'instant'})
+ };
+ find('.q1').textContent=tr('◆ 專利例 · Tesla 第 117 段描述感測器、主控與驅動器共用通訊骨幹，未指定這條足部線路。','◆ Patent · Tesla §00117 describes a shared sensor, processor and actuator backbone. This specific foot circuit is unconfirmed.');
+ find('.q2').textContent=tr('△ 工程推演 · 力矩＝垂直力 × 前後距離（公尺）。本例以前掌側為正，只看靜態支撐。這組數字不連動實機或斷線狀態。量程、精度、安裝點與單價未知。','△ Illustration · Moment = vertical force × signed distance in meters. Forefoot is positive here. This static example is independent of circuit faults. Range, accuracy, mounting and price are unknown.');
+ const a=find('a');a.href='https://patents.google.com/patent/WO2024072984A1/en';a.textContent=tr('Tesla 專利 · 第 117 段（需連網）↗','Tesla patent · §00117 (online) ↗')
+}
+
+ // An isolated steady-state comparison. No ratios or limits are attributed to a real joint.
+function isReducer78(){return pick===1&&['shoulder','waist','hip'].includes(zone)}
+function reducer78(panel){
+ const lab=document.createElement('section');lab.id='ratio78';
+ lab.innerHTML='<h3></h3><p class="bound78"></p><div role="group"></div><div role="status" aria-atomic="true"><div class="test78"><div><small></small><b></b></div><div><small></small><b></b></div></div><p></p></div><div class="ends78"></div><details><summary></summary><p></p><a target="_blank" rel="noopener noreferrer"></a></details>';
+ panel.append(lab);
+ const get=s=>lab.querySelector(s), row=get('[role=group]'),stats=Array.from(lab.querySelectorAll('.test78 div'));
+ get('h3').textContent=tr('轉得動，也來得及嗎？','Enough torque, fast enough?');
+ get('.bound78').textContent=tr('△ 教學推演 · 假設輸出端需要 4 N·m，還要在 1.2 秒內轉過 90°。換個減速比試試。','△ Example · The output must supply 4 N·m and rotate 90° within 1.2 seconds. Try a ratio.');
+ row.setAttribute('aria-label',tr('選擇減速比','Choose a gear ratio'));
+ const torqueIn=.3,rpmIn=300,eff=.8,needed=4,deadline=1.2;
+ function compare(ratio){move("ratio",ratio);
+  const rpm=rpmIn/ratio,torque=torqueIn*ratio*eff,t=15/rpm,strong=torque>=needed,fast=t<=deadline;
+  Array.from(row.children).forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.ratio===ratio)));
+  const readings=[[strong,tr('可用力矩','Available torque'),torque.toFixed(1)+' N·m'],[fast,tr('等速轉 90°','90° at speed'),t.toFixed(1)+' s']];
+  stats.forEach((node,i)=>{
+   const [ok,title,val]=readings[i];node.dataset.pass=String(ok);node.querySelector('small').textContent=title;node.querySelector('b').textContent=(ok?'✓ ':'× ')+val
+  });
+  get('[role=status] p').textContent=!strong?
+   tr('力矩不足。雖然算出的等速時間很短，這顆馬達在此工作點帶不動指定負載。','Too little torque. The short nominal time is unreachable with this load at the chosen operating point.'):
+   !fast?tr('力矩夠，動作太慢。馬達得多轉幾圈，輸出端才轉得完。','Enough torque, but too slow. The motor must turn more times for the same output motion.'):
+   tr('兩項都達標。馬達轉 5 圈，輸出端轉四分之一圈。再加大減速比，動作會變慢。','Both targets met. Five motor turns give a quarter-turn at the output. A higher ratio slows the motion.')
+ }
+ for(const ratio of [10,20,40]){
+  const b=document.createElement('button');b.type='button';b.textContent=ratio+'∶1';b.dataset.ratio=ratio;b.onclick=()=>compare(ratio);row.append(b)
+ }
+ compare(state.ratio);
+ for(const i of [0,3]){
+  const b=document.createElement('button');b.type='button';
+  b.textContent=(i===0?'← ':'')+tr('看','View ')+partLabel(0,i)[0]+(i===3?' →':'');
+  b.onclick=()=>{choose(i,true);canvas.focus({preventScroll:true});stageEl.scrollIntoView({block:'nearest',behavior:'instant'})};
+  get('.ends78').append(b)
+ }
+ get('summary').textContent=tr('為什麼會這樣？看假設與依據','How it works · assumptions and evidence');
+ get('details p').textContent=tr('Tesla 專利第 114 段的旋轉致動器範例，在高速端和低速端之間放置應變波齒輪 514。本例假定馬達每分鐘 300 轉、力矩 0.30 N·m，傳動效率固定 80%。輸出轉速＝馬達轉速 ÷ 減速比。可用力矩＝馬達力矩 × 減速比 × 效率。忽略加減速和額定上限。實機減速比、效率與價格未知。上方橙色指針演示輸出角度，不改變整機動作。','The rotary example in Tesla patent §00114 places strain wave gearing 514 between the high- and low-speed sides. Assume 300 rpm, 0.30 N·m and 80% efficiency. Output speed = motor speed / ratio. Available torque = motor torque × ratio × efficiency. Acceleration and ratings are excluded. Actual ratios, efficiency and prices are unknown. The orange pointer models output angle only.');
+ const a=get('a');a.href='https://blog.orientalmotor.com/gearhead-selection-for-brushless-motors';a.textContent=tr('Oriental Motor · 減速比公式（需連網）↗','Oriental Motor · Gear ratio equations (online) ↗')
+}
+
+ // Qualitative, normalized two-axis teaching model, unrelated to motion or real actuator limits.
+function hasWrist79(){return zone==='wrist'&&pick<3}
+function wrist79(panel){
+ const lab=document.createElement('section');lab.id='wrist79';
+ lab.innerHTML='<h3></h3><p class="legend79"></p><div class="views79"></div><div class="inputs79"></div><div class="set79"></div><p role="status" aria-atomic="true"></p><div class="jump79"></div><details><summary></summary><p></p></details>';
+ panel.append(lab);
+ const find=k=>lab.querySelector(k);
+ find('h3').textContent=tr('兩支致動器，怎麼讓手腕轉向？','How do two drives steer the wrist?');
+ find('.legend79').textContent=tr('△ 拖動 A、B 比較兩個視角。左縮右伸，中央回到原位。','△ Move A and B. Left retracts, right extends. Center is neutral.');
+ const arms=[],knobs=[],indicators=[],presets=[];
+ for(let i=0;i<2;i++){
+  const side=i===0,figure=document.createElement('figure');
+  const hand=side?
+   '<path d="M-2 -8 Q28 -14 48 -10 L86 -8 Q94 -6 92 0 L90 3 L40 5 L23 11 L0 8Z"/><path d="M12 5 L47 5 L58 11 L50 15 L25 14Z" fill="#788c9a"/><path d="M45 -9L45 4M66 -9L66 4M80 -8L80 3" stroke="#546c78"/>':
+   '<path d="M0 -10L17 -18 L45 -17 L49 11 L21 17 L0 10Z"/><path d="M10 4L21 15L41 23Q46 27 50 21L29 6Z" fill="#899eaa"/>'+[81,91,88,76].map((x,j)=>'<rect x="43" y="'+(-17+7.8*j)+'" width="'+(x-43)+'" height="6.5" rx="3"/>').join('');
+  figure.innerHTML='<figcaption></figcaption><svg viewBox="0 0 173 112" aria-hidden="true"><path d="M51 56H163 M51 56L145 12 M51 56L145 100" stroke="#3a4f5c" fill="none" stroke-dasharray="4 4"/><path d="M129 19A86 86 0 0 1 129 93" stroke="currentColor" opacity=".5" fill="none"/><path d="M5 40H32L49 48V64L32 72H5Z" fill="#4e6471" stroke="#94a9b4"/><path d="M11 44V68M18 44V68M25 44V68" stroke="#22353e" stroke-width="3"/><g transform="translate(51 56)"><g class="pose79" fill="#e7ebee" stroke="#203742" stroke-width="1.1">'+hand+'<path d="M0 0H101" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="101" cy="0" r="3" fill="currentColor"/></g></g><circle cx="51" cy="56" r="9" fill="#0b161e" stroke="currentColor" stroke-width="2"/><circle cx="51" cy="56" r="3" fill="currentColor"/></svg>';
+  figure.querySelector('figcaption').textContent=side?tr('側看 · 屈伸','Side · Flexion'):tr('俯看 · 側偏','Top · Deviation');
+  find('.views79').append(figure);arms.push(figure.querySelector('.pose79'));
+  const k=side?'A':'B',label=document.createElement('label');
+  label.innerHTML='<b>'+k+'</b><input type="range" min="-10" max="10" value="0" step="1"><output></output>';
+  const knob=label.querySelector('input');
+  knob.id='actuator79'+k;knob.setAttribute('aria-label',tr('致動器 '+k+' 相對行程','Relative travel of drive '+k));
+  const text=label.querySelector('output');text.setAttribute('for',knob.id);text.setAttribute('aria-live','off');
+  knob.value=state.travel[i];knobs.push(knob);indicators.push(text);find('.inputs79').append(label);knob.oninput=refresh
+ }
+ function refresh(){
+  const [a,b]=knobs.map(k=>Number(k.value)),common=a+b,difference=a-b;
+  // Axis signs and drawing angles are arbitrary. No dimensional quantities are implied.
+  move("travel",[a,b]);arms[0].setAttribute('transform','rotate('+common*1.15+')');
+  arms[1].setAttribute('transform','rotate('+difference*1.15+')');
+  [a,b].forEach((v,i)=>{
+   const reading=v===0?tr('原位','Neutral'):(v>0?tr('伸 ','Out '):tr('縮 ','In '))+Math.abs(v)*10+'%';
+   indicators[i].textContent=reading;knobs[i].setAttribute('aria-valuetext',reading)
+  });
+  for(const [key,x,y] of presets)key.setAttribute('aria-pressed',String(a===x&&b===y));
+  const msg=!common&&!difference?tr('先試「同步伸出」，再讓 B 縮回，看看哪個方向跟著變。','Try “Both out”, then retract B. Watch which view changes.'):
+   !difference?tr('兩側行程相同，手腕只做屈伸。讓其中一側少走一些，手掌就會偏向一旁。','Equal travel bends the wrist without side tilt. Shorten one drive to introduce a sideways tilt.'):
+   !common?tr('一伸一縮，幅度相同。屈伸效果相抵，留下側偏。交換 A、B 的位置，側偏會反向。','Equal and opposite travel cancels bending and leaves side tilt. Swap the two settings to reverse it.'):
+   tr('兩側行程不同，手掌同時屈伸和側偏。若只想屈伸，兩支致動器就必須配合。','Unequal travel combines bending with side tilt. For pure bending the drives must stay synchronized.');
+  find('[role=status]').textContent=msg
+ }
+ for(const [name,x,y] of [[tr('同步伸出','Both out'),8,8],[tr('一伸一縮','Opposite'),8,-8],[tr('回原位','Reset'),0,0]]){
+  const btn=document.createElement('button');btn.type='button';btn.textContent=name;btn.onclick=()=>{knobs[0].value=x;knobs[1].value=y;refresh()};find('.set79').append(btn);presets.push([btn,x,y])
+ }
+ for(const i of [0,1,2]){
+  if(i===pick)continue;
+  const btn=document.createElement('button');btn.type='button';btn.dataset.wristPart=i;btn.textContent=partLabel(0,i)[0]+' ↗';
+  btn.onclick=()=>{choose(i,true);canvas.focus({preventScroll:true});stageEl.scrollIntoView({block:'nearest',behavior:'instant'})};
+  find('.jump79').append(btn)
+ }
+ find('summary').textContent=tr('專利怎麼說？這張圖簡化了什麼？','Patent evidence and limits');
+ find('details p').textContent=tr('◆ Tesla 腕部專利第 46、48 段描述同步伸縮與差動。兩根連桿帶動手掌，萬向接頭提供兩個轉軸。能用一對致動器控制兩個方向，但其中一側落後就可能偏離預期。△ 教具用兩側的平均與差值分別表示屈伸、側偏。百分比代表滑桿位置，方向與幅度只為說明原理。實機行程、角度、精度與價格未知，連動特寫為簡化示意。','◆ Tesla wrist patent §§0046 and 0048 describe coordinated and differential travel. Links move the palm about two joint axes. Two drives control both motions, so a lag can cause unwanted tilt. △ This sketch uses the mean and difference of the inputs. Percentages denote slider travel. Signs and angles are illustrative. Actual stroke, angles, accuracy and price are unknown. The 3D close-up is schematic.');
+ refresh()
+}
+
+ function showDetail(){
+  const c=$('#info80'),q=state.mode;
+  const copy={
+   power:['電池 → 配電板','Battery → board','點銅線切斷或接回，再改變線徑比較發熱。','Tap a copper lead to cut or restore. Compare heating.'],
+   foot:['支撐力 → 足部感測','Sole → sensor','點鞋底移動施力點。藍線是腳踝的參考線。','Tap the sole to move the force relative to the blue line.'],
+   gear:['馬達 → 減速機構 → 輸出','Motor → reducer → output','點減速機構換檔，按下方同一倍率重播。','Tap the reducer to shift. Reselect a ratio to replay.'],
+   wrist:['致動器 → 連桿 → 手掌','Drives → links → palm','上下拖動 3D 致動器，或調整 A、B 滑桿。','Drag either 3D drive vertically or move sliders A and B.']
+  }[q];
+  c.querySelector('span').textContent=tr('△ 工程推演','△ Illustration');
+  c.querySelector('b').textContent=copy[+en];
+  c.querySelector('small').textContent=copy[en?3:2];
+  c.querySelector('output')?.remove();
+  if(q==='gear'){const out=document.createElement('output');out.className='turn80';out.setAttribute('aria-live','off');c.append(out)}
+ }
+ function match(){
+  if(!stage)return '';
+  if(zone==='torso'&&(pick===1||pick===3))return 'power';
+  if(zone==='foot'&&pick!==2)return 'foot';
+  if(['shoulder','waist','hip'].includes(zone)&&pick!==2)return 'gear';
+  return zone==='wrist'?'wrist':''
+ }
+ function render(){
+  const s=!radio75.active&&!grip73.open&&!probe35&&!mounted&&!loadFail&&screenMode==='body'&&(!active36||['power','frame','drive'].includes(active36))&&!phase39();
+  const key=s?match():'';
+  host.hidden=!s;
+  if(topic!==key){topic=key;isolated=false;state.start=tick}
+  state.mode=isolated?'':key;
+  host.dataset.topic=key;stageEl.classList.toggle('learning80',!!state.mode);
+  if(!s){stamp='';return}
+  $('#bar80 strong').textContent=tr('動手試試','Try it');
+  for(const b of $$('#bar80 [data-lab80]')){
+   const k=b.dataset.lab80;b.textContent=names[k][+en];b.setAttribute('aria-pressed',String(state.mode===k));b.disabled=!ready
+  }
+  single.hidden=!key;single.textContent=isolated?tr('看連動','Assembly'):tr('看單件','One part');
+  panel.hidden=!state.mode;
+  if(!state.mode){stamp='';return}
+  state.blocked=['wrist','gear'].includes(key)?motor33(zone,arm33()):'';
+  const next=[key,zone,side,pick,en,state.blocked].join('/');
+  if(next!==stamp){
+   stamp=next;live.replaceChildren();showDetail();
+   live.hidden=key==='power';$('#power80').hidden=key!=='power';
+   if(key==='foot'){
+    moment77(live);
+    const box=$('#moment77'),more=document.createElement('details'),summary=document.createElement('summary');
+    summary.textContent=tr('力矩、專利與假設','Moment and evidence');more.append(summary,...box.querySelectorAll('p.q1,p.q2,a'));box.append(more);
+   }
+   if(key==='wrist')wrist79(live);
+   if(key==='gear')reducer78(live);
+  }
+  if(key==='power'){
+   state.cut=isCut33('torso3','torso1',0,arm33());
+   copper76(state.cut);cut.textContent=state.cut?tr('接回總電源','Reconnect'):tr('切斷總電源','Cut feed');cut.setAttribute('aria-pressed',String(state.cut))
+  }
+  if(state.blocked){
+   const note=state.blocked==='power'?tr('供電中斷，驅動已停。到配電或接線處接回電源。','No power. Reconnect in Power or Wiring.'):tr('控制訊號中斷。請在接線處接回。','No command signal. Reconnect in Wiring.');
+   $('#info80 small').textContent=note;
+   $('#info80').dataset.blocked='yes';
+   for(const b of $$('#wrist79 input,#wrist79 .set79 button,#ratio78 [data-ratio]'))b.disabled=true;
+   const msg=live.querySelector('[role=status] p,#wrist79 [role=status]');if(msg)msg.textContent=note
+  }else $('#info80').removeAttribute('data-blocked');
+  if(!stopped33)$('#operation31').textContent=tr('連動示意 · 點零件','Linked · Tap parts')
+ }
+ single.onclick=()=>{isolated=!isolated;sync();requestPose()};
+ for(const b of $$('#bar80 [data-lab80]'))b.onclick=()=>{
+  const k=b.dataset.lab80,d=arm33(),z=({power:'torso',wrist:'wrist',foot:'foot',gear:['shoulder','hip','waist'].includes(zone)?zone:'shoulder'})[k];
+  isolated=false;active36='';filter=-1;detailZoom=1;detailElev=.21;detailRot=.34;
+  step(z,k==='power'||k==='gear'?2:1,d);
+  if(stageEl.getBoundingClientRect().top<0)stageEl.scrollIntoView({block:'start',behavior:'instant'})
+ };
+ cut.onclick=()=>{
+  const e=edge32('torso3','torso1',0),d=arm33(),arm=armed33;
+  armed33=true;
+  try{chooseLine33(e,d)}finally{armed33=arm}
+  sync();requestPose()
+ };
+ return {render,get active(){return !!state.mode},draw(...args){(rig??=assembly80(state)).draw(...args)},tap(e){return rig?.select(e)},begin(e){return rig?.begin(e)}}
 })();
 init();
 })();
