@@ -6912,23 +6912,70 @@ function plan83(lines,p,previous,was){
 // Flat-ground teaching sequence. These are illustrative contact targets and
 // conservative interlocks, not a learned policy or measured Optimus limits.
 const end84=9.3;
+// Events insert time for contact transfer without moving the planted feet.
+// Arm -1 is the robot's right. A usable chain must be intact on ONE side.
+const brace85=k=>k==='shoulder'||k==='elbow'||k==='wrist';
+const sideName85=n=>n===2?'front':n===-2?'back':n===1?'left':'right';
+function clock85(f){
+ const r=f.rise;
+ let hand=r.start,blend=hand,dt=0,crossing=false;
+ for(const e of r.moves){
+  if(f.age<e.at)break;
+  const s=Math.min(f.age-e.at,e.duration);
+  dt+=s;
+  blend=e.from+(e.to-e.from)*ease16(s,0,e.duration);
+  crossing=s<e.duration;hand=e.to
+ }
+ return {time:f.age-dt,hand,blend,crossing}
+}
 function setRise84(f){
- const blocked=f.lines.filter(q=>q.k!=='hand');
- f.rise={blocked,stop:blocked.length?Math.max(duration82,f.age):end84};
- f.limit=f.rise.stop;f.assisted=false
+ const before=f.rise,now=before&&clock85(f);
+ const direction=f.direction||f.fallSide,need=direction===1||direction===-2?1:-1;
+ const left=f.lines.filter(q=>q.d===1&&brace85(q.k)),right=f.lines.filter(q=>q.d===-1&&brace85(q.k));
+ const broken=d=>d===1?left.length:right.length;
+ const core=f.lines.filter(q=>q.k==='waist'||leg83(q.k));
+ const released=now&&now.time>=duration82+4.18;
+ const first=now?.hand||need;
+ const arm=!broken(first)?first:!broken(-first)?-first:0;
+ const blocked=!released&&!arm?[...core,...left,...right]:core;
+ let start=before?.start||arm||need;
+ let moves=before?before.moves.filter(m=>m.at<=f.age):[];
+ if(!released&&arm&&now&&now.hand!==arm){
+  if(now.time<=duration82+.62){start=arm;moves=[]}
+  else{
+   // If interrupted again, retain only the elapsed part of the old transfer.
+   const e=moves.at(-1);
+   if(e&&f.age<e.at+e.duration)e.duration=f.age-e.at;
+   moves.push({at:f.age,from:now.blend,to:arm,duration:1.14})
+  }
+ }
+ const end=end84+moves.reduce((n,m)=>n+m.duration,0);
+ f.rise={start,moves,need,arm:released?first:arm,blocked,left,right,core,end,direction};
+ f.limit=blocked.length?Math.max(duration82,f.age):end;
+ f.assisted=false
 }
 function motion84(f=fault82){
  if(!f?.rise)return null;
- const t=f.age-duration82,h=(lo,hi)=>ease16(t,lo,hi);
- return {t,roll:h(.46,2.18),reach:h(1.31,2.35),turn:h(.68,1.97)*(1-h(4.92,5.95)),
-         shift:h(2.48,4.12),lift:h(4.18,5.24),stand:h(4.32,6.34),
-         prop:t>=2.35&&t<=4.18,feet:t>=4.12,
-         phase:t<-.001?0:t<.46?1:t<2.35?2:t<3.08?3:t<4.18?4:t<6.34?5:6}
+ const tick=clock85(f),t=tick.time-duration82,h=(lo,hi)=>ease16(t,lo,hi);
+ const fore=f.rise.direction===2,back=f.rise.direction===-2;
+ const rel=h(4.18,5.24),prop=t>=2.35&&t<=4.18;
+ const weight=(tick.blend+1)/2;
+ return {t,fore,back,prop,hand:tick.hand,crossing:tick.crossing,blend:tick.blend,
+   reachR:1-ease16(weight,.56,1),reachL:ease16(weight,0,.44),
+   roll:h(.46,2.18),reach:h(1.31,2.35),turn:h(.68,1.97)*(1-h(4.92,5.95)),
+   shift:h(2.48,4.12),lift:rel,stand:h(4.32,6.34),feet:t>=4.12,
+   phase:t<-.001?0:t<.46?1:t<2.35?2:t<3.08?3:t<4.18?4:t<6.34?5:6}
+}
+function contact85(p,u){
+ return u.hand===1?p.other.palm.at(reflect85(heel84())):contact84(p.palm)
 }
 function report84(f,p){
  const u=motion84(f);if(!u)return null;
- return {phase:u.phase,side:f.fallSide,blocked:f.rise.blocked,paused:!!f.rise.blocked.length&&f.age>=f.limit,
-   palm:u.prop?contact84(p.palm):null,feet:u.feet,projection:p.gait.floor,
+ const r=f.rise,hold=!!r.blocked.length&&f.age>=f.limit,hand=u.hand;
+ return {phase:u.phase,side:f.fallSide,blocked:r.blocked,paused:hold,
+   direction:sideName85(r.direction),arm:r.arm?hand:0,need:r.need,transfer:u.crossing,
+   leftOK:!r.left.length,rightOK:!r.right.length,coreOK:!r.core.length,
+   palm:u.prop&&!u.crossing&&r.arm&&!hold?contact85(p,u):null,feet:u.feet,projection:p.gait.floor,
    ankles:[p.gait.feet[-1].ankle,p.gait.feet[1].ankle],slip:!!f.slip}
 }
 let pad84;
@@ -6951,15 +6998,19 @@ function ground84(g){
  const [r,l]=[g[-1].ankle,g[1].ankle];
  return (r[0]+l[0])/2
 }
-function demo84(){
- if(fault82||!mod16.on)return false;
+function demo84(dir=-1){
+ if(!mod16.on||![-2,-1,1,2].includes(dir))return false;
+ const rows=fault82?.lines||[];
+ if(fault82&&!fault82.slip)return false;
+ if(region)release16();
+ fault82=null;
  seek16(0);
- return newFault82([],'wrist',-1,0,false,1)
+ return newFault82(rows,'wrist',dir===1||dir===-2?1:-1,0,false,dir)
 }
 function newFault82(lines,k,d,kind,repair=false,slip=0){
  const m=mod16,p=m.pose,was=fault82;
  if(!m.on||!p||(!lines.length&&!was&&!slip))return false;
- const upright=was?.rise&&was.age>=end84;
+ const upright=was?.rise&&was.age>=was.rise.end;
  const stance84=upright?[-1,1].map(d=>p.gait.feet[d].ankle.slice()):was?.stance84;
  const previous=upright?{...base83(p),free:1,put:1,step:1,release:was.to.release,carryDown:was.to.carryDown}:was?frame83(was):base83(p);
  const plan=plan83(lines,p,previous,upright?null:was);
@@ -6969,7 +7020,7 @@ function newFault82(lines,k,d,kind,repair=false,slip=0){
  }
  // Keep the incident clock, release latch and landing side through every repair.
  // A newly unavailable drive stops the lesson at the current pose for inspection.
- if(was?.rise&&was.age<end84&&(was.slip||was.age>=.76)){
+ if(was?.rise&&was.age<was.rise.end&&(was.slip||was.age>=.76)){
   const {L,R,waist,grip,brokenArm,armLost,count}=plan;
   Object.assign(was,{lines,k,d,kind,repair,leg:leg83(k),L,R,waist,grip,brokenArm,armLost,count});
   setRise84(was);
@@ -6978,6 +7029,7 @@ function newFault82(lines,k,d,kind,repair=false,slip=0){
   updateTime16(was.t,true);requestA();return true
  }
  if(slip){
+  plan.direction=slip;slip=Math.abs(slip)===2?0:slip;
   Object.assign(plan,{lost:true,fallSide:slip,flinch:slip,code:'fall',slip:true});
   Object.assign(plan.to,{put:1,step:1,steer:156*slip,lean:-1.37*slip,sink:425,buckle:1,sideFall:slip,free:1,counter:.68})
  }
@@ -6987,7 +7039,10 @@ function newFault82(lines,k,d,kind,repair=false,slip=0){
  setOrbit23(false);if(region)release16();
  rig17.drag=null;rig17.top=false;sample46=0;m.focus=false;
  if(!was)mag=1;
- if(start.lost)setRise84(start);
+ if(start.lost){
+  setRise84(start);
+  if(start.slip)start.d=start.rise.arm||start.rise.need
+ }
  fault82=start;m.last=0;m.run=true;
  updateTime16(m.t,true);requestA();return true
 }
@@ -7008,7 +7063,10 @@ function frame83(f){
  out.lean+=.085*f.flinch*flinch;out.sink+=flinch*(f.lost?20:5);
  out.counter+=.13*flinch;
  const u=motion84(f);
- if(u)out.lean*=1-u.roll;
+ if(u){
+  out.lean*=1-u.roll;
+  if(u.back)out.lean+=u.blend*.43*sin(PI*u.roll);
+ }
  return out
 }
 function response82(){return fault82?frame83(fault82):null}
@@ -7020,7 +7078,10 @@ function rx82([x,y,z],a){return [x,cos(a)*y-sin(a)*z,sin(a)*y+cos(a)*z]}
 function seekFault82(time,run){
  const f=fault82;if(!f)return;
  if(region)release16();
- if(f.rise?.blocked.length&&run&&time===0)f.limit=duration82;
+ if(f.rise&&run&&time===0){
+  // A full restart re-evaluates the current faults. Scrubbing retains the transfer.
+  f.age=0;f.rise=null;setRise84(f);if(f.slip&&f.rise.arm){f.d=f.rise.arm;f.k="wrist";f.leg=false}
+ }
  f.age=clamp(time,0,f.limit);
  mod16.run=!!run&&f.age<f.limit;mod16.last=0;
  updateTime16(f.t,true);requestA()
@@ -7097,10 +7158,47 @@ function lean18(x,y){
  return high
 }
 function deg18(a){return (a*180/PI).toFixed(1)+'°'}
+// Articulate the existing left mesh, including finger guides and hit targets.
+// Solve in the same local frame as the right arm, then reflect the basis twice.
+const reflect85=([x,y,z])=>[x,-y,z];
+const basis85=m=>m.map((v,i)=>mul(reflect85(v),i===1?-1:1));
+const otherSection85=limbSections10.find(s=>s.s===1);
+function left85(left,body,gait,u){
+ const v=reflect85,rows={},S=v(body.at(v(restS16)));
+ let W=v(left.at(v(restW16))),E=v(left.at(v(restE16)));
+ let upper=left,fore=left,palm=left,finger=left;
+ if(u&&u.turn){
+  const q=u.reachL*u.turn,m=u.reach*(1-u.lift);
+  const ready=add(S,[95,-82,-Math.min(243,S[2]-164)]);
+  const pad=[ground84(gait.feet)+46,-263,heel84()[1]-restW16[1]];
+  W=mix16(mix16(W,ready,u.turn),pad,m*u.reachL);
+  const delta=sub(W,S),span=Math.min(lenA16+lenB16-.005,hypot(...delta)),dir=unit(delta);
+  W=add(S,dir,span);
+  const mid=(lenA16**2-lenB16**2+span**2)/(2*span);
+  const pole=mix16(unit(sub(E,add(S,dir,mid))),[-1,-.67,.01],u.turn);
+  E=add(add(S,dir,mid),unit(add(pole,dir,-dot(pole,dir))),sqrt(max(0,lenA16**2-mid**2)));
+  upper=boneEnds16(v(restS16),v(restE16),v(S),v(E));
+  fore=boneEnds16(v(restE16),v(restW16),v(E),v(W));
+  palm=bone16(v(restW16),v(W),basis85(flat84(basis85(left.m),q)));
+  for(let j=0;j<5;j++){
+   const x=67-(j-1)*16,l=[0,24,28,26,20][j];
+   const pts=j?[[x,-181,608],[x+1,-180,608-l],[x,-175,591-l],[x-3,-167,578-l]]:[[68,-172,637],[80,-162,617],[78,-152,596]];
+   const to=pts.map((b,i)=>palm.at(v(mix16(b,add(restW16,j?[x-36,4,-[52,52+l,69+l,84+l][i]]:[32+i*13,2,-23-i*18]),q))));
+   for(let i=0;i<pts.length-1;i++)rows['Lf'+j+i]=boneEnds16(v(pts[i]),v(pts[i+1]),to[i],to[i+1],j?Y16:[1,0,0],true)
+  }
+  finger=rows['Lf'+digit13+'0']
+ }
+ const map={shoulder:upper,elbow:upper,wrist:fore,hand:palm,finger};
+ const points={shoulder:upper.at([36,154,1038]),elbow:v(E),wrist:fore.at([35,181,707]),hand:palm.at([42,196,629]),finger:finger.at([67,181,592])};
+ return {map,points,palm,rows:{...rows,Lupper:upper,Lfore:fore,Lpalm:palm}}
+}
+function point85(p,k,d){
+ return leg83(k)?p.gait.feet[d][k]:d===1&&isArm(k)?p.other.points[k]:p.points[k]
+}
 function armFrame18(k,side,m=motion16.pose){
  if(!m||!motion16.on)return still16;
  if(isLeg(k)&&k!=='waist')return m.gait.bones[side===1?1:-1][k];
- if(side===1&&isArm(k))return m.leftArm;
+ if(side===1&&isArm(k))return m.other?.map[k]||m.leftArm;
  return m.map[k]||still16
 }
 
@@ -7159,14 +7257,20 @@ function gait21(t,D){
   if(u){
    // Draw the heels back while seated, before loading the palm. Both
    // contacts remain fixed during the push. Leave room under the worktop.
-   const retreat=doorTask45?0:max(0,ground84(feet)+76);
+   const retreat=doorTask45&&!fault82.slip?0:max(0,ground84(feet)+76);
    for(const d of [-1,1])feet[d].ankle[0]-=retreat*ease16(u.t,.54,2.16);
    root[2]+=((fault82.fallSide===1?-574:-604)-root[2])*ease16(fault82.age,1.28,2.4);
+   if(u.fore||u.back){
+    const land=ease16(fault82.age,0,2.26),bend=ease16(fault82.age,.28,2.39);
+    root.splice(0,3,...mix16([0,0,-4],u.fore?[-118,0,-367]:[-194,0,-608],land));
+    // Forward: tuck both shins under the pelvis. Backward: sit, then roll.
+    for(const d of [-1,1])feet[d].ankle[0]=(u.fore?-306*bend:40*land)*(1-u.roll)-76*u.roll
+   }
    const mid=ground84(feet);
-   const seated=mix16(root,[mid-232,-22,-618],u.roll);
+   const seated=mix16(root,[mid-232,22*u.blend,-618],u.roll);
    const squat=mix16(seated,[mid-117,0,-493],u.shift);
    root.splice(0,3,...mix16(squat,[mid-8,0,-4],u.stand));
-   rightLoad+=(.61-rightLoad)*u.roll;
+   rightLoad+=(.5-.11*u.blend-rightLoad)*u.roll;
    rightLoad+=(.5-rightLoad)*u.shift
   }
   for(const d of [-1,1]){
@@ -7257,11 +7361,13 @@ function solve16(t){
  }
  if(!pl.ok){cup[0]=pl.x;cup[1]=pl.y}
  const rise=motion84(),basePitch=(fx?.angle||0)+(fault82?.stance84?0:path.angle*s(2.95,6.55)*(1-lift));
- const angle=rise?(basePitch+(1.02-basePitch)*rise.roll+.39*rise.shift)*(1-rise.stand):basePitch,leanFrame=trunk18(angle);
+ const landing=rise?.fore?1.78*ease16(fault82.age,.24,2.28):rise?.back?-1.78*ease16(fault82.age,.69,2.47):basePitch;
+ const angle=rise?(landing+(1.02-landing)*rise.roll+.39*rise.shift)*(1-rise.stand):basePitch,leanFrame=trunk18(angle);
  if(fx)leanFrame.m=leanFrame.m.map(v=>rx82(v,fx.lean));
  const body=bone16(waistAxis18,add(waistAxis18,offset),leanFrame.m),S=body.at(restS16);
  const swingLeft=.331*swing+(fx?.counter||0);
- const rot=rise?(swingLeft+(1.17-swingLeft)*ease16(rise.t,.28,1.74))*(1-rise.stand)+angle*ease16(rise.t,.31,1.67):swingLeft,cs=cos(rot),sn=sin(rot),hinge=[-3,149,1033];
+ const sideRot=rise?(swingLeft+(1.17-swingLeft)*ease16(rise.t,.28,1.74))*(1-rise.stand)+angle*ease16(rise.t,.31,1.67):swingLeft;
+ const rot=rise&&(rise.fore||rise.back)?angle+((rise.back?1.48:1.22)*ease16(fault82.age,.1,1.8))*(1-rise.stand):sideRot,cs=cos(rot),sn=sin(rot),hinge=[-3,149,1033];
  const leftArm=bone16(hinge,body.at(hinge),[[cs,0,sn],Y16,[-sn,0,cs]].map(v=>rot16(body.m,v)));
  // Wrist common and differential travel. Blend toward a constrained grasp
  // about the object's centre, leaving the object path and finger closure intact.
@@ -7283,7 +7389,7 @@ function solve16(t){
   W[2]-=down;cup[2]=max(850,cup[2]-down-fx.release*heldZ);
   W[0]+=fx.x;W[1]+=fx.y;W[2]+=fx.z;
   if(fx.buckle>0){
-   const brace=rise&&fault82.fallSide<0?fx.buckle*(1-rise.roll):0;
+   const brace=rise&&(fault82.fallSide<0||rise.back)?fx.buckle*(1-rise.roll):0;
    const safe=add(S,[158,-148,-106+168*brace]);
    // Release and draw the forearm back above the worktop before descending.
    const tuck=rise&&!doorTask45&&!fault82.stance84?ease16(fx.buckle,.002,.15)*(1-ease16(fx.buckle,.77,1)):0;
@@ -7292,7 +7398,8 @@ function solve16(t){
   }
   if(rise&&rise.reach){
    const pad=[ground84(gait.feet)+46,-263,heel84()[1]-restW16[1]];
-   const palmTarget=mix16(W,pad,rise.reach);
+   const rest=add(S,[95,-82,-Math.min(243,S[2]-164)]);
+   const palmTarget=mix16(W,mix16(rest,pad,rise.reachR),rise.reach);
    const up=add(S,[96,-53,-Math.min(329,S[2]-176)]);
    W.splice(0,3,...mix16(palmTarget,up,rise.lift))
   }
@@ -7303,7 +7410,7 @@ function solve16(t){
  }
  const axis=sub(W,S),L=hypot(...axis),u=unit(axis),mid=(lenA16**2-lenB16**2+L*L)/(2*L);
  const elbowPole=[-.14,-.36-.22*reach-(fx?.bend||0),-1];
- const guard=rise&&fault82.fallSide<0?mix16(elbowPole,[-.85,-.26,1],fx.buckle):elbowPole;
+ const guard=rise&&(fault82.fallSide<0||rise.back)?mix16(elbowPole,[-.85,-.26,1],fx.buckle):elbowPole;
  const down=rise?mix16(guard,[-1,-.67,.01],rise.turn):elbowPole,bend=unit(add(down,u,-dot(down,u)));
  const E=add(add(S,u,mid),bend,sqrt(max(0,lenA16*lenA16-mid*mid)));
  const upper=boneEnds16(restS16,restE16,S,E),fore=boneEnds16(restE16,restW16,E,W);
@@ -7338,7 +7445,8 @@ function solve16(t){
   if(fx.carryDown||fx.release)lift=lim((cup[2]-850)/141);
   gait.com[1]-=185*sin(fx.lean);gait.com[2]-=185*(1-cos(fx.lean));gait.floor[1]=gait.com[1]
  }
- const segment21={pelvis:gait.pelvis,leftArm};
+ const other=left85(leftArm,body,gait,rise);
+ const segment21={pelvis:gait.pelvis,leftArm,other,...other.rows};
  for(const d of [-1,1])for(const [k,b] of Object.entries(gait.bones[d]))segment21['leg'+k+d]=b;
  return {W,E,S,cup,map,points,digits,ends,all,reach,close,lift,body,angle,grip,neck,upper,fore,palm,gait,...segment21}
 }
@@ -7348,6 +7456,7 @@ function posed16(k,a,d=side){
 function anchor16(k=region){
  // Keep the assembly centered on the hinge even though the visible marker sits on its side.
  if(k==='waist')return posed16(k,armMount13(k));
+ if(motion16.on&&motion16.pose&&side===1&&isArm(k))return motion16.pose.other.points[k];
  if(motion16.on&&motion16.pose&&(!limb(k)||side<0)&&motion16.pose.points[k]){
    if(k==='finger')return motion16.pose.all[digit13][1];
    return motion16.pose.points[k]
@@ -7372,6 +7481,14 @@ function initAvatar16(){
        id='f'+(finger-1)+(finger===1?(z<617?1:0):z<591-l?2:z<608-l?1:0);
      }else id=j>=rightArm10.hand13?'palm':j>=rightArm10.wrist13?'fore':'upper'
    }
+   if(j>=otherSection85.shoulder&&j<otherSection85.hi){
+    const a=otherSection85,finger=fingerMap13[j/8],z=baseBody.v[j+2];
+    if(finger>1&&j>=a.guides57[finger-2])id='Lpalm';
+    else if(finger){
+     const l=[0,24,28,26,20][finger-1];
+     id='Lf'+(finger-1)+(finger===1?(z<617?1:0):z<591-l?2:z<608-l?1:0)
+    }else id=j>=a.hand13?'Lpalm':j>=a.wrist13?'Lfore':'Lupper'
+   }
    if(id){if(!groups.has(id))groups.set(id,[]);groups.get(id).push(j)}
  }
  for(let [key,idx] of groups)boneGroups16.push([key,new Uint32Array(idx)])
@@ -7380,7 +7497,7 @@ function poseAvatar16(p){
  if(!boneGroups16.length)initAvatar16();
  const a=baseBody.v,v=avatar16.v;
  for(let [id,idx] of boneGroups16){
-   const {o,p:q,m:[A,B,C]}=id[0]==='f'&&id!=='fore'?p.digits[+id[1]][+id[2]]:p[id];
+   const {o,p:q,m:[A,B,C]}=id[0]==='f'&&id!=='fore'?p.digits[+id[1]][+id[2]]:(p[id]||p.leftArm);
    for(let j of idx){
      const x=a[j]-o[0],y=a[j+1]-o[1],z=a[j+2]-o[2];
      for(let i=0;i<3;i++){
@@ -7426,7 +7543,8 @@ function camera16(){
  if(fault82&&!zoom){
   const shift=frame83(fault82);
   const u=motion84();
-  focus[1]+=shift.sideFall*298*(1-(u?.roll||0));focus[2]-=shift.buckle*289*(1-(u?.stand||0))
+  focus[1]+=shift.sideFall*298*(1-(u?.roll||0));focus[2]-=shift.buckle*289*(1-(u?.stand||0));
+  if(u?.back)focus[0]-=318*shift.buckle*(1-u.roll)
  }
  scale=min((h-(small?90:52))/(zoom?332:1326),w/(zoom?406:1150))*mag;
  if(doorTask45&&zoom&&!region)scale=sample46?min((h-58)/331,w/446)*mag:min((h-58)/510,w/610)*mag;
@@ -8314,7 +8432,7 @@ let engine16,scene16=[];
 // Parked assembly: original vertices, joint axes and planted soles. All glassware stays in the motion lesson.
 const rest27={body:still16,cup:[0,0,-1200],gait:{phase:-1,feet:Object.fromEntries([-1,1].map(d=>[d,{thigh:still16,shin:still16,knee:stance21('knee',d),foot:stance21('foot',d),height:0,load:.5}]))}};
 function collectScene16(){
- const scene=[],pose=motion16.on?motion16.pose:rest27,props=motion16.on?fabricate('table16'):null,torso=fabricate('torso'),module=isModule(region),opened=module&&level>.001;
+ const scene=[],pose=motion16.on?motion16.pose:rest27,props=motion16.on&&!fault82?.slip?fabricate('table16'):null,torso=fabricate('torso'),module=isModule(region),opened=module&&level>.001;
  const push=(m,at,k,sz=1,M=I16,f=m.f)=>scene.push([m,at,k,sz,M,f]);
  const stand=bench17,cup=pose.cup;
  if(props&&doorTask45){
@@ -8550,13 +8668,13 @@ function tracked81(){
 }
 function marker82(){
  const f=fault82,k=f.k,d=f.d,p=mod16.pose;
- const at=f.leg?p.gait.feet[d][k]:p.points[k],a=project(at);
+ const at=point85(p,k,d),a=project(at);
  const en=drive81.english;
- const name=({shoulder:['右肩','R shoulder'],elbow:['右肘','R elbow'],wrist:['右腕','R wrist'],hand:['右手指驅動','Grip'],waist:['腰部','Waist'],hip:['髖','hip'],knee:['膝','knee'],ankle:['踝','ankle']})[k];
+ const name=({shoulder:['肩','shoulder'],elbow:['肘','elbow'],wrist:['腕','wrist'],hand:['手指驅動','grip'],waist:['腰部','Waist'],hip:['髖','hip'],knee:['膝','knee'],ankle:['踝','ankle']})[k];
  for(const o of hot){
   o.b.hidden=o.key!==k;
   if(o.b.hidden)continue;
-  put17(o.b,(f.leg?(en?d===1?'L ':'R ':d===1?'左':'右'):'')+name[+en]);
+  put17(o.b,(f.leg||isArm(k)?(en?d===1?'L ':'R ':d===1?'左':'右'):'')+name[+en]);
   const pad=o.b.offsetWidth*.5+6,x=clamp(a[0]>w*.5?w*.17:w*.83,pad,w-pad),y=clamp(a[1]+(a[1]<h*.54?57:-58),76,h-55);
   o.b.style.left=x+'px';o.b.style.top=y+'px';o.b.dataset.live='true';
   drawPts.push([o,a,x,y]);targets.push([k,a])
@@ -8567,7 +8685,7 @@ function activePins83(p){
  for(const {k,d,kind} of f.lines){
   if(seen.has(k+d))continue;
   seen.add(k+d);
-  const point=leg83(k)?p.gait.feet[d][k]:p.points[k];
+   const point=point85(p,k,d);
   const both=f.lines.some(q=>q.d===d&&q.k===k&&q.kind!==kind);
   markers.push({k,d,kind,both,a:project(point)})
  }
@@ -8584,8 +8702,8 @@ function arrows82(p){
   for(const i of [-1,1])path(g,[[x-3.4,y-i*3.4],[x+3.4,y+i*3.4]],col,2.2)
  }
  const u=motion84(f);
- if(u?.prop){
-  const [x,y]=project(contact84(p.palm)),col='#74ffdf';
+ if(u?.prop&&f.rise.arm&&!u.crossing&&(!f.rise.blocked.length||f.age<f.limit)){
+  const [x,y]=project(contact85(p,u)),col='#74ffdf';
   circle(g,x,y,10,'#1a423099',col,1.8);
   path(g,[[x,y],[x,y-35]],col,2.6);
   path(g,[[x-5,y-28],[x,y-35],[x+5,y-28]],col,2.4)
@@ -9590,7 +9708,7 @@ function pickAt(x,y){
    }
    for(const [key,a] of targets){
      const dist=hypot(x-a[0],y-a[1]);
-     if(dist<nearest){nearest=dist;code=key==='finger'?52:(botNames.indexOf(key)+1)*(isLeg(key)&&key!=='waist'?-legSide45(key):1)}
+     if(dist<nearest){nearest=dist;code=key==='finger'?52:(botNames.indexOf(key)+1)*(fault82&&isArm(key)?-fault82.d:isLeg(key)&&key!=='waist'?-legSide45(key):1)}
    }
    if(code)return code
  }
@@ -9613,7 +9731,7 @@ const phases=['完整外觀','打開外殼','移出驅動端','拆出傳動端',
 function refreshPins(){
  overZone=0;overKey=null;pins.replaceChildren();hot=[];
  const addTag=(key,name,ev)=>{
-   const b=button(name,()=>{if(region)choose(+key);else openPart(key,mod16.on&&isLeg(key)?legSide45(key):mod16.on&&drive81.watch?-1:side)},pins);b.dataset.key=key;
+   const b=button(name,()=>{if(region)choose(+key);else openPart(key,mod16.on&&fault82&&isArm(key)?fault82.d:mod16.on&&isLeg(key)?legSide45(key):mod16.on&&drive81.watch?-1:side)},pins);b.dataset.key=key;
    b.dataset.num=(botNames.indexOf(key)+1).toString().padStart(2,'0');
    b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')onHoverA(region?+key+1:botNames.indexOf(key)+1)});
    b.addEventListener('pointerleave',()=>onHoverA(0));
