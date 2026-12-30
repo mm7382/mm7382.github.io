@@ -6840,38 +6840,111 @@ const D16=doorTask45?3.65:tidyTask36?21:14,zero16=[0,0,0],X16=[1,0,0],Y16=[0,1,0
 // Ground reaction is an illustrative total, shared only by feet in contact.
 const drive81={ratio:20,place:1,load:200,a:0,b:0,power:true,watch:''};
 const pace81=()=>!drive81.power||drive81.ratio===10?0:20/drive81.ratio;
-// The incident clock is independent of the original clip. Scrubbing and
-// inspecting a cutaway always re-solve the same pre-fault instant.
+// Qualitative fault lab. All open branches are evaluated against the SAME
+// task instant. Each edit starts a new short, reversible animation from the
+// displayed pose. No Tesla failure thresholds or hardware timing are implied.
 let fault82=null;
 const duration82=2.8;
-function newFault82(k,d,kind){
- const m=mod16,p=m.pose;if(!m.on||!p||fault82)return false;
- const leg=['hip','knee','ankle'].includes(k),power=kind===0,hand=k==='hand';
- const carrying=!doorTask45&&p.grip>.01&&p.cup[2]>850.5;
- const single=leg&&p.gait.support===d;
- const code=leg?(single&&power?'fall':power?'shift':'plant'):
-    hand&&power?(carrying?'drop':'miss'):carrying&&k!=='waist'?'lower':k==='waist'?'core':'brace';
- const start={k,d,kind,leg,code,single,carrying,grip:p.grip,share:p.gait.rightLoad,
-    height:p.cup[2],t:m.t,age:0,contact:p.gait.support,limit:duration82};
+const leg83=k=>k==='hip'||k==='knee'||k==='ankle';
+const base83=p=>({put:0,step:0,lean:0,steer:0,sink:0,buckle:0,sideFall:0,right:p.gait.rightLoad,
+ free:0,lower:0,release:0,carryDown:0,tilt:0,counter:0,angle:0,bend:0,x:0,y:0,z:0});
+function plan83(lines,p,previous,was){
+ const key=(k,d)=>k+'/'+d;
+ const faults=new Map();
+ for(const {k,d,kind} of lines){
+  const i=key(k,d);
+  faults.set(i,(faults.get(i)||0)|(kind===0?1:2))
+ }
+ const bits=(k,d=-1)=>faults.get(key(k,d))||0;
+ const leg=d=>{
+  const states=['hip','knee','ankle'].map(k=>bits(k,d));
+  return states.some(x=>x&1)?0:states.some(x=>x&2)?1:2
+ };
+ // 0: no drive. 1: local hold only. 2: actively controlled.
+ const L=leg(1),R=leg(-1),waist=bits('waist'),grip=bits('hand');
+ const original=was?.original||{contact:p.gait.support,share:p.gait.rightLoad,
+  height:p.cup[2],carrying:!doorTask45&&p.grip>.01&&p.cup[2]>850.5};
+ const legLoss=L<2||R<2,oneOff=!L||!R;
+ const stance=p.gait.support;
+ // A touchdown during a collapse cannot itself repair a failed support leg.
+ const missed=was?.missed&&leg(was.missed)===0?was.missed:stance&&leg(stance)===0?stance:0;
+ const airborne=!!missed;
+ const chained=oneOff&&(max(L,R)<2||!!(waist&1));
+ const lost=airborne||chained;
+ const fallSide=previous.buckle>.05?Math.sign(previous.sideFall)||1:
+    !L&&!R?(p.gait.rightLoad>.5?-1:1):!L?1:-1;
+ const arm=[bits('shoulder'),bits('elbow'),bits('wrist')];
+ const brokenArm=arm.filter(x=>x&1).length;
+ const armLost=brokenArm>=2;
+ const activeArm=arm.some(Boolean)||!!grip;
+ const carrying=original.carrying;
+ // A released object is independent of the hand, including after repairs.
+ const released=previous.free>=.55||previous.release>0;
+ const drop=carrying&&(released||!!(grip&1)||armLost||lost)&&previous.carryDown<.999;
+ const free=released||!!(grip&1)||drop;
+ const lower=carrying&&!free&&(activeArm||previous.carryDown>0);
+ const code=!lines.length?'restored':lost?'fall':drop?'drop':oneOff?'shift':
+   legLoss?'plant':grip&1?'miss':lower?'lower':waist?'core':'brace';
+ const to=base83(p);
+ const weak=L<R?1:R<L?-1:0;
+ to.put=1;to.step=1;
+ to.right=lost?p.gait.rightLoad:!L?1:!R?0:.5+.31*weak;
+ to.steer=lost?156*fallSide:weak?-weak*(oneOff?54:22):activeArm?13:0;
+ to.lean=lost?-1.37*fallSide:weak*(oneOff?.15:.06);
+ to.buckle=lost?1:0;to.sideFall=lost?fallSide:0;
+ to.sink=lost?425:legLoss?(bits('ankle',1)||bits('ankle',-1)?67:46):waist?55:lines.length?16:0;
+ to.angle=waist&1?.19:waist?.04:0;
+ to.counter=legLoss?.68:lines.length?.29:0;
+ to.bend=(arm[1]?.74:0)-(arm[0]?.38:0)+(arm[2]?.30:0);
+ to.tilt=arm[2]&1?-.21:0;
+ to.free=free?1:0;
+ to.release=drop?1:0;
+ to.carryDown=lower?1:previous.carryDown;
+ if(free){to.x=-17;to.y=-36}
+ else if(!carrying&&lines.length){
+  to.x=legLoss?-10:-34;to.y=legLoss?-46:-21;
+  to.z=legLoss?40:arm[1]&1?32:0
+ }
+ const assisted=previous.buckle>.25&&!lost;
+ return {to,original,missed,code,drop,lower,free,lost,assisted,airborne,chained,weak,L,R,waist,grip,
+    activeArm,brokenArm,armLost,fallSide,count:faults.size,carrying,flinch:lost?fallSide:weak}
+}
+function newFault82(lines,k,d,kind,repair=false){
+ const m=mod16,p=m.pose,was=fault82;
+ if(!m.on||!p||(!lines.length&&!was))return false;
+ const previous=was?frame83(was):base83(p);
+ const plan=plan83(lines,p,previous,was);
+ const contact=p.gait.support;
+ const start={...plan,lines,k,d,kind,repair,leg:leg83(k),single:contact===d,previous,contact,
+    t:m.t,age:0,limit:duration82};
  setOrbit23(false);if(region)release16();
- rig17.drag=null;rig17.top=false;sample46=0;m.focus=false;mag=1;
+ rig17.drag=null;rig17.top=false;sample46=0;m.focus=false;
+ if(!was)mag=1;
  fault82=start;m.last=0;m.run=true;
  updateTime16(m.t,true);requestA();return true
 }
-function response82(){
- const f=fault82;if(!f)return null;
- const t=f.age,go=(a,b)=>ease16(t,a,b),drop=f.code==='drop',fall=f.code==='fall';
- const sig=!!f.kind,u=go(.1,1.55),v=go(.3,2.18),flinch=sin(PI*go(0,1.7));
- const buckle=fall?go(.3,1.96):0;
- const lower=f.code==='lower'?go(.38,2.32):0;
- const free=drop||f.code==='miss'?go(.08,.52):0;
- const put=go(sig?.14:.26,fall?1.9:1.24);
- const lean=fall?f.d*(.12*flinch-1.37*buckle):
-   f.leg?f.d*(sig?.06:f.k==='hip'?.19:.14)*u:(f.k==='waist'?.03:.055)*flinch;
- const steer=fall?f.d*(156*buckle-18*flinch):f.leg?-f.d*(sig?22:54)*v:
-   (f.k==='waist'?0:13)*u;
- const sink=fall?425*buckle+23*flinch:(f.leg?(f.k==='ankle'?67:46):f.k==='waist'?55:16)*u;
- return {...f,u,v,flinch,drop,fall,buckle,lower,free,put,lean,steer,sink}
+function frame83(f){
+ const a=f.previous,b=f.to,t=f.age,h=(lo,hi)=>ease16(t,lo,hi);
+ const blend=h(.1,2.18),out={};
+ for(const i in b)out[i]=a[i]+(b[i]-a[i])*blend;
+ const set=(k,w)=>{out[k]=a[k]+(b[k]-a[k])*w};
+ set('step',h(.05,.42));set('put',h(doorTask45?.42:.15,1.24));
+ set('right',h(f.contact?1.24:.16,2.18));
+ set('free',h(.08,.52));set('carryDown',h(.38,2.32));
+ if(f.drop){
+  const H=max(.5,f.original.height-850),dt=max(0,t-(a.release>0?0:.46))*.135;
+  const start=Math.sqrt(max(0,2*a.release*H/(981/cm17)));
+  out.release=lim(.5*(981/cm17)*(dt+start)**2/H)
+ }
+ const flinch=sin(PI*h(0,1.65));
+ out.lean+=.085*f.flinch*flinch;out.sink+=flinch*(f.lost?20:5);
+ out.counter+=.13*flinch;
+ return out
+}
+function response82(){return fault82?frame83(fault82):null}
+function target83(k,d){
+ if(!fault82)return;
+ Object.assign(fault82,{k,d,leg:leg83(k)});requestA()
 }
 function rx82([x,y,z],a){return [x,cos(a)*y-sin(a)*z,sin(a)*y+cos(a)*z]}
 function seekFault82(time,run){
@@ -6889,9 +6962,12 @@ function clearFault82(){
 }
 function readFault82(p){
  const f=fault82;if(!f||!p)return null;
- return {code:f.code,k:f.k,d:f.d,kind:f.kind,at:f.age,limit:f.limit,single:f.single,
-   carrying:f.carrying,contact:f.contact,share:f.share,phase:f.age<.36?0:f.age<2.32?1:2,
-   head:p.points.head,hand:p.points.hand,elbow:p.E,center:p.gait.com,feet:[p.gait.feet[-1].height,p.gait.feet[1].height]}
+ return {code:f.code,k:f.k,d:f.d,kind:f.kind,at:f.age,limit:f.limit,single:f.single,contact:f.contact,
+   carrying:f.carrying,phase:f.age<.36?0:f.age<2.32?1:2,all:f.lines,count:f.count,repair:f.repair,
+   left:f.L,right:f.R,weak:f.weak,waist:f.waist,armLost:f.armLost,armCuts:f.brokenArm,
+   gripFault:f.grip,drop:f.drop,lower:f.lower,lost:f.lost,assisted:f.assisted,chained:f.chained,
+   free:f.free,head:p.points.head,hand:p.points.hand,elbow:p.E,center:p.gait.com,
+   feet:[p.gait.feet[-1].height,p.gait.feet[1].height]}
 }
 function pose81(p){
  if(!p)return null;
@@ -6995,20 +7071,15 @@ function gait21(t,D){
    const landed=fx.put;
    if(doorTask45){
     const target=f.f<.5?0:D;
-    f.ankle[0]+=(target-f.ankle[0])*ease16(fx.age,.05,.42);
-    f.height*=1-ease16(fx.age,.42,1.22)
+    f.ankle[0]+=(target-f.ankle[0])*fx.step;
+    f.height*=1-fx.put
    }else f.height*=1-landed;
    f.ankle[2]=62+f.height;f.roll*=1-landed;
    f.swing*=1-landed
   }
-  const landed=feet[-1].height<.001&&feet[1].height<.001;
-  const target=fx.fall?rightLoad:fx.leg?(fx.d===1?1:0):.5;
-  if(landed&&!fx.fall){
-   const w=ease16(fx.age,fx.contact?1.24:.16,2.18);
-   rightLoad+=(target-rightLoad)*w*(fx.kind&&fx.leg?.62:1)
-  }
+  rightLoad=fx.right;
   root[1]+=fx.steer;root[2]-=fx.sink;
-  if(fx.fall)root[0]-=92*fx.buckle;
+  root[0]-=92*fx.buckle;
   for(const d of [-1,1]){
    const H=stance21('hip',d),K=stance21('knee',d),A=stance21('ankle',d),Q=feet[d].ankle;
    const len=hypot(...sub(K,H))+hypot(...sub(A,K));
@@ -7095,15 +7166,15 @@ function solve16(t){
    W[1]-=65*s(3.22,4.60)*(1-s(4.75,6.20))
  }
  if(!pl.ok){cup[0]=pl.x;cup[1]=pl.y}
- const angle=(fx?.k==="waist"?(fx.kind?.04:.19)*fx.u:0)+path.angle*s(2.95,6.55)*(1-lift),leanFrame=trunk18(angle);
+ const angle=(fx?.angle||0)+path.angle*s(2.95,6.55)*(1-lift),leanFrame=trunk18(angle);
  if(fx)leanFrame.m=leanFrame.m.map(v=>rx82(v,fx.lean));
  const body=bone16(waistAxis18,add(waistAxis18,offset),leanFrame.m),S=body.at(restS16);
- const rot=.331*swing+(fx?(fx.leg?.68:.29)*fx.u:0),cs=cos(rot),sn=sin(rot),hinge=[-3,149,1033];
+ const rot=.331*swing+(fx?.counter||0),cs=cos(rot),sn=sin(rot),hinge=[-3,149,1033];
  const leftArm=bone16(hinge,body.at(hinge),[[cs,0,sn],Y16,[-sn,0,cs]].map(v=>rot16(body.m,v)));
  // Wrist common and differential travel. Blend toward a constrained grasp
  // about the object's centre, leaving the object path and finger closure intact.
  const grasp81=!doorTask45&&pl.ok?s(5.55,8.45)*(1-release36(t)):0;
- const pitch81=(fx?.k==='wrist'&&!fx.kind?-.21*fx.u:0)+(drive81.a+drive81.b)*.022*(1-.81*grasp81);
+ const pitch81=(fx?.tilt||0)+(drive81.a+drive81.b)*.022*(1-.81*grasp81);
  const yaw81=(drive81.a-drive81.b)*.020*(1-.62*grasp81);
  const spin81=([x,y,z])=>{
   const dx=x*cos(pitch81)-z*sin(pitch81);
@@ -7114,31 +7185,21 @@ function solve16(t){
   for(let i=0;i<3;i++)W[i]+=(target[i]-W[i])*grasp81
  }
  if(fx){
-  if(fx.fall){
+  const heldZ=max(0,cup[2]-850);
+  const down=fx.carryDown*heldZ;
+  W[2]-=down;cup[2]=max(850,cup[2]-down-fx.release*heldZ);
+  W[0]+=fx.x;W[1]+=fx.y;W[2]+=fx.z;
+  if(fx.buckle>0){
    const safe=add(S,[158,-148,-106]);
-   const goal=mix16(W,safe,fx.buckle);W.splice(0,3,...goal)
-  }else if(fx.drop){
-   // Slow-motion free fall, ending at the tabletop. No bounce or spill solver.
-   const dt=max(0,fx.age-.46)*.135;
-   cup[2]=max(850,cup[2]-.5*(981/cm17)*dt*dt);
-   W[1]-=36*ease16(fx.age,.45,1.6);W[0]-=16*fx.v
-  }else if(fx.lower){
-   const dz=(cup[2]-850)*fx.lower;
-   cup[2]-=dz;W[2]-=dz
-  }else if(!fx.carrying){
-   W[0]-=(fx.leg?10:34)*fx.v;W[1]-=(fx.leg?46:21)*fx.u;
-   W[2]+=fx.leg?40*fx.u:fx.k==='elbow'&&!fx.kind?32*fx.u:16*fx.flinch
+   W.splice(0,3,...mix16(W,safe,fx.buckle))
   }
-  if(!fx.leg&&fx.k!=='waist'&&!fx.kind&&!fx.carrying&&fx.k!=='hand'){
-   W[2]-=min(max(0,W[2]-835),52)*fx.u
-  }
-  if(!fx.carrying||fx.drop){
+  if(!fault82.carrying||fx.free>0||fx.buckle>0){
    const delta=sub(W,S),len=hypot(...delta);
    if(len>lenA16+lenB16)W.splice(0,3,...add(S,delta,(lenA16+lenB16-.01)/len))
   }
  }
  const axis=sub(W,S),L=hypot(...axis),u=unit(axis),mid=(lenA16**2-lenB16**2+L*L)/(2*L);
- const down=[-.14,-.36-.22*reach-(fx?.k==="elbow"?.74*fx.u:fx?.k==="shoulder"?-.38*fx.u:fx?.k==="wrist"?.3*fx.u:0),-1],bend=unit(add(down,u,-dot(down,u)));
+ const down=[-.14,-.36-.22*reach-(fx?.bend||0),-1],bend=unit(add(down,u,-dot(down,u)));
  const E=add(add(S,u,mid),bend,sqrt(max(0,lenA16*lenA16-mid*mid)));
  const upper=boneEnds16(restS16,restE16,S,E),fore=boneEnds16(restE16,restW16,E,W);
  const a=doorTask45?.085:pl.step?.085+(PI/2-.085)*s(4.02,5.92):.085+.305*prepare+1.18079632679*s(3.32,6.45),c=cos(a),ss=sin(a);
@@ -7164,7 +7225,7 @@ function solve16(t){
  const grip=(1-(fx?.free||0))*(1-release36(t))*s(9.96,10.54)*pl.goal*(.88+.29*s(10.52,11.15)-.17*s(11.2,12.8));
  balance21(gait,W,cup,angle,grip,pl.mass);
  if(fx){
-  if(fx.lower||fx.drop)lift=lim((cup[2]-850)/141);
+  if(fx.carryDown||fx.release)lift=lim((cup[2]-850)/141);
   gait.com[1]-=185*sin(fx.lean);gait.com[2]-=185*(1-cos(fx.lean));gait.floor[1]=gait.com[1]
  }
  const segment21={pelvis:gait.pelvis,leftArm};
@@ -7252,9 +7313,9 @@ function camera16(){
  const atHand=!region||side<0&&['wrist','hand','finger'].includes(region);
  const target=atHand?mix16(motion16.pose.W,motion16.pose.cup,.63):region==='torso'?motion16.pose.body.at([32,0,978]):anchor16();
  const small=w<786,focus=doorTask45?(zoom?(region?anchor16():sample46?[sillX45,-51,118]:[sillX45,0,181]):[167,0,640]):zoom?target:[94,0,663];focus23=focus;
- if(fault82?.code==='fall'&&!zoom){
-  const v=ease16(fault82.age,.28,1.96);
-  focus[1]+=fault82.d*298*v;focus[2]-=289*v
+ if(fault82&&!zoom){
+  const shift=frame83(fault82);
+  focus[1]+=shift.sideFall*298;focus[2]-=shift.buckle*289
  }
  scale=min((h-(small?90:52))/(zoom?332:1326),w/(zoom?406:1150))*mag;
  if(doorTask45&&zoom&&!region)scale=sample46?min((h-58)/331,w/446)*mag:min((h-58)/510,w/610)*mag;
@@ -8390,23 +8451,40 @@ function marker82(){
   drawPts.push([o,a,x,y]);targets.push([k,a])
  }
 }
+function activePins83(p){
+ const f=fault82,seen=new Set(),markers=[];
+ for(const {k,d,kind} of f.lines){
+  if(seen.has(k+d))continue;
+  seen.add(k+d);
+  const point=leg83(k)?p.gait.feet[d][k]:p.points[k];
+  const both=f.lines.some(q=>q.d===d&&q.k===k&&q.kind!==kind);
+  markers.push({k,d,kind,both,a:project(point)})
+ }
+ return markers
+}
 function arrows82(p){
  if(region)return;
- const f=fault82;
- const at=f.leg?p.gait.feet[f.d][f.k]:p.points[f.k],a=project(at);
+ const f=fault82,marks=activePins83(p);
  g.save();g.lineWidth=2;
- // A cut at the drive and a second marker at the compensating part.
- const dest=f.leg?p.gait.feet[-f.d].foot:f.k==='waist'?p.gait.feet[-1].knee:f.k==='hand'?p.points.wrist:p.points.shoulder;
- const b=project(dest);
- circle(g,...a,10,'#ff5f432a','#ff775c',2);
- for(const i of [-1,1])path(g,[[a[0]-4,a[1]-i*4],[a[0]+4,a[1]+i*4]],'#ffb697',2.3);
- if(f.age>.14)circle(g,...b,6.5,'#67eedc40','#6be8d5',2);
- if(f.leg||f.k==='waist'){
-  const c=project(p.gait.com),floor=project(p.gait.floor);
-  path(g,[c,floor],'#ffd390',1.6,[4,3]);
-  circle(g,...c,4,'#ffd390','#432510',1);
-  circle(g,...floor,3.5,'#ffcb73','#ffeacd',1.3)
+ for(const {a,kind,both} of marks){
+  const [x,y]=a,col=kind?'#8edaff':'#ff856d';
+  circle(g,x,y,9,'#121d28cb',col,2);
+  if(both)circle(g,x,y,12,'#00000000',kind?'#ff856d':'#8edaff',1.6);
+  for(const i of [-1,1])path(g,[[x-3.4,y-i*3.4],[x+3.4,y+i*3.4]],col,2.2)
  }
+ if(!f.lost){
+  for(const d of [-1,1]){
+   const leg=p.gait.feet[d];
+   if(leg.height>.01||leg.load<.01||!(d===1?f.L:f.R))continue;
+   const [x,y]=project(leg.foot),z=y-10-27*leg.load;
+   path(g,[[x,y],[x,z]],'#7ce5d6',2.3);path(g,[[x-4,z+6],[x,z],[x+4,z+6]],'#7ce5d6',2);
+   circle(g,x,y,4,'#102321','#86ebd7',1.7)
+  }
+ }
+ const c=project(p.gait.com),floor=project(p.gait.floor);
+ path(g,[c,floor],'#ffd390',1.6,[4,3]);
+ circle(g,...c,4,'#ffd390','#432510',1);
+ circle(g,...floor,3.5,'#ffcb73','#ffeacd',1.3);
  g.restore()
 }
 function labels16(){
@@ -9386,6 +9464,12 @@ function pickAt(x,y){
  // The visible dots sit over the arm when the wrist crosses the trunk. Only their centers take precedence.
  if(mod16.on&&labels&&!region){
    let nearest=7,code=0;
+   if(fault82){
+    for(const {k,d,a} of activePins83(mod16.pose)){
+     const dist=hypot(x-a[0],y-a[1]);
+     if(dist<nearest){nearest=dist;code=(botNames.indexOf(k)+1)*(-d)}
+    }
+   }
    for(const [key,a] of targets){
      const dist=hypot(x-a[0],y-a[1]);
      if(dist<nearest){nearest=dist;code=key==='finger'?52:(botNames.indexOf(key)+1)*(isLeg(key)&&key!=='waist'?-legSide45(key):1)}
@@ -9920,7 +10004,7 @@ screen.addEventListener('pointerdown',e=>{
  const r=screen.getBoundingClientRect();
  const x=e.clientX-r.left,y=e.clientY-r.top;
  if(mod16.on&&mod16.run){down.hit=pickAt(x,y);down.clock=mod16.t;down.rev=mod16.returning}
- if(traceCB32)down.line32=nearest32(liveLines32,x,y,e.pointerType==='touch',targets.map(v=>v[1]));
+ if(traceCB32&&!(fault82&&!region&&activePins83(mod16.pose).some(({a})=>hypot(x-a[0],y-a[1])<10)))down.line32=nearest32(liveLines32,x,y,e.pointerType==='touch',targets.map(v=>v[1]));
  if(!region&&hitCup17(x,y)){
    const center=project(mod16.pose.cup);
    if(hypot(x-center[0],y-center[1])<max(7,scale*22)||!(down.hit??pickAt(x,y))){
@@ -10170,7 +10254,7 @@ if(window.parent!==window && new URLSearchParams(location.search).get('surface')
   yaw=saved.yaw;tilt=saved.tilt;mag=saved.mag;
   dirty=true;requestA()
  },
- break82:newFault82,repair82:clearFault82,
+ break82:newFault82,repair82:clearFault82,focus83:target83,
  replay82(t,run){seekFault82(t,run)},
  faults33(resolve,marks){lineFault33=resolve;marks33=marks;requestA()},
  listen32(fn){traceCB32=fn;requestA()},

@@ -1020,9 +1020,37 @@ body.rf75 #view{mask-image:none!important;touch-action:none}
  #joint82 #label82{flex:1 0 100%;margin:0}
  #transport31 #cases82 button{padding-inline:5px;font-size:12px}
  #legend82{line-height:1.4}#try82{flex:0 0 auto}
- #joint82[data-active] #jointPick82{display:none}
+
 }
 @media(max-width:365px){#joint82 #try82{width:100%}}
+
+#joint82[data-active]{border-color:#8b7152}
+#strip82 select:disabled{opacity:.8}
+#joint82 #lines83,#joint82 #balance83,#joint82 #menu83{display:flex;align-items:center;min-width:0;gap:6px;margin-top:6px;flex-wrap:wrap}
+#joint82 #lines83{max-height:84px;overflow:auto;overscroll-behavior:contain}
+#transport31 #joint82 #lines83 button{flex:0 0 auto;font-size:12px;font-weight:600;border-radius:8px;padding:6px 9px;min-height:36px;background:#331f1c;color:#ffbaa3;border-color:#a6624d}
+#transport31 #joint82 #lines83 button[data-kind="1"]{background:#172e42;color:#bcdeff;border-color:#467ca7}
+#transport31 #joint82 #strip82 button[aria-pressed=true]{color:#a2eedb;background:#153a36;border-color:#4a9c8e}
+#balance83{font-variant-numeric:tabular-nums;font-size:12px;color:#b2eeea}
+#scale83{background:#75b8f7;min-width:56px;max-width:265px;flex:1;height:7px;overflow:hidden;border-radius:5px}
+#scale83 i{display:block;background:#75e1c3;height:100%}
+#r83{color:#abdbff}#status82{color:#ffda98}#legend82{margin:0}
+#joint82[data-risk] #balance83{color:#ffb093}
+#joint82[data-risk] #scale83{background:repeating-linear-gradient(115deg,#a8654d 0px 5px,#5c3c34 5px 10px)}
+#joint82[data-risk] #scale83 i{display:none}
+#joint82[data-risk] #r83{color:#ffb093}
+#joint82 #verdict82{margin-right:4px}
+@media(max-width:760px){
+ #joint82 #strip82{display:grid;grid-template-columns:minmax(100px,1.35fr) minmax(0,1fr) minmax(0,1fr)}
+ #joint82 #label82{grid-column:1/-1}
+ #joint82 #jointPick82{width:100%;min-width:0}
+ #joint82 #menu83,#joint82 #lines83{gap:4px}
+ #transport31 #joint82 #lines83 button{padding:5px 7px}
+ #joint82 #legend82{width:100%;font-size:11.5px}
+ #transport31 #joint82 #menu83 button,#transport31 #joint82 #strip82 button{padding-inline:2px}
+ #joint82 #menu83 #repair82{flex:1.4}
+}
+@media(max-width:365px){#joint82 #strip82{grid-template-columns:minmax(90px,1.32fr) 1fr 1fr}#transport31 #joint82 #menu83 button,#transport31 #joint82 #strip82 button{font-size:11.5px}}
 
 </style></head><body>
 <header><a class="brand" href="/" aria-label="Future Lab">FUTURE LAB</a><a class="home" href="optimus.html#guide"></a><nav id="tabs31" aria-label="Optimus">
@@ -1190,17 +1218,17 @@ body.rf75 #view{mask-image:none!important;touch-action:none}
  </div>
  <div id="warning81" role="status" hidden></div>
 </section>
-<section id="joint82" hidden aria-label="單關節故障教學 / Single joint lab">
+<section id="joint82" hidden aria-label="多關節故障 / Joint faults">
  <div id="strip82">
   <strong id="label82"></strong>
   <select id="jointPick82"></select>
   <button id="power82"></button><button id="cmd82"></button>
-  <button id="repair82" hidden></button><button id="repeat82" hidden></button>
-  <button id="open82" hidden></button>
  </div>
  <div id="cases82"><span id="try82"></span><button id="stand82"></button><button id="step82"></button><button id="lift82"></button></div>
+ <div id="lines83" hidden></div>
+ <div id="balance83" hidden><span id="l83"></span><div id="scale83"><i></i></div><span id="r83"></span><span id="status82"></span></div>
  <div id="result82" role="status" hidden><b id="verdict82"></b> <span id="cause82"></span></div>
- <div id="legend82" hidden><span id="lost82"></span>　<span id="aid82"></span>　<span id="status82"></span></div>
+ <div id="menu83" hidden><button id="open82"></button><button id="repeat82"></button><button id="repair82"></button><span id="legend82"></span></div>
 </section>
 <section id="lesson46" hidden>
 <button id="try46"></button>
@@ -2944,7 +2972,7 @@ function restoreMotion58(held){
  sampleFilm(true);request();revealPose45(true)
 }
 function setMode31(next,remember=true){
- if(next!=='demo'&&jointLab82.id)restore33(jointLab82.id);
+ if(next!=='demo'&&jointLab82.active())jointLab82.exit();
  if(radio75.active)radio75.leave(false);
  grip73.open=false;
  if(next==='body'&&mounted)paused58=remember?remember58():null;
@@ -2996,7 +3024,7 @@ function startFilm(linked=null,held=null){
    showTask46()
  };
  const task=held?.pose.task||(home36?'tidy':door45?'door':'cup');
- f.src='optimus.html?surface=motion&v=82'+(task==='tidy'?'&lesson=tidy':task==='door'?'&lesson=door'+((held?held.high:highSill45)?'&sill=high':''):'')+(en?'&lang=en':'')+'#cup';surface31.append(f)
+ f.src='optimus.html?surface=motion&v=83'+(task==='tidy'?'&lesson=tidy':task==='door'?'&lesson=door'+((held?held.high:highSill45)?'&sill=high':''):'')+(en?'&lang=en':'')+'#cup';surface31.append(f)
 }
 function playFilm(on){
  if(on&&cuts33.size&&!jointLab82.active())return;
@@ -3405,8 +3433,9 @@ function marked33(){
 }
 function chooseLine33(e,d=arm33(),body=false){
  if(jointLab82.active()){
-  if(jointLab82.id===cid33(e,d))restore33(jointLab82.id);
-  else{actor.stop();sampleFilm(true)}
+  const id=cid33(e,d);
+  if(cuts33.has(id))restore33(id);
+  else if(!jointLab82.inject(e,d)){actor.stop();sampleFilm(true)}
   return
  }
  if(!armed33||!canOpen33(e)){cross32(e,d,body);return}
@@ -3423,11 +3452,12 @@ function chooseLine33(e,d=arm33(),body=false){
 }
 function restore33(id){
  if(id&&!cuts33.has(id))return;
+ if(jointLab82.active()){jointLab82.repair(id);return}
  const before=marked33();
- const reset82=jointLab82.id&&(!id||id===jointLab82.id);if(reset82)jointLab82.exit();
+
  if(id){lastFault33=cuts33.get(id);cuts33.delete(id)}else{lastFault33=null;cuts33.clear()}
  recovered33=before.filter(({k,d})=>!problem33(k,d));
- repaired33=true;if(reset82){sampleFilm(true);requestPose()}else{sync();request()}
+ repaired33=true;sync();request()
 }
 // These switches address the same edges as the model and the systems view.
 // An open upstream feed does not move any of the branch switches.
@@ -3513,7 +3543,7 @@ function renderFault33(){
   status.textContent=tr('模擬 · '+n+' 處斷線','Sim. · '+n+' open')+' · '+tr(marks.length+' 個部位受影響',marks.length+' affected');
   const recent=Array.from(cuts33.values()).at(-1);
   const item=repaired33?recent:lastFault33||recent;
-  if(jointLab82.active())why.textContent=tr('單一關節教學推演。切斷電力時假設該驅動不再出力，切斷訊號時假設局部控制器短暫維持輸出。反應時間、跌倒方向與抓力均非實測。','Simulation. Power loss removes drive torque. With command loss we assume brief local holding. Timing, falls and grip are illustrative.');
+  if(jointLab82.active())why.textContent=tr('教學推演。斷電的驅動不能出力，只有斷訊時假設可短暫維持原輸出。失去支撐後，另一腿要有電、能接收指令，腰部也要能配合。手指由手掌驅動，不是切斷指尖觸覺就會鬆手。力、時間與跌倒條件都不是 Tesla 實測。','Teaching model. Power loss removes torque. A lost command alone permits a brief local hold. A leg taking over needs power, fresh commands and trunk support. The palm drives the fingers. Losing touch sensing alone does not release the grip. These are assumptions, not Tesla test data.');
   else why.textContent=(repaired33?tr(recovered?recovered+'已恢復。':'已接回，仍受其他斷線影響。',recovered?recovered+' restored. ':'Reconnected, still affected. '):'')+describe33(item.e,item.d)+(mounted?tr(' 示範動作暫停。',' Motion held.'):'');
   for(let [id,{e,d}] of cuts33){
    let btn=document.createElement('button');btn.dataset.cut33=id;
@@ -3879,6 +3909,13 @@ function atPose45(t,id,d){
 }
 function loadMeter45(crossing){
  if(!crossing)return;
+ if(showcase?.fault82?.lost){
+  for(const b of document.querySelectorAll('#loadL45,#loadR45')){
+   if(b.dataset.share==='off')continue;
+   b.dataset.share='off';b.style.setProperty('--share','0%');b.querySelector('span').textContent='—'
+  }
+  return
+ }
  const r=Math.round(100*crossing.right.share);
  for(const [id,share] of [['L',100-r],['R',r]]){
   const b=$('#load'+id+'45');
@@ -5247,97 +5284,164 @@ const jointLab82=(()=>{
  const list=['knee-','knee+','hip-','hip+','ankle-','ankle+','waist+','shoulder+','elbow+','wrist+','hand+'];
  const put=(id,s)=>{const b=$('#'+id);if(b.textContent!==s)b.textContent=s};
  const title=q=>q==='hand+'?tr('右手指驅動','Right grip'):deviceSide33(q.slice(0,-1),q.slice(-1))+names(q.slice(0,-1));
- let broken='',locale=null,previous='',selected='knee-',lastStage='';
- const active=()=>!!broken&&cuts33.size===1&&cuts33.has(broken)&&!!actor?.read().fault82;
+ let live=false,locale=null,selected='knee-',lastStage='',lineKey='',lastInfo='';
+ const active=()=>live&&mounted&&!!actor;
+ const qOf=({e,d})=>keyZone32(e.b)+(sided(keyZone32(e.b))?d:'+');
+ const unpack=q=>({k:q.slice(0,-1),d:q.endsWith('-')?1:-1});
+ const feed=(q,kind)=>edge32(kind?'torso0':'torso1',q.slice(0,-1)+'0',kind);
+ const idFor=(q,kind)=>cid33(feed(q,kind),q.slice(-1));
+ const branch=entry=>({...unpack(qOf(entry)),kind:entry.e.kind});
+ const asList=rows=>Array.from(rows.values(),branch);
+ const resetLabels=()=>{lastInfo='';lineKey='';lastStage=''};
  function inject(e,d){
-  const k=keyZone32(e.b),q=k+(sided(k)?d:'+');
-  if(!mounted||!actor?.break82||cuts33.size||!list.includes(q)||e.b!==k+'0'||!((e.a==='torso1'&&e.kind===0)||(e.a==='torso0'&&e.kind===1)))return false;
-  if(screenMode!=='demo'||!actor.read().lesson81?.rate||actor.read().sample)return false;
-  if(!actor.break82(k,d==='-'?1:-1,e.kind))return false;
-  selected=q;const entry={e,d};broken=cid33(e,d);
-  cuts33.set(broken,entry);lastFault33=entry;repaired33=false;
+  const entry={e,d},q=qOf(entry),k=keyZone32(e.b),id=cid33(e,d);
+  if(!mounted||!actor?.focus83||(!live&&cuts33.size)||!list.includes(q)||e.b!==k+'0'||!((e.a==='torso1'&&e.kind===0)||(e.a==='torso0'&&e.kind===1)))return false;
+  if(screenMode!=='demo'||!actor.read().lesson81?.rate||actor.read().sample||cuts33.has(id))return false;
+  const line=branch(entry);
+  if(!actor.break82([...asList(cuts33),line],line.k,line.d,line.kind))return false;
+  live=true;selected=q;cuts33.set(id,entry);lastFault33=entry;repaired33=false;recovered33=[];
   active36='';probe35=null;focusedEdge=null;filter=-1;clear32();
-  driving=true;lastTick=0;previous='';
+  driving=true;lastTick=0;resetLabels();
   sampleFilm(true);requestPose();revealPose45();return true
  }
+ function repair(id){
+  const before=marked33(),entry=id?cuts33.get(id):Array.from(cuts33.values()).at(-1);
+  if(!entry)return;
+  const next=new Map(cuts33);if(id)next.delete(id);else next.clear();
+  const line=branch(entry);
+  if(!actor.break82(asList(next),line.k,line.d,line.kind,true))return;
+  selected=qOf(entry);lastFault33=entry;
+  if(id)cuts33.delete(id);else cuts33.clear();
+  recovered33=before.filter(({k,d})=>!problem33(k,d));
+  repaired33=true;resetLabels();clear32();driving=true;lastTick=0;
+  sampleFilm(true);requestPose();revealPose45()
+ }
  function exit(){
-  if(!broken)return;
-  actor?.repair82?.();broken='';previous='';lastStage='';driving=false
+  if(!live)return;
+  actor?.repair82?.();live=false;cuts33.clear();lastFault33=null;recovered33=[];
+  repaired33=false;driving=false;armed33=false;resetLabels()
  }
  function update(a){
-  if(box.hidden)return;
-  const f=a?.fault82;if(!f)return;
-  const t=f.at,phase=f.phase,done=t>=f.limit;
-  const key=[en,phase,f.code,f.kind,f.k,f.d,f.contact,a.running,stage,done,zone].join('/');
-  if(key!==previous){
-   previous=key;
-   const msg={
-    fall:['支撐腳失力，向側邊跌倒','Support lost · side fall','另一腳還在空中。腰和手臂反向擺動，但空腳來不及承重，支撐腿彎折。','The other foot is airborne. Trunk and arm counterbalance cannot catch the load before the support leg buckles.'],
-    shift:['換腳承重，屈膝站穩','Weight transferred','另一腳已著地。骨盆移向那一側，膝蓋彎曲，腰部反向調整。','The other foot is planted. The pelvis shifts over it, the knee bends and the trunk counterbalances.'],
-    plant:['收步，雙腳支撐','Double support','假設驅動器短暫保持原位，另一腳可接手承重，腰部協助穩住上身。','We assume brief local holding. The other foot takes load while the trunk corrects the lean.'],
-    drop:['手指鬆開，物品掉落','Grip lost · dropped','物品已離桌。手掌驅動失電後，假設拉索鬆開，手腕收回，物品落在桌面。','The object is above the table. Tendon tension is lost, the wrist pulls back and the object falls onto the table.'],
-    miss:['沒有提起，物品留在桌上','No lift · object stays put','手指失去夾力時物品仍有支撐，手臂收回。','The object is still supported. The fingers release and the arm withdraws.'],
-    lower:['保住握力，放回桌面','Grip retained · lowered',f.kind?'假設驅動器短暫維持原輸出。其餘關節協調手腕下降，讓桌面接住物品。':'手指支路仍有電。假設其他關節可引導手臂下降，讓物品回到桌面。',f.kind?'Brief local holding is assumed. Other joints guide the wrist down to the table.':'The grip still has power. We assume the remaining joints can guide the load down onto the table.'],
-    brace:['中止伸手，重新站穩','Reach aborted','雙腿屈膝，另一手臂擺動配重。物品沒有離開桌面。','The knees flex and the other arm counterbalances. No object is lifted.'],
-    core:['屈膝降低重心','Lower stance','髖和膝蓋調整姿勢，雙腿接手支撐上身。','The hips and knees bend to support the trunk.']
-   }[f.code];
-   const cause=f.kind?tr('仍有電，假設短暫維持出力。','Assume brief powered hold. '):tr('驅動失電。','Drive unpowered. ');
-   put('verdict82',phase===0?tr('偵測中斷','Fault detected'):phase===1?tr('補償中','Responding'):msg[+en]);
-   const aid=f.k==='ankle'?tr('膝彎曲，髖部調整重心。','Knee flexion and hip shift. '):f.k==='hip'?tr('腰部反向傾斜。','Torso counter-lean. '):f.k==='shoulder'?tr('手肘屈曲補位。','Elbow flexes. '):f.k==='elbow'?tr('肩部調整手腕高度。','The shoulder adjusts wrist height. '):f.k==='wrist'?tr('手肘調整手掌位置。','The elbow repositions the palm. '):'';
-   put('cause82',cause+(phase===1?aid:'')+(phase===0?tr('觀察重心與其他關節。','Watch the other joints.'):msg[2+Number(en)]));
-   put('label82',title(selected)+' · '+(f.kind?tr('訊號中斷','Command lost'):tr('電力中斷','Power lost'))+tr(' · 模擬慢動作',' · Simulation'));
+  const f=a?.fault82;if(!f||box.hidden)return;
+  const done=f.at>=f.limit,phase=f.phase;
+  const key=[en,phase,done,stage,zone,f.code,f.k,f.d,selected,a.running].join('|');
+  if(key!==lastInfo){
+   lastInfo=key;
+   const noDrive=cuts33.has(idFor(selected,0)),noCmd=cuts33.has(idFor(selected,1));
+   let balance='',handling='',why='';
+   if(f.lost){
+    balance=tr('失去平衡','Balance lost');
+    why=f.left===0&&f.right===0?tr('雙腿都失去驅動，沒有腿能接手。','Neither leg has drive.'):
+     f.chained&&(f.waist&1)?tr('單腿失去驅動，腰部也無法配合移重。','A leg lost drive and the waist cannot shift the load.'):
+     f.chained?tr('一腿失電，另一腿只能短暫保持，無法接手。','One leg lost power. The other can only hold position.'):
+     tr('支撐腿失電，另一腳來不及落地。','The support leg lost power before touchdown.')
+   }else if(f.left===0||f.right===0){
+    balance=f.left===0?tr('右腿接手','Right leg takes over'):tr('左腿接手','Left leg takes over');
+    why=f.left===0?tr('左腿無法出力，骨盆向右移，右膝屈曲。','Left drive lost. Pelvis shifts right and right knee flexes.'):tr('右腿無法出力，骨盆向左移，左膝屈曲。','Right drive lost. Pelvis shifts left and left knee flexes.')
+   }else if(f.left===1||f.right===1){
+    balance=tr('雙腳支撐','Double support');
+    why=f.left===f.right?tr('雙腿都缺指令，假設短暫保持，不能繼續跨步。','Both legs lack commands. Brief holding only, no next step.'):
+      tr('斷訊側仍有電，假設短暫保持，另一腿多承重。','Assuming brief local holding, the other leg takes more load.')
+   }else if(!f.all.length){
+    balance=phase===2?tr('雙腳重新承重','Support restored'):tr('恢復支撐','Regaining support');
+    why=tr('線路已接通，重心回到兩腳之間。','All lines restored. Weight returns between the feet.')
+   }else if(f.waist){
+    balance=tr('降低重心','Lower stance');why=tr('腰部失去調節，髖與膝彎曲補償。','Hip and knee flexion compensate for the waist.')
+   }
+   if(f.free&&f.carrying&&!f.drop)handling=tr('物品留在桌面，不會自動重新抓取。','The object stays on the table.');
+   else if(f.drop){
+    handling=f.armLost?tr('手臂失去兩處驅動，物品落回桌面。','Two arm drives lost. Object drops to the table.'):
+     (f.gripFault&1)?tr('手指驅動失電，物品落回桌面。','Grip power lost. Object drops to the table.'):
+     f.lost?tr('失衡鬆手，物品落回桌面。','Losing balance releases the object.'):
+     tr('物品留在桌上，需重新抓取。','Object stays on the table until grasped again.')
+   }else if(f.lower)handling=f.all.length?tr('保留握力，手臂把物品放回桌上。','Grip holds while the arm lowers the object.'):tr('物品保持在桌面。','The object remains on the table.')
+   else if(f.gripFault&1)handling=tr('手指失去拉力，無法提起物品。','Tendon drive lost. No lift.')
+   else if(f.armCuts||f.gripFault||!balance)handling=tr('手臂停止原動作，屈膝穩住身體。','Arm motion stops and the knees flex.');
+   if(!balance)balance=f.drop?tr('握持失效','Grip lost'):f.lower?tr('協調放下','Controlled lowering'):tr('停止伸手','Reach stopped');
+   if(f.armLost&&!f.carrying)handling=tr('手臂兩處以上失電，無法協調伸手。','Two or more arm drives are off. Reach unavailable.');
+   const same=noDrive&&noCmd?tr('同一驅動缺電也缺指令。','This drive lacks both power and commands. '):
+    f.repair&&noDrive?tr('指令已接回，但仍缺電。','Signal restored, still unpowered. '):
+    f.repair&&noCmd?tr('已通電，但仍缺指令。','Powered, still awaiting commands. '):'';
+   put('verdict82',balance);
+   put('cause82',[same,why,handling].filter(Boolean).join(en?' ':''));
+   put('legend82',(f.assisted?tr('模擬外力扶正 · ','Assisted recovery · '):'')+tr('× 故障　● 重心　↑ 支撐 · 教學推演','× Fault　● Mass center　↑ Support · Simulation'));
    put('play31',a.running?tr('Ⅱ 暫停','Ⅱ Pause'):done?tr('重播','Replay'):tr('▶ 繼續','▶ Play'));
    put('open82',stage?$('#advance').textContent:tr('拆開關節','Inspect'));
-   writeBadge82(stage?names(zone):phase===2?msg[+en]:title(selected));
-   box.toggleAttribute('data-risk',phase===2&&['fall','drop'].includes(f.code));
+   const badge=$('#badge31 span');badge.textContent=stage?names(zone):phase===2?balance:title(selected);
+   box.toggleAttribute('data-risk',f.lost);
   }
-  const info=f.k==='hand'||f.carrying?tr('模擬握力 ','Grip ')+a.grip+'%':f.code==='fall'&&phase===2?tr('已失衡','Unstable'):tr('左 ','L ')+Math.round(100*(1-a.lesson81.right/(a.lesson81.left+a.lesson81.right)))+'% · '+tr('右 ','R ')+Math.round(100*a.lesson81.right/(a.lesson81.left+a.lesson81.right))+'%';
-  put('status82',info)
+  const left=Math.round(a.lesson81.left*100/(a.lesson81.left+a.lesson81.right));
+  const r=f.lost?null:100-left;
+  put('l83',tr('左 ','L ')+(r==null?'—':left+'%'));put('r83',tr('右 ','R ')+(r==null?'—':r+'%'));
+  $('#scale83 i').style.width=left+'%';
+  put('status82',f.lost?tr('支撐不足','Unstable'):tr('握力 ','Grip ')+a.grip+'%')
  }
- function writeBadge82(s){const el=$('#badge31 span');if(el.textContent!==s)el.textContent=s}
+ function lineButtons(){
+  const token=[en,...cuts33.keys()].join('/');
+  if(token===lineKey)return;
+  lineKey=token;const strip=$('#lines83');strip.replaceChildren();
+  for(const [id,item] of cuts33){
+   const b=document.createElement('button'),kind=item.e.kind;
+   b.dataset.kind=kind;b.dataset.fix83=id;b.type='button';
+   const what=title(qOf(item))+' '+(kind?tr('訊號','signal'):tr('電力','power'));
+   b.textContent='↺ '+what;b.title=b.ariaLabel=tr('接回 ','Restore ')+what;
+   b.onclick=()=>{restore33(id);choice.focus({preventScroll:true})};
+   strip.append(b)
+  }
+ }
  function render(a){
-  const on=!!a?.fault82&&active(),show=!!mounted&&!!actor?.break82&&screenMode==='demo'&&(!route32||on)&&!probe35;
+  const on=!!a?.fault82&&active(),show=mounted&&!!actor?.focus83&&screenMode==='demo'&&(!route32||on)&&!probe35;
   box.hidden=!show;$('#motion81').toggleAttribute('data-fault82',on);
   if(!show)return;
-  const stale=locale!==en;
-  if(stale){
+  if(locale!==en){
    locale=en;choice.replaceChildren(...list.map(v=>new Option(title(v),v)));
-   choice.ariaLabel=tr('選擇單一關節','Choose a joint');
-   put('power82',tr('切斷電力','Cut power'));put('cmd82',tr('切斷訊號','Cut signal'));
+   choice.ariaLabel=tr('選擇要測試的關節','Choose a joint');
    put('try82',tr('快速定位','Try at'));put('stand82',tr('雙腳站穩','Standing'));put('step82',tr('單腳支撐','Mid-step'));put('lift82',tr('提起物品','Lifting'));
-   put('repair82',tr('接回並回到斷線前','Repair & rewind'));put('repeat82',tr('重看','Replay'));
-   put('lost82',tr('× 中斷','× Fault'));put('aid82',tr('○ 協助補償','○ Assist'))
+   put('repeat82',tr('重看反應','Replay'));$('#lines83').ariaLabel=tr('點選任一中斷線路接回','Restore any open circuit')
   }
   const inspect=stage?zone+side:'';
-  if(!on&&inspect&&lastStage!==inspect){
+  if(inspect&&lastStage!==inspect){
    const q=zone==='finger'&&side==='+'?'hand+':inspect;
    if(list.includes(q))selected=q
   }
-  lastStage=inspect;choice.value=selected;choice.disabled=on;
-  box.toggleAttribute('data-active',on);
-  for(const id of ['repair82','open82','repeat82','legend82','result82'])$('#'+id).hidden=!on;
-  for(const id of ['power82','cmd82','cases82'])$('#'+id).hidden=on;
-  $('#main81').disabled=on;
+  lastStage=inspect;choice.value=selected;choice.disabled=false;
+  box.toggleAttribute('data-active',!!on);
+  for(const id of ['menu83','balance83','result82'])$('#'+id).hidden=!on;
+  $('#cases82').hidden=!!on;$('#main81').disabled=!!on;
+  $('#lines83').hidden=!on||!cuts33.size;
+  const block=(!on&&cuts33.size>0)||!a?.lesson81?.rate||!!a?.sample;
+  for(const [kind,id] of ['power82','cmd82'].entries()){
+   const open=on&&cuts33.has(idFor(selected,kind));
+   const b=$('#'+id);b.disabled=!!block;b.setAttribute('aria-pressed',String(!!open));
+   put(id,open?(kind?tr('接回訊號','Signal on'):tr('接回電力','Power on')):(kind?tr('切斷訊號','Cut signal'):tr('切斷電力','Cut power')))
+  }
   if(!on){
-   const block=cuts33.size||!a?.lesson81?.rate||!!a?.sample;
-   for(const id of ['power82','cmd82'])$('#'+id).disabled=!!block;
    for(const id of ['step82','stand82','lift82'])$('#'+id).disabled=!!cuts33.size||!a?.lesson81?.rate;
    $('#step82').hidden=!a?.sequence;$('#lift82').hidden=door45||!a?.ok;
-   put('label82',tr('單關節故障 · 教學假設，非實機反應','Joint fault · Simulation, not Tesla test data'));
+   put('label82',tr('多關節故障 · 可連續切線｜教學推演','Joint faults · Combine cuts · Simulation'));
    box.removeAttribute('data-risk');return
   }
+  put('label82',cuts33.size?tr('中斷 '+cuts33.size+' 條 · 點下方線路接回',cuts33.size+' open · Tap a line to restore'):tr('全部接通 · 觀察恢復','Reconnected · Recovery'));
+  put('repair82',cuts33.size?tr('重設示範','Reset demo'):tr('回斷線前','Reset scene'));
   for(const id of ['play31','rew31','seek31'])$('#'+id).disabled=false;
-  previous='';update(a)
+  lineButtons();lastInfo='';update(a)
  }
  function cut(kind){
-  const k=selected.slice(0,-1),d=selected.slice(-1);
-  inject(edge32(kind?'torso0':'torso1',k+'0',kind),d)
+  const id=idFor(selected,kind);
+  if(cuts33.has(id))restore33(id);
+  else inject(feed(selected,kind),selected.slice(-1))
  }
- choice.onchange=()=>{selected=choice.value};
+ choice.onchange=()=>{
+  selected=choice.value;
+  if(active()){
+   if(stage)actor.choose(zone,side==='+'?-1:1,0,1);
+   const {k,d}=unpack(selected);actor.focus83(k,d);sampleFilm(true);requestPose()
+  }else render(showcase)
+ };
  $('#power82').onclick=()=>cut(0);$('#cmd82').onclick=()=>cut(1);
- $('#repair82').onclick=()=>{if(broken)restore33(broken);$('#power82').focus({preventScroll:true})};
+ $('#repair82').onclick=()=>{exit();sampleFilm(true);requestPose();choice.focus({preventScroll:true})};
  $('#repeat82').onclick=()=>{actor.replay82(0,true);sampleFilm(true);requestPose()};
- $('#open82').onclick=()=>{const f=actor.read().fault82;if(f)step(stage?zone:f.k,stage?(stage+1)%4:1,stage?side:f.d===1?'-':'+')};
+ $('#open82').onclick=()=>{const {k,d}=unpack(selected);step(stage?zone:k,stage?(stage+1)%4:1,stage?side:d===1?'-':'+')};
  function jump(at,q){
   if(cuts33.size||!actor)return;
   selected=q;clear32();actor.seek(at);driving=false;sampleFilm(true);requestPose();revealPose45()
@@ -5345,9 +5449,8 @@ const jointLab82=(()=>{
  $('#stand82').onclick=()=>jump(0,'knee-');
  $('#step82').onclick=()=>jump(3.6,'knee-');
  $('#lift82').onclick=()=>jump(home36?13.65:13.58+(showcase?.sequence?6:0),'hand+');
- return {inject,render,update,exit,active,get id(){return broken}}
+ return {inject,repair,render,update,exit,active}
 })();
-
 const practice80=(()=>{
  // Both presentations share the physical controls and main-feed fault.
  const dock=$('#motion81'),trip=$('#main81'),warning=$('#warning81');
@@ -5439,7 +5542,10 @@ const practice80=(()=>{
    watch==='foot'?tr('支撐力按步態分配。前後移 5 cm，力矩會改變。屈膝幅度為示意。','Load follows stance. Shift 5 cm to change ankle moment. Knee bend is illustrative.'):'';
   warning.hidden=!note;write81(warning,note);
   for(const id of ['play31','rew31','seek31','water31','far31','center31'])$('#'+id).disabled=locked||stall;
-  if(showcase?.fault82)for(const id of ['play31','rew31','seek31'])$('#'+id).disabled=false;
+  if(showcase?.fault82){
+   for(const id of ['play31','rew31','seek31'])$('#'+id).disabled=false;
+   for(const id of ['far31','center31','water31'])$('#'+id).disabled=true;
+  }
   if(state.mode)$('#operation31').textContent=tr('點零件暫停拆解','Tap to pause & open');
   readout81(showcase);return true
  }
