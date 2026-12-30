@@ -1052,6 +1052,22 @@ body.rf75 #view{mask-image:none!important;touch-action:none}
 }
 @media(max-width:365px){#joint82 #strip82{grid-template-columns:minmax(90px,1.32fr) 1fr 1fr}#transport31 #joint82 #menu83 button,#transport31 #joint82 #strip82 button{font-size:11.5px}}
 
+#joint82 #cases82{flex-wrap:wrap}
+#transport31 #joint82 #rise84{color:#112c2d;background:#95e6d0;border-color:#8fe9d8;font-weight:700}
+#checks84{display:flex;gap:5px;margin:6px 0;max-width:100%}
+#transport31 #joint82 #checks84 button{font-size:12px;flex:1;min-width:0;padding:4px 3px;background:#113732;border-color:#42796e;color:#a0f2de}
+#transport31 #joint82 #checks84 [data-blocked]{background:#422723;border-color:#ce765d;color:#ffb59d}
+#transport31 #joint82 #checks84 [aria-current=true]{box-shadow:inset 0 -3px #ffce88}
+#basis84{color:#c8d6e0;font-size:12px}
+#basis84 summary{cursor:pointer;color:#b6c9dc;line-height:1.7}
+#basis84 a{color:#97e4de}
+#joint82 #checks84 button:focus-visible,#basis84 summary:focus-visible{outline:2px solid #ffd295}
+@media(max-width:760px){
+ #transport31 #joint82 #cases82 button{padding:5px 3px;flex:1;font-size:12px;min-height:38px}
+ #try82{display:none}
+ #joint82 #cases82{gap:4px}
+}
+@media(max-width:350px){#transport31 #joint82 #cases82 button{flex:1 1 42%}}
 </style></head><body>
 <header><a class="brand" href="/" aria-label="Future Lab">FUTURE LAB</a><a class="home" href="optimus.html#guide"></a><nav id="tabs31" aria-label="Optimus">
 <button id="body31" data-mode="body"></button><button id="motion31" data-mode="demo"></button><button id="sensors31" data-mode="sense"></button><button id="wire31" data-mode="wire"></button><button id="ai73" aria-controls="lab73" aria-expanded="false">AI</button><button id="radio75" aria-controls="radioPanel75" aria-pressed="false" disabled>通訊</button></nav><button id="sources"></button><button id="lang"></button></header>
@@ -1224,10 +1240,14 @@ body.rf75 #view{mask-image:none!important;touch-action:none}
   <select id="jointPick82"></select>
   <button id="power82"></button><button id="cmd82"></button>
  </div>
- <div id="cases82"><span id="try82"></span><button id="stand82"></button><button id="step82"></button><button id="lift82"></button></div>
+ <div id="cases82"><span id="try82"></span><button id="stand82"></button><button id="step82"></button><button id="lift82"></button><button id="rise84"></button></div>
  <div id="lines83" hidden></div>
  <div id="balance83" hidden><span id="l83"></span><div id="scale83"><i></i></div><span id="r83"></span><span id="status82"></span></div>
  <div id="result82" role="status" hidden><b id="verdict82"></b> <span id="cause82"></span></div>
+ <div id="recovery84" hidden>
+  <div id="checks84"><button type="button" id="arm84"></button><button type="button" id="core84"></button><button type="button" id="legs84"></button></div>
+  <details id="basis84"><summary></summary><span></span> <a href="https://arxiv.org/html/2502.12152v1#S5.F5" target="_blank" rel="noopener noreferrer">HumanUP · Fig. 5 ↗</a></details>
+ </div>
  <div id="menu83" hidden><button id="open82"></button><button id="repeat82"></button><button id="repair82"></button><span id="legend82"></span></div>
 </section>
 <section id="lesson46" hidden>
@@ -3024,7 +3044,7 @@ function startFilm(linked=null,held=null){
    showTask46()
  };
  const task=held?.pose.task||(home36?'tidy':door45?'door':'cup');
- f.src='optimus.html?surface=motion&v=83'+(task==='tidy'?'&lesson=tidy':task==='door'?'&lesson=door'+((held?held.high:highSill45)?'&sill=high':''):'')+(en?'&lang=en':'')+'#cup';surface31.append(f)
+ f.src='optimus.html?surface=motion&v=84'+(task==='tidy'?'&lesson=tidy':task==='door'?'&lesson=door'+((held?held.high:highSill45)?'&sill=high':''):'')+(en?'&lang=en':'')+'#cup';surface31.append(f)
 }
 function playFilm(on){
  if(on&&cuts33.size&&!jointLab82.active())return;
@@ -5321,8 +5341,75 @@ const jointLab82=(()=>{
   actor?.repair82?.();live=false;cuts33.clear();lastFault33=null;recovered33=[];
   repaired33=false;driving=false;armed33=false;resetLabels()
  }
+ const tracks84=[
+  ['arm84',['shoulder','elbow','wrist'],'wrist+','右臂撐地','R arm'],
+  ['core84',['waist'],'waist+','腰部移重','Waist'],
+  ['legs84',['hip','knee','ankle'],'knee-','雙腿站起','Both legs']
+ ];
+ const toPick84=l=>l.k+(l.d===1?'-':'+');
+ function riseInfo84(a,f){
+  const r=f.rise,n=r.phase,b=r.blocked,stuck=r.paused,done=f.at>=f.limit;
+  const state=[en,n,done,stage,zone,selected,a.running,b.length,!!r.palm,r.feet,f.gripFault].join('/');
+  const both=r.feet&&!stuck;
+  if(state!==lastInfo){
+   lastInfo=state;
+   const steps=[
+    [r.slip?tr('模擬滑倒','Simulated slip'):tr('失去平衡','Balance lost'),r.slip?tr('平地側倒，觀察著地後如何重新支撐。','Watch the support points after a sideways fall.'):tr('支撐中斷，原本的步態無法繼續。','The remaining support cannot sustain the motion.')],
+    [tr('檢查關節','Check drives'),tr('逐一確認供電與指令，再決定能否撐地。','Check power and commands before pushing up.')],
+    [tr('轉身收腿','Roll and tuck'),tr('轉向前方，屈膝收腿，右掌朝下找支點。','Fold the knees and reach down with the right palm.')],
+    [tr('右掌撐地','Palm support'),tr('掌根固定，肩肘出力，讓骨盆離地。','The palm stays planted as the arm raises the hips.')],
+    [tr('移動重心','Shift weight'),tr('腰部前傾，把金色投影移到雙腳之間，再讓手掌離地。','Move the gold projection between the feet before lifting the palm.')],
+    [tr('雙腳接手','Feet take over'),tr('腳踝穩住，髖膝一起伸直，腰部慢慢挺起。','Ankles stabilize as the hips and knees extend and the torso rises.')],
+    [tr('重新站穩','Standing again'),tr('重心回到兩腳之間。可拖曳時間軸，觀察右掌何時離地。','Weight is over both feet. Scrub back to see when the palm lifts.')]
+   ];
+   let [head,body]=steps[n];
+   if(stuck){
+    const first=b[0],idx=tracks84.findIndex(t=>t[1].includes(first.k));
+    const other=b.some(l=>l.k===first.k&&l.d===first.d&&l.kind!==first.kind);
+    head=n>1?tr('起身中斷','Recovery paused'):tr('無法起身','Cannot rise');
+    const what=title(toPick84(first))+(other?tr('缺電也缺指令',' lacks power and commands'):first.kind?tr('有電但收不到指令',' has power but no command'):tr('失電，無法出力',' has no drive power'));
+    body=what+tr('，',' so ')+[tr('右掌撐不穩','the palm cannot brace'),tr('腰部無法移重','the waist cannot shift weight'),tr('雙腿無法協同承重','the legs cannot share the load')][idx]+tr('。點上方 ↺ 接回必需線路後再試。','. Tap ↺ to reconnect required lines.');
+    if(n>1)body+=tr('此處暫停供檢查。',' Pose held for inspection.')
+   }
+   if(f.gripFault)body+=tr('手指無法抓握，掌根仍可用來支撐。',' Grip is unavailable. Finger drive is optional for palm support.');
+   if(f.carrying&&f.free)body+=tr('已鬆手，物品留在桌上。',' The object stays on the table.');
+   put('verdict82',head);put('cause82',body);
+   put('legend82',tr('金點 重心投影　↑ 支撐　× 故障','Gold dot · projected center　↑ Support　× Fault'));
+   put('play31',a.running?tr('Ⅱ 暫停','Ⅱ Pause'):done?tr('重播','Replay'):tr('▶ 繼續','▶ Play'));
+   put('open82',stage?$('#advance').textContent:tr('拆開關節','Inspect'));
+   put('repair82',tr('重設示範','Reset scene'));
+   put('label82',cuts33.size?tr('中斷 '+cuts33.size+' 條 · 點 ↺ 接回',cuts33.size+' open · Tap ↺ to restore'):tr('自主起身 · 平地教學推演','Get up · Flat-ground simulation'));
+   $('#badge31 span').textContent=stage?names(zone):head;
+   box.toggleAttribute('data-risk',!both);
+   for(const [i,[id,keys,q,zh,eng]] of tracks84.entries()){
+    const fault=b.find(l=>keys.includes(l.k)),btn=$('#'+id);
+    const follow=fault?toPick84(fault):q;
+    put(id,(fault?'× ':'✓ ')+tr(zh,eng));
+    btn.dataset.q=follow;btn.toggleAttribute('data-blocked',!!fault);
+    btn.setAttribute('aria-current',String(stuck?!!fault:n>1&&(n<=3?0:n===4?1:2)===i));
+    btn.title=btn.ariaLabel=tr(zh,eng)+(fault?tr('未就緒',' unavailable'):tr('就緒',' ready'))+tr(' · 拆開 ',' · Inspect ')+title(follow)
+   }
+   $('#basis84 summary').textContent=tr('點選上方部位拆解 · 教學推演與依據','Tap a group to inspect · Model & source');
+   $('#basis84 span').textContent=tr('HumanUP 論文比較的 G1 內建動作有撐地、蹲下和站起。此處假設右肩、肘、腕、腰和雙腿髖膝踝共十處都能供電、接收指令，才走這條路徑。側倒姿勢、接觸點與故障判斷為教學設計，未經 Tesla 實機驗證。','The G1 baseline in HumanUP pushes up, squats and stands. This example requires power and commands at the right shoulder, elbow, wrist, waist and both hips, knees and ankles. Our side fall, contact targets and fault rules are illustrative and unverified on Optimus.')
+  }
+  const l=Math.round(100*a.lesson81.left/(a.lesson81.left+a.lesson81.right));
+  put('l83',tr('左 ','L ')+(both?l+'%':'—'));put('r83',tr('右 ','R ')+(both?(100-l)+'%':'—'));
+  $('#scale83 i').style.width=(both?l:0)+'%';
+  put('status82',stuck?tr('缺少支撐','Blocked'):r.palm?tr('掌根著地','Palm planted'):both?tr('雙腳承重','Feet loaded'):tr('支撐轉換中','Changing support'))
+ }
+ for(const [id] of tracks84)$('#'+id).onclick=()=>{
+  const q=$('#'+id).dataset.q;if(!active()||!q)return;
+  selected=q;const {k,d}=unpack(q);
+  actor.focus83(k,d);step(k,1,q.slice(-1))
+ };
+ $('#rise84').onclick=()=>{
+  if(cuts33.size||!actor?.demo84||!actor.demo84())return;
+  live=true;selected='wrist+';active36='';probe35=null;focusedEdge=null;filter=-1;clear32();
+  driving=true;lastTick=0;resetLabels();sampleFilm(true);requestPose();revealPose45()
+ };
  function update(a){
   const f=a?.fault82;if(!f||box.hidden)return;
+  if(f.rise)return riseInfo84(a,f);
   const done=f.at>=f.limit,phase=f.phase;
   const key=[en,phase,done,stage,zone,f.code,f.k,f.d,selected,a.running].join('|');
   if(key!==lastInfo){
@@ -5364,7 +5451,7 @@ const jointLab82=(()=>{
     f.repair&&noCmd?tr('已通電，但仍缺指令。','Powered, still awaiting commands. '):'';
    put('verdict82',balance);
    put('cause82',[same,why,handling].filter(Boolean).join(en?' ':''));
-   put('legend82',(f.assisted?tr('模擬外力扶正 · ','Assisted recovery · '):'')+tr('× 故障　● 重心　↑ 支撐 · 教學推演','× Fault　● Mass center　↑ Support · Simulation'));
+   put('legend82',tr('× 故障　● 重心　↑ 支撐 · 教學推演','× Fault　● Mass center　↑ Support · Simulation'));
    put('play31',a.running?tr('Ⅱ 暫停','Ⅱ Pause'):done?tr('重播','Replay'):tr('▶ 繼續','▶ Play'));
    put('open82',stage?$('#advance').textContent:tr('拆開關節','Inspect'));
    const badge=$('#badge31 span');badge.textContent=stage?names(zone):phase===2?balance:title(selected);
@@ -5396,7 +5483,7 @@ const jointLab82=(()=>{
   if(locale!==en){
    locale=en;choice.replaceChildren(...list.map(v=>new Option(title(v),v)));
    choice.ariaLabel=tr('選擇要測試的關節','Choose a joint');
-   put('try82',tr('快速定位','Try at'));put('stand82',tr('雙腳站穩','Standing'));put('step82',tr('單腳支撐','Mid-step'));put('lift82',tr('提起物品','Lifting'));
+   put('rise84',tr('跌倒起身','Get up'));put('try82',tr('快速定位','Try at'));put('stand82',tr('雙腳站穩','Standing'));put('step82',tr('單腳支撐','Mid-step'));put('lift82',tr('提起物品','Lifting'));
    put('repeat82',tr('重看反應','Replay'));$('#lines83').ariaLabel=tr('點選任一中斷線路接回','Restore any open circuit')
   }
   const inspect=stage?zone+side:'';
@@ -5407,6 +5494,7 @@ const jointLab82=(()=>{
   lastStage=inspect;choice.value=selected;choice.disabled=false;
   box.toggleAttribute('data-active',!!on);
   for(const id of ['menu83','balance83','result82'])$('#'+id).hidden=!on;
+  $('#recovery84').hidden=!on||!a?.fault82?.rise;
   $('#cases82').hidden=!!on;$('#main81').disabled=!!on;
   $('#lines83').hidden=!on||!cuts33.size;
   const block=(!on&&cuts33.size>0)||!a?.lesson81?.rate||!!a?.sample;
@@ -5416,7 +5504,7 @@ const jointLab82=(()=>{
    put(id,open?(kind?tr('接回訊號','Signal on'):tr('接回電力','Power on')):(kind?tr('切斷訊號','Cut signal'):tr('切斷電力','Cut power')))
   }
   if(!on){
-   for(const id of ['step82','stand82','lift82'])$('#'+id).disabled=!!cuts33.size||!a?.lesson81?.rate;
+   for(const id of ['rise84','step82','stand82','lift82'])$('#'+id).disabled=!!cuts33.size||!a?.lesson81?.rate;
    $('#step82').hidden=!a?.sequence;$('#lift82').hidden=door45||!a?.ok;
    put('label82',tr('多關節故障 · 可連續切線｜教學推演','Joint faults · Combine cuts · Simulation'));
    box.removeAttribute('data-risk');return
