@@ -6836,6 +6836,33 @@ const tidyGoal36=[336,-104,850],release36=t=>tidyTask36?ease16(t,17.42,18.53):0;
 const D16=doorTask45?3.65:tidyTask36?21:14,zero16=[0,0,0],X16=[1,0,0],Y16=[0,1,0],Z16=[0,0,1],I16=[X16,Y16,Z16],
   restS16=[-3,-149,1033],restE16=[-6,-168,850],restW16=[36,-180,660],
   lenA16=hypot(...sub(restS16,restE16)),lenB16=hypot(...sub(restE16,restW16));
+// Dimensionless classroom controls. Nothing here is measured on a Tesla robot.
+// Ground reaction is an illustrative total, shared only by feet in contact.
+const drive81={ratio:20,place:1,load:200,a:0,b:0,power:true,watch:''};
+const pace81=()=>!drive81.power||drive81.ratio===10?0:20/drive81.ratio;
+function pose81(p){
+ if(!p)return null;
+ const r=p.gait.rightLoad;
+ return {walking:p.gait.phase>0&&p.gait.phase<6,leg:p.gait.phase===4?1:-1,rate:pace81(),right:drive81.load*r,left:drive81.load*(1-r),root:p.gait.root,
+   ankle:p.gait.feet[-1].ankle,knee:p.gait.feet[-1].knee,tip:p.ends[1],axis:p.palm.m[2],
+   support:p.gait.support,drive:drive81.power,ratio:drive81.ratio}
+}
+function loads81(p){
+ if(drive81.watch!=='foot'||region||mod16.focus||rig17.top)return;
+ g.save();
+ for(const d of [-1,1]){
+  const foot=p.gait.feet[d],load=drive81.load*foot.load;
+  if(load<1||foot.height>.001)continue;
+  const at=project([foot.ankle[0]+(drive81.place-1)*50,foot.ankle[1],9]),[x,y]=at;
+  const top=y-13-36*load/400;
+  g.lineJoin='round';g.lineCap='round';
+  for(const [col,width] of [['#15202b',5],['#ffcb73',2.5]]){
+   path(g,[at,[x,top]],col,width);path(g,[[x-4,top+6],[x,top],[x+4,top+6]],col,width)
+  }
+  circle(g,x,y,3.3,'#ffcb73','#392c1e',1.3)
+ }
+ g.restore()
+}
 const motion16={on:false,run:false,t:0,last:0,rate:1,phase:-1,focus:false,flows:[true,true,true],pose:null,frame:0};
 const mix16=(a,b,f)=>add(a,sub(b,a),f),ease16=(v,a,b)=>{let t=lim((v-a)/(b-a));return t*t*t*(10+t*(-15+6*t))};
 function rot16(m,a){return add(add(mul(m[0],a[0]),m[1],a[1]),m[2],a[2])}
@@ -6888,7 +6915,9 @@ function gait21(t,D){
  const u=(x,y)=>ease16(sec,x,y),a=D?u(0,1.08):0,b=D?u(2.80,4.37):0,c=D?u(6.09,7.30):0;
  const r=doorTask45?lim((sec-1.08)/1.72):D?u(1.08,2.80):0,l=doorTask45?lim((sec-4.37)/1.72):D?u(4.37,6.09):0;
  const rightLoad=.5-.5*a+b-.5*c;
- const x=D*b+10*(a-b)+7*(b-c),y=78*(a-2*b+c);
+ // Pose cues only, not inverse dynamics. Keep the contact targets locked.
+ const cue81=doorTask45?1:1-ease16(t,3.55,6.7);
+ const x=D*b+10*(a-b)+7*(b-c)+(drive81.place-1)*(5+13*cue81),y=78*(a-2*b+c);
  const feet={},bones={};
  let down=0;
  // Both targets are locked in world space throughout their respective support intervals.
@@ -6903,7 +6932,8 @@ function gait21(t,D){
    const dz=683-ankle[2]-sqrt(max(0,(span-1.4*(a-c))**2-(x-ankle[0])**2-(y+A[1]-ankle[1])**2));
    down=max(down,dz)
  }
- const root=[x,y,-down-5*(a-c)-1.5*(arc21(r)+arc21(l))];
+ const flex81=(drive81.load-100)/300;
+ const root=[x,y,-down-5*(a-c)-1.5*(arc21(r)+arc21(l))-max(0,flex81-1/3)*(8+22*cue81)];
  const pelvis=bone16(zero16,root);
  for(const d of [-1,1]){
    let leg=feet[d],H=stance21('hip',d),K=stance21('knee',d),A=stance21('ankle',d);
@@ -6986,12 +7016,25 @@ function solve16(t){
  const body=bone16(waistAxis18,add(waistAxis18,offset),leanFrame.m),S=body.at(restS16);
  const rot=.331*swing,cs=cos(rot),sn=sin(rot),hinge=[-3,149,1033];
  const leftArm=bone16(hinge,body.at(hinge),[[cs,0,sn],Y16,[-sn,0,cs]].map(v=>rot16(body.m,v)));
+ // Wrist common and differential travel. Blend toward a constrained grasp
+ // about the object's centre, leaving the object path and finger closure intact.
+ const grasp81=!doorTask45&&pl.ok?s(5.55,8.45)*(1-release36(t)):0;
+ const pitch81=(drive81.a+drive81.b)*.022*(1-.81*grasp81);
+ const yaw81=(drive81.a-drive81.b)*.020*(1-.62*grasp81);
+ const spin81=([x,y,z])=>{
+  const dx=x*cos(pitch81)-z*sin(pitch81);
+  return [dx*cos(yaw81)-y*sin(yaw81),dx*sin(yaw81)+y*cos(yaw81),x*sin(pitch81)+z*cos(pitch81)]
+ };
+ if(grasp81&&(yaw81||pitch81)){
+  const target=add(cup,spin81(sub(W,cup)));
+  for(let i=0;i<3;i++)W[i]+=(target[i]-W[i])*grasp81
+ }
  const axis=sub(W,S),L=hypot(...axis),u=unit(axis),mid=(lenA16**2-lenB16**2+L*L)/(2*L);
  const down=[-.14,-.36-.22*reach,-1],bend=unit(add(down,u,-dot(down,u)));
  const E=add(add(S,u,mid),bend,sqrt(max(0,lenA16*lenA16-mid*mid)));
  const upper=boneEnds16(restS16,restE16,S,E),fore=boneEnds16(restE16,restW16,E,W);
  const a=doorTask45?.085:pl.step?.085+(PI/2-.085)*s(4.02,5.92):.085+.305*prepare+1.18079632679*s(3.32,6.45),c=cos(a),ss=sin(a);
- const palm=bone16(restW16,W,[[c,0,ss],Y16,[-ss,0,c]]);
+ const palm=bone16(restW16,W,[[c,0,ss],Y16,[-ss,0,c]].map(spin81));
  const track=doorTask45?s(0,1.45)*(1-s(2.67,3.54)):rig17.retarget?1:s(0,1.65);
  const neckBase=body.at([-10,0,1169]),focus=sub(cup,neckBase);
  const gaze=doorTask45?0:.12+(Math.atan2(-focus[1],focus[0])-.12)*track,nod=.06+(clamp(Math.atan2(focus[2]*-1+26,hypot(focus[0],focus[1]))-.15,.16,.66)-.06)*track;
@@ -8163,6 +8206,8 @@ function draw16(){
 }
 // The knee follows the rising leg. The foot pin stays on the loaded side.
 function legSide45(k){
+ if(mod16.pose&&drive81.watch==='foot'&&k==='foot')return mod16.pose.gait.rightLoad<.5?1:-1;
+ if(mod16.pose&&drive81.watch==='gear'&&k==='hip')return mod16.pose.gait.phase===4?1:-1;
  if(!doorTask45||!mod16.pose)return lead21();
  const phase=mod16.pose.gait.phase;
  if(k==='foot')return phase===1||phase===2||phase>=5?1:-1;
@@ -8190,7 +8235,32 @@ function doorPins45(gait){
   drawPts.push([o,a,x,y]);targets.push([k,a])
  }
 }
+// Keep the tracked part selectable even when the original story changes phase.
+function tracked81(){
+ const p=mod16.pose,m=drive81;
+ const leg=p.gait.phase>0&&p.gait.phase<6;
+ const key=m.watch==='gear'?(leg?'hip':'shoulder'):m.watch==='power'?'torso':m.watch;
+ const names={wrist:['右手腕','R wrist'],torso:['胸腔','Chest'],shoulder:['右肩','R shoulder'],hip:['髖關節','hip'],foot:['腳掌','foot']};
+ if(!names[key])return false;
+ const lower=key==='foot'||key==='hip',d=lower?legSide45(key):-1;
+ const pt=lower?p.gait.feet[d][key]:p.points[key];
+ const a=project(pt);
+ if(a[0]<0||a[1]<0||a[0]>w||a[1]>h)return false;
+ for(const o of hot){
+  o.b.hidden=o.key!==key;
+  if(o.b.hidden)continue;
+  const prefix=lower?(m.english?(d>0?'L ':'R '):(d>0?'左':'右')):'';
+  put17(o.b,prefix+names[key][Number(m.english)]);
+  const pad=o.b.offsetWidth*.5+8;
+  const x=clamp(w*(a[0]>.5*w?.17:.83),pad,w-pad);
+  const y=clamp(a[1]+(key==='foot'?-50:46),78,h-53);
+  o.b.style.left=x+'px';o.b.style.top=y+'px';o.b.dataset.live='true';
+  drawPts.push([o,a,x,y]);targets.push([key,a])
+ }
+ return true
+}
 function labels16(){
+ if(drive81.watch&&tracked81())return;
  if(doorTask45)return doorPins45(mod16.pose.gait);
  const mod=motion16,p=mod.pose,i=mod.phase,close=mod.focus;
  if(!close&&p.gait.phase>=0&&p.gait.phase<=5)return walkingPins21(p.gait);
@@ -8216,7 +8286,7 @@ function labels16(){
 function paths16(t){
  const {phase:i,pose:p,flows,t:now}=motion16,q=p.points,eyePoint=project(q.head),G=project(q.cup),width=scale*33,H=scale*55;
 
- inkBalance21(p);
+ inkBalance21(p);loads81(p);
  if(doorTask45&&!region&&!mod16.focus&&p.gait.phase===0){
    const a=project([sillX45,-179,sillTop45()]),b=project([sillX45,179,sillTop45()]);
    g.save();g.beginPath();g.moveTo(...eyePoint);g.lineTo(...a);g.lineTo(...b);g.closePath();
@@ -8477,6 +8547,7 @@ function hitCup17(x,y){
  return abs(x-a[0])<max(21,scale*34+4)&&abs(y-a[1])<max(25,(abs(cos(tilt))*55+abs(sin(tilt))*33)*scale+5)
 }
 function start17(e,resume,tag){
+ if(!pace81())return;
  setOrbit23(false);
  const r=rig17;
  if(!r.drag&&mod16.on){
@@ -8707,6 +8778,7 @@ function seek16(t){
  if(region)release16();updateTime16(t,true);requestA()
 }
 function toggle16(){
+ if(!pace81())return;
  if(!mod16.on)return;
  if(sample46){sample46=0;mod16.focus=false;mag=1}
  if(!rig17.plan.ok&&!mod16.returning){
@@ -8773,7 +8845,8 @@ function playTick16(t){
  let m=mod16;
  if(!m.on||!m.run)return;
  if(document.hidden){m.last=0;return}
- const dt=m.last?max(0,min(.22,(t-m.last)/1000)):0;m.last=t;
+ if(!pace81()){m.run=false;m.last=0;return}
+ const dt=pace81()*(m.last?max(0,min(.22,(t-m.last)/1000)):0);m.last=t;
  if(m.returning){
    const next=m.t-dt*m.rate*(m.t>8.55?1.38:2.15);
    if(next<=2.95&&m.returning==='replan'){
@@ -9178,7 +9251,7 @@ const phases=['完整外觀','打開外殼','移出驅動端','拆出傳動端',
 function refreshPins(){
  overZone=0;overKey=null;pins.replaceChildren();hot=[];
  const addTag=(key,name,ev)=>{
-   const b=button(name,()=>{if(region)choose(+key);else openPart(key,mod16.on&&isLeg(key)?legSide45(key):side)},pins);b.dataset.key=key;
+   const b=button(name,()=>{if(region)choose(+key);else openPart(key,mod16.on&&isLeg(key)?legSide45(key):mod16.on&&drive81.watch?-1:side)},pins);b.dataset.key=key;
    b.dataset.num=(botNames.indexOf(key)+1).toString().padStart(2,'0');
    b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')onHoverA(region?+key+1:botNames.indexOf(key)+1)});
    b.addEventListener('pointerleave',()=>onHoverA(0));
@@ -9896,6 +9969,22 @@ if(window.parent!==window && new URLSearchParams(location.search).get('surface')
  }
  const stop=()=>{setOrbit23(false);if(mod16.run){mod16.run=false;mod16.last=0;updateTime16(mod16.t,true);requestA()}};
  window.motionLab={
+ drive81(next){
+  const d=drive81;
+  const ratio=[10,20,40].includes(next.ratio)?next.ratio:20;
+  const a=clamp(+next.a||0,-10,10),b=clamp(+next.b||0,-10,10);
+  const place=[0,1,2].includes(next.place)?next.place:1,load=clamp(+next.load||200,100,400);
+  const changed=d.a!==a||d.b!==b||d.place!==place||d.load!==load;
+  const refresh=changed||d.english!==next.english||d.watch!==next.watch||d.power!==next.power;
+  if(d.ratio!==ratio)mod16.last=0;
+  Object.assign(d,{a,b,ratio,load,place,power:!!next.power,watch:next.watch,english:next.english});
+  if(!pace81()){
+   if(mod16.run)stop();
+   rig17.drag=null;panel.dataset.dragging='no'
+  }
+  if(changed&&mod16.on)updateTime16(mod16.t,true);
+  if(refresh){if(!d.watch&&!region)refreshPins();requestA()}
+ },
  // Save the native timeline and original target. The current object position
  // can already be mid-lift, and elapsed playback time includes the walk.
  capture58(){
@@ -9928,7 +10017,7 @@ if(window.parent!==window && new URLSearchParams(location.search).get('surface')
  setRunningClock(on,value){window.inspection31=on;window.elapsed31=value*1000;if(on&&region)requestA(false)},
  read(){
   const m=mod16,gait=m.pose?.gait?.phase,walk=walkText21[gait],ch=walk||chapters16[m.phase]||chapters16[0];
-  return {task:doorTask45?'door':tidyTask36?'tidy':'cup',crossing:doorTask45&&m.pose?footState45(m.pose.gait):null,sample:sample46,gap:sample46?gap46(m.pose).percent:null,near:!!m.focus,object:doorTask45?null:m.pose?.cup,wrist:m.pose?.W,target:tidyTask36?tidyGoal36:null,time:toTime21(m.t),duration:toTime21(D16),running:m.run,phase:m.phase,walk:walk?gait:-1,region,side,sel,layer:region?round(tween?tween.to:level):0,focus:ch[3],piece:walk?1:ch[4],grip:Math.round((m.pose?.grip||0)*100),ml:rig17.ml,distance:id('dist17').textContent,rate:m.rate,orbit:!!orbit23,
+  return {lesson81:pose81(m.pose),task:doorTask45?'door':tidyTask36?'tidy':'cup',crossing:doorTask45&&m.pose?footState45(m.pose.gait):null,sample:sample46,gap:sample46?gap46(m.pose).percent:null,near:!!m.focus,object:doorTask45?null:m.pose?.cup,wrist:m.pose?.W,target:tidyTask36?tidyGoal36:null,time:toTime21(m.t),duration:toTime21(D16),running:m.run,phase:m.phase,walk:walk?gait:-1,region,side,sel,layer:region?round(tween?tween.to:level):0,focus:ch[3],piece:walk?1:ch[4],grip:Math.round((m.pose?.grip||0)*100),ml:rig17.ml,distance:id('dist17').textContent,rate:m.rate,orbit:!!orbit23,
    edge:pair,sequence:!!rig17.plan.step,returning:!!m.returning,ok:rig17.plan.ok}
  },
  snapshot(){return [...targets].map(([key,a])=>[key,a[0]/w,a[1]/h])},

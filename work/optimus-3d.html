@@ -958,6 +958,44 @@ body.rf75 #view{mask-image:none!important;touch-action:none}
 @media(min-width:901px){#work80 #info80 small{flex-basis:auto}}
 @media(max-width:760px){#stage.learning80 #operation31{top:72px}#panel80 #info80 small{font-size:12px}}
 @media(min-width:901px) and (max-width:1080px){#work80 #wrist79{grid-template-columns:1fr 1fr 1fr}#work80 #wrist79 .set79 button{padding-inline:4px}}
+#motion81{margin-top:8px;border-block:1px solid #38515a;padding:8px 0;color:#dae9ed;line-height:1.46;font-size:13px}
+#motion81[hidden],#motion81 [hidden]{display:none!important}
+#choose81,#tools81,#motion81 [data-control81],#motion81 label{display:flex;align-items:center;gap:6px;min-width:0}
+#transport31 #motion81 button{margin:0;min-height:36px;padding:5px 12px;white-space:nowrap;flex:1;line-height:1.2}
+#transport31 #motion81 button[aria-pressed=true]{border-color:#79e0eb;background:#193740;color:#b1f3fa}
+#transport31 #motion81 #main81{background:#301e1b;color:#ffb296;border-color:#995849;flex:.8}
+#transport31 #motion81 #main81[aria-pressed=true]{background:#88ebca;color:#092522;border-color:#88ebca}
+#motion81 button:focus-visible,#motion81 input:focus-visible{outline:2px solid #ffda87;outline-offset:1px}
+#tools81{margin-top:7px;gap:14px}
+#motion81 [data-control81]{flex:1;max-width:525px}
+#motion81 label{flex:2;color:#ffda9b;font-variant-numeric:tabular-nums}
+#motion81 label b{font-size:12px;white-space:nowrap}
+#motion81 input{width:100%;margin:0;min-width:0;accent-color:#ffca82;touch-action:pan-y}
+#read81{flex:1;min-width:0;font-variant-numeric:tabular-nums}
+#sim81{color:#f3c88f;margin-right:8px}
+#warning81{margin-top:5px;color:#ffb79e;font-weight:600}
+#stage[data-hold81] #badge31{background:#402321;color:#ffe1bf;border-color:#fa966e}
+#transport31.comparing46 #motion81{grid-column:1/-1;grid-row:3}
+@media(max-width:920px){
+ #motion81{padding:6px 0;font-size:12px}
+ #tools81{display:block}
+ #motion81 [data-control81]{margin:0 0 5px;max-width:none}
+ #choose81,#motion81 [data-control81]{gap:4px}
+ #transport31 #motion81 button{padding:4px 3px;font-size:12px;min-height:38px}
+ #transport31 #motion81 #main81{flex:1.35}
+ #motion81 label{gap:3px}
+}
+@media(max-width:370px){
+ #choose81{display:grid;grid-template-columns:repeat(3,1fr)}
+ #motion81 [data-control81="foot"]{flex-wrap:wrap}
+ #motion81 [data-control81="foot"] label{min-width:112px}
+}
+#transport31 #motion81 #layer81{flex:0 0 auto;color:#ffdb9d;background:#34291d;border-color:#987443}
+#transport31 #motion81 #layer81[hidden]{display:none}
+@media(max-width:920px){#transport31 #motion81 #layer81{float:right;margin-left:8px}#tools81:after{content:"";display:table;clear:both}}
+@media(max-width:360px){#transport31 #motion81 [data-control81="foot"] button{padding-inline:2px}}
+@media(min-width:921px){#transport31.comparing46 #motion81 #choose81{max-width:none}}
+
 </style></head><body>
 <header><a class="brand" href="/" aria-label="Future Lab">FUTURE LAB</a><a class="home" href="optimus.html#guide"></a><nav id="tabs31" aria-label="Optimus">
 <button id="body31" data-mode="body"></button><button id="motion31" data-mode="demo"></button><button id="sensors31" data-mode="sense"></button><button id="wire31" data-mode="wire"></button><button id="ai73" aria-controls="lab73" aria-expanded="false">AI</button><button id="radio75" aria-controls="radioPanel75" aria-pressed="false" disabled>通訊</button></nav><button id="sources"></button><button id="lang"></button></header>
@@ -1111,6 +1149,19 @@ body.rf75 #view{mask-image:none!important;touch-action:none}
 </section>
 <div id="transport31" hidden>
 <div class="time31"><button id="play31"></button><button id="rew31" aria-label="Replay">↺</button><input id="seek31" type="range" min="0" max="20" value="0" step=".01" aria-label="動作進度 / Timeline"><output id="clock31"></output><button id="rate31">1×</button><button id="orbit31">360°</button><button id="settings31" aria-expanded="false"></button></div>
+<section id="motion81" hidden aria-label="動作連動 / Motion controls">
+ <div id="choose81">
+  <button data-watch81=""></button><button data-watch81="gear"></button><button data-watch81="wrist"></button><button data-watch81="foot"></button><button data-watch81="power"></button><button id="main81"></button>
+ </div>
+ <div id="tools81">
+  <div data-control81="gear" hidden><button data-r81="10">10:1</button><button data-r81="20">20:1</button><button data-r81="40">40:1</button></div>
+  <div data-control81="wrist" hidden><label>A <input id="a81" type="range" min="-10" max="10" value="0"></label><label>B <input id="b81" type="range" min="-10" max="10" value="0"></label><button id="zero81"></button></div>
+  <div data-control81="foot" hidden><button data-p81="0"></button><button data-p81="1"></button><button data-p81="2"></button><label><input id="load81" type="range" min="200" max="400" step="20" value="200"><b id="force81"></b></label></div>
+  <div data-control81="power" hidden><button data-c81="0.5">0.5 mm²</button><button data-c81="1">1 mm²</button><button data-c81="2">2 mm²</button></div>
+  <button id="layer81" hidden></button><div id="read81"><span id="sim81"></span><span id="effect81"></span></div>
+ </div>
+ <div id="warning81" role="status" hidden></div>
+</section>
 <section id="lesson46" hidden>
 <button id="try46"></button>
 <div id="compare46" hidden>
@@ -2885,7 +2936,7 @@ function startFilm(linked=null,held=null){
    if(linked&&(route32!==linked||!canPair54())){f.remove();surface31.hidden=true;return}
    actor=f.contentWindow.motionLab;if(!actor){f.remove();surface31.hidden=true;$('#tip span').textContent=tr('動作載入失敗，請重試','Motion unavailable · Retry');return}
    screenMode='demo';mounted=true;driving=true;filter=-1;focusedEdge=null;lastRead='';
-   actor.start();actor.trace(flowMask);actor.listen32(onLive32);if(cuts33.size)actor.stop();
+   actor.start();actor.trace(flowMask);actor.listen32(onLive32);if(cuts33.size)actor.stop();practice80.send81();
    if(held){restoreMotion58(held);return}
    paused58=null;
    if(linked){enterCup54();return}
@@ -2904,7 +2955,7 @@ function startFilm(linked=null,held=null){
    showTask46()
  };
  const task=held?.pose.task||(home36?'tidy':door45?'door':'cup');
- f.src='optimus.html?surface=motion&v=36'+(task==='tidy'?'&lesson=tidy':task==='door'?'&lesson=door'+((held?held.high:highSill45)?'&sill=high':''):'')+(en?'&lang=en':'')+'#cup';surface31.append(f)
+ f.src='optimus.html?surface=motion&v=81'+(task==='tidy'?'&lesson=tidy':task==='door'?'&lesson=door'+((held?held.high:highSill45)?'&sill=high':''):'')+(en?'&lang=en':'')+'#cup';surface31.append(f)
 }
 function playFilm(on){
  if(on&&cuts33.size)return;
@@ -2925,23 +2976,26 @@ function sampleFilm(force=false){
  }
  showcase=a;
  const beats=storyBeats45(),guided=home36||door45,beat=guided?beat36(a.time):-1;
- const key=[beat,a.sample,a.near,a.running,a.region,a.side,a.sel,a.layer,a.focus,a.piece,a.walk,a.phase,a.orbit,a.rate,en].join('|');
+ const key=[beat,a.sample,a.near,a.running,a.region,a.side,a.sel,a.layer,a.focus,a.piece,a.walk,a.lesson81?.left>a.lesson81?.right,a.phase,a.orbit,a.rate,en].join('|');
  if(key!==lastRead||force){
   lastRead=key;
   if(cut){
     if(zone!==a.region){focusedEdge=null;filter=-1}
     zone=a.region;side=a.side<0?'+':'-';stage=a.layer>2?3:a.layer;pick=clamp(a.sel-1,0,3)
   }else{
-    zone=guided?keyZone32(beats[beat][2]):keys.includes(a.focus)?a.focus:'head';stage=0;pick=guided?keyItem32(beats[beat][2]):clamp(a.piece-1,0,3);side=door45?(beats[beat][7]>0?'-':'+'):a.walk===4?'-':'+'
+    zone=guided?keyZone32(beats[beat][2]):keys.includes(a.focus)?a.focus:'head';stage=0;pick=guided?keyItem32(beats[beat][2]):clamp(a.piece-1,0,3);side=door45?(beats[beat][7]>0?'-':'+'):a.walk===4?'-':'+';
+    practice80.follow81(a);
   }
   mix=from=stage;timeStart=0;sync();request();
   const phase=guided?beats[beat][3+Number(en)]:a.walk>=0?tr(['測距','轉移重心','右腳跨步','換腳支撐','左腳跟進','站穩'],['Range','Balance','Right step','Transfer','Left step','Plant'])[a.walk]:tr(['辨識','規劃','伸手','對準','握住','提起'],['Locate','Plan','Reach','Align','Grip','Lift'])[a.phase];
   $('#badge31 span').textContent=cut?names(zone)+tr(' · 暫停',' · Held'):phase||'Optimus';
   $('#badge31').dataset.playing=a.running?'yes':'no';
   $('#play31').textContent=a.running?tr('Ⅱ 暫停','Ⅱ Pause'):a.sample===2?tr('調整再播','Lift & play'):a.time>=a.duration-.01?tr('↻ 重播','↻ Replay'):tr('▶ 播放','▶ Play');
+  if($('#play31').disabled)$('#play31').textContent=tr('已暫停','Held');
   $('#play31').setAttribute('aria-pressed',a.running);$('#rate31').textContent=a.rate+'×';$('#orbit31').disabled=!!a.region;$('#orbit31').setAttribute('aria-pressed',a.orbit)
  }
  // The motion clock clamps at its actual endpoint. Stopping it early can leave Replay one frame short.
+ practice80.readout81(a);
  if(door45)loadMeter45(a.crossing);
  $('#seek31').max=a.duration;$('#seek31').value=a.time;
  clock31.textContent=a.time.toFixed(1)+(small?'s':' / '+a.duration.toFixed(1)+'s');
@@ -4176,7 +4230,7 @@ function step(k,n,s,part=Math.max(0,limit(n)-1)){
 function reset(){
  grip73=freshGrip73();
  active36='';
- probe35=null;lastHand32='+';filter=-1;focusedEdge=null;cuts33.clear();armed33=false;lastFault33=null;repaired33=false;clear32();
+ probe35=null;lastHand32='+';filter=-1;focusedEdge=null;cuts33.clear();armed33=false;lastFault33=null;repaired33=false;clear32();practice80.reset81();
  detailRot=.34;detailElev=.21;detailZoom=1;rot=.28;elev=.045;zoom=1;
  if(mounted){returnHome35=false;actor.view('front');actor.seek(0);sampleFilm(true);return}
  screenMode='body';
@@ -4996,7 +5050,7 @@ function assembly80(state){
   });
   const bearing=rod(g,6,metal(3),2);
   return ()=>{
-   const [a,b]=state.blocked?[0,0]:state.travel;
+   const [a,b]=state.blocked&&!mounted?[0,0]:state.travel;
    const tilt=(a-b)*.020,flex=(a+b)*.022;
    palm.rotation.set(flex,0,tilt,'ZXY');
    joint.rotation.set(flex*.5,0,tilt);
@@ -5014,7 +5068,7 @@ function assembly80(state){
   const arm=rod(assembly,2.1,amber,3);
   return ()=>{
    const elapsed=Math.max(0,tick-state.start),time=.05*state.ratio;
-   const progress=state.ratio===10||state.blocked?0:reduce.matches?1:Math.min(1,elapsed/time);
+   const progress=mounted?1-Math.abs(1-state.liveTime%2):state.ratio===10||state.blocked?0:reduce.matches?1:Math.min(1,elapsed/time);
    const turn=progress*PI/2;
    out.rotation.z=turn;
    start.position.set(-55*Math.sin(turn*state.ratio),55*Math.cos(turn*state.ratio),-45);
@@ -5031,7 +5085,11 @@ function assembly80(state){
   const centre=rod(g,1.6,blue,0);centre(V(0,-72,0),V(0,26,0));
   const ring=make(push,new T.TorusGeometry(14,2,8,38),amber,3);ring.rotation.x=PI/2;ring.position.y=-24;
   const ref=dot(g,4.4,blue,0);ref.position.set(0,63,0);
-  return ()=>{push.position.z=(state.place-1)*55}
+  return ()=>{
+   push.position.z=(state.place-1)*55;
+   push.visible=!mounted||state.liveWeight>1;
+   push.scale.y=mounted?.78+.44*state.liveWeight/400:1
+  }
  }
  function power(g){
   const cell=part(g,3,127),board=part(g,1,137);cell.position.set(0,-39,0);board.position.set(0,67,0);
@@ -5053,7 +5111,7 @@ function assembly80(state){
      pos.needsUpdate=true;wire.geometry.computeBoundingSphere();prev=state.area
     }
     for(const t of ends)t.material=state.cut?red:metal(10);
-    lights.forEach((m,i)=>{m.visible=!state.cut;if(m.visible)m.position.copy(curve.getPointAt(((reduce.matches ? .24 : tick*.67)+i*.5)%1))})
+    lights.forEach((m,i)=>{m.visible=!state.cut;if(m.visible)m.position.copy(curve.getPointAt(((reduce.matches ? .24 : (mounted?state.liveTime:tick)*.67)+i*.5)%1))})
    }
   });
   return ()=>leads.forEach(f=>f())
@@ -5105,7 +5163,7 @@ function assembly80(state){
   knob.dispatchEvent(new Event('input',{bubbles:true}))
  }
  function begin(e){
-  if(state.mode!=='wrist'||state.blocked||e.clientX-canvas.getBoundingClientRect().left<split())return;
+  if(mounted||state.mode!=='wrist'||state.blocked||e.clientX-canvas.getBoundingClientRect().left<split())return;
   const p=locate(e);if(!p?.local||p.i!==0)return;
   const idx=+(p.local.x>0),v=state.travel[idx],k=idx?'B':'A';
   return dy=>{if(state.mode==='wrist')adjust(k,v+dy/4)}
@@ -5113,6 +5171,11 @@ function assembly80(state){
  function select(e){
   const p=locate(e);if(!p)return false;
   const {i,local}=p;
+  if(mounted){
+   if(state.mode==='power'&&p.wire)$('#main81').click();
+   else choose(i,true);
+   return true
+  }
   if(state.mode==='power'&&p.wire){$('#supply80').click();return true}
   if(state.mode==='gear'&&i===1&&pick===1){
    const next={10:20,20:40,40:10}[state.ratio];$('#ratio78 [data-ratio="'+next+'"]').click();return true
@@ -5127,8 +5190,134 @@ function assembly80(state){
 }
 
 const practice80=(()=>{
+ // Both presentations share the physical controls and main-feed fault.
+ const dock=$('#motion81'),trip=$('#main81'),warning=$('#warning81');
+ let watch='',load=200;
+ const shown81=()=>mounted&&actor?.drive81&&screenMode==='demo'&&!route32&&!probe35;
+ const mainOff81=()=>isCut33('torso3','torso1',0,arm33());
+ const write81=(el,s)=>{if(el.textContent!==s)el.textContent=s};
+ function reset81(){
+  Object.assign(state,{area:1,ratio:20,place:1,travel:[0,0],cut:false,start:tick});
+  load=200;watch='';stamp='';send81()
+ }
+ function send81(){
+  if(!mounted||!actor?.drive81)return;
+  state.cut=mainOff81();
+  actor.drive81({english:!!en,a:state.travel[0],b:state.travel[1],ratio:state.ratio,place:state.place,load,power:!state.cut,watch:shown81()?watch:''})
+ }
+ function follow81(a){
+  if(!shown81()||!watch||a.region)return;
+  const walking=a.lesson81.walking;
+  zone=watch==='gear'?(walking?'hip':'shoulder'):watch==='power'?'torso':watch;
+  side=watch==='foot'&&a.lesson81.left>a.lesson81.right||watch==='gear'&&walking&&a.lesson81.leg===1?'-':'+';
+  pick=watch==='gear'||watch==='power'?1:0
+ }
+ function readout81(a){
+  if(dock.hidden||!a?.lesson81)return;
+  const m=a.lesson81;
+  state.liveTime=a.time;
+  let line='';
+  const {area,ratio,travel:[x,y]}=state;
+  if(watch==='foot'){
+   const r=Math.round(m.right),l=load-r,dir=(state.place-1)*.05;
+   state.liveWeight=side==='+'?m.right:m.left;
+   const foot=n=>n+' N / '+(n*dir).toFixed(1)+' N·m';
+   line=tr('右 ','R ')+foot(r)+tr('　左 ',' · L ')+foot(l)
+  }else if(watch==='gear'){
+   const torque=(.24*ratio).toFixed(1);
+   line=tr('需 4 N·m，可用 ','Need 4 N·m · available ')+torque+' N·m · '+(ratio===10?tr('帶不動','Stalled'):ratio===40?tr('動作半速','Half pace'):tr('正常節拍','Normal pace'))
+  }else if(watch==='wrist'){
+   const cmd=x=>x>0?'+'+x*10+'%':x*10+'%';
+   line='A '+cmd(x)+'  B '+cmd(y)+' · '+(a.grip>0?tr('持物時限制腕角','Grip limits tilt'):x===0&&y===0?tr('同向屈伸，反向側偏','Together to flex, opposite to tilt'):x===y?tr('手掌屈伸','Flexion'):x===-y?tr('手掌側偏','Side tilt'):tr('屈伸與側偏','Flexion + tilt'))
+  }else if(watch==='power'){
+   const amps=state.cut?0:5;
+   line=tr('銅線來回 2 m · ','2 m copper loop · ')+amps+' A · '+tr('線損 ','heat ')+(amps*amps*2/(58*area)).toFixed(2)+' W'
+  }else line=tr('選一項調整動作，點機身可暫停拆解。','Pick a control or tap the body to pause and inspect.');
+  if(state.cut&&watch!=='power')line=tr('電池 → 配電板中斷，腿、手腕和手指失去驅動。','Battery feed open. Legs, wrist and fingers lose drive.');
+  write81($('#effect81'),line);
+ }
+ function film81(){
+  const show=!!shown81();
+  dock.hidden=!show;
+  if(!show){if(mounted)send81();stageEl.removeAttribute('data-hold81');return false}
+  send81();
+  const off=state.cut,stall=state.ratio===10,locked=cuts33.size>0;
+  state.mode=stage?'':watch;
+  state.blocked=locked?'power':'';
+  state.liveTime=showcase?.time||0;
+  stageEl.classList.toggle('learning80',!!state.mode);
+  stageEl.toggleAttribute('data-hold81',locked||stall);
+  host.hidden=true;stamp='';
+  for(const b of $$('#choose81 [data-watch81]')){
+   const k=b.dataset.watch81;
+   write81(b,k==='foot'?tr('腳掌','Feet'):k==='gear'?tr('減速比','Gear'):k?names[k][+en]:tr('跟隨','Auto'));
+   b.setAttribute('aria-pressed',String(k===watch))
+  }
+  for(const row of $$('#tools81 [data-control81]'))row.hidden=row.dataset.control81!==watch;
+  for(const [attr,val] of [['r81',state.ratio],['p81',state.place],['c81',state.area]]){
+   for(const b of $$('#motion81 [data-'+attr+']')){
+    const i=Number(b.dataset[attr]);
+    if(attr==='p81')write81(b,tr(['腳跟','中間','前掌'],['Heel','Mid','Toe'])[i]);
+    b.setAttribute('aria-pressed',String(i===val))
+   }
+  }
+  const layer=$('#layer81');
+  layer.hidden=!stage;
+  if(stage){write81(layer,$('#advance').textContent);layer.ariaLabel=layer.textContent}
+  write81($('#sim81'),tr('△ 教學推演','△ Simulation')+(state.ratio===40&&watch!=='gear'&&!off?' · ½×':''));
+  write81($('#zero81'),tr('回正','Center'));
+  write81($('#force81'),load+' N');
+  for(const [id,v,name] of [['a81',state.travel[0],tr('右腕推桿 A','Right wrist rod A')],['b81',state.travel[1],tr('右腕推桿 B','Right wrist rod B')],['load81',load,tr('雙腳總支撐力示意','Example total support')]]){
+   const el=$('#'+id);el.ariaLabel=name;el.value=v;el.setAttribute('aria-valuetext',id==='load81'?v+' N':v*10+'%')
+  }
+  for(const el of $$('#tools81 button,#tools81 input'))el.disabled=locked&&watch!=='power';
+  trip.setAttribute('aria-pressed',String(off));
+  write81(trip,off?tr('接回電源','Restore'):tr('斷電','Cut power'));
+  const note=off?tr('斷電定格供檢視。實機能否站穩或握住物品未知。接回後按播放。','Frozen for inspection. Actual balance and grip are unknown. Restore power, then play.'):
+   locked?tr('還有線路中斷，請在接線處修復。','Repair remaining open lines in Wiring.'):
+   stall?tr('扭力不足，已暫停。改選 20:1 或 40:1 再播放。','Not enough torque. Select 20:1 or 40:1, then play.'):
+   watch==='foot'?tr('支撐力按步態分配。前後移 5 cm，力矩會改變。屈膝幅度為示意。','Load follows stance. Shift 5 cm to change ankle moment. Knee bend is illustrative.'):'';
+  warning.hidden=!note;write81(warning,note);
+  for(const id of ['play31','rew31','seek31','water31','far31','center31'])$('#'+id).disabled=locked||stall;
+  if(state.mode)$('#operation31').textContent=tr('點零件暫停拆解','Tap to pause & open');
+  readout81(showcase);return true
+ }
+ function refresh81(){
+  if(!mounted||!actor)return;
+  send81();sampleFilm(true);requestPose()
+ }
+ for(const b of $$('#choose81 [data-watch81]'))b.onclick=()=>{
+  watch=b.dataset.watch81;
+  if(stage&&!cuts33.size)actor.choose(zone,side==='+'?-1:1,0,1);
+  refresh81()
+ };
+ for(const [attr,key] of [['r81','ratio'],['p81','place'],['c81','area']]){
+  for(const b of $$('#motion81 [data-'+attr+']'))b.onclick=()=>{move(key,+b.dataset[attr]);refresh81()}
+ }
+ function slider81(){
+  if(cuts33.size)return;
+  state.travel=[+$('#a81').value,+$('#b81').value];load=+$('#load81').value;
+  write81($('#force81'),load+' N');
+  for(const id of ['a81','b81','load81']){
+   const el=$('#'+id);el.setAttribute('aria-valuetext',id==='load81'?el.value+' N':el.value*10+'%')
+  }
+  send81();readout81(actor.read());requestPose()
+ }
+ for(const el of $$('#tools81 input'))el.oninput=slider81;
+ $('#zero81').onclick=()=>{state.travel=[0,0];refresh81()};
+ $('#layer81').onclick=()=>{if(stage)step(zone,(stage+1)%4,side)};
+ trip.onclick=()=>{
+  const e=edge32('torso3','torso1',0),d=arm33(),id=cid33(e,d);
+  if(cuts33.has(id))restore33(id);
+  else{
+   actor.stop();driving=false;
+   const entry={e,d};cuts33.set(id,entry);lastFault33=entry;repaired33=false
+  }
+  refresh81()
+ };
+
  const host=$('#work80'),panel=$('#panel80'),live=$('#live80'),single=$('#single80'),cut=$('#supply80');
- const state={mode:'',area:1,cut:false,ratio:10,place:1,travel:[0,0],start:0,progress:0};
+ const state={mode:'',area:1,cut:false,ratio:20,place:1,travel:[0,0],start:0,progress:0};
  const names={power:['配電','Power'],foot:['足部受力','Foot load'],gear:['減速比','Gearing'],wrist:['手腕','Wrist']};
  let isolated=false,rig=null,stamp='',topic='';
  function move(k,v){
@@ -5168,7 +5357,7 @@ const copper76=(()=>{
    'Published reference for standard annealed copper at 20 °C · density 8.89 g/cm³, resistivity ≈ 1/58 Ω·mm²/m. Mass = density × length × area. Resistance = resistivity × length / area, here '+(ohms*1000).toFixed(2)+' mΩ. Heating = current² × resistance. Each bar uses its own maximum. Copper only. Contacts, insulation and temperature rise are excluded. Switching branches does not change the fixed comparison load. Actual Optimus gauge, current, materials and costs are unknown. This example cannot size a wire or price a harness.'))
  }
  for(const b of choices)b.onclick=()=>{area=Number(b.dataset.area);move("area",area);update()};
- return isOpen=>{lesson.hidden=false;opened=isOpen;update()}
+ return isOpen=>{lesson.hidden=false;opened=isOpen;area=state.area;update()}
 })();
 
  // Two equal vertical loads can yield different moments. This is an isolated static example.
@@ -5322,6 +5511,7 @@ function wrist79(panel){
   return zone==='wrist'?'wrist':''
  }
  function render(){
+  if(film81())return;
   const s=!radio75.active&&!grip73.open&&!probe35&&!mounted&&!loadFail&&screenMode==='body'&&(!active36||['power','frame','drive'].includes(active36))&&!phase39();
   const key=s?match():'';
   host.hidden=!s;
@@ -5375,7 +5565,7 @@ function wrist79(panel){
   try{chooseLine33(e,d)}finally{armed33=arm}
   sync();requestPose()
  };
- return {render,get active(){return !!state.mode},draw(...args){(rig??=assembly80(state)).draw(...args)},tap(e){return rig?.select(e)},begin(e){return rig?.begin(e)}}
+ return {render,readout81,send81,follow81,reset81,get active(){return !!state.mode},draw(...args){(rig??=assembly80(state)).draw(...args)},tap(e){return rig?.select(e)},begin(e){return rig?.begin(e)}}
 })();
 init();
 })();
