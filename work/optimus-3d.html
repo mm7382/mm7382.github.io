@@ -722,9 +722,104 @@ nav.controls.reading51 #retry51{color:#ffce97;border-color:#8b704f}
 @media(max-width:980px){#lab73:not([hidden]){grid-template-columns:1fr}#lab73 .remote73{border:0;border-top:1px solid #404651}#lab73>div{padding:10px 15px}#lab73 .row73{flex-wrap:wrap}#lab73 button{min-height:42px}#lab73 .chain73{margin-block:8px}}
 @media(max-width:760px){#tabs31 button{padding-inline:3px!important;font-size:clamp(12px,3.2vw,14px)!important}#lab73 #title73{font-size:15px}#lab73 #badge73,#lab73 .chain73 small{font-size:11px}#lab73 .chain73 button{font-size:13px}#lab73>div{padding:9px 12px}#lab73 #reading73{font-size:13px}#lab73 button{padding:7px 9px}#lab73 #what73{margin-top:5px}#lab73 .row73{gap:7px}#desk:has(#lab73:not([hidden])) #stage{height:clamp(340px,44svh,509px)}}
 @media(max-width:370px){#tabs31 button{font-size:11px!important}#lab73 .row73{gap:4px}#lab73 .chain73 button{font-size:12px}#lab73 .ops73{gap:5px}#lab73 #badge73{max-width:102px}#lab73 .ops73 button{font-size:12px}}
+
+/* The antenna study reuses the anatomy canvas and its camera. */
+#tabs31 #radio75{color:#cdbbff}
+#tabs31 #radio75[aria-pressed=true]{border-color:#c9afff}
+#rfFromAI{color:#d1baff!important}
+#radioPanel75[hidden],#radioView75[hidden]{display:none!important}
+body.rf75 main{display:block}
+body.rf75 #desk{display:grid;grid-template-columns:minmax(0,1fr) clamp(360px,31vw,490px);background:#13171b;align-items:stretch}
+body.rf75 #desk>:not(#stage):not(#radioPanel75),body.rf75 #readout,body.rf75 #stage>:not(#view):not(.pane:first-child):not(#radioView75):not(#busy),body.rf75 #stage .name,body.rf75 #ground34,body.rf75 #stage:after{display:none!important}
+body.rf75 #desk #stage{display:block;position:relative;min-width:0;height:auto;min-height:clamp(588px,calc(100svh - 62px),935px);background:#241d19;isolation:isolate}
+body.rf75 #stage .pane:first-child{position:absolute;inset:0;width:100%;height:100%;background-size:cover;background-position:center center}
+body.rf75 #view{mask-image:none!important;touch-action:none}
+#radioView75,#rfOverlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+#radioView75{background:linear-gradient(180deg,#100d0aa6,transparent 18%,transparent 75%,#080a0dbf)}
+#rfOverlay{overflow:hidden;filter:drop-shadow(0 1px 2px #0d121c)}
+#rfOverlay>path{fill:none;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:7 6;opacity:.21}
+#rfPathOut{stroke:#60effd}
+#rfPathIn{stroke:#ceadff}
+#rfOverlay[data-phase=tx] #rfPathOut,#rfOverlay[data-phase=rx] #rfPathIn{opacity:1;stroke-width:3}
+#rfHead{position:absolute;left:clamp(14px,2.25vw,35px);top:18px;text-shadow:0 1px 7px #100b0c}
+#rfHead small{display:block;font:700 11px/1.6 ui-monospace,monospace;letter-spacing:.14em;color:#ffd7a9}
+#rfHead strong{display:block;font-size:clamp(18px,1.75vw,26px);font-weight:700}
+#rfTools,#rfSteps,#rfLabels button{position:absolute;z-index:5;display:flex;align-items:center;pointer-events:auto}
+#rfTools{top:16px;right:16px;gap:5px}
+#rfSteps{left:50%;bottom:19px;transform:translateX(-50%);background:#1b1918e8;border:1px solid #ffeacf57;box-shadow:0 6px 24px #0004;border-radius:12px;padding:4px}
+#rfLayers{display:flex;gap:3px}
+#radioView75 button,#radioPanel75 button{min-height:40px;padding:6px 12px;font-weight:600;font-size:14px;line-height:1.45;font-family:inherit;font-size:14px;line-height:1.42;font-weight:620;color:#f7f3ed;border-radius:8px;border:1px solid #ffffff35;background:#ffffff05;cursor:pointer}
+#rfTools button,#rfSteps>button{font-size:21px;min-width:40px;padding:4px;background:#161618da}
+#rfSteps button{border:1px solid transparent;white-space:nowrap}
+#rfLayers button[aria-pressed=true]{background:#ffe6bd1d;color:#ffcf8b;border-color:#f2ba69a0}
+#rfLabels button{transform:translate(-50%,-50%);gap:6px;white-space:nowrap;padding:5px 11px;color:#fff;background:#191713ef;box-shadow:0 3px 10px #1008074d;border:1px solid #eadfd095}
+#rfLabels b{color:var(--proof);font:700 16px/1 system-ui}
+#rfLabels button[aria-pressed=true]{border-color:var(--proof);box-shadow:0 0 0 2px #150f0e99,0 0 12px color-mix(in srgb,var(--proof) 38%,transparent)}
+#radioPanel75{position:relative;z-index:5;background:radial-gradient(ellipse 95% 40% at 20% 0,#39312a88,transparent),linear-gradient(155deg,#222121,#12151a 80%);border-left:1px solid #eec69b42;padding:clamp(16px,1.6vw,29px);display:flex;flex-direction:column;justify-content:center;gap:12px;min-width:0;color:#f6f0e9;font-size:14px;line-height:1.52}
+#rfTop,#radioPanel75 .rfMeter,#rfGrip,#rfEvidence>div,#rfLegend>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#rfTop h2{font-size:clamp(19px,1.62vw,27px);line-height:1.32;margin:0;color:#fff7ea}
+#rfTop #rfExit{font-size:13px;white-space:nowrap;min-height:36px;padding:5px 9px}
+#rfLink{display:grid;grid-template-columns:72px minmax(0,1fr) 72px;align-items:center;border-block:1px solid #ffffff22;padding-block:6px;gap:5px}
+#radioPanel75 #rfLink button{background:none;border:0;padding:4px 0}
+#rfLink button svg{margin:auto;display:block;width:45px;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;stroke:currentColor}
+#rfLink button span{font-size:13px}
+#rfLanes{display:grid;gap:1px}
+#rfLanes button{--stream:#64e6fa;color:var(--stream)!important;display:grid;gap:7px;justify-items:center}
+#rfLanes #rfRx{--stream:#c9a9fc}
+#rfLanes i{height:2px;width:94%;position:relative;background:repeating-linear-gradient(90deg,currentColor 0 5px,transparent 5px 9px)}
+#rfLanes i:before{content:'';position:absolute;right:-1px;top:-4px;width:8px;height:8px;border-top:2px solid;border-right:2px solid;transform:rotate(45deg)}
+#rfRx i{transform:rotate(180deg)}
+#rfLanes i:after{content:'';position:absolute;top:-3px;width:12px;height:8px;border-radius:2px;background:#fff;box-shadow:0 0 11px 3px currentColor;opacity:0;left:calc(var(--packet,0) * (100% - 12px))}
+#radioPanel75[data-phase=tx] #rfTx i:after,#radioPanel75[data-phase=rx] #rfRx i:after{opacity:1}
+#radioPanel75[data-phase=ai] #rfCloud{color:#ffd093;text-shadow:0 0 9px #ffb351}
+#radioPanel75[data-phase=offline] #rfLanes i{background:linear-gradient(90deg,#fa9774 40%,transparent 40% 60%,#fa9774 60%);color:#fa9774}
+#radioPanel75[data-phase=offline] #rfLanes i:after{content:'×';font-size:18px;display:grid;place-content:center;left:45%;opacity:1;box-shadow:none;background:none}
+#rfStatus strong,#rfStatus span{display:block}
+#rfStatus strong{color:#91e5c9;font-size:16px}
+#radioPanel75[data-phase=offline] #rfStatus strong{color:#ffab91}
+#rfStatus span,#rfEvidence p{color:#e0dfdd;margin:3px 0 0;font-size:14px}
+#radioPanel75 .rfMeter{font-weight:600}
+#radioPanel75 output{color:#ffcc87;font-size:21px;font-weight:700;font-variant-numeric:tabular-nums}
+#rfDelay{width:100%;min-width:0;height:30px;cursor:pointer;accent-color:#ffbc65;margin:-10px 0;background:none;touch-action:pan-y}
+#rfRTT{font-size:13px;color:#c9c6c0;line-height:1.5;font-variant-numeric:tabular-nums}
+#rfActions{display:grid;grid-template-columns:1.05fr 1fr;gap:9px}
+#rfActions button{min-height:45px}
+#rfActions #rfSend{color:#1a1510;background:#ffcb87;border-color:transparent}
+#rfActions #rfPower{color:#ffa486;border-color:#f98b6c;background:#612f251f}
+#rfActions #rfPower[aria-pressed=true]{color:#99efd3;border-color:#79dcbb}
+#rfGrip{background:#91e5c90a;border:1px solid #91e5c93a;border-radius:9px;padding:8px 10px;color:#b2e8d7;font-size:13px;white-space:pre-line}
+#rfGrip button{font-size:13px;padding:6px 9px;white-space:nowrap}
+#rfEvidence{padding-top:12px;border-top:1px solid #ffffff29}
+#rfEvidence strong{font-size:17px}
+#rfEvidence em{font-style:normal;font-size:13px;color:var(--proof)}
+#rfEvidence a{color:#b9d8fa;font-size:13px;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:6px 0}
+#rfLegend{margin-top:2px;color:#c7c2bd}
+#rfLegend>div{justify-content:flex-start;flex-wrap:wrap;gap:4px 15px;font-size:12px;font-weight:600}
+#rfLegend small{display:block;margin-top:5px;font-size:12px;line-height:1.55}
+#radioView75 button:disabled,#radioPanel75 button:disabled{opacity:.5;cursor:default}
+#radioView75 button:enabled:hover,#radioPanel75 button:enabled:hover{filter:brightness(1.18);border-color:#ffc885}
+#radioPanel75 :focus-visible,#radioView75 button:focus-visible{outline:2px solid #ffce86;outline-offset:2px}
+@media(max-width:1100px){#tabs31{gap:9px}#tabs31 button{padding-inline:4px;font-size:13px}}
+@media(max-width:930px){body.rf75 #desk{display:block}body.rf75 #desk #stage{height:clamp(367px,54svh,606px);min-height:0}#radioPanel75{padding:14px 18px;border:0;border-top:1px solid #c2a27b61;gap:10px}#rfLink{grid-template-columns:80px 1fr 80px}#rfLabels button{min-height:36px;font-size:13px;padding:4px 8px}#rfHead{top:10px}#rfTools{top:8px;right:10px}#rfSteps{bottom:10px}#rfSteps button{padding:5px 8px;font-size:13px}#rfSteps>button{font-size:20px;min-width:33px}#rfStatus span{margin-top:1px}#rfLegend>div{gap:5px 12px}}
+@media(max-width:760px){#tabs31{justify-content:space-between;gap:1px}#tabs31 button{font-size:clamp(11px,3.15vw,14px)!important;padding-inline:2px!important}}
+@media(max-width:500px){body.rf75 #desk #stage{height:clamp(340px,46svh,474px)}#rfHead small{font-size:10px}#rfHead strong{font-size:16px}#rfTools button{min-width:36px;min-height:36px}#rfLabels button{padding:4px 6px;min-height:33px;gap:4px;font-size:12px}#rfLabels b{font-size:13px}#rfSteps button{padding:4px 7px;font-size:12px;min-height:37px}#rfSteps>button{min-width:30px;font-size:19px}#radioPanel75{padding:12px 14px}#rfTop h2{font-size:19px}#rfLink{padding-block:3px;grid-template-columns:63px 1fr 68px}#rfLink button span{font-size:12px}#rfActions button{padding-inline:6px}#rfGrip{padding:6px 9px}}
+@media(max-width:380px){#rfSteps button{padding-inline:4px}#rfTop h2{font-size:17px}#tabs31 button{font-size:11px!important;padding-inline:1px!important}#rfLayers{gap:1px}}
+@media(prefers-reduced-motion:reduce){#rfLanes i:after{left:45%}}
+#rfHead small{letter-spacing:.04em;text-shadow:0 0 6px #000,0 1px 2px #000}
+#stage #markers button[data-id=antenna75]{border-color:#ffbd66ed;background:#191717ed;color:#ffcd95;white-space:nowrap}
+#lab73 .ops73{flex-wrap:wrap}
+#rfFromAI{grid-column:1/-1}
+#rfHead{max-width:calc(100% - 160px)}
+#rfHead strong{display:block}
+#rfHead small{display:block;line-height:1.3}
+#rfEvidence a:focus-visible{outline:2px solid #ffc778}
+@media(max-width:500px){#rfHead{max-width:calc(100% - 147px)}#rfHead small{font-size:10px;letter-spacing:0}#stage #markers button[data-id=antenna75]{padding:4px 6px;font-size:11px}}
+
+#rfLabels [data-device=pcb]{background:#211c18ed}
+
 </style></head><body>
 <header><a class="brand" href="/" aria-label="Future Lab">FUTURE LAB</a><a class="home" href="optimus.html#guide"></a><nav id="tabs31" aria-label="Optimus">
-<button id="body31" data-mode="body"></button><button id="motion31" data-mode="demo"></button><button id="sensors31" data-mode="sense"></button><button id="wire31" data-mode="wire"></button><button id="ai73" aria-controls="lab73" aria-expanded="false">AI</button></nav><button id="sources"></button><button id="lang"></button></header>
+<button id="body31" data-mode="body"></button><button id="motion31" data-mode="demo"></button><button id="sensors31" data-mode="sense"></button><button id="wire31" data-mode="wire"></button><button id="ai73" aria-controls="lab73" aria-expanded="false">AI</button><button id="radio75" aria-controls="radioPanel75" aria-pressed="false" disabled>通訊</button></nav><button id="sources"></button><button id="lang"></button></header>
 <main><div id="desk">
 <div id="stage">
 <div class="pane"><div id="ground34" aria-hidden="true"><i></i><i></i></div><div class="name"><span>FUTURE LAB</span><b>Optimus</b><small id="typeA"></small></div></div>
@@ -738,7 +833,39 @@ nav.controls.reading51 #retry51{color:#ffce97;border-color:#8b704f}
  <div role="status" aria-atomic="true"><strong id="loading42">載入 Optimus　/　Loading 3D model…</strong><p id="loadInfo42" hidden></p></div>
  <button type="button" id="read42" hidden></button><button type="button" id="retry42" hidden></button>
  <button type="button" id="source42" aria-controls="refs" aria-haspopup="dialog" hidden></button>
-</div></div></div>
+</div></div>
+<div id="radioView75" hidden>
+ <svg id="rfOverlay" aria-hidden="true">
+  <defs><marker id="rfTip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#60effd"/></marker><marker id="rfBack" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#ceadff"/></marker></defs>
+  <g id="rfLeads"></g>
+  <path id="rfPathOut" marker-end="url(#rfTip)"/><path id="rfPathIn" marker-end="url(#rfBack)"/>
+  <circle id="rfPulse" r="5" stroke="#fff" stroke-width="1.3"/>
+ </svg>
+ <div id="rfHead"><small>OPTIMUS　/　RF</small><strong></strong></div>
+ <div id="rfTools"><button id="rfMinus">−</button><button id="rfPlus">+</button><button id="rfRotate">↺</button></div>
+ <div id="rfLabels"></div>
+ <div id="rfSteps"><button id="rfPrev">‹</button><div id="rfLayers"></div><button id="rfNext">›</button></div>
+</div>
+</div>
+<section id="radioPanel75" aria-labelledby="rfTitle" hidden>
+ <div id="rfTop"><h2 id="rfTitle"></h2><button id="rfExit"></button></div>
+ <div id="rfLink">
+  <button id="rfNode" data-rf="a"><svg viewBox="0 0 48 44" aria-hidden="true"><path d="M24 16L15 38H33L24 16M19 30H29M11 7Q2 16 11 25M37 7Q46 16 37 25M16 11Q11 16 16 21M32 11Q37 16 32 21"/><circle cx="24" cy="16" r="3"/></svg><span></span></button>
+  <div id="rfLanes">
+   <button id="rfTx"><span></span><i></i></button>
+   <button id="rfRx"><i></i><span></span></button>
+  </div>
+  <button id="rfCloud"><svg viewBox="0 0 48 44" aria-hidden="true"><path d="M16 35H11A9 9 0 0 1 10 17A14 14 0 0 1 37 16A10 10 0 0 1 38 35H32M18 23H30V35H18ZM15 26H18M15 31H18M30 26H33M30 31H33M22 20V23M26 20V23M22 35V38M26 35V38"/></svg><span></span></button>
+ </div>
+ <div id="rfStatus" role="status" aria-atomic="true"><strong></strong><span></span></div>
+ <div class="rfMeter"><label for="rfDelay"></label><output for="rfDelay"></output></div>
+ <input id="rfDelay" type="range" min="0" max="2500" step="50" value="300">
+ <div id="rfRTT"></div>
+ <div id="rfActions"><button id="rfSend"></button><button id="rfPower"></button></div>
+ <div id="rfGrip"><span></span><button id="rfAdjust"></button></div>
+ <div id="rfEvidence"><div><strong></strong><em></em></div><p></p><a rel="noopener noreferrer" target="_blank"></a></div>
+ <footer id="rfLegend"><div></div><small></small></footer>
+</section>
 <section id="lab73" aria-labelledby="title73" hidden>
  <div class="loop73">
   <div class="row73">
@@ -766,7 +893,7 @@ nav.controls.reading51 #retry51{color:#ffce97;border-color:#8b704f}
    <button type="button" id="net73"><i aria-hidden="true"></i><span></span></button>
   </div>
   <p id="connection73" role="status"></p>
-  <div class="ops73"><button id="goal73"></button><button id="learn73"></button><button id="reset73"></button></div>
+  <div class="ops73"><button id="goal73"></button><button id="learn73"></button><button id="reset73"></button><button id="rfFromAI"></button></div>
   <p id="experience73" role="status"></p>
   <details id="details73"><summary></summary>
    <p id="transport73"></p><p id="basis73"></p>
@@ -1152,6 +1279,7 @@ function sync(){
  saveView71()
 }
 function saveView71(){
+ if(radio75.active){radio75.updateAddress();return}
  if(!initializing42){let q=new URLSearchParams();if(home36&&mounted)q.set('lesson','tidy');if(door45&&mounted){q.set('lesson','door');if(showcase?.sample)q.set('gap',showcase.sample);if(highSill45)q.set('sill','high')}if(active36)q.set('system',active36);if(probe35&&screenMode==='sense')q.set('check',probe35.k+(probe35.d==='-'?'-l':'-r'));if(armed33)q.set('lab','fault');else if(grip73.open)q.set('lab','ai');if(screenMode!=='body')q.set('mode',screenMode);
  const extra=screenMode==='sense'&&$('[data-deep][aria-pressed=true]');
  if(extra)q.set('extra',extra.dataset.deep);
@@ -1438,7 +1566,14 @@ function drawPane(v){
    dot(b,tone,small?2.9:3.7)
   }
  }
- if(q>.06&&a.x>left&&a.x<left+pw&&a.y>top-12&&a.y<H-bottom+10)dot(a,tone,4);
+ if(j===0&&!stage&&q<.05&&screenMode==='body'&&!grip73.open&&!armed33&&!cuts33.size&&!active36&&!probe35&&zoom<=1.25&&Math.cos(rot)>.3&&pw>156){
+   const point=project(V(135,1066,68)),x=pw*(wide?.823:.811),y=wide?H*.218:Math.max(91,H*.227);
+   if(point.x>8&&point.x<pw-8&&point.y>62){
+    line(point,{x,y},'#ffbd66');dot(point,'#ffbd66',3.4);
+    tag('antenna75',0,x,y,tr('△ 天線','△ Radio'),tr('拆開天線和通訊板，工程推測','Inspect the antenna and radio, inferred'),()=>radio75.open(false,true))
+   }
+  }
+  if(q>.06&&a.x>left&&a.x<left+pw&&a.y>top-12&&a.y<H-bottom+10)dot(a,tone,4);
  const narrow=pw<370;v.pickDisks=[];
  for(let i=0;i<4;i++){
   const part=v.parts[i],f=clamp(mix-(i<2?i:2),0,1);part.visible=f>.012;if(!part.visible)continue;
@@ -1511,6 +1646,7 @@ let posePending=false;
 function requestPose(){posePending=true;request()}
 function draw(now){
  raf=0;if(!ready)return;
+ if(radio75.active){radio75.frame(now);return}
  if(driving&&lastTick)tick+=Math.min(.11,Math.max(0,(now-lastTick)*.001));lastTick=now;
  if(driving&&!document.hidden&&inView31){if(!posePending&&!timeStart&&nextDraw31>now){request();return}nextDraw31=now+30;request()}
  posePending=false;
@@ -2424,13 +2560,13 @@ function resetTrial73(goal){
  if(!Object.hasOwn(s.guesses,goal))return;
  s.target=goal;s.start=s.force=s.guesses[goal];s.steps=0
 }
-function adjust73(){
+function adjust73(onsite=false){
  const s=grip73;
  if(blocked73())return;
- if(s.force===s.target){resetTrial73(s.target);s.message='retry';point73('touch');return}
+ if(s.force===s.target){resetTrial73(s.target);s.message='retry';if(onsite!==true)point73('touch');return}
  s.previous=s.force;
  s.force+=clamp(s.target-s.force,-2,2);s.steps++;s.message='adjust';
- point73('pull')
+ if(onsite!==true)point73('pull')
 }
 function practice73(){
  const s=grip73;
@@ -2529,7 +2665,7 @@ function renderControls31(){
  $('#more').textContent=screenMode==='wire'?tr('收起接線','Hide wiring'):tr('展開接線','Show wiring');
  if(mounted)$('#tip span').textContent=stage?tr('姿勢已保留 · 播放可繼續','Pose held · Play to resume'):tr('點機身暫停拆解','Tap to pause & open');
  else if(small)$('#tip span').textContent=tr('點機身拆解 · 拖曳旋轉','Tap to open · Drag to orbit');
- sensorDOM();drawNetwork();cableDOM();mechanism31();renderFault33();renderProbe35();showMap36();renderCase39();story36();status37();renderGrip73();
+ sensorDOM();drawNetwork();cableDOM();mechanism31();renderFault33();renderProbe35();showMap36();renderCase39();story36();status37();renderGrip73();radio75.render();
 }
 // A manual visit to anatomy may suspend one paused example. Keep only
 // plain data after removing the frame. The parent owns the current faults.
@@ -2548,6 +2684,7 @@ function restoreMotion58(held){
  sampleFilm(true);request();revealPose45(true)
 }
 function setMode31(next,remember=true){
+ if(radio75.active)radio75.leave(false);
  grip73.open=false;
  if(next==='body'&&mounted)paused58=remember?remember58():null;
  active36='';
@@ -3973,7 +4110,7 @@ $('#turn').onclick=()=>{if(mounted){actor.view('turn');return}rot+=PI;request()}
 $('#minus').onclick=()=>resizeBy(1/1.18);$('#plus').onclick=()=>resizeBy(1.18);$('#reset').onclick=reset;
 $('#advance').onclick=()=>step(zone,(stage+1)%4,side);
 $('#lang').onclick=()=>{en=!en;sync();request()};
-$('#typeB').onclick=$('#sources').onclick=sourceBox;
+$('#typeB').onclick=sourceBox;$('#sources').onclick=function(e){if(!radio75.active)return sourceBox.call(this,e);$('#rfEvidence a').focus()};
 $('#sources').setAttribute('aria-haspopup','dialog');
 $('#close').onclick=()=>$('#refs').close();
 $('#refs').addEventListener('close',()=>{sourceTrigger37?.focus({preventScroll:true});sourceTrigger37=null});
@@ -4065,6 +4202,7 @@ read42.onclick=()=>{
  else target.scrollIntoView({block:'center',behavior:'instant'})
 };
 function failed(state){
+ if(radio75.active)radio75.leave(false);
  clearTimeout(loadingTimer42);
  ready=false;loadFail=true;
  if(raf){cancelAnimationFrame(raf);raf=0}
@@ -4077,7 +4215,7 @@ function show42(){
  clearTimeout(loadingTimer42);
  gl.autoClear=false;gl.setClearColor(0x000000,0);gl.setScissorTest(true);
  flushLocation51();
- resize();loadFail=false;ready=true;lastTick=0;posePending=true;
+ resize();loadFail=false;ready=true;lastTick=0;posePending=true;radio75.render();
  draw(performance.now());
  shield42(false);
  if(sourceTrigger37===source42||sourceTrigger37===proof51)sourceTrigger37=$('#typeB');
@@ -4113,6 +4251,7 @@ async function init(){
    new IntersectionObserver(([i])=>{inView31=i.isIntersecting;if(inView31){lastTick=0;request()}}).observe(stageEl);
    // A choice made during loading overrides the guide's initial destination.
    if(readIntent51){sync();request();return}
+   if(query.get('lab')==='radio'){radio75.open(true);return}
    if(query.has('at')&&['demo','wire','sense'].includes(mode)){returnScene=true;startFilm()}
    else if(mode==='demo')startFilm();
    else if(direct){sync();request()}
@@ -4122,6 +4261,531 @@ async function init(){
    if(mode==='sense'&&!returnScene)restorePanel71()
  }catch(e){console.error(e);failed(!gl||prepared42?'unsupported':'missing')}
 }
+function makeRF75(T,metal){
+ // Illustrative RF hardware. Each detachable layer batches surfaces by finish.
+ const pcb=new T.Group(),shield=new T.Group(),antenna=new T.Group(),trace=new T.Group();
+ const V=(x,y,z)=>new T.Vector3(x,y,z),pi=Math.PI;
+ const batches=new Map();
+ function bake(group,id,g,x=0,y=0,z=0){
+  if(!batches.has(group))batches.set(group,new Map());
+  const bins=batches.get(group);
+  if(!bins.has(id))bins.set(id,{pos:[],nor:[],idx:[]});
+  const {pos,nor,idx}=bins.get(id),base=pos.length/3;
+  const {position:p,normal:n}=g.attributes;
+  for(let i=0;i<p.count;i++){
+   pos.push(x+p.getX(i),y+p.getY(i),z+p.getZ(i));
+   nor.push(n.getX(i),n.getY(i),n.getZ(i));
+  }
+  if(g.index){for(const k of g.index.array)idx.push(base+k)}
+  else for(let i=0;i<p.count;i++)idx.push(base+i);
+  g.dispose()
+ }
+ const block=(group,id,x,y,z,w,h,d,angle=0)=>bake(group,id,new T.BoxGeometry(w,h,d).rotateZ(angle),x,y,z);
+ const disc=(group,id,x,y,z,r,h,sides=16)=>bake(group,id,new T.CylinderGeometry(r,r,h,sides).rotateX(pi/2),x,y,z);
+ function slab(group,id,x,y,z,w,h,d,r,bevel=.24){
+  const a=w/2-bevel,b=h/2-bevel,s=new T.Shape();
+  s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.quadraticCurveTo(a,-b,a,-b+r);
+  s.lineTo(a,b-r);s.quadraticCurveTo(a,b,a-r,b);
+  s.lineTo(-a+r,b);s.quadraticCurveTo(-a,b,-a,b-r);
+  s.lineTo(-a,-b+r);s.quadraticCurveTo(-a,-b,-a+r,-b);
+  bake(group,id,new T.ExtrudeGeometry(s,{depth:d-2*bevel,bevelThickness:bevel,bevelSize:bevel,bevelSegments:2,curveSegments:3}),x,y,z-d/2+bevel)
+ }
+ function line(id,points,width=.52,z=2.055){
+  for(let i=1;i<points.length;i++){
+   const [a,b]=points[i-1],[x,y]=points[i];
+   block(pcb,id,(a+x)/2,(y+b)/2,z,Math.hypot(x-a,y-b)+.12,width,.08,Math.atan2(y-b,x-a))
+  }
+ }
+ function fastener(group,x,y,z){
+  disc(group,3,x,y,z+.55,3.45,1.1);
+  disc(group,4,x,y,z+1.6,2.7,1.05);
+  disc(group,1,x,y,z+2.2,1.32,.18,6)
+ }
+ function coax(group,x,y,z){
+  disc(group,3,x,y,z+1,5,2,6);
+  disc(group,10,x,y,z+3.3,4.3,2.8,6);
+  disc(group,1,x,y,z+5.15,3.5,1.1);
+  disc(group,10,x,y,z+6.35,3.9,1.54);
+  disc(group,10,x,y,z+8.3,3.1,2.4);
+  return V(x,y,z+9.5)
+ }
+ slab(pcb,7,0,0,0,112,83,4,5.5,.55);
+ for(const x of [-49,49])for(const y of [-34.5,34.5]){
+  disc(pcb,10,x,y,2.16,4.8,.32);fastener(pcb,x,y,2.32);
+  disc(pcb,3,x,y,-3.4,3.8,2.8,6)
+ }
+ // Copper buses, soldered passives and a row of exposed edge contacts.
+ for(let i=0;i<6;i++){
+  const y=4.6+i*1.8;
+  line(8,[[-9,y],[.5+i*1.2,y],[15+i*1.2,y+14.5],[26,y+14.5]],.53);
+  line(8,[[38+i*1.55,7],[38+i*1.55,-14+i*1.55],[26+i*1.55,-26],[26+i*1.55,-30]],.48);
+  disc(pcb,10,26,y+14.5,2.17,.8,.23,10)
+ }
+ for(let i=0;i<20;i++){
+  const x=-38+i*3.1;
+  for(const sign of [-1,1])block(pcb,10,x,-37.2,sign*2.105,2.16,7.3,.21);
+  line(8,[[x,-33.6],[x,-31.3],[x+3.2,-28.1],[x+3.2,-20]],.52)
+ }
+ for(let i=0;i<22;i++)for(const y of [-28.75,38.6]){
+  const x=-40+3.8*i;
+  disc(pcb,10,x,y,2.17,.83,.21,10);
+  disc(pcb,1,x,y,2.32,.45,.14,8)
+ }
+ function passive(x,y,w,h,id){
+  block(pcb,id,x,y,3.22,w,h,1.98);
+  for(const s of [-1,1])block(pcb,4,x+s*w*.42,y,3.17,w*.24,h+.25,2.38)
+ }
+ for(let i=0;i<8;i++)passive(-39+i*5.6,32.1,3.7,2.2,i%3?1:8);
+ for(let i=0;i<9;i++)passive(-50,23-5.85*i,5.4,2.7,i%2?8:1);
+ for(let i=0;i<4;i++){
+  passive(36,-8-i*6,4,2.5,1);
+  passive(-37+i*8,17,5,2.7,8);
+  passive(-36+i*8,-18,5,2.7,1)
+ }
+ for(let i=0;i<6;i++)block(pcb,4,53,2-i*4,2.22,3,1.75,.44);
+ block(pcb,1,45,-10,4.2,8.6,17,4.4);
+ block(pcb,6,45,-10,6.65,2.4,8,.5);
+ // Two packages, with separate stamped cans removable as one shielding layer.
+ for(const [x,y,w,h,chip] of [[-22,0,40,49,20],[15,-10,29,32,13]]){
+  slab(pcb,1,x,y,4.8,chip,chip,5.45,1.5);
+  disc(pcb,4,x-chip*.32,y+chip*.32,7.6,.82,.18);
+  for(let n=0;n<9;n++)for(const k of [-1,1]){
+   const dx=(n-4)*chip/10,dy=k*(chip/2+1.32);
+   block(pcb,4,x+dx,y+dy,2.64,.83,3.4,1.36);
+   block(pcb,4,x+dy,y+dx,2.64,3.4,.83,1.36)
+  }
+  for(const d of [-1,1]){
+   block(pcb,3,x+d*(w/2-.7),y,2.64,1.35,h-2,1.25);
+   block(pcb,3,x,y+d*(h/2-.7),2.64,w-2,1.35,1.25);
+   block(shield,3,x+d*(w/2-.64),y,6.2,1.26,h-2.1,6.02);
+   block(shield,3,x,y+d*(h/2-.64),6.2,w-2.1,1.26,6.02)
+  }
+  slab(shield,4,x,y,9.65,w,h,2.6,2.9,.82);
+  slab(shield,16,x,y,11.2,w-3.2,h-3.2,1.2,2.2,.48);
+  for(let i=0;i<4;i++)disc(shield,3,x-w*.32+i*2.8,y+h*.33,11.9,.67,.21,10);
+  for(let i=0;i<3;i++)block(shield,4,x+w*.12,y-h*.31+i*1.54,11.91,w*(i===1?.43:.28),.57,.22)
+ }
+ // Antenna connector and front-end matching network.
+ line(10,[[43,22],[37,22],[25,10],[22,3]],1.9,2.27);
+ passive(31,16,4,2.1,1);passive(32,25,4.5,2.1,8);
+ disc(pcb,10,43,22,2.19,5.6,.42);
+ const port=coax(pcb,43,22,2.38);
+ for(let i=0;i<9;i++)block(pcb,3,-32+i*8,19,-2.35,6,5,.72);
+ slab(pcb,1,-16,0,-3.5,21,15,2.9,1.4);
+
+ // Matched bow on carrier, polyimide substrate and etched folded radiator.
+ const arch=y=>5.8-11.6*(y/37)**2;
+ function bent(group,id,x,y,z,w,h,d,r=0){
+  const rows=Math.max(4,Math.ceil(h/2)*2),g=new T.BoxGeometry(w,h,d,1,rows,1),p=g.attributes.position;
+  for(let i=0;i<p.count;i++){
+   const Y=y+p.getY(i),a=Math.max(0,Math.abs(Y-y)-h/2+r);
+   const width=w/2-r+Math.sqrt(Math.max(0,r*r-a*a));
+   p.setXYZ(i,x+Math.sign(p.getX(i))*width,Y,z+arch(Y)+p.getZ(i)-d/2)
+  }
+  g.computeVertexNormals();bake(group,id,g)
+ }
+ bent(antenna,5,0,0,1.5,98,74,4.4,9);
+ bent(antenna,15,0,0,1.91,76,66,.52,6);
+ for(const x of [-43,43])for(const y of [-22,22])fastener(antenna,x,y,arch(y)+1.17);
+ bent(trace,1,0,0,2.95,74,64,1.04,5);
+ for(let i=0;i<6;i++){
+  const y=24-8*i;
+  bent(trace,10,0,y,3.42,53.6,3.6,.49);
+  bent(trace,10,i%2?25:-25,y-4,3.42,3.6,4.4,.49)
+ }
+ for(let i=0;i<5;i++)bent(trace,8,-27+i*6,-25,3.23,3.1,4.6,.31);
+ const base=arch(-24)+3.58;
+ disc(trace,1,25,-24,base-1.05,5.2,2.2);
+ const feed=coax(trace,25,-24,base);
+ for(const [group,bins] of batches)for(const [id,{pos,nor,idx}] of bins){
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+  g.setAttribute('normal',new T.Float32BufferAttribute(nor,3));
+  g.setIndex(idx);g.computeBoundingSphere();
+  group.add(new T.Mesh(g,metal(id)))
+ }
+ return {pcb,shield,antenna,trace,feed,port}
+}
+
+// RF lesson. One local timer and zero requests to external services.
+const radio75=(()=>{
+ const panel=$('#radioPanel75'),overlay=$('#radioView75'),entry=$('#radio75'),delay=$('#rfDelay'),ink=$('#rfOverlay');
+ const put=(id,label)=>{const n=$('#'+id);if(n.textContent!==label)n.textContent=label};
+ const proofColors=['#8aefae','#81bcff','#ffbd66'],sigils=['●','◆','△'];
+ const proofName=i=>sigils[i]+' '+tr(['原廠公開','專利設計','工程推測'],['Official','Patent','Inferred'])[i];
+ const patent='https://patents.google.com/patent/WO2024072984A1/en';
+ const remote='https://github.com/Physical-Intelligence/openpi/blob/main/docs/remote_inference.md';
+ const refs=[
+  [link.film[2],'Tesla 影片 · 僅供外觀對照','Tesla film · exterior only'],
+  [patent,'Tesla 專利 · 第 117 段','Tesla patent · paragraph 117'],
+  [remote,'遠端推論範例 · openpi','Remote inference example · openpi']
+ ];
+ const items={
+  shell:[0,'外殼','Shell','原廠影片可見白色外殼。前蓋接縫、卡合方式與移開方向是 Future Lab 的教學設計。','The white exterior is visible in the official film. The panel joint, fasteners and removal direction are illustrative.'],
+  cpu:[1,'主控電腦','Computer','專利例子以通訊骨幹連接處理器、感測器和致動器。本例由胸腔主控整理物件資訊。實機板形及安裝位置未確認。','A patent example connects processors, sensors and actuators through a backbone. Here a chest computer prepares object data. Its form and mounting are illustrative.'],
+  pcb:[2,'通訊模組','Radio board','通訊板將主控整理的資料轉成射頻訊號，也把天線收到的回覆解回資料。金屬屏蔽罩下方是處理訊號的晶片。','The radio encodes object data into a signal and decodes the reply. Signal processing chips sit beneath the metal shields.'],
+  shield:[2,'屏蔽罩','RF shield','金屬罩用來減少電路之間的電磁干擾。移開後能看見下方晶片。外部 AI 在遠端電腦運算。','The metal covers limit electromagnetic interference. Lift them to inspect the chips underneath. Remote inference runs off the robot.'],
+  mount:[2,'天線托片','Carrier','托片支撐天線。將天線放在非金屬外殼旁可以減少金屬遮蔽，實際效果仍需量測。','A carrier supports the antenna. A nonmetallic cover may reduce shielding. Actual performance would require measurements.'],
+  a:[2,'天線','Antenna','同軸線把射頻訊號送到銅箔天線，再透過無線網路送往遠端。回覆沿相反方向回到主控。天線位置和形式為推演。','Coax carries the radio signal to a printed antenna. A wireless network relays data to the server. Replies travel back. Antenna type and location are illustrative.'],
+  wire:[2,'同軸線','Coax','中央導體傳輸射頻訊號，外層屏蔽協助隔離干擾。點天線或通訊板，沿黑色線材找另一端。','The center conductor carries RF signals. Outer shielding limits interference. Follow the black cable to the board or antenna.'],
+  tx:[2,'送出觀測資料','Observation','主控 → 通訊板 → 天線 → 無線基地台 → AI 伺服器。本例送出物件描述，沒有傳送照片或訪客資料。','Computer → radio → antenna → access point → AI server. This example simulates a description. No images or visitor data are sent.'],
+  rx:[2,'傳回動作建議','Reply','AI 伺服器 → 基地台 → 天線 → 通訊板 → 主控。主控檢查建議值後才更新目標，實際握力由機身回饋修正。','Server → access point → antenna → radio → computer. The local controller checks the suggestion before changing its target. Grip feedback stays local.'],
+  ai:[2,'外部 AI','Remote AI','教學伺服器依軟物或硬物回傳預設握力建議。真實系統可以透過網路交換觀測資料與動作，但這裡沒有連上任何 AI 服務。','Our simulated server suggests a preset grip for a soft or firm object. Real systems can exchange observations and actions over a network. This lesson makes no AI calls.']
+ };
+ let active=false,rig=null,part='pcb',level=1,position=1,startPosition=1,began=0;
+ let yaw=-.16,pitch=.052,scale=1,request75=null,phase='idle',lastTarget=null;
+ const compute=300,faces=['shell','cpu','pcb','a'];
+ const labelButtons={},leaders={},layers=[];
+ function describe(){
+  const key=items[part],grade=key[0],source=refs[grade];
+  put('rfEvidence strong',key[en?2:1]);put('rfEvidence em',proofName(grade));put('rfEvidence p',key[en?4:3]);
+  $('#rfEvidence').style.setProperty('--proof',proofColors[grade]);
+  const a=$('#rfEvidence a');a.href=source[0];a.textContent=source[en?2:1]+' ↗';
+  if(grade===2)a.title=tr('一般工程案例，未證實 Tesla 硬體','General example. No Tesla hardware confirmation.');else a.removeAttribute('title');
+  for(const key of faces){
+   const hit=part===key||key==='pcb'&&part==='shield'||key==='a'&&part==='mount';
+   labelButtons[key].setAttribute('aria-pressed',String(hit))
+  }
+ }
+ function phaseText(){
+  const s=grip73,goal=request75?.goal??(s.target===6?4:6),soft=goal===4;
+  if(!s.online)return [tr('網路已切斷','Disconnected'),tr('新指令收不到。機身保留目標 '+s.target+'，可繼續試握。'+(phase==='cancelled'?' 原請求已取消，舊回覆不會生效。':''),'No new commands. Local target '+s.target+' stays active.'+(phase==='cancelled'?' Pending request cancelled.':''))];
+  if(!imageOK33()||!computer33())return [tr('機身線路中斷','Local circuit open'),tr('先到接線實驗接回影像與主控供電。','Restore the camera and computer paths in Wiring.')];
+  if(phase==='tx')return [tr('① 傳送中','① Sending'),tr('主控經天線送出「'+(soft?'軟物':'硬物')+'」的觀測資料。','The radio sends a '+(soft?'soft':'firm')+' object description.')];
+  if(phase==='ai')return [tr('② 外部 AI 處理中','② Remote inference'),tr('模擬伺服器產生新的握力建議。','The simulated server prepares a grip suggestion.')];
+  if(phase==='rx')return [tr('③ 建議回傳中','③ Receiving'),tr('目標 '+goal+' 正在回程。機身仍沿用 '+s.target+'。','Suggested target '+goal+' is in transit. Still using '+s.target+'.')];
+  if(phase==='done')return [tr('已收到並採用建議','Reply accepted'),tr('主控將目標從 '+lastTarget+' 改成 '+s.target+'。按「試握」看機身調整。','Target changed from '+lastTarget+' to '+s.target+'. Try local grip feedback.')];
+  if(phase==='back')return [tr('已重新連線','Reconnected'),tr('保留目標 '+s.target+'。重新送出才會取得新建議。','Target '+s.target+' retained. Send again for a new suggestion.')];
+  return [tr('已連線 · 教學模擬','Connected · Simulation'),tr('送出物件描述，沿青色去程和紫色回程追蹤訊號。','Send an observation. Follow cyan out and violet back.')]
+ }
+ function status(){
+  const online=grip73.online,running=!!request75,d=Number(delay.value),ok=online&&imageOK33()&&computer33(),blocked=blocked73();
+  const state=online?phase:'offline';panel.dataset.phase=ink.dataset.phase=state;
+  let [title,msg]=phaseText();
+  const short={
+   shell:['胸甲保護內部板件。','The chest shell protects the boards.'],
+   cpu:['主控整理觀測資料，檢查回傳建議。','The computer checks incoming suggestions.'],
+   pcb:['通訊板把資料和射頻訊號互相轉換。','The radio converts data to and from radio signals.'],
+   a:['天線發出無線訊號，也接收回覆。','The antenna transmits and receives radio signals.'],
+   mount:['托片固定天線，避免緊貼金屬。','The carrier keeps the antenna off metal.'],
+   wire:['同軸線連接天線和通訊板。','Coax links the radio and antenna.'],
+   shield:['屏蔽罩減少電路之間的干擾。','Shielding limits interference between circuits.'],
+   tx:['主控 → 通訊板 → 天線 → 基地台 → 外部 AI','Computer → radio → antenna → access point → AI'],
+   rx:['外部 AI → 基地台 → 天線 → 通訊板 → 主控','AI → access point → antenna → radio → computer'],
+   ai:['遠端依物件描述提供握力建議。','Remote AI suggests a grip target.']
+  };
+  if(phase==='idle'&&ok)msg=short[part][+en]+(part==='pcb'&&level<3?tr(' 點板子拆下屏蔽罩。',' Tap to lift the shield.'):'');
+  const selected=items[part];put('rfHead small',proofName(selected[0])+'  /  '+selected[en?2:1]);$('#rfHead small').style.color=proofColors[selected[0]];put('rfStatus strong',title);put('rfStatus span',msg);
+  put('radioPanel75 output',d+' ms');
+  delay.setAttribute('aria-valuetext',d+tr(' 毫秒單程',' ms one way'));
+  put('rfRTT',tr('來回 '+(2*d)+' ms ＋ 處理 '+compute+' ms ＝ '+(2*d+compute)+' ms','Round trip '+(2*d)+' ms + compute '+compute+' ms = '+(2*d+compute)+' ms'));
+  delay.disabled=running;
+  put('rfSend',running?tr('等待回覆…','Waiting…'):tr('送出資料','Send data'));
+  $('#rfSend').disabled=!ok||running;
+  put('rfPower',online?tr('切斷網路','Disconnect'):tr('重新連線','Reconnect'));
+  $('#rfPower').setAttribute('aria-pressed',String(!online));
+  put('rfGrip span',tr('機身握力 · 模擬值','Local grip · Demo')+'\n'+(blocked?tr('機身線路中斷','Local circuit open'):tr('目前 '+grip73.force+'　目標 '+grip73.target,'Now '+grip73.force+'   Target '+grip73.target)));
+  $('#rfAdjust').disabled=blocked;put('rfAdjust',grip73.force===grip73.target?tr('重新試握','Retry'):tr('試握一次','Adjust grip'))
+ }
+ function cancel(){
+  if(request75){clearTimeout(request75.timer);request75=null;phase='cancelled'}
+ }
+ function flip(){
+  cancel();grip73.online=!grip73.online;
+  if(grip73.online)phase='back';
+  status();requestPose()
+ }
+ function send(){
+  if(request75||!grip73.online||!imageOK33()||!computer33())return;
+  const q={d:Number(delay.value),goal:grip73.target===6?4:6,timer:0};
+  request75=q;
+  const valid=()=>active&&q===request75&&grip73.online;
+  function waitFor(tag,duration,next){
+   if(!valid())return;
+   phase=tag;q.since=performance.now();q.duration=duration;status();requestPose();
+   q.timer=setTimeout(()=>{if(valid())next()},duration)
+  }
+  function accept(){
+   if(!valid())return;
+   request75=null;phase='idle';
+   if(imageOK33()&&computer33()&&[4,6].includes(q.goal)){
+    lastTarget=grip73.target;resetTrial73(q.goal);grip73.message='goal';phase='done'
+   }
+   status();requestPose()
+  }
+  waitFor('tx',q.d,()=>waitFor('ai',compute,()=>waitFor('rx',q.d,accept)))
+ }
+ function updateAddress(){
+  if(!active)return;
+  const q=new URLSearchParams({lab:'radio'});
+  if(en)q.set('lang','en');
+  q.set('layer',level);q.set('device',part);q.set('delay',delay.value);
+  if(!grip73.online)q.set('offline','1');
+  saveLocation51(location.pathname+'?'+q.toString())
+ }
+ function render(){
+  entry.textContent=tr('通訊','Radio');entry.setAttribute('aria-pressed',String(active));entry.disabled=!ready||loadFail;
+  put('rfFromAI',tr('拆開天線與通訊板 →','Inspect the radio →'));
+  if(!active)return;
+  $$('#tabs31 button:not(#radio75)').forEach(b=>b.setAttribute('aria-pressed','false'));
+  canvas.ariaLabel=tr('拖曳旋轉，點外殼、主控、通訊板或天線拆解','Rotate by dragging. Tap the shell, computer, radio or antenna.');
+  put('rfHead strong',tr('無線通訊拆解','Wireless link'));put('rfTitle',tr('怎麼連上外部 AI？','How does AI connect?'));
+  put('rfExit',tr('回整機','Anatomy'));put('rfNode span',tr('天線','Antenna'));put('rfCloud span',tr('外部 AI','Remote AI'));
+  put('rfTx span',tr('送出觀測資料','Observations'));put('rfRx span',tr('傳回動作建議','Action advice'));
+  put('radioPanel75 label',tr('單程延遲','One-way delay'));
+  put('rfLegend small',tr('天線、板件位置、網路與時序均為教學推演。實機規格與斷網行為未確認。','Antenna, hardware layout, timing and network behavior are illustrative. Optimus implementation is unconfirmed.'));
+  $('#rfLegend div').replaceChildren(...proofColors.map((color,i)=>{const t=document.createElement('span');t.style.color=color;t.textContent=proofName(i);return t}));
+  for(const k of faces)labelButtons[k].querySelector('span').textContent=items[k][en?2:1];
+  for(const [id,zh,eng] of [['rfMinus','縮小','Zoom out'],['rfPlus','放大','Zoom in'],['rfRotate','回正面','Front view'],['rfPrev','裝回一層','Reassemble a layer'],['rfNext','再拆一層','Open next layer']]){
+   const b=$('#'+id);b.title=b.ariaLabel=tr(zh,eng)
+  }
+  layers.forEach((b,i)=>{b.textContent=tr(['組裝','開胸甲','移出板件','看內層'],['Whole','Open','Separate','Inside'])[i];b.setAttribute('aria-pressed',String(level===i))});
+  $('#rfPrev').disabled=level===0;$('#rfNext').disabled=level===3;
+  describe();status();updateAddress()
+ }
+ function select(k,n=level){
+  if(!active)return;
+  part=k;n=clamp(n,0,3);
+  if(n!==level){
+   startPosition=position;level=n;began=reduce.matches?0:performance.now();
+   if(!began)position=n
+  }
+  render();requestPose()
+ }
+ function pickPart(k){
+  if(!active)return;
+  const min={a:2,pcb:2,shell:1,cpu:1,mount:3,shield:3,wire:2}[k]||0;
+  const n=level<min?level+1:level<3&&(k==='a'||k==='pcb'||k===part)?level+1:level;
+  select(k,n)
+ }
+ function changeLayer(n){select(['shell','cpu','pcb','a'][clamp(n,0,3)],n)}
+
+ // Split connected surfaces of the existing cover once. Retain its original finish.
+ function build(){
+  const scene=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,.1,6500),robot=G(),cover=G(),front=G(),cpu=G(),fixed=G();
+  scene.add(robot);camera.position.z=3000;
+  const copy=g=>{const c=g.clone();c.visible=true;c.traverse(o=>{if(o.isMesh){o.material=metal(o.userData.mat);o.visible=true}});return c};
+  for(const [name,g] of Object.entries(box))if(name.startsWith('o/')&&name!=='o/torso')robot.add(copy(g));
+  for(const o of box['o/torso'].children){
+   const g=o.geometry,mask=components47(g)(b=>b.min.z>=22&&b.min.y>852&&b.max.y<1090&&b.max.x<110&&b.min.x> -110);
+   const sorted=[[],[]];
+   for(const i of g.index.array)sorted[mask[i]].push(i);
+   sorted.forEach((idx,i)=>{if(!idx.length)return;const sub=new T.BufferGeometry();sub.setAttribute('position',g.attributes.position);sub.setAttribute('normal',g.attributes.normal);sub.setIndex(idx);mesh(sub,o.userData.mat,i?front:fixed)})
+  }
+  robot.add(fixed);front.position.set(0,-975,-55);cover.add(front);
+  const proc=copy(box[meta.alias.torso_1||'torso_1']),bounds=new T.Box3().setFromObject(proc),dims=bounds.getSize(V());
+  proc.position.sub(bounds.getCenter(V()));cpu.add(proc);cpu.scale.setScalar(Math.min(152/dims.x,88/dims.y,38/dims.z));
+  const rf=makeRF75(T,metal),{pcb,antenna,trace,shield}=rf;
+  const bay=G();bay.position.set(0,970,51);robot.add(bay);
+  function block(w,h,d,x,y,z,m){const b=mesh(new T.BoxGeometry(w,h,d),m,bay);b.position.set(x,y,z)}
+  block(164,182,6,0,0,0,15);
+  for(const side of [-1,1]){
+   block(6,184,9,side*81,0,4,3);
+   block(3,68,4,side*51,-46,5,4);
+   for(const y of [-84,0,84]){
+    const bolt=mesh(new T.CylinderGeometry(2.4,2.4,2,6),4,bay);
+    bolt.rotation.x=PI/2;bolt.position.set(side*81,y,9)
+   }
+  }
+  for(let i=0;i<6;i++)block(2,42,3,56+i*3.7,-46,5,1);
+  for(const side of [-1,1])for(const y of [-76,-16]){
+   const pin=mesh(new T.CylinderGeometry(3,3,5,12),10,bay);pin.position.set(side*39,y,5);pin.rotation.x=PI/2
+  }
+  block(51,6,8,0,-80,6,1);
+  for(let i=0;i<16;i++)block(1.4,4,3,-21+2.8*i,-80,10,10);
+  const cable=G(),plug=G();robot.add(plug);
+  for(const [obj,k] of [[cover,'shell'],[cpu,'cpu'],[pcb,'pcb'],[shield,'shield'],[antenna,'mount'],[trace,'a'],[cable,'wire']]){
+   robot.add(obj);obj.userData.rf=k
+  }
+  return {scene,camera,robot,cover,cpu,bay,...rf,cable,plug,last:-1}
+ }
+ function rewire(r){
+  // Coordinates are in the same parent space as the board and the antenna.
+  const at=(obj,pt)=>{obj.updateMatrix();return pt.clone().applyMatrix4(obj.matrix)};
+  const u=at(r.pcb,r.port),v=at(r.trace,r.feed),b=clamp(position-1,0,1),a=clamp(position,0,1);
+  const mid=V(Math.max(u.x,v.x)+25,lerp(u.y,v.y,.45),Math.max(u.z,v.z)+18);
+  const data=at(r.pcb,V(-49,7,9)),port=at(r.cpu,V(-48,-35,9));
+  function line(tube,points,width,m){
+   const path=new T.CatmullRomCurve3(points),geo=new T.TubeGeometry(path,36,width,10,false);
+   if(tube.children.length){const old=tube.children[0];old.geometry.dispose();old.geometry=geo}else mesh(geo,m,tube);
+   return path
+  }
+  r.curve=line(r.cable,[u,u.clone().add(V(5,7,12)),mid,v.clone().add(V(11,-7,12)),v],2.6,1);
+  r.bus=line(r.plug,[port,port.clone().add(V(2,-20,12)),V(lerp(port.x,data.x,.55),934,100+b*31),data.clone().add(V(-12,-3,12)),data],3.7,8);
+  r.bay.visible=r.cable.visible=r.plug.visible=r.pcb.visible=r.shield.visible=r.cpu.visible=a>.08;
+  r.last=position
+ }
+ function layout(){
+  const r=rig,a=clamp(position,0,1),b=clamp(position-1,0,1),c=clamp(position-2,0,1),mobile=W<680;
+  const unit=Math.min((W-18)/(671+b*10+c*20),(H-(mobile?96:127))/518)*scale;
+  r.camera.left=-W/2;r.camera.right=W/2;r.camera.top=H/2;r.camera.bottom=-H/2;r.camera.updateProjectionMatrix();
+  const body=r.robot;
+  body.rotation.set(pitch,yaw,0,'YXZ');body.scale.setScalar(unit);
+  body.position.set((-b*.009-c*.008)*W,-.008*H,0).sub(V(0,1055,44).applyEuler(body.rotation).multiplyScalar(unit));
+  r.cover.position.set(-205*a,975+7*a,55+96*a);r.cover.rotation.y=.54*a;
+  r.cpu.position.set(0,1011,59+22*a);
+  r.pcb.position.set(210*b-53*c,922+21*b,60+a*13+48*b);
+  r.pcb.rotation.y=-.13*b;r.pcb.scale.setScalar(.77+.45*b-.18*c);
+  r.shield.position.copy(r.pcb.position).add(V(140*c,-15*c,29*c));r.shield.scale.copy(r.pcb.scale);r.shield.rotation.y=r.pcb.rotation.y-.28*c;
+  r.antenna.position.set(135+76*b-53*c,1066+71*b,62+61*b);r.antenna.scale.setScalar(.81+.35*b-.13*c);
+  r.antenna.rotation.set(-.06,-.18,.07);
+  r.trace.position.copy(r.antenna.position).add(V(123*c,9*c,23*c));r.trace.rotation.copy(r.antenna.rotation);r.trace.scale.copy(r.antenna.scale);
+  if(r.last!==position)rewire(r);
+  gl.setScissor(0,0,W,H);gl.setViewport(0,0,W,H);gl.clear();gl.render(r.scene,r.camera)
+ }
+ function project(obj,vec=V()){
+  vec.applyMatrix4(obj.matrixWorld);return [W/2+vec.x,H/2-vec.y]
+ }
+ function labels(){
+  const r=rig,targets={shell:project(r.cover,V(0,0,36)),cpu:project(r.cpu,V(0,0,9)),pcb:project(r.pcb,V(0,0,10)),a:project(r.trace,V(0,0,13))};
+  const spots={shell:[.117,.335],cpu:[.353,.774],a:[.761,.236],pcb:[level===1?.77:.681,level===1?.775:.532]};
+  for(const k of faces){
+   const btn=labelButtons[k],{dot,line}=leaders[k],pt=targets[k],spot=spots[k],hidden=level===0&&(k==='cpu'||k==='pcb');
+   line.style.display=dot.style.display=btn.style.display=hidden?'none':'';
+   if(hidden)continue;
+   const w=btn.offsetWidth/2+7,x=clamp(spot[0]*W,w,W-w),y=clamp(spot[1]*H,77,H-84);
+   btn.style.left=x+'px';btn.style.top=y+'px';
+   line.setAttribute('d','M'+x+' '+y+' H'+lerp(x,pt[0],.38)+' L'+pt.join(' '));
+   dot.setAttribute('cx',pt[0]);dot.setAttribute('cy',pt[1])
+  }
+ }
+ function paths(){
+  const r=rig,pts=[project(r.cpu,V(0,0,15))];
+  const along=curve=>{for(let i=0;i<=16;i++)pts.push(project(r.robot,curve.getPoint(i/16)))};
+  along(r.bus);pts.push(project(r.pcb,V(0,0,15)));along(r.curve);pts.push(project(r.trace,V(0,0,17)));
+  const [x,y]=pts.at(-1);pts.push([lerp(x,W,.6),y-30],[W-8,y-30]);
+  const outgoing=$('#rfPathOut'),incoming=$('#rfPathIn'),flow=grip73.online&&position>=.4;
+  for(const p of [outgoing,incoming])p.style.display=flow?'':'none';
+  if(flow){
+   outgoing.setAttribute('d','M'+pts.map(([x,y])=>[x,y-4].join(' ')).join(' L'));
+   incoming.setAttribute('d','M'+pts.reverse().map(([x,y])=>[x,y+4].join(' ')).join(' L'))
+  }
+ }
+ let dirty=true,lastLayout='';
+ function frame(now){
+  if(!active||!W||!H)return;
+  if(began){
+   const t=clamp((now-began)/620,0,1);position=lerp(startPosition,level,t*t*(3-2*t));
+   if(t===1)began=0;else request()
+  }
+  const layoutKey=[W,H,position,yaw,pitch,scale,en,grip73.online,level,gl.getPixelRatio()].join('/');
+  if(dirty||layoutKey!==lastLayout){
+   layout();labels();paths();dirty=false;lastLayout=layoutKey
+  }
+  const pulse=$('#rfPulse'),live=request75&&(phase==='tx'||phase==='rx');
+  pulse.style.display=live&&position>=.4?'':'none';
+  if(live){
+   const t=reduce.matches ? .5 : clamp((now-request75.since)/Math.max(1,request75.duration),0,1),out=phase==='tx';
+   const path=$(out?'#rfPathOut':'#rfPathIn');
+   if(position>=.4){
+    const point=path.getPointAtLength(t*path.getTotalLength());pulse.setAttribute('cx',point.x);pulse.setAttribute('cy',point.y);pulse.setAttribute('fill',out?'#60effd':'#ceadff')
+   }
+   panel.style.setProperty('--packet',t);if(!reduce.matches&&t<1)request()
+  }
+ }
+ const touches=new Map();let tap=null;
+ function origin(){yaw=-.16;pitch=.052;scale=1;requestPose()}
+ function open(restore=false,fromAntenna=false){
+  if(!ready||loadFail)return;
+  if(active){leave();return}
+  if(!rig)rig=build();
+  setMode31('body');driving=false;active=true;dirty=true;began=0;phase='idle';origin();
+  overlay.hidden=panel.hidden=false;document.body.classList.add('rf75');
+  level=restore&&/^[0-3]$/.test(query.get('layer'))?Number(query.get('layer')):2;
+  part=restore&&Object.hasOwn(items,query.get('device'))?query.get('device'):['shell','cpu','pcb','a'][level];
+  if(fromAntenna){level=1;part='a'}
+  if(restore){
+   if(query.has('delay')&&/^\d{1,4}$/.test(query.get('delay')))delay.value=query.get('delay');
+   grip73.online=query.get('offline')!=='1'
+  }
+  startPosition=0;position=reduce.matches?level:0;if(level!==position)began=performance.now();
+  render();resize();requestPose();entry.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'})
+ }
+ function leave(syncBody=true){
+  cancel();tap=null;touches.clear();active=false;phase='idle';began=0;
+  overlay.hidden=panel.hidden=true;document.body.classList.remove('rf75');entry.setAttribute('aria-pressed','false');
+  if(syncBody){setMode31('body');$('#body31').focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'})}
+  if(ready){resize();requestPose()}
+ }
+ const ray=new T.Raycaster();
+ function hit(x,y){
+  const bounds=canvas.getBoundingClientRect();
+  const u=(x-bounds.left)/bounds.width,v=(y-bounds.top)/bounds.height;
+  ray.setFromCamera({x:u*2-1,y:1-2*v},rig.camera);
+  const nearest=ray.intersectObject(rig.robot,true)[0];let node=nearest?.object;
+  while(node&&!node.userData.rf)node=node.parent;
+  let k=node?.userData.rf;
+  if(!k){
+   const near=faces.map(key=>{const dot=leaders[key].dot;return [key,dot.style.display==='none'?Infinity:Math.hypot(u*W-dot.cx.baseVal.value,v*H-dot.cy.baseVal.value)]}).sort((a,b)=>a[1]-b[1]);
+   if(near[0][1]<19)k=near[0][0]
+  }
+  if(k==='shield'&&level<3)k='pcb';if(k==='mount'&&level<3)k='a';
+  if(k)pickPart(k)
+ }
+ const dist=()=>{const [a,b]=[...touches.values()];return a&&b?Math.hypot(a.x-b.x,a.y-b.y):0};
+ for(const type of ['pointerdown','pointermove','pointerup','pointercancel','lostpointercapture','click','dblclick','wheel','keydown']){
+  canvas.addEventListener(type,e=>{
+   if(!active)return;
+   e.stopImmediatePropagation();
+   if(type==='keydown'){
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight')yaw+=e.key==='ArrowLeft'?-.2:.2;
+    else if(e.key==='ArrowUp'||e.key==='ArrowDown')pitch=clamp(pitch+(e.key==='ArrowUp'?-.12:.12),-.95,.95);
+    else if(e.key==='Enter'||e.key===' ')changeLayer((level+1)%4);
+    else if(e.key==='Home')origin();
+    else return;
+    e.preventDefault();requestPose();return
+   }
+   if(type==='wheel'){e.preventDefault();scale=clamp(scale*Math.exp(-e.deltaY*.001),.64,2.1);requestPose();return}
+   const id=e.pointerId,x=e.clientX,y=e.clientY;
+   // Wait for the native click so an animated label cannot receive a second, synthetic touch click.
+   if(type==='click'){
+    const pending=tap;tap=null;
+    if(pending&&Math.hypot(x-pending.x,y-pending.y)<12)hit(pending.x,pending.y);
+    return
+   }
+   if(type==='pointerdown'&&e.button===0){
+    tap=null;
+    canvas.setPointerCapture(id);canvas.focus({preventScroll:true});touches.set(id,{x,y,travel:0});
+    if(touches.size>1)for(const t of touches.values())t.travel=99;
+    return
+   }
+   const old=touches.get(id);if(!old)return;
+   if(type==='pointermove'){
+    const d=dist(),dx=x-old.x,dy=y-old.y;old.x=x;old.y=y;old.travel+=Math.hypot(dx,dy);
+    if(d>0)scale=clamp(scale*dist()/d,.64,2.1);
+    else if(old.travel>4){yaw+=dx*.009;pitch=clamp(pitch+dy*.007,-.95,.95)}
+    requestPose()
+   }else{
+    touches.delete(id);if(type==='pointerup'&&old.travel+Math.hypot(x-old.x,y-old.y)<6)tap={x,y}
+   }
+  },{capture:true,passive:false})
+ }
+ document.addEventListener('keydown',e=>{if(active&&e.key==='Escape'&&!e.isComposing){e.preventDefault();e.stopImmediatePropagation();leave()}},true);
+ function svgPart(tag,attrs){
+  const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
+  $('#rfLeads').append(el);return el
+ }
+ for(const k of faces){
+  const grade=items[k][0],color=proofColors[grade],b=document.createElement('button');
+  b.style.setProperty('--proof',color);b.dataset.device=k;
+  const sig=document.createElement('b');sig.textContent=sigils[grade];sig.setAttribute('aria-hidden','true');
+  b.append(sig,document.createElement('span'));b.onclick=()=>pickPart(k);$('#rfLabels').append(b);labelButtons[k]=b;
+  leaders[k]={line:svgPart('path',{fill:'none',stroke:color,'stroke-width':1.25}),dot:svgPart('circle',{'data-target':k,fill:color,stroke:'#1a1917','stroke-width':1.6,r:5})}
+ }
+ for(let i=0;i<4;i++){
+  const b=document.createElement('button');b.onclick=()=>changeLayer(i);layers.push(b);$('#rfLayers').append(b)
+ }
+ $('#rfPrev').onclick=()=>changeLayer(level-1);$('#rfNext').onclick=()=>changeLayer(level+1);
+ $('#rfRotate').onclick=origin;$('#rfPlus').onclick=()=>{scale=Math.min(2.1,scale*1.16);requestPose()};$('#rfMinus').onclick=()=>{scale=Math.max(.64,scale/1.16);requestPose()};
+ entry.onclick=$('#rfFromAI').onclick=()=>open();$('#rfExit').onclick=()=>leave();
+ $('#rfNode').onclick=()=>select('a',Math.max(level,2));$('#rfCloud').onclick=()=>select('ai');
+ $('#rfTx').onclick=()=>select('tx',Math.max(level,2));$('#rfRx').onclick=()=>select('rx',Math.max(level,2));
+ delay.oninput=()=>{status();updateAddress()};
+ $('#rfPower').onclick=()=>{flip();updateAddress()};$('#rfSend').onclick=()=>{if(level<1)select('pcb',2);send()};
+ $('#rfAdjust').onclick=()=>{adjust73(true);status()};
+ return {get active(){return active},open,leave,frame,render,updateAddress}
+})();
 init();
 })();
 </script></body></html>
