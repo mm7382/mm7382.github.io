@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Optimus · 3D 全身拆解｜Future Lab</title>
-<meta name="description" content="旋轉 Optimus 3D 模型，點選頭部到腳掌的 12 個部位，逐層拆解、放大零件，點選流線追蹤影像、供電、控制與回授。原廠公開、專利設計和工程推測分開標示。">
+<meta name="description" content="旋轉 Optimus 3D 教學模型，探索六大系統，逐層拆解 21 個位置、84 件零件。點選流線追蹤影像、供電、控制與回授。原廠公開、專利設計和工程推測分開標示。">
 <link rel="canonical" href="https://mm7382.github.io/work/optimus-3d.html">
 <style>
 *{box-sizing:border-box}html{color-scheme:dark;--ink:#f5f6f7;--muted:#abb6c3;--line:#303641;--a:#ffb066;--b:#74dce2;--p:#93bbff;--e:#ffbf75;--g:#83eac4;background:#0d1015;color:var(--ink);font:500 15px/1.55 system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif}body,h1,h2,h3,p{margin:0}button,select,a{color:inherit;font:inherit;cursor:pointer;touch-action:manipulation}button,a{background:none;text-decoration:none;border:0;padding:0}button:disabled{opacity:.38;cursor:default}[hidden]{display:none!important}button:focus-visible,a:focus-visible,canvas:focus-visible,select:focus-visible{outline:2px solid #ffca91;outline-offset:-2px}button:hover:not(:disabled),a:hover{color:var(--a)}
@@ -309,41 +309,442 @@ header .home{margin-right:0}#sources{margin-left:auto}
 
 @media(min-aspect-ratio:2/1){#stage .pane:first-child{background-position:98% 34%}}
 @media(min-width:721px) and (max-width:1080px){#stage:not(.open) .pane:first-child .name{padding:6px 9px;top:12px;left:12px}}
+
+#trace32[hidden],#loop35[hidden]{display:none}
+#trace32 #verify35,#leaveLoop35{border:1px solid #4d7784;color:#9eecf0;background:#122f38;border-radius:5px;font-size:13px;min-height:34px;white-space:nowrap;padding:4px 10px}
+#trace32 #verify35:hover,#leaveLoop35:hover{background:#1d424b}
+#loop35{padding:10px clamp(12px,3.3vw,60px);background:#101c26;border-top:1px solid #33444e;color:#dcebf3}
+#loop35 .lineHead35{display:flex;align-items:center;gap:16px;margin-bottom:6px}
+#loop35 .lineHead35 strong{font-size:16px;letter-spacing:.01em}
+#loop35 .lineHead35 span{font-size:13px;color:#b4c4d1}
+#leaveLoop35{margin-left:auto;flex:none}
+#loop35 [data-line35=main]{display:inline-flex;gap:8px;min-height:38px;padding:5px 10px;align-items:center;border:1px solid #635239;color:var(--line);font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer}
+#loop35 [data-line35=main]:is(:focus-visible,:hover){outline:2px solid #e5bc81;outline-offset:1px}
+#loop35 [data-line35=main][data-state=open]{background:#3f252c;color:#ffa18b;border-color:#a45048}
+#loop35 [data-line35=main] small{font-size:12px;font-weight:500}
+#path35{display:grid;grid-template-columns:1.8fr 1fr 1.8fr 1fr 1.8fr;grid-template-rows:auto auto;column-gap:6px;align-items:stretch}
+#path35 button{display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;min-width:0;min-height:38px;padding:4px 8px;gap:7px;line-height:1.22;font-size:14px;border-radius:5px}
+#path35 button:hover,#path35 button:focus-visible,#trace32 #verify35:focus-visible,#leaveLoop35:focus-visible{outline:2px solid #c6e7eb;outline-offset:1px;background:#19333e}
+#path35 button[data-unit35]{border:1px solid #405564;background:#182833;font-weight:600}
+#path35 button[data-unit35]:hover,#path35 button[aria-pressed=true]{background:#1c404b;border-color:#88e1ee}
+#path35 button[data-power=off]{color:#ffb3a0;border-color:#91555b;background:#37262b}
+#path35 [data-line35=sensorSupply]{grid-column:1}
+#path35 [data-line35=cpuSupply]{grid-column:3}
+#path35 [data-line35=driveSupply]{grid-column:5}
+#path35 button[data-line35]{color:var(--line);font-weight:650}
+#path35 button small{font-size:12px;font-weight:500}
+#path35 button[data-state=open]{color:#ffa18b;background:#3f252c}
+#path35 button[data-state=blocked]{color:#c1cad2;text-decoration:line-through}
+#path35 [data-line35=measure]:after,#path35 [data-line35=command]:after{content:'';position:absolute;bottom:1px;left:5%;right:5%;background:currentColor;height:1px}
+#result35{font-size:14px;line-height:1.52;margin:9px 0 0}
+@media(max-width:940px){
+ #trace32 #verify35{margin-left:auto;font-size:12px;min-height:30px;padding:4px 6px}
+ #loop35 .lineHead35{display:grid;grid-template-columns:1fr auto;gap:5px}
+ #loop35 .lineHead35 strong{font-size:14px}#loop35 .lineHead35 span{font-size:12px;grid-row:3;grid-column:1/-1}
+ #loop35 [data-line35=main]{grid-row:2;grid-column:1/-1;justify-content:center;min-height:40px}#leaveLoop35{grid-row:1;grid-column:2}
+ #path35{grid-template-columns:1.45fr .95fr 1.45fr .95fr 1.45fr;column-gap:3px;row-gap:3px}
+ #path35 button{font-size:12px;padding:4px 2px;line-height:1.2;gap:1px;flex-direction:column;min-height:42px}
+ #path35 button small{font-size:11px}#result35{font-size:13px}
+ #loop35{padding:7px 9px}#leaveLoop35{min-height:32px}
+}
+@media(max-width:450px){#path35 button{overflow-wrap:anywhere;font-size:11.5px}html:lang(en) #path35 button{font-size:11px}#loop35 .lineHead35 strong{font-size:13px}}
+
+@media(min-width:681px) and (max-height:540px){
+ #loop35:not([hidden]){display:grid;grid-template-columns:clamp(176px,25%,260px) minmax(0,1fr);gap:4px 12px;padding:7px 12px}
+ #loop35 .lineHead35{grid-row:1/3;grid-column:1;display:flex;flex-direction:column;align-items:stretch;gap:3px;margin:0}
+ #loop35 .lineHead35 strong{font-size:13px}
+ #loop35 .lineHead35 span{font-size:12px;line-height:1.28;order:0}
+ #loop35 [data-line35=main],#leaveLoop35{justify-content:center;min-height:34px;padding:4px 6px;margin:0;font-size:12px}
+ #path35,#result35{grid-column:2}
+ #path35{grid-row:1;align-self:end}
+ #result35{grid-row:2;margin:0;line-height:1.35;font-size:13px}
+ #experiment33:has(~#loop35:not([hidden])){grid-template-columns:auto minmax(0,1fr)}
+ #experiment33:has(~#loop35:not([hidden])) #hint33{display:none}
+ #experiment33:has(~#loop35:not([hidden])) .switch33,#experiment33:has(~#loop35:not([hidden])) #cuts33{padding:5px 10px;gap:6px}
+}
+@media(min-width:941px) and (max-width:1199px) and (max-height:540px){
+ html:lang(en) #path35 [data-line35]{flex-direction:column;gap:2px;line-height:1.15;padding:3px;min-height:42px;font-size:13px}
+}
+
+#map36[hidden],#map36 [hidden]{display:none}
+#map36{padding:10px clamp(12px,3.3vw,60px);background:#131d25;border-block:1px solid #384550;color:#e1e9ed}
+#map36 button,#trace32 #systems36{border-radius:5px;min-height:36px;padding:5px 11px;line-height:1.28;font-size:14px;border:1px solid #41515a;background:#172733;color:#d9e4ea;cursor:pointer}
+#map36 button:is(:hover,:focus-visible),#trace32 #systems36:is(:hover,:focus-visible){outline:2px solid #d6f1ff;outline-offset:1px}
+#map36 button[aria-pressed=true],#map36 button[aria-current=step]{color:#ffdab0;border-color:#ce965c;background:#412f23}
+#map36 #check36,#map36 #byPart36,#trace32 #systems36{color:#9eecf0;border-color:#4d7784;background:#122f38;white-space:nowrap}
+#map36 .mapBar36,#map36 .row36,#devices36,.desc36{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#choices36{display:grid;flex:1;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+#map36 .desc36{margin:8px 0;font-size:14px;line-height:1.5}
+#mapName36{font-size:15px}#mapStatus36{color:#ffbe84;font-size:12px}#mapNote36{flex:1 1 450px}
+#trace32 #systems36{font-size:13px;min-height:34px}
+@media(max-width:940px){
+ #map36{padding:7px 9px}#map36 .mapBar36,#map36 .row36,#devices36{gap:4px}
+ #map36 button{min-height:38px;font-size:12px;padding:5px 7px}
+ #map36 .desc36{font-size:13px;gap:3px 9px;margin:6px 0}
+ #trace32 #systems36{font-size:12px;padding:4px 6px;min-height:30px}
+}
+@media(max-width:650px){
+ #map36 #choices36 button{min-width:0;padding:3px 1px;font-size:12px}
+ #map36 #byPart36{padding-inline:4px}
+ #trace32 .caption32 button#verify35{margin-left:0}
+ #trace32 #systems36{margin-left:auto}
+ html:lang(en) #choices36{grid-template-columns:repeat(3,1fr)}
+ #devices36 button{font-size:12px;flex:1 1 auto}
+}
+
+@media(max-width:480px){
+ html:lang(en) #map36:has([data-sys="sense"][aria-pressed="true"]) #devices36{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+ html:lang(en) #map36:has([data-sys="sense"][aria-pressed="true"]) #devices36 button{min-width:0;white-space:normal;text-wrap:balance;line-height:1.2}
+}
+#map36 #links36:not([hidden]){display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+#map36 #links36 button{color:var(--edge);border-color:#364b58;font-size:13px}
+#map36 #links36 button[data-state=open]{color:#ffb39d;border-color:#ba645f;background:#3c2227}
+#map36 #links36 button[data-state=blocked]{color:#c2c8cc;border-style:dashed}
+#lesson36{font-size:13px;margin:7px 0 0;line-height:1.5;color:#cedae1}
+@media(max-width:650px){
+ #map36 #links36:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:4px}
+ #map36 #links36 button{font-size:12px;padding:4px 3px;min-height:40px}
+ #map36 #links36 button:nth-child(3):last-child{grid-column:1/-1}
+}
+
+#transport31 .example36{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;color:#c9d9df;font-size:13px}
+#transport31 #switch36{min-height:32px;color:#ffd49e;white-space:nowrap;border-color:#72573c}
+#beats36{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:6px 0}
+#beats36 button{padding:4px 2px}
+#beats36 button[aria-current=step]{border-color:#efb575;color:#ffdbb2;background:#432c1a}
+#beatNote36{margin:3px 0;font-size:14px;line-height:1.5}
+#tidy36[hidden],#transport31 #settings31[hidden]{display:none}
+@media(max-width:720px){#transport31 .example36,#beatNote36{font-size:12px}#beats36 button{font-size:12px}
+ html:lang(en) #beats36{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+#demoName36{flex:1}
+#transport31 #zoom36{min-height:32px}
+#transport31 #zoom36[hidden]{display:none}
+@media(max-width:540px){#transport31 .example36{flex-wrap:wrap;gap:4px 7px}#demoName36{flex-basis:100%}}
+
+#desk :is(button,a,select,input,canvas):focus-visible,header :is(button,a):focus-visible,#readout :is(button,a):focus-visible{outline:2px solid #9cedff;outline-offset:2px}
+#desk #view:focus-visible{outline-offset:-3px}
+#experiment33 #whole37{color:#ffdbad;background:#31251e;border-color:#906947;white-space:nowrap;min-height:39px}
+#experiment33 #whole37:hover{background:#49321d}
+@media(max-width:1120px){
+ #whole37:not([hidden])~#hint33{display:none}
+ #experiment33 .switch33{flex-wrap:wrap}
+ #experiment33 #whole37:not([hidden])~#heal33{margin-left:auto}
+}
+@media(max-width:680px){
+ #experiment33 :is(#fault33,#whole37,#heal33){padding:4px 7px;min-height:40px}
+ #experiment33 .switch33{gap:5px}
+ #trace32 #stations32 button,#trace32 #verify35,#trace32 #systems36,#zone,#steps button{min-height:39px}
+}
+
+#refs a:focus-visible{outline:2px solid #9cedff;outline-offset:1px}
+#view:focus-visible~#tip span{color:#fff4d3;background:#10191f}
+
+#stage .pane.b #typeB{display:inline-block;pointer-events:auto;font:inherit;font-weight:650;min-height:28px;line-height:1.35;padding:3px 5px;background:transparent;border:0;text-decoration:underline dotted;text-underline-offset:4px;cursor:pointer}
+#stage .pane.b #typeB:hover{background:#121c2d;text-decoration-style:solid}
+#refs{width:min(610px,94vw);overflow-wrap:anywhere}
+#evidence37{border-bottom:1px solid #404953;margin:0 0 14px;padding:0 0 10px}
+#evidence37 p{margin-bottom:3px;line-height:1.65}
+#evidence37 strong{font-size:14px}
+#refs #close{position:sticky;top:0;background:#141b24;line-height:38px}
+@media(max-width:600px){#refs{padding:16px}#refs h2{font-size:19px;line-height:1.45}#evidence37{font-size:15px}}
+
+/* A voluntary exercise in the live circuit. Keep the circuit within reach at phone widths. */
+#experiment33[data-lesson] #diagnosis33{display:none}
+#experiment33 #try39:not([hidden]),#case39:not([hidden]){display:flex;align-items:center;gap:12px;min-width:0;background:linear-gradient(105deg,#30271e,#191d20);border:0;border-left:2px solid #f4ae69;padding:9px 16px;color:#fbf3e8;border-radius:0;text-align:left;font-size:14px}
+#experiment33 #try39:not([hidden]){min-height:48px;white-space:normal;justify-content:flex-start}
+#experiment33 #try39:not([hidden]):hover{background:#433124}
+#experiment33 #try39:focus-visible,#case39 #check39:focus-visible{outline:3px solid #ffdcad;outline-offset:-3px}
+#try39 span,#case39 strong{color:#ffca8e;font-weight:700;font-size:13px;letter-spacing:.025em}
+#try39 i{margin-left:auto;font-size:21px;color:#ffca8e;font-style:normal}
+#case39>div{flex:1;min-width:0}
+#case39 p{margin:3px 0 0;line-height:1.42}
+#case39 strong:focus-visible{outline:2px solid #ffe2ae;outline-offset:2px}
+#case39 #check39{background:#ffd49c;color:#24180d;border:1px solid #ffe5c4;padding:9px 14px;font-weight:750;min-height:44px;white-space:normal;line-height:1.25}
+#case39 #check39:focus-visible{outline-color:#492506}
+#case39[data-phase=passed]:not([hidden]){background:linear-gradient(115deg,#13352f,#14221f);border-color:#86e8c0}
+#case39[data-phase=passed] strong{color:#92edc7}
+#experiment33[data-lesson=passed]~#loop35 #path35 [data-line35]{outline:1px solid #80daba;outline-offset:-2px}
+@media(prefers-reduced-motion:no-preference){
+ #experiment33[data-lesson=passed]~#loop35 #path35 [data-line35]{animation:verify39 .65s ease-out 1}
+ #experiment33[data-lesson=passed]~#loop35 #path35 [data-line35=measure]{animation-delay:.35s}
+ #experiment33[data-lesson=passed]~#loop35 #path35 [data-line35=command]{animation-delay:.7s}
+ @keyframes verify39{45%{background-color:#346552;box-shadow:inset 0 0 0 2px #82ecc2}}
+}
+@media(max-width:1000px){
+ #experiment33 #try39:not([hidden]),#case39:not([hidden]){gap:8px;padding:7px 10px;font-size:13px}
+ #try39 span,#case39 strong{font-size:12px;letter-spacing:0}
+ #case39 #check39{padding:7px 10px}
+}
+@media(max-width:540px){
+ #experiment33 #try39:not([hidden]){gap:7px;min-height:46px}
+ #try39 i{font-size:18px}
+ #case39 #check39{max-width:86px}
+}
+
+#result35:has([data-path39]){display:grid;grid-template-columns:.83fr 1.13fr 1.15fr;gap:4px;text-align:center;font-size:13px;margin-top:5px}
+[data-path39]{display:flex;align-items:center;justify-content:center;min-width:0;padding:4px 2px;background:#132e28;color:#99e7c9;border-top:1px solid #426e5d;line-height:1.24;font-weight:600}
+[data-path39=open]{background:#3b2023;color:#ffb6a7;border-color:#ed846b}
+[data-path39=blocked]{background:#332b22;color:#f8cf94;border-color:#92734a}
+@media(max-width:680px){
+ #result35:has([data-path39]){font-size:12px}
+ #experiment33[data-lesson]:not([data-lesson=invite])~#loop35 .lineHead35{grid-template-columns:minmax(0,1fr) auto;gap:4px}
+ #experiment33[data-lesson]~#loop35 .lineHead35 strong{display:none}
+ #experiment33[data-lesson]~#loop35 .lineHead35 span{grid-area:2/1/3/3;text-align:center;line-height:1.25}
+ #experiment33[data-lesson]~#loop35 .lineHead35 [data-line35=main]{grid-area:1/1/2/2;min-height:40px;display:flex;flex-wrap:wrap}
+ #experiment33[data-lesson]~#loop35 #leaveLoop35{min-height:40px}
+}
+@media(max-width:680px) and (max-height:610px){
+ #experiment33[data-lesson]~#loop35 .lineHead35 span{display:none}
+ #experiment33:is([data-lesson=repair],[data-lesson=contrast]) #impact33{display:none}
+ #experiment33[data-lesson] #cuts33:not([hidden]){padding-block:4px}
+ #experiment33[data-lesson] #cuts33 button{padding:5px 7px;min-height:34px}
+}
+
+@media(max-width:680px){#map36 #links36 button:nth-child(5):last-child{grid-column:1/-1}}
+
+#busy:not([hidden]){background:radial-gradient(ellipse at 50% 28%,#302921,#0d141c 72%);z-index:12}
+#busy>div{max-width:420px;line-height:1.48}
+#loading42{font-size:clamp(17px,2vw,21px);color:#ffe2bf}
+#loadInfo42{font-size:14px;color:#d3dce4;margin:7px 0 15px}
+#busy button{min-height:44px;min-width:88px;font-size:14px;font-weight:650;color:#e8edf4;background:#202d3c;border:1px solid #637380;border-radius:7px;padding:9px 13px;margin:3px}
+#busy #read42{background:#ffd397;color:#211908;border-color:#ffe8be}
+#busy #source42:not([hidden]){display:block;margin:4px auto 0;background:transparent;color:#9fe9e4;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+#busy button:focus-visible{outline:2px solid #bff9f2;outline-offset:2px}
+
+#map36 #links36 button[aria-current=location]{box-shadow:inset 0 -3px currentColor}
+#map36 #links36 button[data-link36^=motor]{min-height:44px}
+@media(max-width:680px){#map36 #links36 button{min-height:44px}}
+@media(max-width:480px) and (max-height:720px){
+ #map36:not([hidden]):has([data-link36="motorLeft"],:is([data-sys="sense"],[data-sys="frame"],[data-sys="drive"])[aria-pressed="true"]){display:flex;flex-direction:column}
+ #map36:has([data-link36="motorLeft"],:is([data-sys="sense"],[data-sys="frame"],[data-sys="drive"])[aria-pressed="true"]) .desc36{order:-1;margin-top:0}
+ #map36:has([data-link36="motorLeft"],:is([data-sys="sense"],[data-sys="frame"],[data-sys="drive"])[aria-pressed="true"]) .mapBar36{margin-bottom:6px}
+ #lesson36{scroll-margin-block:6px}
+}
+
+@media(max-width:720px){#stage:not(.live) .pane:first-child .name{padding-bottom:2px}}
+@media(min-width:721px) and (max-width:1000px){#stage:not(.live) #tool{bottom:44px}}
+@media(min-width:1001px){#stage.open:not(.live) #tip{bottom:4px}}
+
+#transport31 .example36{flex-wrap:wrap;gap:5px}
+#transport31 #demoName36{flex:1 0 100%;line-height:1.4}
+#transport31 .example36 button{flex:1 1 auto;min-height:34px;padding:5px 6px;white-space:nowrap}
+#transport31 #door45{color:#ffd49e;border-color:#72573c}
+#doorLab45[hidden]{display:none}
+#doorLab45{margin:8px 0 6px;display:grid;gap:5px;font-size:13px}
+#doorLab45>div{display:grid;grid-template-columns:minmax(74px,.85fr) 1fr 1fr;align-items:center;gap:4px}
+#doorLab45>div>span{color:#bfccd8;font-size:12px}
+#transport31 #doorLab45 button{min-height:35px;font-variant-numeric:tabular-nums;padding:4px 2px;position:relative}
+#weights45 button:after{content:'';position:absolute;bottom:0;left:0;height:3px;width:var(--share);background:#ffba70;border-radius:4px}
+#weights45 b{font-weight:600}
+#transport31 #doorLab45 button[aria-pressed=true]{border-color:#ffc17c;color:#ffdbb2;background:#432c1a}
+#doorLab45:not([hidden])+#tidy36 #beats36{grid-template-columns:repeat(4,minmax(0,1fr))}
+#doorLab45:not([hidden])+#tidy36 #beats36 button{min-height:36px;padding-inline:1px;font-size:12px;overflow-wrap:anywhere}
+@media(max-width:370px){#transport31 .example36 button{padding:4px;font-size:12px}#doorLab45>div{grid-template-columns:minmax(67px,.85fr) 1fr 1fr}}
+
+@media(max-width:720px){
+ #transport31.door45 .time31{display:grid;grid-template-columns:70px 32px minmax(44px,1fr) 34px 40px 42px;gap:4px}
+ #transport31.door45 :is(#rew31,#rate31,#orbit31){display:block}
+ #transport31.door45 .time31 button{padding-inline:1px;white-space:nowrap}
+ #transport31.door45 #seek31{width:100%;margin-inline:0}
+ #transport31.door45 #clock31{min-width:0}
+}
+
+@media(max-width:720px) and (max-height:710px){
+ #doorLab45{grid-template-columns: .8fr 1.2fr;gap:9px;margin:4px 0}
+ #doorLab45>div{grid-template-columns:1fr 1fr;gap:2px 4px}
+ #doorLab45>div>span{grid-column:span 2;line-height:15px}
+ #transport31.door45 .example36{gap:4px;margin-top:4px}
+ #transport31.door45 #demoName36{font-size:12px;line-height:1.25}
+}
+@media(orientation:landscape) and (max-height:510px) and (min-width:520px){
+ #stage.live{height:clamp(278px,calc(100svh - 61px),449px)}
+ #stage.live #tool{top:9px;bottom:auto;left:calc(var(--split) - 6px);transform:translateX(-100%);gap:3px}
+ #stage.live #tool button{font-size:12px;min-width:29px;height:30px;padding-inline:4px}
+ #stage.live #tip{bottom:2px}
+ #stage.live #tip span{font-size:10px;padding:3px}
+ #stage.live #badge31{top:10px;left:6px;font-size:11px}
+ #stage.live #inspect{bottom:91px;gap:4px}
+ #stage.live #inspect button{height:32px;min-height:30px;padding-block:2px}
+ #stage.live .pane.b .name{inset:4px 4px auto;text-align:center;padding:0;line-height:1.15}
+ #stage.live .pane.b .name span{font-size:11px}
+ #stage.live .pane.b .name b{display:inline-block;font-size:14px;line-height:17px;margin:0}
+ #stage.live .pane.b .name small{display:block;margin:0}
+ #stage.live .pane.b #typeB{font-size:11px;min-height:24px;padding:1px 4px}
+ #stage.live #operation31{top:62px;left:var(--split);right:0;max-width:none;font-size:11px;text-align:center;padding:0 4px}
+ #stage.live #circuit31{height:87px;padding:3px 5px}
+ #stage.live #cables31 .run31 button{font-size:11px;min-height:26px}
+ #stage.live #cables31 .stream31 svg{height:10px}
+ #transport31{padding-block:6px}
+}
+
+#transport31 :is(#lesson46,#try46,#compare46)[hidden],#doorLab45 #sill45[hidden]{display:none}
+#transport31 #try46{width:100%;text-align:left;background:#1b252b;color:#ffdaac;border-color:#805e3f;min-height:34px;padding:6px 10px;font-size:13px;margin-top:5px}
+#states46{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:6px}
+#transport31 #states46 button{font-size:13px;min-height:36px;padding:4px 3px;font-variant-numeric:tabular-nums}
+#transport31 #states46 button[aria-pressed=true]{background:#3e2b1d;color:#ffdaa6;border-color:#ffc17c}
+#note46{--tone:#97fae0;padding:7px 1px 2px;color:#dee7ee;font-size:14px}
+#note46[data-tight=true]{--tone:#ffac59}
+#note46>div{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--tone)}
+#note46 b{min-width:4ch;text-align:end;font-variant-numeric:tabular-nums}
+#note46 span{flex:1;background:#34424b;height:5px;border-radius:3px}
+#note46 span::after{content:'';display:block;width:var(--gap);height:100%;background:var(--tone);border-radius:3px}
+#note46 p{max-width:82ch;margin:4px 0;line-height:1.42}
+#transport31.comparing46 #weights45{grid-column:1/-1}
+@media(max-width:720px){
+ #transport31 #states46 button,#transport31 #try46,#note46,#note46>div{font-size:12px}
+ #states46{gap:3px}
+ #transport31.comparing46 .time31{grid-template-columns:74px 31px minmax(40px,1fr) 34px 40px 42px}
+}
+@media(orientation:landscape) and (min-width:520px) and (max-height:510px){
+ #transport31.comparing46{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
+ #transport31.comparing46:not([hidden]) .time31{align-self:start;flex-wrap:wrap}
+ #transport31.comparing46 #states46{margin:0}
+ #transport31.comparing46 #lesson46{grid-column:2;grid-row:1/3}
+ #transport31.comparing46 :is(#doorLab45,#tidy36){grid-column:1/-1}
+ #transport31.comparing46 #states46 button{font-size:11px}
+ #transport31.comparing46 .time31{display:flex;flex-wrap:wrap}
+ #transport31.comparing46 #seek31{min-width:45px}
+}
+
+/* When the canvas is unavailable, expose all four parts in the existing controls. */
+nav.controls.reading51{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto auto;gap:10px;scroll-margin-top:6px}
+nav.controls.reading51 :is(#steps,#advance){display:none}
+nav.controls.reading51 :is(select,button){min-width:0;width:100%;min-height:46px;background:#171e27;border:1px solid #586575;border-radius:6px;color:var(--ink);font-size:16px;font-weight:600;padding:7px 12px}
+nav.controls.reading51 #proof51{color:#a3eeeb;border-color:#548e93}
+nav.controls.reading51 #retry51{color:#ffce97;border-color:#8b704f}
+@media(max-width:820px){
+ nav.controls.reading51{grid-template-columns:1fr 1fr;gap:7px}
+ nav.controls.reading51 :is(select,button){min-height:44px;padding:6px 9px}
+ #readout.reading51 .facts{grid-template-columns:1fr;gap:16px}
+ #readout.reading51 #B{order:-1}
+}
+@media(max-width:480px){nav.controls.reading51 select{grid-column:1/-1}}
+
+#transport31 #weights45 button:disabled{opacity:1;cursor:default}
+#weights45 small{display:block;color:#96e4cc;line-height:1.4;font-size:12px;font-weight:600}
+#weights45 small.missing53{color:#ffb49b}
+
+#trace32 #cupStep54{font-size:13px;line-height:1.3;min-height:36px;flex:none;padding:5px 10px;border-radius:5px;color:#ffe1b6;background:#382719;border:1px solid #b98b53}
+#trace32 #cupStep54[hidden]{display:none}
+#trace32 #cupStep54:is(:focus-visible,:hover){border-color:#ffd291;outline:2px solid #ffc078;outline-offset:2px}
+@media(max-width:940px){#trace32 #cupStep54{font-size:12px;padding:4px 6px;min-height:34px;margin-left:auto}#trace32 #cupStep54:not([hidden])~#both32{margin-left:0}}
+@media(min-width:941px){#trace32 .caption32:has(#cupStep54:not([hidden])){flex-wrap:wrap}#trace32 .caption32:has(#cupStep54:not([hidden])) #why32{min-width:17em}}
+@media(max-width:940px){
+ #desk:has(>#trace32.cup54:not([hidden])){display:flex;flex-direction:column}
+ #desk:has(>#trace32.cup54:not([hidden]))>*{flex-shrink:0;min-width:0}
+ #desk:has(>#trace32.cup54:not([hidden]))>#stage{order:-2}
+ #desk>#trace32.cup54{order:-1}
+}
+
+#chest55:not([hidden]){display:grid;grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:4px clamp(12px,2vw,34px) 9px}
+#chest55 button{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1px 7px;min-height:44px;padding:5px 4px;border-radius:6px;border:1px solid #805c35;background:#30251c;color:#ffd69f;font-size:13px;line-height:1.35}
+#chest55 [data-feed=speed]{border-color:#486e80;background:#142b37;color:#a6e4fd}
+#chest55 button b{font-size:12px;color:#a6efd6}
+#chest55 [data-state=blocked] b{color:#ffe0ab}
+#chest55 button[data-state=open]{color:#ffc9bb;border-color:#c67560;background:#3f2524}
+#chest55 [data-state=open] b{color:#ffd5c7}
+#chest55 [data-state=open] span:before{content:'× '}
+#chest55 button:is(:hover,:focus-visible){outline:2px solid #c3e9fa;outline-offset:1px}
+@media(max-width:600px){#chest55:not([hidden]){padding:2px 10px 7px;gap:5px;grid-template-columns:repeat(2,minmax(0,1fr))}#chest55 button{font-size:12px}}
+/* Let labels keep their tap areas when the browser enlarges text. */
+@media(max-width:1000px){
+ header{flex-wrap:wrap;height:auto;min-height:62px;row-gap:0}
+ header .brand,header .home,header button{white-space:nowrap}
+ #tabs31{flex-wrap:wrap;min-width:0}
+ /* The wiring overlay sits above the fault controls. Keep every row reachable. */
+ #circuit31{overflow:auto}
+ #choices36{flex-basis:max-content;min-width:0}
+ #map36 #choices36 button{white-space:normal}
+}
+@media(max-width:760px){
+ header{display:flex;min-height:83px}
+ header .brand,header .home{display:flex;align-items:center;min-height:40px}
+ header .home{margin-right:auto}
+ header>button{min-height:40px}
+ #tabs31{order:1;flex:0 0 100%}
+}
+@media(max-width:650px){
+ html:lang(en) #choices36{grid-template-columns:repeat(3,minmax(max-content,1fr));min-width:min-content}
+}
 </style></head><body>
 <header><a class="brand" href="/" aria-label="Future Lab">FUTURE LAB</a><a class="home" href="optimus.html#guide"></a><nav id="tabs31" aria-label="Optimus">
 <button id="body31" data-mode="body"></button><button id="motion31" data-mode="demo"></button><button id="sensors31" data-mode="sense"></button><button id="wire31" data-mode="wire"></button></nav><button id="sources"></button><button id="lang"></button></header>
 <main><div id="desk">
 <div id="stage">
-<div class="pane"><div id="ground34" aria-hidden="true"><i></i><i></i></div><div class="name"><span>TESLA</span><b>Optimus</b><small id="typeA"></small></div></div>
-<div class="pane b"><div class="name"><span id="partGroup"></span><b id="partName"></b><small id="typeB"></small></div></div>
+<div class="pane"><div id="ground34" aria-hidden="true"><i></i><i></i></div><div class="name"><span>FUTURE LAB</span><b>Optimus</b><small id="typeA"></small></div></div>
+<div class="pane b"><div class="name"><span id="partGroup"></span><b id="partName"></b><small><button type="button" id="typeB" aria-controls="refs" aria-haspopup="dialog"></button></small></div></div>
 <canvas id="view" tabindex="0"></canvas><svg id="wire" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg><div id="markers"></div>
 <div id="left31" hidden><div id="waiting31" role="status"></div></div>
 <div id="badge31" hidden><i></i><span></span></div>
 <div id="operation31"></div><div id="circuit31"><div id="cables31"></div></div>
 <div id="tool"><button id="turn"></button><button id="minus" class="zoom">−</button><button id="plus" class="zoom">+</button><button id="reset">↺</button></div>
-<div id="inspect"><button id="prevPt" aria-label="Previous">‹</button><button id="local31"></button><button id="spinPart"></button><button id="nextPt" aria-label="Next">›</button></div><div id="tip"><span></span></div><div id="busy" role="status">載入 Optimus　/　Loading 3D model…</div></div>
+<div id="inspect"><button id="prevPt" aria-label="Previous">‹</button><button id="local31"></button><button id="spinPart"></button><button id="nextPt" aria-label="Next">›</button></div><div id="tip"><span></span></div><div id="busy"><div>
+ <div role="status" aria-atomic="true"><strong id="loading42">載入 Optimus　/　Loading 3D model…</strong><p id="loadInfo42" hidden></p></div>
+ <button type="button" id="read42" hidden></button><button type="button" id="retry42" hidden></button>
+ <button type="button" id="source42" aria-controls="refs" aria-haspopup="dialog" hidden></button>
+</div></div></div>
 <section id="experiment33">
- <div class="switch33"><button id="fault33" type="button" aria-pressed="false"><svg width="22" height="18" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M0 10h5m14 0h5M8 9l9-7"/><circle cx="6" cy="10" r="2.1"/><circle cx="18" cy="10" r="2.1"/></svg><span></span></button><span id="hint33"></span><button id="heal33" hidden></button></div>
+ <div class="switch33"><button id="whole37" type="button" hidden></button><button id="fault33" type="button" aria-pressed="false"><svg width="22" height="18" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M0 10h5m14 0h5M8 9l9-7"/><circle cx="6" cy="10" r="2.1"/><circle cx="18" cy="10" r="2.1"/></svg><span></span></button><span id="hint33"></span><button id="heal33" hidden></button></div>
  <div id="diagnosis33" role="status" aria-live="polite" aria-atomic="true"><b id="status33"></b><span id="cause33"></span></div>
+ <div id="chest55" role="group" hidden></div>
+ <button type="button" id="try39" hidden aria-controls="case39 loop35"><span></span><b></b><i aria-hidden="true">→</i></button>
+ <div id="case39" hidden>
+  <div role="status" aria-live="polite" aria-atomic="true"><strong tabindex="-1" id="cue39" aria-describedby="reason39"></strong><p id="reason39"></p></div>
+  <button type="button" id="check39" hidden></button>
+ </div>
  <div id="cuts33" hidden></div>
 </section>
 <section id="trace32" aria-label="追蹤路徑 / Trace" aria-live="off">
  <div class="ribbon32"><div id="pick32"><button id="structure33"></button><button id="signal32"></button><button id="power32"></button></div>
  <div id="stations32"></div>
  <div class="undo32"><button id="back32"></button><button id="forward32"></button></div></div>
- <div class="caption32"><span id="link32"></span><span id="why32" aria-live="polite"></span><button id="both32"></button></div>
+ <div class="caption32"><span id="link32"></span><span id="why32" aria-live="polite"></span><button id="cupStep54" type="button" hidden></button><button id="both32"></button><button id="systems36" aria-controls="map36"></button><button id="verify35" type="button" aria-controls="loop35"></button></div>
+</section>
+<section id="map36" aria-labelledby="mapName36" hidden>
+ <div class="mapBar36"><button id="byPart36"></button><nav id="choices36" aria-label="系統 / Systems"></nav></div>
+ <div class="desc36"><strong id="mapName36"></strong><span id="mapStatus36"></span><span id="mapNote36"></span></div>
+ <div class="row36"><div id="devices36"></div><button id="check36"></button></div>
+ <div id="links36"></div><p id="lesson36" role="status"></p>
+</section>
+<section id="loop35" hidden>
+ <div class="lineHead35"><strong></strong><button type="button" data-line35="main"></button><span></span><button type="button" id="leaveLoop35"></button></div>
+ <div id="path35">
+  <button data-line35="sensorSupply"></button>
+  <button data-line35="cpuSupply"></button>
+  <button data-line35="driveSupply"></button>
+  <button data-unit35="sensor"></button>
+  <button data-line35="measure"></button>
+  <button data-unit35="cpu"></button>
+  <button data-line35="command"></button>
+  <button data-unit35="drive"></button>
+ </div>
+ <p id="result35" role="status"></p>
 </section>
 <div id="transport31" hidden>
 <div class="time31"><button id="play31"></button><button id="rew31" aria-label="Replay">↺</button><input id="seek31" type="range" min="0" max="20" value="0" step=".01" aria-label="動作進度 / Timeline"><output id="clock31"></output><button id="rate31">1×</button><button id="orbit31">360°</button><button id="settings31" aria-expanded="false"></button></div>
+<section id="lesson46" hidden>
+<button id="try46"></button>
+<div id="compare46" hidden>
+ <div id="states46" role="group"><button data-gap="1"></button><button data-gap="2"></button><button data-gap="3"></button></div>
+ <div id="note46" role="status" aria-atomic="true"><div><strong></strong><span></span><b></b></div><p></p></div>
+</div>
+</section>
+<div class="example36"><span id="demoName36"></span><button id="zoom36" hidden></button><button id="switch36"></button><button id="door45"></button></div>
+<div id="doorLab45" hidden>
+<div id="sill45" role="group"><span></span><button id="low45"></button><button id="high45"></button></div>
+<div id="weights45"><span></span><button id="loadL45"><b></b> <span></span></button><button id="loadR45"><b></b> <span></span></button></div>
+</div>
+<div id="tidy36" hidden><div id="beats36"></div><p id="beatNote36"></p></div>
 <div id="cup31" hidden><label><span></span><input type="range" min="0" max="450" value="300" step="10" id="water31"></label><output id="ml31"></output><button id="far31"></button><button id="center31"></button><button id="focus31"></button><output id="grip31"></output></div></div>
 <div id="sense31" hidden><div id="chips31"></div><div id="measure31"></div></div>
-<nav class="controls"><select id="zone"></select><div id="steps"></div><button id="advance"></button></nav>
+<nav class="controls"><select id="zone"></select><select id="part51" hidden></select><button type="button" id="proof51" aria-haspopup="dialog" aria-controls="refs" hidden></button><button type="button" id="retry51" hidden></button><div id="steps"></div><button id="advance"></button></nav>
 </div><section id="readout" aria-live="polite"><div class="topic"><h1></h1><div id="legend"></div></div>
 <div class="facts"><article id="A" class="note" style="--tone:var(--a)"></article><article id="B" class="note" style="--tone:var(--b)"></article></div>
 <div id="board31" hidden><div class="bar31"><h2 id="net31"></h2><div id="filters31"></div></div><div id="terminals31"></div><p id="wireNote31"></p></div>
 <div id="pathway"><span id="flowTitle"></span><div id="flow"></div><button id="more"></button></div><p id="scope"></p>
 <div id="advanced31" hidden><div id="opt31"><button data-deep="sensor"></button><button data-deep="field"></button><button data-deep="person"></button><button id="dismiss31" hidden>×</button></div><div id="inline31"></div></div></section></main>
-<dialog id="refs"><button id="close" aria-label="Close">×</button><h2></h2><div id="credits"></div><details><summary>模型與軟體授權 / Licenses</summary><pre>Three.js r160
+<dialog id="refs" aria-labelledby="evidenceTitle37"><button id="close" aria-label="Close">×</button><h2 id="evidenceTitle37"></h2><section id="evidence37"></section><div id="credits"></div><details><summary>模型與軟體授權 / Licenses</summary><pre>Three.js r160
 The MIT License
 
 Copyright © 2010-2023 three.js authors
@@ -436,8 +837,8 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   "Wrist",
   "如何轉動手掌又讓手指活動？",
   "How can the wrist turn while the fingers move?",
-  "腕部連桿|腕部專利示範連桿傳動。指部拉索穿過腕部的排法是教學推測。|wrist",
-  "Wrist linkage|The patent illustrates a linkage. The cable passage shown here is a teaching hypothesis."
+  "腕部連桿|腕部專利列出成對致動器、連桿和萬向接頭。手指拉索另經手腕，與轉腕機構分開。|wrist",
+  "Wrist linkage|The wrist patent describes paired actuators, links and a universal joint. Finger tendons pass separately through the wrist."
  ],
  "hand": [
   "手掌",
@@ -496,18 +897,18 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   "Toe and load sensing|The Gen 2 film describes an articulated toe and foot force / torque sensing. Sensor geometry is illustrative."
  ]
 },partsA={
- "head": "前視鏡組 Front_cameras:1|影像介面板 Interface_board:2|頸部線束 Neck_harness:2|後殼 Rear_cover:2",
+ "head": "前視鏡組 Front_cameras:1|影像介面板 Interface_board:2|頸部線束 Neck_harness:2|後殼與固定座 Rear_housing:2",
  "torso": "主控電腦 Computer:1|配電板 Power_board:2|散熱模組 Cooling:2|電池組 Battery:1",
- "shoulder": "馬達 Motor:1|減速機構 Reducer:1|角度感測 Sensor:1|輸出軸 Shaft:2",
- "elbow": "馬達 Motor:1|滾柱螺桿 Roller_screw:1|推力感測 Sensor:1|連接頭 Rod_end:2",
- "wrist": "腕部傳動 Drive:2|腕部連桿 Linkage:1|拉索通道 Cables:2|固定座 Mount:2",
- "hand": "收索機構 Winder:2|拉索束 Tendons:1|導槽 Guides:1|指根座 Mount:2",
- "finger": "屈曲拉索 Tendon:1|導向件 Guide:1|指根關節 Knuckle:1|指腹觸覺 Touch:0",
- "waist": "轉體馬達 Motor:1|減速機構 Reducer:1|感測環 Sensor:1|轉盤 Turntable:2",
- "hip": "馬達 Motor:1|減速機構 Reducer:1|感測器 Sensor:1|輸出軸 Shaft:2",
- "knee": "驅動馬達 Motor:1|滾柱螺桿 Roller_screw:1|推力感測 Sensor:1|推桿 Pushrod:2",
- "ankle": "驅動馬達 Motor:1|滾柱螺桿 Roller_screw:1|推力感測 Sensor:1|連桿 Linkage:2",
- "foot": "力量感測 Force_sensor:0|承力架 Frame:2|腳趾關節 Toe:0|腳跟墊 Heel:2"
+ "shoulder": "馬達 Motor:1|減速機構 Reducer:1|角度感測 Angle_sensor:1|輸出軸 Shaft:2",
+ "elbow": "馬達 Motor:1|滾柱螺桿 Roller_screw:1|推力感測 Force_sensor:1|連接頭 Rod_end:2",
+ "wrist": "成對致動器 Paired_drives:1|雙連桿 Twin_links:1|萬向接頭 Universal_joint:1|手掌固定座 Mount:2",
+ "hand": "收索機構 Winder:2|拉索束 Tendons:1|導槽 Guides:1|指根座 Palm_frame:2",
+ "finger": "屈曲拉索 Tendon:1|導向件 Guide:1|指根關節 Knuckle:1|指腹觸覺 Fingertip_touch:0",
+ "waist": "轉體馬達 Motor:1|減速機構 Reducer:1|角度感測 Angle_sensor:1|轉盤 Turntable:2",
+ "hip": "馬達 Motor:1|減速機構 Reducer:1|角度感測 Angle_sensor:1|輸出軸 Shaft:2",
+ "knee": "驅動馬達 Motor:1|滾柱螺桿 Roller_screw:1|推力感測 Force_sensor:1|推桿 Pushrod:2",
+ "ankle": "驅動馬達 Motor:1|滾柱螺桿 Roller_screw:1|推力感測 Force_sensor:1|連桿 Linkage:2",
+ "foot": "足部受力 Foot_load:0|承力架 Frame:2|活動腳趾 Toe:0|鞋底與腳跟墊 Sole_pad:2"
 };
 
 (()=>{'use strict';
@@ -529,37 +930,44 @@ function legends(){
  const l=$('#legend');l.replaceChildren();
  for(let i=0;i<3;i++){let s=document.createElement('span');s.className='q'+i;s.textContent=sym[i]+' '+kind(i);l.append(s)}
 }
-function partLabel(j,k){
- let e=partsA[zone].split('|')[k].split(':'),a=e[0].split(' ');
+function partLabel(j,k,owner=zone){
+ let e=partsA[owner].split('|')[k].split(':'),a=e[0].split(' ');
  return [a[+en].replaceAll('_',' '),+e[1]]
 }
 const guideText={
- 'front_cameras':['取不同方向的影像供視覺運算。','Provide images for visual processing.'],
- 'interface_board':['把影像訊號送往處理器。','Passes image signals to the processor.'],
- 'neck_harness':['讓供電與資料線跨過活動的頸部。','Carries power and data through the moving neck.'],
- 'rear_cover':['保護內部電路與線材。','Protects circuits and cabling.'],
+ 'front_cameras':["主控從影像估計物體位置。模型採用專利範例中的三顆前視鏡頭，Gen 2 的實際數量、位置和視角尚未確認。","The computer uses images to locate objects. Three front cameras illustrate one patent example. Gen 2 camera count, placement and viewing angles remain unconfirmed."],
+ 'interface_board':["介面板把影像送往主控。模型用一塊板來說明這一步，實機是否另設這塊板尚未確認。","The interface board passes images to the computer. A separate board illustrates this step. Its presence in the robot is unconfirmed."],
+ 'neck_harness':["線束讓供電與影像訊號跨過活動的頸部。圖中的接頭、線數和路徑是教學推演。","The harness carries power and images across the moving neck. Cable counts, connectors and routes are illustrative."],
+ 'rear_housing':['後殼保護線材，固定座支撐鏡組並保持方向。','The housing protects cables. Its mount keeps the cameras aligned.'],
  'interface':['收集感測資料並送到主控端。','Routes sensor data to the computer.'],
  'cpu':['執行感測與動作控制程式。','Runs sensing and control software.'],
  'power':['把電池的電力分配到各個支路。','Distributes battery power.'],
- 'cooling':['把熱量帶離運算或供電模組。','Carries heat away from the electronics.'],
+ 'cooling':["散熱模組把熱帶離運算和供電元件。這套配置用來解釋熱怎麼排出，實機的散熱方式尚未確認。","Cooling moves heat away from computing and power components. This layout illustrates heat removal. The actual cooling method is unconfirmed."],
  'mount':['固定零件並提供機械連接。','Supports and attaches components.'],
  'shaft':['把旋轉力矩傳給下一節肢體。','Transfers torque to the next link.'],
  'turntable':['承托上身並允許它轉向。','Supports and turns the upper body.'],
- 'force_sensor':['量測腳掌與地面間的作用力。','Measures ground contact forces.'],
+ 'angle_sensor':['這條線把轉軸位置回報主控。旋轉致動器專利範例含位置感測與扭矩感測，圖中追的是角度。','The computer receives shaft angle. The rotary example includes position and torque sensors. This path follows position.'],
+ 'force_sensor':['感測器回報推桿負荷，主控據此修正動作。專利在直線致動器的主軸上示範力量感測器 567。','Load feedback helps correct movement. The patent illustrates force sensor 567 on a linear actuator shaft.'],
+ 'foot_load':["腳掌量到的力與力矩能幫助判斷重心轉移。影片提到感測功能。圖中的安裝位置、外形和固定座是教學推演。","Foot force and torque help track weight transfer. The film identifies this sensing function. The sensor position, shape and mount are illustrative."],
+ 'sole_pad':['腳跟落地時由後墊承重，重心前移時改由前掌透過趾關節承重。','The heel pad bears the first contact. As weight moves forward, the forefoot loads the toe joint.'],
+ 'paired_drives':['兩個致動器協調出力，由雙連桿帶動手掌轉向。','Two actuators work through a pair of links to orient the palm.'],
+ 'twin_links':['兩根連桿把致動器的推拉力傳到手掌固定座。','The links transmit push and pull to the palm mount.'],
+ 'universal_joint':['支撐手掌，讓手腕能繞兩條互相垂直的軸轉動。手指拉索另從腕部穿過。','The joint supports the palm as it pivots on two perpendicular axes. Finger tendons pass through the wrist separately.'],
+ 'palm_frame':['支撐指根並承受手指傳回的力。金屬支座的形狀為示意。','Supports the finger bases and their loads. The bracket geometry is illustrative.'],
  'joint':['允許相鄰部位相對轉動。','Lets adjacent links rotate.'],
  'foot':['接住腿部負荷並把力傳到地面。','Transfers the leg load to the ground.'],
  'contact':['示意腳底在地面承重的位置。','Illustrates the weight-bearing area.'],
  'pad':['增加與地面接觸時的摩擦。','Adds grip at ground contact.'],
  'frame':['支撐腳掌，分散落地的負荷。','Spreads the load across the foot.'],
- 'toe':['讓前腳掌在蹬地時彎曲。','Allows toe flexion during push-off.'],
+ 'toe':["影片顯示腳趾能彎曲。圖中的接頭用來解釋前掌如何活動，實機接頭構造尚未確認。","The film shows movable toes. The illustrated toe joint explains forefoot motion. Its construction is unconfirmed."],
  'heel':['在腳跟落地時緩衝。','Cushions heel strike.'],
  'rod_end':['把直線推力傳到轉動的構件。','Couples linear force to a rotating link.'],
  'drive':['提供改變手掌角度的動力。','Powers wrist movement.'],
  'linkage':['把致動器的位移轉成關節轉動。','Translates actuator travel into joint motion.'],
  'cables':['透過手腕把拉力送到手掌。','Transmits tension through the wrist.'],
- 'winder':['收放拉索讓手指彎曲或放鬆。','Changes tendon length to flex or release a finger.'],
+ 'winder':['從手掌追到前臂的收索端。主控下達抓握指令，收索機構用拉力帶動手指。','Follow the palm tendons to a forearm drive. The computer sends a grip command. The winder pulls the tendons.'],
  'tendons':['沿手掌傳遞拉力。','Carry tension through the palm.'],
- 'guides':['約束拉索走向。','Constrain tendon paths.'],
+ 'guides':['專利圖 5 和第 0058 段畫的是手腕的導向件。第 0060 段說明這種走線如何減少轉腕時意外牽動手指。模型的掌內分槽是示意。','Figure 5 and §0058 show guides at the wrist. The routing in §0060 aims to limit unintended finger motion when the wrist turns. The palm grooves here are illustrative.'],
  'guide':['引導拉索跨過指節。','Guides a tendon over a joint.'],
  'knuckle':['讓手指相對手掌彎曲。','Allows a finger to bend relative to the palm.'],
  'palm':['承接手腕，支撐各個指根。','Connects the wrist to the finger bases.'],
@@ -570,17 +978,17 @@ const guideText={
  'bearing':['軸承支撐轉軸並承受負荷。','The bearing supports the shaft under load.'],
  'encoders':['兩組編碼器用來讀取旋轉位置。','Two encoders measure rotation.'],
  'reducer':['降速後讓輸出端能施加更大的力矩。','A reducer trades speed for torque.'],
- 'roller_screw':['透過螺紋把旋轉轉成推拉。','The screw converts rotation to linear travel.'],
+ 'roller_screw':['專利的反向滾柱螺桿 554 把旋轉轉成直線推拉。','Inverted roller screw 554 in the patent converts rotation into linear travel.'],
  'sensor':['把負荷或位置回報控制器。','The sensor reports load or position.'],
  'pushrod':['推拉偏離轉軸的接點，讓關節彎曲。','A pushrod acts off-axis to bend the joint.'],
- 'computer':['以感知和回授資料修正動作。','Feedback is used to adjust motion.'],
- 'power_board':['分配電力給各個裝置。','Routes power to individual devices.'],
- 'battery':['供應運算與動力所需的能量。','Stores energy for compute and movement.'],
+ 'computer':["主控整合影像與關節回報，下達動作指令。模型把主控板放在胸腔，Gen 2 的實際安裝位置尚未確認。","The computer combines images and joint feedback to direct movement. The board sits in the chest in this model. Its location in Gen 2 is unconfirmed."],
+ 'power_board':["配電板把電池的電分送給主控、感測器和馬達。獨立電路板與分支接法都是教學推演。","The board distributes battery power to the computer, sensors and motors. A separate board and these branch connections are teaching assumptions."],
+ 'battery':["電池供應運算和動作所需的電力。專利圖 5D 示範直立電池組，模型裡的電芯排列和接線是推演，未經 Gen 2 實機確認。","The battery powers computing and movement. Patent figure 5D shows an upright pack. The cell arrangement and wiring here are illustrative and unconfirmed for Gen 2."],
  'air_cooling':['讓局部熱源的熱量隨氣流排出。','Moving air carries heat away.'],
  'depth_camera':['把影像位置對應到物體的距離。','Associates image points with distance.'],
  'lidar':['用雷射測距建立周圍的立體資訊。','Laser ranging samples the surrounding space.'],
- 'touch':['偵測手指與物品的接觸。','Senses contact with the object.'],
- 'tendon':['張力沿拉索傳遞到指節。','Tension travels to the finger joint.']
+ 'fingertip_touch':["影片展示手指的觸覺能力。模型讓指腹把接觸變化送給主控，調整握力。感測層與回傳路徑是教學推演。","The film shows fingertip touch sensing. In this model contact helps the computer adjust grip. The sensing layer and signal path are illustrative."],
+ 'tendon':['拉索把力傳到指節。專利第 0069 段列出一種做法，用接頭把分段的拉索連起來，方便組裝與維修。','The tendon pulls on the finger joint. Patent §0069 describes a connector that joins tendon sections for easier assembly and maintenance.']
 };
 
 let detailRot=.34,detailElev=.21,detailZoom=1;
@@ -595,13 +1003,28 @@ function renderNote(n,label,ev,msg,source){
  a.className='source';a.href=source[2];a.target='_blank';a.rel='noopener noreferrer';a.textContent=(ev===2?tr('參考背景 · ','Context · '):'')+source[+en]+' ↗';
  n.replaceChildren(h,p,a)
 }
+// The badge describes what the source supports, independently of the drawn hardware.
+const evidenceLabel50=level=>tr(['原廠公開功能','專利範例','工程推測'],['Function shown','Patent example','Inferred'])[level];
+function badge50(button,level){
+ proofNode(button,level);
+ button.textContent=sym[level]+' '+evidenceLabel50(level)+tr(' · 依據',' ›');
+ button.ariaLabel=fullName32(key32(),side)+' · '+button.textContent+tr(' · 查看資料依據',' · View source');
+ button.title=button.ariaLabel
+}
+const kneeLoad60={
+ reading:['受力回報 → 主控','Load data → Computer'],
+ trace:['推力感測器回報受力值，主控再調整膝部馬達的指令。點「驗證迴路」追蹤這兩段訊號。','The sensor reports force to the computer. The computer adjusts the knee motor command. Follow both signals in Test loop.'],
+ example:['同樣半蹲，多抱一箱書。膝蓋角度沒變，主軸上的感測器卻能量到受力變化。','Hold a squat and add a box. Same knee angle, different load on the shaft.'],
+ evidence:['專利第 115 段的範例把力感測器 567 裝在主軸上。推拉的力經過這裡，可以直接量出大小。外殼上的位置感測器 568 讀取轉子角度，單看角度無法得知負荷。','In the patent example (§00115), sensor 567 sits on the shaft to measure the push or pull it carries. Sensor 568 on the housing reads rotor angle. Angle alone cannot tell you the load.']
+};
 function updateNotes(){
  const row=sections[zone],line=row[4+Number(en)].split('|'),src=link[row[4].split('|')[2]],partKey=partsA[zone].split('|')[pick].split(':')[0].split(' ')[1].toLowerCase();
  const [pt,ev]=partLabel(0,pick),detailSrc=zone==='finger'&&pick<3?link.hand:src;
  $('#partGroup').textContent=deviceSide33(zone,side)+names(zone)+'　/　0'+(pick+1)+'　·　04';$('#partName').textContent=pt;
- proofNode($('#typeB'),ev);
+ badge50($('#typeB'),ev);
  const force=zone==='foot',wire=zone==='head',power=zone==='torso';
- const description=guideText[partKey][+en]+(ev===2?tr(' 此零件的配置是教學假設。',' Its arrangement is illustrative.'):ev===1?tr(' 專利中的做法，尚未確認用於 Gen 2。',' This option is not confirmed for Gen 2.'):tr(' 影片可見此功能，圖中內構為推測。',' The film shows the function. Internal geometry is inferred.'));
+ const partNote=zone==='knee'&&partKey==='force_sensor'?kneeLoad60.evidence:guideText[partKey];
+ const description=partNote[+en]+(["front_cameras","interface_board","neck_harness","computer","power_board","cooling","battery","foot_load","toe","fingertip_touch"].includes(partKey)?'':(ev===2?tr(' 此零件的配置是教學假設。',' Its arrangement is illustrative.'):ev===1?tr(' 專利中的做法，尚未確認用於 Gen 2。',' This option is not confirmed for Gen 2.'):tr(' 影片可見此功能，圖中內構為推測。',' The film shows the function. Internal geometry is inferred.')));
  renderNote($('#A'),line[0],src[3],line[1],src);
  renderNote($('#B'),pt,ev,description,detailSrc);
  $('#flowTitle').textContent=(wire?tr('影像訊號','Image signal'):power?tr('供電路徑','Power'):force?tr('受力路徑','Load'):tr('動力傳遞','Drive'))+tr(' · 示意',' · example');
@@ -613,6 +1036,7 @@ function updateNotes(){
 
 }
 function sync(){
+ const focus37=retain37();
  checkRoute32();
  stageEl.classList.toggle("open",stage>0);
  document.documentElement.lang=tr('zh-Hant','en');document.title=tr('Optimus · 3D 全身拆解','Optimus · Interactive 3D anatomy')+' | Future Lab';
@@ -629,17 +1053,56 @@ function sync(){
  $('#advance').textContent=tr(['開始拆解','展開機構','全部展開','裝回整機'],['Open shell','Next layer','All parts','Reassemble'])[stage];
 
  $('h1').textContent=sections[zone][2+Number(en)];legends();updateNotes();
- $('#scope').textContent=tr('Future Lab 獨立教學重建。外觀參考 Tesla Optimus Gen 2 影片。證據標記對應文字敘述，內部形狀、比例、位置和拆解順序均為推測。配線、流向、運動速度與讀值僅示意工作原理。斷線實驗假設關節馬達與感測器共用支路，指腹觸覺獨立供電。動作暫停是教學設定，實機保護行為未確認。','Independent teaching model based on Tesla Optimus Gen 2 footage. Evidence tags refer to the statements. Internal shapes, proportions, placements and assembly order, wiring, speeds and readings are illustrative. This lab assumes a shared supply for a joint and its sensor, with independent tactile power. Motion is held for study. Actual protection logic is unknown.');
+ $('#scope').textContent=tr('Future Lab 獨立教學重建。外觀參考 Tesla Optimus Gen 2 影片。胸標、分件接縫與關節護罩由 Future Lab 設計。證據標記對應文字敘述，內部形狀、比例、位置和拆解順序均為推測。配線、流向、運動速度與讀值僅示意工作原理。斷線實驗假設關節馬達與感測器共用支路，指腹觸覺獨立供電。動作暫停是教學設定，實機保護行為未確認。','Independent teaching model based on Tesla Optimus Gen 2 footage. Future Lab designed the chest mark, panel seams and joint covers. Evidence tags refer to the statements. Internal shapes, proportions, placements and assembly order, wiring, speeds and readings are illustrative. This lab assumes a shared supply for a joint and its sensor, with independent tactile power. Motion is held for study. Actual protection logic is unknown.');
  $('#prevPt').ariaLabel=tr('上一件','Previous part');$('#nextPt').ariaLabel=tr('下一件','Next part');$('#spinPart').textContent=tr('轉動特寫','Turn part');
- renderControls31(); if(ready){let q=new URLSearchParams();if(armed33)q.set('lab','fault');if(screenMode!=='body')q.set('mode',screenMode);if(mounted&&showcase&&!showcase.running)q.set('at',showcase.time.toFixed(3));if(en)q.set('lang','en');if(route32&&stage&&!route32.structural){const {e,idx}=route32;q.set('trace',[e.a,e.b,e.kind,idx,lastHand32==='-'?'l':'r'].join('.'))}if(!mounted&&(zone!=='torso'||stage)||stage)q.set('part',zone);if(sided(zone)&&side==='-'&&(!mounted||stage))q.set('side','l');if(stage)q.set('step',stage);if(pick&&(!mounted||stage))q.set('item',pick+1);try{let dest=location.pathname+(q.size?'?'+q:'');if(dest!==location.pathname+location.search)history.replaceState(null,'',dest)}catch{}}
+ renderControls31();focus37();
+ if(!busy.hidden&&busy.dataset.load)notice42(busy.dataset.load);
+ saveView71()
 }
-function sourceBox(){
- $('#refs h2').textContent=tr('如何看證據','Reading the evidence');const c=$('#credits');c.replaceChildren();
- for(const [i,label] of tr(['原廠公開　Tesla 影片中可見的外形、動作，或影片明確標示的感測功能。','專利設計　文件提出的做法，未確認用在 Gen 2。','工程推測　用來解釋作用的內構與位置，未經實機拆驗。'],['Official · Appearance, motion and features identified in Tesla footage.','Patent · A possible design, not verified Gen 2 internals.','Inferred · Teaching geometry without a physical teardown.']).entries()){
+function saveView71(){
+ if(!initializing42){let q=new URLSearchParams();if(home36&&mounted)q.set('lesson','tidy');if(door45&&mounted){q.set('lesson','door');if(showcase?.sample)q.set('gap',showcase.sample);if(highSill45)q.set('sill','high')}if(active36)q.set('system',active36);if(probe35&&screenMode==='sense')q.set('check',probe35.k+(probe35.d==='-'?'-l':'-r'));if(armed33)q.set('lab','fault');if(screenMode!=='body')q.set('mode',screenMode);
+ const extra=screenMode==='sense'&&$('[data-deep][aria-pressed=true]');
+ if(extra)q.set('extra',extra.dataset.deep);
+ if(extra&&extra.dataset.deep!=='sensor'&&trial72)q.set('trial',trial72);
+ if(mounted&&showcase&&!showcase.running)q.set('at',showcase.time.toFixed(3));if(en)q.set('lang','en');if(route32&&stage&&!route32.structural){const {e,idx}=route32;q.set('trace',[e.a,e.b,e.kind,idx,lastHand32==='-'?'l':'r',...(e.via?[e.via]:[])].join('.'))}if(!mounted&&(zone!=='torso'||stage)||stage)q.set('part',zone);if(sided(zone)&&side==='-'&&(!mounted||stage))q.set('side','l');if(stage)q.set('step',stage);if(pick&&(!mounted||stage))q.set('item',pick+1);try{let dest=location.pathname+(q.size?'?'+q:'');saveLocation51(dest)}catch{}}
+}
+let sourceTrigger37=null;
+function sourceBox(event){
+ sourceTrigger37=event?.currentTarget||$('#sources');
+ if(mounted&&actor?.read().running)playFilm(false);
+ const [part,level]=partLabel(0,pick),panel=$('#evidence37'),c=$('#credits');
+ $('#refs h2').textContent=fullName32(key32(),side)+tr('的資料依據',' · Evidence');
+ $('#close').ariaLabel=tr('關閉資料依據','Close evidence');
+ const status=document.createElement('strong'),note=document.createElement('p');
+ proofNode(status,level);
+ const figure=zone==='head'&&pick===0?'1A':'';
+ if(figure)status.append(tr(' · 圖 ',' · Figure ')+figure);
+ else if(level===0)status.append(tr(' · 影片所示功能',' · Function shown in the film'));
+ else if(level===2)status.append(tr(' · 連結僅供背景參考',' · Link provided for context'));
+ note.textContent=$('#B p').textContent;
+ const origin=$('#B a').cloneNode(true);origin.tabIndex=0;
+ origin.append(tr('（需連網）',' (online)'));
+ panel.replaceChildren(status,note,origin);
+ c.replaceChildren();
+ const labels=tr(['原廠公開　Tesla 影片中可見的外形、動作，或影片明確標示的感測功能。','專利設計　文件提出的做法，未確認用在 Gen 2。','工程推測　用來解釋作用的內構與位置，未經實機拆驗。'],['Official · Appearance, motion and features identified in Tesla footage.','Patent · A possible design, not verified Gen 2 internals.','Inferred · Teaching geometry without a physical teardown.']);
+ const guide=zone==='hand'&&pick===2,flexor=zone==='finger'&&pick===0;
+ if(guide||flexor){
+  labels[0]=tr('原廠公開　Tesla 影片展示 Gen 2 的手部動作。','Official · The Tesla film shows Gen 2 hand movements.');
+  labels[2]=tr('教學推演　轉罐蓋用來解釋設計取捨。掌內走線和接頭配置未經實機拆驗。','Illustration · The jar lid example explains a trade-off. Internal routing and connections are unverified.')
+ }
+ if(guide){
+  const p=document.createElement('p'),a=document.createElement('a');
+  p.dataset.principle='tendon';
+  p.textContent=tr('一般工程原理　拉索轉彎時，摩擦會影響傳到手指的力。Nahvi 等人比較兩種導向方式，滑輪的摩擦較小，但需要固定座。這項研究使用另一款機械手。','Engineering principle · Friction affects how much force reaches a finger. Nahvi and colleagues describe lower friction with pulleys than with guide tubes, at the expense of mounting space. They studied a different robotic hand.');
+  a.href='https://users.cs.utah.edu/~jmh/Papers/Nahvi_IROS94.pdf';a.target='_blank';a.rel='noopener noreferrer';
+  a.textContent=tr('Nahvi 等人 · 拉索傳動研究，第 1 頁（PDF，需連網） ↗','Nahvi et al. · Tendon transmission, p. 1 (PDF, online) ↗');
+  c.append(p,a)
+ }
+ for(const [i,label] of labels.entries()){
    let p=document.createElement('p');p.className='q'+i;p.textContent=sym[i]+' '+label;c.append(p)
  }
- for(let [k,row] of Object.entries(link)){let a=document.createElement('a');a.target='_blank';a.rel='noopener noreferrer';a.textContent=row[+en]+' ↗';a.href=row[2];c.append(a)}
- $('#refs').showModal()
+ for(let [k,row] of Object.entries(link)){if(row[2]===origin.href)continue;let a=document.createElement('a');a.target='_blank';a.rel='noopener noreferrer';a.textContent=row[+en]+' ↗';a.href=row[2];a.tabIndex=0;c.append(a)}
+ $('#refs').showModal();$('#refs').scrollTop=0;$('#close').focus({preventScroll:true})
 }
 
 const samples=[0x25282e,0x14171d,0x383e45,0x777e89,0xc2c7ce,0xf4f3ef,0x61ece9,0x12685e,0xd87940,0x7df3f5,0xf2b74d,0xe66c34,0x506983,0x0c0f14,0x414952,0x272d37,0xbfc6cf];
@@ -648,7 +1111,7 @@ function metal(i){
  if(shared.has(i))return shared.get(i);
  let c=new T.Color(samples[i]).convertLinearToSRGB();
  let u=new T.ShaderMaterial({side:T.DoubleSide,uniforms:{demo:{value:0},elapsed:{value:0},aperture:{value:new T.Vector4(0,0,0,0)},tint:{value:c},mode:{value:i},lit:{value:0},tone:{value:new T.Color(0xffb066)}},
- vertexShader:`varying vec3 n;varying vec3 v;varying vec3 raw;attribute float move31;uniform float demo,elapsed;mat2 turn(float t){float c=cos(t),s=sin(t);return mat2(c,s,-s,c);}
+ vertexShader:`varying vec3 n;varying vec3 v;varying vec4 panel47;attribute float fixed47;attribute float move31;uniform float demo,elapsed;mat2 turn(float t){float c=cos(t),s=sin(t);return mat2(c,s,-s,c);}
  void main(){
  vec3 pos=position,norm=normal;
  if(demo==1.0||demo==2.0){if(move31>.5){pos.xy=turn(elapsed*2.7)*pos.xy;norm.xy=turn(elapsed*2.7)*norm.xy;}}
@@ -656,12 +1119,13 @@ function metal(i){
  if(demo==8.0&&abs(move31)>.5){vec2 hub=vec2(move31*32.,8.);pos.xy=hub+turn(elapsed*3.2)*(pos.xy-hub);norm.xy=turn(elapsed*3.2)*norm.xy;}
  if(demo==4.0){pos.y+=sin(elapsed*1.7)*8.;}
  if(demo==5.0){pos.xy=turn(elapsed*.86)*pos.xy;norm.xy=turn(elapsed*.86)*norm.xy;}
- vec4 a=modelViewMatrix*vec4(pos,1.);v=-a.xyz;raw=position;n=normalMatrix*norm;gl_Position=projectionMatrix*a;}`,
- fragmentShader:`varying vec3 n;varying vec3 v;varying vec3 raw;uniform vec4 aperture;uniform float demo,elapsed;uniform vec3 tint,tone;uniform float mode,lit;
+ vec4 a=modelViewMatrix*vec4(pos,1.);v=-a.xyz;panel47=vec4(position,fixed47);n=normalMatrix*norm;gl_Position=projectionMatrix*a;}`,
+ fragmentShader:`varying vec3 n;varying vec3 v;varying vec4 panel47;uniform vec4 aperture;uniform float demo,elapsed;uniform vec3 tint,tone;uniform float mode,lit;
  float s(float x){return clamp(x,0.,1.);}
  float strip(float x,float w){return 1.-smoothstep(0.,w,abs(x));}
  void main(){
-   float edge=distance(raw,aperture.xyz)-aperture.w;
+   vec3 raw=panel47.xyz;
+   float edge=distance(raw,aperture.xyz)-aperture.w+panel47.w*256.;
    if(aperture.w>.1&&edge<0.)discard;
    vec3 N=normalize(n),V=normalize(v);if(dot(N,V)<0.)N=-N;
    vec3 R=reflect(-V,N);
@@ -693,6 +1157,36 @@ function metal(i){
    float bars=smoothstep(.02,.08,abs(fract(8.*R.x)-.5))*smoothstep(.02,.08,abs(fract(5.*R.y)-.5));
    f+=vec3(1.,.73,.42)*(pane*gloss*(.19+.54*bars)+.12*rake+.08*fl);
    f+=vec3(.11,.062,.025)*s(-N.y)*(.48+gloss);
+   // Wide left window, a soft overhead strip and a darker floor return.
+   // Use continuous reflection lobes on the enamel instead of the hard rack pattern.
+   if(mode==5.){
+    float up=s(dot(N,normalize(vec3(-.54,.82,.42))));
+    float fill=s(dot(N,normalize(vec3(.78,.32,.6))));
+    float bounce=s(1.-abs(N.y+.63));
+    float big=strip(R.x+.57,.51)*strip(R.y-.32,.89);
+    float right=strip(R.x-.79,.28)*strip(R.y-.15,.94);
+    float longbar=strip(R.y-.59+.23*R.x,.235)*smoothstep(-.65,.4,R.z);
+    float coat=pow(s(dot(N,normalize(vec3(-.39,.35,.9)))),38.);
+    vec3 white=vec3(.26,.284,.32)+vec3(.55,.492,.423)*up+vec3(.27,.3,.35)*fill;
+    white+=vec3(.1,.062,.033)*bounce+vec3(.04,.048,.061)*sky+vec3(.11,.12,.16)*fr;
+    white+=vec3(1.,.84,.62)*(.113*big+.074*coat+.032*window);
+    white+=vec3(.87,.93,1.)*(.15*right+.106*longbar+.06*rail+.073*side);
+    white+=vec3(.96,.65,.42)*(.17*fl+.085*rake+.11*strip(N.x+.88,.13));
+    white+=vec3(.6,.72,.92)*.12*strip(N.x-.87,.14);
+    float X=abs(raw.x),Y=raw.y;
+    float recess=s((X-72.)/38.)*(1.-smoothstep(108.,141.,X))*strip(Y-1015.,128.);
+    recess+=.7*strip(Y-975.,8.)*smoothstep(105.,136.,X)+.52*strip(Y-853.,17.)*smoothstep(109.,139.,X);
+    recess+=strip(Y-459.,208.)*(1.-smoothstep(23.,56.,X));
+    recess+=.56*strip(Y-834.,63.)*(1.-smoothstep(140.,164.,X))*smoothstep(118.,143.,X);
+    f=white*(1.-.29*recess);
+   }
+   if(mode==0.||mode==1.||mode==2.){
+    float lobe=strip(R.x+.49,.6)*strip(R.y-.37,.77);
+    float bead=strip(R.x-.79,.11)*strip(R.y-.13,.84);
+    f=f*vec3(.74,.78,.84)+vec3(.12,.101,.081)*lobe+vec3(.055,.068,.092)*bead;
+    f+=vec3(.038,.044,.048)*strip(R.y-.48+.16*R.x,.28);
+    f*=1.-.32*strip(raw.y-858.,19.)-.21*strip(raw.y-753.,15.)-.22*strip(raw.y-985.,10.);
+   }
    f=max(vec3(0.),f);f=min(f,vec3(.83))+.17*(1.-exp(-max(vec3(0.),f-.83)/.17));
    f=mix(f,tone,lit*(.085+.35*fr+.12*sky));
    if(aperture.w>.1&&edge<3.3)f=mix(f,tone,.88);if(demo>0.){
@@ -702,7 +1196,7 @@ function metal(i){
  else if(demo>=6.&&demo!=8.){float wave=strip(fract((raw.y+raw.x*.24)/69.+t*.62)-.5,.126);f+=wave*(demo==7.?vec3(.43,.21,.04):vec3(.035,.29,.32));}
  }gl_FragColor=vec4(f,1.);
  }`});
- u.defaultAttributeValues.move31=[0];shared.set(i,u);return u
+ u.defaultAttributeValues.fixed47=[0];u.defaultAttributeValues.move31=[0];shared.set(i,u);return u
 }
 function mesh(geometry,i,g){
  let obj=new T.Mesh(geometry,metal(i));obj.userData.mat=i;g.add(obj);return obj
@@ -727,6 +1221,7 @@ function unpack(buffer){
   let o=mesh(geo,m,box[name]??=G());o.userData.key=name.slice(2)
  }
  if(offset!==buffer.byteLength)throw Error('incomplete geometry')
+ finish38();finish47()
 }
 function prepare(j){
  const scene=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,.1,6500);camera.position.z=3000;
@@ -745,6 +1240,7 @@ function equip(v){
    let k=zone+'_'+(i+1),model=box[meta.alias[k]||k].clone(),pivot=G();
    const bounds=new T.Box3().setFromObject(model),size=bounds.getSize(V());
    model.position.sub(bounds.getCenter(V()));pivot.add(model);pivot.userData.width=Math.max(size.x,size.y,size.z,1);
+   pivot.userData.halfSpan=size.multiplyScalar(.5).toArray();
    model.traverse(m=>{if(m.isMesh)m.userData={part:i,mat:m.userData.mat}});parts.push(pivot)
   }
   prepared[j][zone]=parts
@@ -766,6 +1262,12 @@ function tag(id,j,x,y,txt,label,click,hot=false,mini=false){
  let b=buttonMap[id];
  if(!b){b=document.createElement('button');b.style.setProperty('--tone',tinges[j]);b.dataset.id=id;marks.append(b);buttonMap[id]=b}
  used.add(id);b.onclick=click;if(b.textContent!==txt)b.textContent=txt;b.className=(hot?'on ':'')+(mini?'mini':'');b.ariaLabel=label;b.title=label;
+ if(id.startsWith('part-')){
+  const n=Number(id.at(-1))+1;
+  const context=sel.selectedOptions[0].text+tr('，第 '+n+' 件，共 4 件',' · Part '+n+' of 4');
+  if(b.getAttribute('aria-pressed')!==String(hot))b.setAttribute('aria-pressed',hot);
+  if(b.getAttribute('aria-description')!==context)b.setAttribute('aria-description',context)
+ }
  b.style.left=x+'px';b.style.top=y+'px'
 }
 function dot(a,c,r=4){
@@ -774,6 +1276,29 @@ function dot(a,c,r=4){
 function line(a,b,c,dash=false){
  let mid=lerp(a.x,b.x,.45);
  wires+='<path d="M'+a.x+' '+a.y+' L'+mid+' '+b.y+' H'+b.x+'" stroke="'+c+'" stroke-opacity=".95" fill="none" '+(dash?'stroke-dasharray="4 4"':'')+'/>'
+}
+// Interpolate between the same layout stops in both directions, including mid-move reversals.
+function slotPose35(i,pw,top,bottom,narrow){
+ const room=H-bottom-top;
+ function position(slots){
+  const rows=narrow?slots:slots===4?2:1,rr=narrow?i:Math.floor(i/2);
+  const x=pw*(narrow?.765:slots===1?.727:.614+.246*(i%2));
+  const y=top+room*(rr+.5)/rows-(narrow&&slots===4?1:13);
+  const size=Math.min(pw*(narrow?.36:slots===1?.349:.198),room/rows*(narrow?.63:.68),210)*clamp(zoom,.67,1.15);
+  // Leave space for the lower caption and the gap between the two rows.
+  const lift=!narrow&&slots===4?clamp((size-100)/38,0,1)*(rr===0?13:9):0;
+  return [x,y-lift,size]
+ }
+ const low=i<1&&mix<2?1:i<2&&mix<3?2:4;
+ const start=position(low);if(low===4)return start;
+ const end=position(low*2),u=clamp(mix-low,0,1);
+ return start.map((v,j)=>lerp(v,end[j],u*u*(3-2*u)))
+}
+// Project the local half-extents along the screen axis used for the label.
+function labelEdge44(part,axis){
+ part.updateMatrix();
+ const m=part.matrix.elements,[x,y,z]=part.userData.halfSpan;
+ return Math.abs(m[axis])*x+Math.abs(m[axis+4])*y+Math.abs(m[axis+8])*z
 }
 function drawPane(v){
  const {robot,body,pin,camera,j,tone,scene,prefix}=v,pw=split(),left=0;
@@ -798,7 +1323,7 @@ function drawPane(v){
  pin.position.copy(t);pin.position.z*=zone==='foot'?1:.46;pin.visible=q>.05;pin.scale.setScalar(extra?.47:.93);
  if(v.coreZone!==zone){
    pin.clear();let core=v.parts[0].children[0].clone();pin.add(core);
-   pin.userData.fit=(zone==='torso'?169:zone==='head'?123:zone==='waist'?115:92)/v.parts[0].userData.width;v.coreZone=zone
+   pin.userData.fit=(zone==='torso'?169:zone==='head'?113:zone==='waist'?115:92)/v.parts[0].userData.width;v.coreZone=zone
  }
  pin.scale.multiplyScalar(pin.userData.fit);pin.traverse(m=>{if(m.isMesh)m.userData.key=chosen});
  robot.updateMatrixWorld(true);
@@ -822,23 +1347,24 @@ function drawPane(v){
   }
  }
  if(q>.06&&a.x>left&&a.x<left+pw&&a.y>top-12&&a.y<H-bottom+10)dot(a,tone,4);
- const narrow=pw<370;
+ const narrow=pw<370;v.pickDisks=[];
  for(let i=0;i<4;i++){
   const part=v.parts[i],f=clamp(mix-(i<2?i:2),0,1);part.visible=f>.012;if(!part.visible)continue;
-  let slots=limit(stage),rows=narrow?Math.max(1,slots):slots===4?2:1;
-  let rr=narrow?i:Math.floor(i/2),cc=narrow?0:i%2;
-  let tx=left+pw*(narrow?.765:slots===1?.727:.614+.246*cc),ty=(small?top:89)+(H-bottom-(small?top:89))*(rr+.5)/rows-13;
-  if(narrow&&rows>2)ty+=12;
-  let x=lerp(a.x,tx,f),y=lerp(a.y,ty,f);
-  let diameter=Math.min(pw*(narrow?.36:slots===1?.349:.198),(H-bottom-(small?top:89))/rows*(narrow?.63:.68),210)*clamp(zoom,.67,1.15);
+  const slots=limit(stage),cc=narrow?0:i%2;
+  const [tx,ty,diameter]=slotPose35(i,pw,small?top:89,bottom,narrow);
+  const x=lerp(a.x,tx,f),y=lerp(a.y,ty,f);
   part.scale.setScalar(diameter*lerp(.12,1,f)/part.userData.width);part.rotation.set(.19+elev,rot-.02,.04,'YXZ');part.position.set(x-left-pw*.5,H*.5-y,610+60*i);
   illuminate(part,j,pick===i);
   let b={x:x-diameter*.45,y};
   if((narrow||cc===0)&&f>.4&&a.x>=left&&a.x<left+pw&&a.y>top-24&&a.y<H-bottom+23)line(a,b,tone,true);
   if(f>.76&&i<slots){
-   const [nm,ev]=partLabel(j,i),mini=narrow&&slots>2;
+   // Leave the centre of a hollow assembly selectable. Bound the disk to the slot.
+   v.pickDisks.push({x,y,r:clamp(diameter*.31,8,17),i});
+   const [nm,ev]=partLabel(j,i),blend=narrow?clamp(mix-2,0,1):0,mini=blend>.18;
    let label='Optimus'+' · '+nm+' · '+kind(ev);
-   tag('part-'+j+i,j,mini?x-diameter*.68:x,mini?y+diameter*.29:Math.min(H-bottom-12,y+diameter*.55+16),mini?String(i+1):nm,label,()=>choose(i),pick===i||pick<0&&i===slots-1,mini)
+   const labelX=x-(blend?blend*(labelEdge44(part,0)+17):0);
+   const labelY=blend===1?y:lerp(Math.min(H-bottom-8,y+Math.max(diameter*.55,labelEdge44(part,1))+19),y,blend);
+   tag('part-'+j+i,j,labelX,labelY,mini?String(i+1):nm,label,()=>choose(i),pick===i||pick<0&&i===slots-1,mini)
   }
  }
  annotate31(project,v,a,top,bottom,pw);
@@ -849,8 +1375,25 @@ function split(){return Math.round(W*(small?.55:.57))}
 const detail=new T.Scene(),lens=new T.OrthographicCamera(-1,1,1,-1,.1,6500);
 lens.position.z=3000;
 let large=null,detailKey='';
+// The dial and the lines share the original SVG and its drawing order.
+// Only the travelling dots need new coordinates while the model is still.
+const pathLayer=document.createElementNS(svg.namespaceURI,'g'),dialLayer=pathLayer.cloneNode();
+svg.append(pathLayer,dialLayer);
+let previousPaths='',previousDial='',flowDots=[];
+const flowPositions=[];
+function paintOverlay(){
+ if(wires!==previousPaths){
+  pathLayer.innerHTML=wires;previousPaths=wires;
+  flowDots=pathLayer.querySelectorAll('[data-flow-dot]')
+ }
+ for(let i=0;i<flowDots.length;i++){
+  const dot=flowDots[i],[x,y]=flowPositions[i];
+  dot.setAttribute('cx',x);dot.setAttribute('cy',y)
+ }
+}
 function drawDetail(){
- const left=split(),pw=W-left,top=small?98:125,bottom=small?141:154,hh=H-top-bottom;
+ const low=mounted&&innerHeight<=510&&W>=520&&W>innerHeight&&H<450;
+ const left=split(),pw=W-left,top=low?83:small?98:125,bottom=low?128:small?141:154,hh=H-top-bottom;
  const key=zone+pick;
  if(!large||detailKey!==key){
   detail.clear();large=views[0].parts[pick].clone();large.visible=true;
@@ -860,29 +1403,389 @@ function drawDetail(){
  let cy=top+hh*.5,cx=left+pw*.5,size=Math.min(pw*(small?.75:.68),hh*.89);
  large.scale.setScalar(size*detailZoom/large.userData.width);large.position.set(0,H*.5-cy,0);
  large.rotation.set(detailElev,detailRot,0,'YXZ');
- const radius=size*.626;
- wires+='<g fill="none" stroke="#8fdbeb" opacity=".29" transform="translate('+cx+' '+cy+')"><circle r="'+radius+'" stroke-dasharray="1 6"/><circle r="'+(radius*.952)+'" stroke-opacity=".4"/>';
- for(let i=0;i<36;i++){let v=i%9===0?10:i%3===0?5:2;wires+='<path transform="rotate('+i*10+')" d="M0 '+radius+' v-'+v+'"/>'}
- wires+='</g>';
+ const radius=size*.626,dialKey=[cx,cy,radius].join('/');
+ if(dialKey!==previousDial){
+  let dial='<g fill="none" stroke="#8fdbeb" opacity=".29" transform="translate('+cx+' '+cy+')"><circle r="'+radius+'" stroke-dasharray="1 6"/><circle r="'+(radius*.952)+'" stroke-opacity=".4"/>';
+  for(let i=0;i<36;i++){let v=i%9===0?10:i%3===0?5:2;dial+='<path transform="rotate('+i*10+')" d="M0 '+radius+' v-'+v+'"/>'}
+  dial+='</g>';
+  dialLayer.innerHTML=dial;previousDial=dialKey
+ }
  lens.left=-pw*.5;lens.right=pw*.5;lens.top=H*.5;lens.bottom=-H*.5;lens.updateProjectionMatrix();
  gl.setViewport(left,0,pw,H);gl.setScissor(left,0,pw,H);gl.clear();pulse31();gl.render(detail,lens)
 }
+// Throttle autonomous animation only. Consume the latest input on the next frame,
+// including a final move that arrives immediately before pointerup.
+let posePending=false;
+function requestPose(){posePending=true;request()}
 function draw(now){
  raf=0;if(!ready)return;
  if(driving&&lastTick)tick+=Math.min(.11,Math.max(0,(now-lastTick)*.001));lastTick=now;
- if(driving&&!document.hidden&&inView31){if(!timeStart&&nextDraw31>now){request();return}nextDraw31=now+30;request()}
- if(timeStart){let x=clamp((now-timeStart)/480,0,1);mix=lerp(from,stage,x*x*(3-2*x));if(x>=1)timeStart=0;else request()}
- wires='';used.clear();
+ if(driving&&!document.hidden&&inView31){if(!posePending&&!timeStart&&nextDraw31>now){request();return}nextDraw31=now+30;request()}
+ posePending=false;
+ if(timeStart){let x=clamp((now-timeStart)/480,0,1);mix=lerp(from,stage,x*x*(3-2*x));if(x>=1){timeStart=0;if(returnHome35){returnHome35=false;step("torso",0,"+")}}else request()}
+ wires='';flowPositions.length=0;used.clear();
  if(mounted){if(views[0].on!==zone)equip(views[0]);gl.setScissor(0,0,split(),H);gl.clear()}
  else views.forEach(drawPane);
  drawDetail();
- svg.innerHTML=wires;
- for(let id in buttonMap)if(!used.has(id)){buttonMap[id].remove();delete buttonMap[id]}
+ paintOverlay();
+ for(let id in buttonMap)if(!used.has(id)){
+  const b=buttonMap[id];
+  // A keyboard-activated body tag disappears as the shell opens.
+  // Leave focus on the model so Enter can advance the next layer.
+  if(document.activeElement===b)canvas.focus({preventScroll:true});
+  b.remove();delete buttonMap[id]
+ }
 }
 function request(){if(!raf&&ready)raf=requestAnimationFrame(draw)}
 function resize(){
- W=stageEl.clientWidth;H=stageEl.clientHeight;small=W<=720;
- gl.setPixelRatio(Math.min(2.5,devicePixelRatio||1));gl.setSize(W,H,false);request()
+ const w=stageEl.clientWidth,h=stageEl.clientHeight,dpr=Math.min(2.5,devicePixelRatio||1);
+ if(W===w&&H===h&&gl.getPixelRatio()===dpr)return;
+ W=w;H=h;small=W<=720;
+ if(gl.getPixelRatio()!==dpr)gl.setPixelRatio(dpr);
+ gl.setSize(W,H,false);requestPose()
+}
+
+// Keep the existing badge and fasteners on the same curved front panel.
+function plate38(x,y,z){
+ const blend=n=>n<0?0:n>1?1:n*n*(3-2*n);
+ const side=blend((Math.abs(y)-39)/68),top=blend((z-1035)/50);
+ const nip=blend((z-860)/63)*blend((1004-z)/97);
+ return [x-side*1.9*nip,y*(1-.039*nip),z-15.4*top*side+6*blend((906-z)/47)*side]
+}
+// Future Lab study surfaces, in the same forward / lateral / up frame as the moving rig.
+// These panel splits, dust boots and fasteners are illustrative, not factory dimensions.
+function shell38(piece,s,emit){
+ const pi=Math.PI,ss=Math.sin,cc=Math.cos,pow=(n,k)=>Math.sign(n)*Math.abs(n)**k;
+ const clamp01=n=>Math.max(0,Math.min(1,n)),blend=n=>(n=clamp01(n),n*n*(3-2*n));
+ const sweep=(m,rows,n,to,closed=true,ao=.95)=>emit(m,rows.map(r=>Array.from({length:n},(_,i)=>to(r,i/(closed?n:n-1)))),closed,ao);
+ // Insert a tangent between measured stations, retaining the hard stops on each end.
+ function smooth(rows){
+  const a=[];
+  rows.forEach((r,i)=>{
+   const b=rows[i+1],p=rows[i-1]||r,c=rows[i+2]||b;a.push(r);
+   if(b&&b[0]-r[0]>5)a.push(r.map((v,j)=>(v+b[j])*.5+((b[j]-p[j])/(b[0]-p[0])-(c[j]-v)/(c[0]-r[0]))*(b[0]-r[0])*.125))
+  });return a
+ }
+ function around(m,rows,k=.85,n=44,warp,ao=.94){
+  sweep(m,rows,n,([z,x,y,a,b],u)=>{
+   const t=u*2*pi;
+   return [x+a*pow(cc(t),k),s*(y+b*pow(ss(t),k)),z+(warp?warp(z,t):0)]
+  },true,ao)
+ }
+ // A radiused front and a detachable outboard return share a recessed gasket.
+ function casing(rows,k,warp,split){
+  const frame=(r,t,d)=>{
+   const [z,x,y,a,b]=r;
+   return [x+(a+d)*pow(cc(t),k),s*(y+(b+d)*pow(ss(t),k)),z+warp(z,t)]
+  };
+  const faces=smooth(rows);
+  for(const outer of [true,false]){
+   sweep(5,faces,outer?21:41,(r,u)=>{
+    const edge=split(r[0]),w=.022;
+    const t=outer?edge+w+(pi-2*(edge+w))*u:pi-edge+w+(pi+2*(edge-w))*u;
+    return frame(r,t,0)
+   },false);
+  }
+  for(const rear of [false,true]){
+   const at=(r,d,h)=>frame(r,(rear?pi:0)+(rear?-1:1)*(split(r[0])+d),h);
+   sweep(1,faces,4,(r,u)=>at(r,(u-.5)*.052,-.94),false,.7);
+   for(const a of [-1,1])sweep(5,faces,3,(r,u)=>at(r,a*(.022-.012*u),-1.1*u*u),false,.89);
+  }
+ }
+ if(piece==='cap'){
+  const curve=(z,t)=>blend((1032-z)/42)*(4.5-8*ss(t)+1.6*cc(2*t))-blend((z-1021)/63)*Math.max(0,-ss(t))*8;
+  around(1,[[973,-2,156,38,35],[979,-2,156,43,39],[996,-2,155,44,41],[1007,-3,154,40,38]],.93,48);
+  around(2,[[980,-2,156,43,39],[981,-2,156,44,40],[985,-2,156,44,40],[986,-2,156,43,39]],.93,48);
+  around(3,[[981.2,-2,156,44.1,40.2],[982.6,-2,156,44.1,40.2]],.93,48);
+  around(1,[[986,-2,156,43,39],[989,-2,156,46,42],[993,-2,156,46.7,42.3],[998,-2,156,43,40]],.94,48,curve);
+  casing([[990,-2,156,41,37],[990.3,-2,156,45,41],[991.7,-2,156,47.1,43],[995,-2,156,48,44],[1009,-3,155,51,46],[1030,-4,153,54,48],[1045,-5,152,53.4,48.6],[1059,-6,151,49.2,46.1],[1072,-7,150,40.4,38.1],[1082,-7,150,27.5,26.6],[1087,-6,150,14.7,14.1],[1088.5,-6,150,5,5],[1088.7,-6,150,.1,.1]],.86,curve,z=>.68+.31*blend((z-997)/69)+.35*blend((z-1063)/25));
+  // Bearing concentric to the shoulder axle, with a polished land between dark seals.
+  sweep(1,[[100,47],[109,50.5],[119,51],[123,48]],44,([y,r],u)=>[-2+r*cc(2*pi*u),s*y,1034+r*ss(2*pi*u)]);
+  sweep(3,[[112,50.8],[112.6,51.2],[114.8,51.2],[115.1,50.7]],44,([y,r],u)=>[-2+r*cc(2*pi*u),s*y,1034+r*ss(2*pi*u)])
+ }
+ if(piece==='arm'){
+  casing([[852,-8,166,30,26],[874,-8,164,38,33],[899,-6,161,42,35],[922,-5,160,44,37],[952,-3,158,45,39],[970,-2,156,45.6,41.5],[974,-2,156,45.4,41.3],[975.8,-2,156,45,41],[977,-2,156,43.5,39.5],[977.2,-2,156,39,36]],.85,(z,t)=>clamp01((901-z)/44)*Math.max(0,ss(t))*41,z=>.56+.26*blend((z-888)/88));
+ }
+ if(piece==='thigh'){
+  const curve=(z,t)=>clamp01((z-555)/78)**2*(ss(t)*13-4)-clamp01((452-z)/56)*5*cc(t);
+  casing([[396,14,84,35.5,31],[402,13,83,38.5,33],[428,10,83,43,37.5],[465,7,82,47,40],[500,4,82,50.6,43.6],[545,1,81,55,46.6],[588,0,80,59.3,51.5],[615,0,79,60,53],[625,0,78.5,60.1,53.1],[628,0,78.4,59.5,52.6],[630,0,78.2,57.6,51],[630.4,0,78,53,47]],.795,curve,z=>.77-.28*blend((z-433)/126)+.17*blend((z-568)/70));
+  around(1,[[620,0,79,55,51],[629,0,78,57.3,51],[634,0,78,57,51],[637,0,78,54,49]],.8,48,curve);
+  around(3,[[631,0,78,57.5,51.1],[631.9,0,78,57.4,51.1]],.8,48,curve)
+ }
+ if(piece==='neck'){
+  // Rounded collar bridges the two moulded shoulder halves and the neck race.
+  around(0,smooth([[1062,-4,0,61,105],[1071,-5,0,65,110],[1081,-4,0,67,110],[1089,-4,0,65,103],[1100,-5,0,60,88],[1112,-6,0,52.5,69],[1120,-7,0,47.6,56],[1125,-7,0,43,47],[1127,-8,0,41.5,43],[1127.2,-8,0,38,41]]),.78,64);
+  around(1,[[1124,-7,0,42,46],[1128,-8,0,41,43],[1131,-8,0,40,42],[1133,-9,0,38,40]],.84,56);
+  around(3,[[1128,-8,0,41,43],[1129,-8,0,41.4,43.4],[1130.2,-8,0,41,43],[1130.5,-8,0,39.8,41.6]],.84,56)
+ }
+ if(piece==='waist'){
+  // Flexible boot flares into the load-bearing saddle. The clearances follow the hip arc.
+  around(1,[[727,-1,0,41,62],[743,-1,0,48,72],[753,-1,0,45,62],[763,-1,0,44,57],[778,-1,0,46,62],[792,-1,0,50,72]],.81,48);
+  for(let [z,a,b] of [[752,47,63],[761,46,60],[770,47,62],[779,49,68]]){
+   around(0,[[z-3.6,-1,0,a-4,b-5],[z-.9,-1,0,a,b],[z+1,-1,0,a+.1,b],[z+3.9,-1,0,a-3,b-4]],.81,44)
+  }
+  around(3,[[745,-1,0,50,77],[746,-1,0,51.7,79],[747.6,-1,0,50.2,75],[749,-1,0,45,68]],.8,44);
+  around(2,[[732,-2,0,48,84],[738,-2,0,55,89],[741,-2,0,55,86],[745,-2,0,53,80],[746,-2,0,50,76]],.76,48)
+ }
+ if(piece==='saddle'){
+  const wing=(z,t)=>ss(t)**2*(11*blend((705-z)/51)-4*blend((z-708)/33));
+  around(1,[[650,1,0,.1,.1],[650.2,1,0,18,28],[656,1,0,35,40],[686,0,0,56,87],[714,-2,0,58,100],[728,-2,0,55,98],[739,-2,0,49,84]],.73,56,wing);
+  around(0,[[657,0,0,21,30],[661,0,0,37,34],[681,0,0,52,56],[700,0,0,59,87],[723,-1,0,59,103],[731,-1,0,57,99],[738,-1,0,54,93],[740,-1,0,50,86]],.7,56,wing);
+  around(2,[[724,-1,0,59,103],[726,-1,0,59.3,103],[729,-1,0,58.8,101],[730,-1,0,58.1,99]],.7,56,wing);
+  around(1,[[720,-1,0,59.2,102.8],[722,-1,0,59.3,103.1],[724,-1,0,59,103]],.7,56,wing);
+ }
+ if(piece==='socket'){
+  // Small external inspection cover, nested rings, recessed hex socket.
+  const face=([x,r],u)=>[x,s*(63+r*cc(u*2*pi)),684+r*ss(u*2*pi)];
+  sweep(1,[[48,18],[55,17.5],[56.8,16],[57.1,12]],36,face);
+  sweep(3,[[56,13],[57.7,13.5],[58.6,12.6],[58.6,11.6],[58.2,10.5]],36,face);
+  sweep(0,[[58,11],[59.5,10.4],[60,9.8],[60,.01]],32,face);
+  sweep(2,[[60,6],[60.5,5.8],[60.5,4.1]],20,face);
+  sweep(1,[[60.6,4.5],[60.6,.01]],6,face);
+  around(1,[[638,1,78,54.8,51],[647,1,78,55.5,51.4],[655,1,78,54.1,50.7],[661,1,78,50.8,48]],.86,44,(z,t)=>8*ss(t));
+  around(2,[[651,1,78,54,51],[652.2,1,78,55.7,51.7],[655.4,1,78,55.5,51.5],[656,1,78,54,51]],.86,44,(z,t)=>8*ss(t))
+ }
+}
+
+function finish38(){
+ // Remove the old arm and thigh shells only. The kneecap shares a material
+ // with the thigh but is an independent connected surface.
+ for(const s of ['+','-']){
+  for(const key of ['shoulder','elbow','hip','knee']){
+   const g=box['o/'+key+s],m=g.children.find(o=>o.userData.mat===5);
+   if(key!=='knee'){g.remove(m);m.geometry.dispose();continue}
+   const q=m.geometry,p=q.attributes.position,I=q.index.array,drop=new Uint8Array(p.count);
+   for(let i=0;i<p.count;i++)drop[i]=+(p.getY(i)>450);
+   let more=true;
+   while(more){
+    more=false;
+    for(let i=0;i<I.length;i+=3){
+     const a=I[i],b=I[i+1],c=I[i+2],n=drop[a]+drop[b]+drop[c];
+     if(n>0&&n<3){drop[a]=drop[b]=drop[c]=1;more=true}
+    }
+   }
+   q.setIndex(Array.from(I.filter(i=>!drop[i])));q.computeVertexNormals()
+  }
+ }
+ // Bake coordinates into the picking frame. Both a cutaway and its visible
+ // components therefore share exactly the same rotation, lighting and aperture.
+ const buckets=new Map();
+ function build(piece,s,key){
+  shell38(piece,s,(m,rows,closed)=>{
+   if(piece==='saddle'){rows=rows.map(r=>r.slice(0,r.length/2+1));closed=false}
+   const cols=rows[0].length;
+   const vertex=(b,j)=>{
+    const r=rows[j],below=rows[Math.max(0,j-1)],above=rows[Math.min(rows.length-1,j+1)];
+    for(let i=0;i<cols;i++){
+     const [x,y,z]=r[i],lo=closed?(i+cols-1)%cols:Math.max(0,i-1),hi=closed?(i+1)%cols:Math.min(cols-1,i+1);
+     const along=V(...r[hi]).sub(V(...r[lo])),up=V(...above[i]).sub(V(...below[i]));
+     const n=along.cross(up).normalize();
+     b.xyz.push(y,z,x);b.nn.push(n.y,n.z,n.x)
+    }
+   };
+   for(let j=0;j<rows.length;j++){
+    const section=key||(rows[j][0][2]>=510?'hip':'knee')+(s<0?'+':'-');
+    const id=section+':'+m;
+    if(!buckets.has(id))buckets.set(id,{section,m,xyz:[],nn:[],idx:[]});
+    const b=buckets.get(id);
+    if(j&&key==null&&((rows[j-1][0][2]>=510)!==(rows[j][0][2]>=510))){
+     vertex(b,j-1)
+    }
+    let start=b.xyz.length/3;
+    vertex(b,j);
+    if(j)for(let i=0;i<(closed?cols:cols-1);i++){
+     let a=start+i,d=start+(i+1)%cols;
+     b.idx.push(a-cols,d-cols,a,a,d-cols,d)
+    }
+   }
+  })
+ }
+ for(const o of box['o/torso'].children){
+  const q=o.geometry,p=q.attributes.position,m=o.userData.mat;
+  if(m===11)continue;
+  for(let i=0;i<p.count;i++){
+   const x=p.getZ(i),y=p.getX(i),z=p.getY(i);
+   if(z<858||z>1087||m!==5&&m!==2&&x<23||m===0&&Math.abs(y)<76||m!==5&&Math.abs(y)>109&&Math.abs(x)<40)continue;
+   const [a,b,c]=plate38(x,y,z);p.setXYZ(i,b,c,a)
+  }
+  q.computeVertexNormals()
+ }
+ build('neck',1,'torso');
+ build('waist',1,'waist');
+ // Split the yoke at the centre so either hip opens its own half.
+ for(const s of [-1,1]){
+  const d=s<0?'+':'-';
+  build('saddle',s,'hip'+d);
+  build('cap',s,'shoulder'+d);build('arm',s,'elbow'+d);
+  build('thigh',s,null);build('socket',s,'hip'+d)
+ }
+ for(const {section,m,xyz,nn,idx} of buckets.values()){
+  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(xyz,3));geo.setAttribute('normal',new T.Float32BufferAttribute(nn,3));geo.setIndex(idx);
+  const obj=mesh(geo,m,box['o/'+section]);obj.userData.key=section
+ }
+}
+// Illustrative service joint. Stations sampled on the curved teaching shell,
+// in forward/lateral/up order, plus the local cross-panel slope.
+function trim47(emit){
+ const r=[[44.98,96,1052,-1.56],[53.51,96.5,1042,-1.232],[59.13,98,1031,-1.205],[60.79,100.5,1020,-1.227],[60.38,102,1010,-1.313],[59.68,102,1002,-1.39],[57.9,101,994,-1.508],[56,99,986,-1.573],[54.51,96,977,-1.518],[54.68,92,968,-1.328],[55.22,88.5,960,-1.152],[55.46,85.6,952,-1.053],[55.26,84.1,946,-1],[54.19,83.6,940,-1.01],[53.34,83,933,-1.027],[52.55,82.4,925,-1.043],[52.11,81.6,915,-1.045],[52.73,80.9,905,-1.055],[53.31,80.1,896,-0.938],[54.04,79.3,888,-0.867],[54.75,78.6,882,-0.825],[55.61,77.6,877,-0.717],[57.4,75,874,-0.422],[60.45,70,872,-0.26],[64.19,62,870,-0.165],[67.52,52,869,-0.117],[69.48,43,868,-0.115],[70.82,33,867,-0.11],[71.62,22,866.4,-0.113],[71.96,10,866.3,-0.115],[72.02,0,866.3,-0.108]];
+ const at=(i,u,h,d)=>{
+  const [x,y,z,k]=r[i],a=r[Math.max(0,i-1)],b=r[Math.min(i+1,r.length-1)];
+  const length=Math.hypot(b[1]-a[1],b[2]-a[2]);
+  return [x+u*k+h,d*(y-u*(b[2]-a[2])/length),z+u*(b[1]-a[1])/length]
+ };
+ for(const d of [-1,1]){
+  // A shadow gap with a turned edge. The lip follows the taper all the way to the hem.
+  emit(2,r.map((_,i)=>[at(i,-.73,.56,d),at(i,.73,.56,d)]),false);
+  emit(4,r.map((_,i)=>[at(i,-1.21,.23,d),at(i,-.72,.72,d)]),false);
+  for(const j of [5,18]){
+   const a=r[j-1],b=r[j+1],len=Math.hypot(b[1]-a[1],b[2]-a[2]);
+   function lock(mat,n,profiles){
+    emit(mat,profiles.map(([radius,height])=>Array.from({length:n},(_,l)=>{
+     const theta=2*Math.PI*l/n,v=radius*Math.sin(theta),p=at(j,radius*Math.cos(theta)/Math.hypot(1,r[j][3]),height,d);
+     return [p[0]+v*(b[0]-a[0])/len,p[1]+d*v*(b[1]-a[1])/len,p[2]+v*(b[2]-a[2])/len]
+    })),true)
+   }
+   lock(1,12,[[4.3,.19],[4.22,1.04],[2,1.05]]);
+   lock(3,12,[[3.38,1.06],[2.86,1.62],[.04,1.62]]);
+   lock(1,6,[[1.64,1.7],[.04,1.7]])
+  }
+ }
+}
+// A stepped mounting flange. Its bore and seating land replace the solid
+// cover within the original outer envelope. No sensor channel is added.
+function flange47(emit){
+ function ring(m,n,profile,x=0,y=0){
+  emit(m,profile.map(([r,z])=>Array.from({length:n},(_,i)=>{
+   const a=i*2*Math.PI/n;return [x+r*Math.cos(a),y+r*Math.sin(a),z]
+  })),true)
+ }
+ ring(2,40,[[29,15.2],[29,16.9],[28.42,17.48],[17.3,17.48]]);
+ ring(3,40,[[28.45,17.45],[27.71,17.62]]);
+ ring(1,32,[[18.95,17.45],[18.45,18.41],[15,18.41]]);
+ ring(4,40,[[17.75,18.12],[17.75,19.73],[16.8,20.53],[12.2,20.53],[11.5,19.79],[11.5,18.6]]);
+ ring(2,32,[[11.55,18.53],[11.55,19.47],[9.96,19.47]]);
+ ring(3,32,[[9.89,19.35],[9.89,21.47],[9.26,22.1],[6.06,22.1]]);
+ ring(1,12,[[6.65,22.1],[5.8,21.23],[5.8,18.51],[.02,18.51]]);
+ for(let i=0;i<4;i++){
+  const a=Math.PI*(i*.5+.125),x=23*Math.cos(a),y=23*Math.sin(a);
+  ring(3,12,[[2.92,17.49],[2.72,17.76],[2.22,17.76]],x,y);
+  ring(0,10,[[2.28,17.8],[1.81,17.89],[.02,17.89]],x,y)
+ }
+}
+
+// Classify complete, connected pieces once during import. Never split a
+// screw head or a side rail across the opening in the front cover.
+function components47(g){
+ const p=g.attributes.position,idx=g.index.array,parent=new Uint32Array(p.count);
+ for(let i=0;i<p.count;i++)parent[i]=i;
+ function find(i){while(parent[i]!==i){parent[i]=parent[parent[i]];i=parent[i]}return i}
+ for(let i=0;i<idx.length;i+=3){const a=find(idx[i]);parent[find(idx[i+1])]=a;parent[find(idx[i+2])]=a}
+ const bounds=new Map(),pt=V();
+ for(let i=0;i<p.count;i++){
+  const k=find(i);if(!bounds.has(k))bounds.set(k,new T.Box3());
+  bounds.get(k).expandByPoint(pt.fromBufferAttribute(p,i))
+ }
+ return predicate=>{
+  const ids=new Set(),mask=new Uint8Array(p.count);
+  for(const [k,b] of bounds)if(predicate(b))ids.add(k);
+  for(let i=0;i<p.count;i++)if(ids.has(find(i)))mask[i]=1;
+  return mask
+ }
+}
+// Reuse the existing per-material batches. The imported geometry shares an
+// index buffer per material but each fastener or shell has its own connected mesh.
+// Keep the knee's two original eye centres and bushings. Terminate the
+// turned ends in the annular seats, clear of each pin bore at both faces.
+function pushrod56(emit){
+ function turn(m,profile){
+  emit(m,profile.map(([y,r])=>Array.from({length:40},(_,i)=>{
+   const a=i*PI/20;return [-r*Math.sin(a),r*Math.cos(a),y]
+  })),true)
+ }
+ turn(4,[[-4,12.8],[50.8,12.8],[51.6,13.45],[53.8,13.45],[55.6,12.95],[61.6,11.15],[63,10.85],[67,10.85]]);
+ turn(3,[[-67,10.85],[-63,11.1],[-60,13.3],[-55,18.8],[-53,20.4],[-51.7,21],[-6,21],[-4.6,20.9],[-2.5,20.2],[-1,19.1],[-.7,18.1],[-.7,13],[-2,12.9]]);
+ // Gland, seal and guide shoes are illustrative details in the existing batches.
+ turn(2,[[-1.1,17.9],[.65,17.9],[1.1,17.2],[1.1,13.05],[.7,12.92],[-1,12.92]]);
+ turn(4,[[-5.6,20.85],[-5.28,21.23],[-3.65,21.23],[-3.24,20.42]]);
+ turn(2,[[-50.6,20.84],[-50.25,21.14],[-49.3,21.14],[-49,20.84]]);
+ // Join each rear guide to the sleeve with two short chamfered supports.
+ for(const s of [-1,1])for(const y of [-63,-14]){
+  const shape=[[-6,-4.6],[-4.5,-3.1],[4.5,-3.1],[6,-4.6],[6,-9.7],[4.5,-11.2],[-4.5,-11.2],[-6,-9.7]];
+  emit(2,[s*(y===-63?7:15),s*27].map(x=>shape.map(([dy,z])=>[z,x,y+dy])),true)
+ }
+}
+// Palm-local guide channels, following the sampled dorsal cover. The two
+// recessed ends are seats. These lines illustrate routing, not moving tendons.
+function palmGuide57(d,s){
+ const skin=[
+  [192.84,194.03,196.11,195.12,194,193.57],
+  [196.69,197.45,198.87,198.64,198.38,198.29],
+  [196.56,197.26,198.65,198.37,198.18,198.12],
+  [192.06,192.84,194.43,193.6,192.89,192.65]
+ ][d];
+ return [614,616,620,627,633,635].map((z,j)=>{
+  const x=66-16*d-(z-614)*2/21,end=j===0||j===5;
+  const y=s*(skin[j]+(end?-2.2:.3)),r=end?1.14:1.4;
+  return Array.from({length:12},(_,i)=>{
+   const a=i*Math.PI/6;return [x+r*Math.cos(a),y+r*Math.sin(a),z]
+  })
+ })
+}
+function finish47(){
+ function fit(group,create,replace){
+  const additions=new Map();
+  create((m,rows,closed)=>{
+   if(!additions.has(m))additions.set(m,{xyz:[],idx:[]});
+   const {xyz,idx}=additions.get(m),n=rows[0].length;
+   for(const row of rows){
+    const start=xyz.length/3;
+    for(const [x,y,z] of row)xyz.push(y,z,x);
+    if(row===rows[0])continue;
+    for(let i=0;i<(closed?n:n-1);i++){
+     const a=start+i,b=start+(i+1)%n;
+     idx.push(a-n,b-n,a,a,b-n,b)
+    }
+   }
+  });
+  for(const [m,{xyz,idx}] of additions){
+   const item=group.children.find(o=>o.userData.mat===m),g=item.geometry;
+   const p=g.attributes.position,I=g.index.array;
+   const discard=replace(m)?components47(g)(b=>replace(m,b)):null;
+   const base=xyz.length/3,remap=new Int32Array(p.count);
+   for(let i=0,j=base;i<p.count;i++)if(!discard?.[i]){
+    remap[i]=j++;xyz.push(p.getX(i),p.getY(i),p.getZ(i))
+   }
+   for(let i=0;i<I.length;i+=3)if(!discard?.[I[i]])idx.push(remap[I[i]],remap[I[i+1]],remap[I[i+2]]);
+   const next=new T.BufferGeometry();
+   next.setAttribute('position',new T.Float32BufferAttribute(xyz,3));next.setIndex(idx);next.computeVertexNormals();
+   item.geometry=next;g.dispose()
+  }
+ }
+ fit(box['o/torso'],trim47,(m,b)=>m===2&&(!b||b.min.z>33&&b.max.z<61&&b.min.y>870&&b.max.y-b.min.y>170&&b.max.x-b.min.x<15));
+ for(const s of [-1,1]){
+  const group=box[s<0?'o/finger+':'o/finger-'];
+  fit(group,emit=>{
+   for(let d=0;d<4;d++)emit(3,palmGuide57(d,s),true)
+  },(m,b)=>m===3&&(!b||b.min.y>613&&b.max.y<636&&b.max.y-b.min.y>20&&b.max.z-b.min.z<6))
+ }
+ fit(box.knee_4,pushrod56,(m,b)=>(m===3||m===4)&&(!b||b.min.x<0&&b.max.x>0&&b.max.y-b.min.y>(m===3?76:160)));
+ fit(box.foot_1,flange47,(m,b)=>[1,2,4].includes(m)&&(!b||b.min.y>14&&b.min.x<0&&b.max.x>0&&b.min.z<0&&b.max.z>0));
+ // The load rails and their hardware already exist below the cover.
+ // Exclude just these fixed surfaces from the cutaway, in the same draw batch.
+ const keep=(m,b)=>{
+ const {min:a,max:c}=b;
+ const l=Math.min(Math.abs(a.x),Math.abs(c.x)),u=Math.max(Math.abs(a.x),Math.abs(c.x));
+ if(a.y<858||c.y>1086||c.z>59||a.z< -54||m===5)return false;
+ if(l>69&&u<94&&a.x*c.x>0&&c.z<49)return true;
+ if(u<=86&&(c.y<=882||a.y>=1054)&&c.y-a.y<24&&c.z<59)return true;
+ return false
+};
+ for(const o of box['o/torso'].children){
+  const m=o.userData.mat;
+  if(m===5||m===11)continue;
+  const g=o.geometry;
+  g.setAttribute('fixed47',new T.BufferAttribute(components47(g)(b=>keep(m,b)),1))
+ }
 }
 
 
@@ -894,20 +1797,20 @@ const opsText31={
  torso:[['接收回授，下達指令','分配電池電力','帶走運算熱量','提供直流電力'],['Process feedback','Distribute power','Move heat away','Supply DC power']],
  rotary:[['線圈通電，轉子旋轉','降低轉速，增加力矩','讀取轉軸角度','把力矩傳給肢體'],['Spinning rotor','Gear reduction','Measure angle','Transmit torque']],
  linear:[['線圈通電，轉子旋轉','旋轉轉成直線推拉','量測軸向負荷','推拉關節連接點'],['Spinning rotor','Rotation to push / pull','Sense load','Push the joint']],
- wrist:[['驅動腕部轉向','連桿改變角度','拉索穿過手腕','固定關節組件'],['Turn the wrist','Transfer motion','Route cables','Anchor parts']],
+ wrist:[['兩側協調出力','連桿改變角度','支撐手掌雙軸轉動','固定關節組件'],['Paired actuation','Transfer motion','Pivot on two axes','Anchor parts']],
  hand:[['捲收拉索','拉索向指端傳力','約束拉索走向','支撐指根'],['Wind the cable','Transfer tension','Guide cable','Support knuckle']],
  finger:[['拉緊使手指彎曲','引導拉索','指節屈伸','偵測接觸變化'],['Bend the finger','Guide tendon','Finger flexion','Sense contact']],
  foot:[['讀取地面反作用力','承載與分散負荷','蹬地時彎曲','腳跟著地緩衝'],['Read ground force','Spread load','Toe flexion','Heel cushion']]
 };
 function mechanism31(){
  const cat=opsText31[zone]?zone:['elbow','knee','ankle'].includes(zone)?'linear':'rotary';
- $('#operation31').textContent=opsText31[cat][+en][pick]
+ $('#operation31').textContent=zone==='knee'&&pick===2?kneeLoad60.reading[+en]:opsText31[cat][+en][pick]
 }
 let tick=0,lastTick=0,driving=!reduce.matches,flowMask=[true,true,true],filter=-1,edgeIndex=-1;
 let sensorId=0,deviceMap={},focusedEdge=null,refreshing=false,animationKey='',returnScene=false;
 const controls31=$('#tabs31'),surface31=$('#left31'),clock31=$('#clock31');
 const palette=['#ffc36e','#69dffc','#ff997b','#c0a4ff','#7df2ba'];
-const signals31=()=>tr(['電力','訊號','熱流','傳動','回授'],['Power','Signal','Heat','Drive','Feedback']);
+const signals31=()=>tr(['電力','訊號','熱流',zone==='foot'?'受力':'傳動','回授'],['Power','Signal','Heat',zone==='foot'?'Load':'Drive','Feedback']);
 const mp=(i)=>['body','demo','sense','wire'][i];
 const units31=[
  ['head',0,'視覺相機','Vision','相機把影像送給主控，讓它估計物體的位置。鏡頭位置和數量是示意。','Image data helps the computer locate the object. Camera placement and count are illustrative.'],
@@ -929,7 +1832,7 @@ const keyZone32=s=>s.slice(0,-1), keyItem32=s=>Number(s.slice(-1));
 const nodeNames32={
  head0:['相機','Camera'],head1:['介面板','Interface'],head2:['頸部線束','Harness'],
  torso0:['主控','CPU'],torso1:['配電板','Power board'],torso2:['散熱','Fan'],torso3:['電池','Battery'],
- elbow0:['手肘馬達','Elbow motor'],elbow2:['推力感測','Load cell'],hand0:['手部驅動','Winder'],hand1:['拉索束','Cables'],
+ elbow0:['手肘馬達','Elbow motor'],elbow2:['推力感測','Force sensor'],hand0:['收索機構','Winder'],hand1:['拉索束','Cables'],
  finger0:['指部拉索','Tendon'],finger2:['指根','Knuckle'],finger3:['指腹觸覺','Touch'],foot0:['足部感測','Foot load']
 };
 const nn32=id=>nodeNames32[id]?.[+en]||toName(keyZone32(id),keyItem32(id));
@@ -971,7 +1874,8 @@ function signalWord32(e){
  if(e.kind===3&&e.b==='finger0')return tr('張力','Pull');
  return signals31()[e.kind]
 }
-const fullName32=id=>names(keyZone32(id))+' · '+toName(keyZone32(id),keyItem32(id));
+const region40=(k,d=arm33())=>deviceSide33(k,d)+names(k);
+const fullName32=(id,d=arm33())=>region40(keyZone32(id),d)+' · '+toName(keyZone32(id),keyItem32(id));
 let route32=null,history32=[],changing32=false,bodyHits32=[],lastHand32=side;
 const current32=()=>({id:key32(),side:sided(zone)?side:lastHand32,layer:stage,route:route32});
 function checkRoute32(){
@@ -979,21 +1883,75 @@ function checkRoute32(){
  if(sided(zone)&&stage)lastHand32=side
 }
 function clear32(){route32=null;history32=[];if(!stage)lastHand32='+'}
-function jump32(e,id,idx=-1,arm=lastHand32,keep=true,depth=0){
+// Only the right-hand cup sequence has matching poses. Free inspection,
+// power branches and other examples never scrub the motion clock.
+const cupMoments54=[
+ [1.10,'前視鏡組拍下水杯，影像經介面板與頸部線束送到主控。','The camera sends a view of the cup through the interface and neck harness to the computer.'],
+ [3.12,'主控用影像估算杯子的位置，規劃右手從哪裡靠近。','The computer estimates where the cup is and plans how the right hand will approach.'],
+ [5.15,'主控送出伸手指令。驅動器調節右肘馬達的電流，讓前臂靠近杯子。','The drive uses the command to regulate right elbow motor current and move the forearm toward the cup.'],
+ [6.22,'右肘回報負荷。主控結合關節位置，修正手伸向杯子的路徑。','The computer uses elbow load and joint position to fine-tune the reach toward the cup.'],
+ [9.40,'右手靠近杯壁。主控發出抓握指令，手部馬達開始收緊拉索。','The right hand is near the cup. A grip command starts the hand motor winding the tendon.'],
+ [9.95,'拉索帶動指節向杯壁彎曲。這段傳的是拉力。','The tendon pulls the fingers around the cup. This link carries mechanical force.'],
+ [10.40,'指腹貼上杯壁，觸覺感測器把接觸變化轉為訊號。','The fingertips meet the cup. Tactile sensors turn changes in contact into a signal.'],
+ [11.40,'提杯時，主控用指腹回授調整下一次收索的力道。','As the cup rises, the computer uses fingertip feedback to adjust the next pull on the tendon.']
+];
+const cupButton54=$('#cupStep54');
+function canPair54(){
+ return !!route32&&!route32.loop&&!route32.structural&&!active36&&!probe35&&!cuts33.size&&!armed33&&
+  !home36&&!door45&&lastHand32==='+'&&route32.e===lessons32[route32.idx]&&route32.id===stepNodes32[route32.idx]
+}
+function holdCup54(){
+ const i=route32.idx;
+ // The 14 s standing pickup adds a walking interval after locating the cup.
+ const at=cupMoments54[i][0]+(i?actor.read().duration-14:0);
+ actor.seek(at);driving=false;route32.cupAt=at
+}
+function paired54(){
+ return mounted&&route32?.cupAt!=null&&!!showcase&&showcase.task==='cup'&&!showcase.running&&Math.abs(showcase.time-route32.cupAt)<.01
+}
+function cupCaption54(){
+ cupButton54.hidden=!canPair54();
+ $('#trace32').classList.toggle('cup54',!cupButton54.hidden);
+ if(cupButton54.hidden)return;
+ const held=paired54();
+ cupButton54.textContent=held?tr('▶ 從這裡播放','▶ Play from here'):tr('看右手拿杯','See cup pickup');
+ if(held)$('#why32').textContent=tr('拿杯示意 · ','Cup model · ')+cupMoments54[route32.idx][1+Number(en)]
+}
+function revealCup54(){
+ if(innerWidth>940||cupButton54.hidden)return;
+ const current=route32;
+ requestAnimationFrame(()=>{
+  if(current!==route32||cupButton54.hidden||$('#trace32').hidden)return;
+  const stage=stageEl.getBoundingClientRect(),end=$('#trace32').getBoundingClientRect().bottom;
+  const offset=Math.max(stage.top,end+5-innerHeight);
+  if(Math.abs(offset)>1)window.scrollBy({top:offset,behavior:'instant'})
+ })
+}
+function enterCup54(){
+ active36='';screenMode='demo';actor.stop();
+ const {e,id,idx}=route32;
+ jump32(e,id,idx,'+',false,0,true)
+}
+cupButton54.onclick=()=>{
+ if(!canPair54())return;
+ if(paired54()){playFilm(true);$('#play31').focus({preventScroll:true});revealPose45(true);return}
+ if(mounted)enterCup54();else startFilm(route32)
+};
+function jump32(e,id,idx=-1,arm=lastHand32,keep=true,depth=0,pair=paired54()){
  if(!good32(id)||!good32(e.a)||!good32(e.b))return;
- if(keep&&(!route32||route32.id!==id||route32.e.a!==e.a||route32.e.b!==e.b)){
+ if(keep&&(!route32||route32.id!==id||route32.e.a!==e.a||route32.e.b!==e.b||axis33(e)&&arm!==arm33())){
    history32.push(current32());if(history32.length>48)history32.shift()
  }
  const z=keyZone32(id),i=keyItem32(id);
  if(mounted)actor.stop();
- if(screenMode==='sense')screenMode=mounted?'demo':'wire';
+ if(screenMode==='sense'&&!probe35)screenMode=mounted?'demo':'wire';
  filter=-1;focusedEdge=null;
  if(e.kind===0)idx=-1;
  else if(idx<0)idx=e.step>=0&&id===e.b?e.step:stepNodes32.indexOf(id);
  if(id==='elbow2'&&e.step===3)idx=2;
  if(id==='finger2'&&e.step===6)idx=5;
  if(e.a==='head0'&&e.b==='torso0'&&e.kind===1){idx=id==='head0'?0:1;e=lessons32[idx]}
- route32={e,id,idx};lastHand32=arm;changing32=true;
+ route32={e,id,idx,loop:jointTrace48(e,arm)};lastHand32=arm;changing32=true;
  // Keep both local endpoints exposed when inspecting a connection inside a single region.
  const local=keyZone32(e.a)===keyZone32(e.b);
  if(local&&screenMode==='wire'){
@@ -1001,15 +1959,30 @@ function jump32(e,id,idx=-1,arm=lastHand32,keep=true,depth=0){
   if(n>=0)focusedEdge=n
  }
  try{
+  if(pair&&mounted&&canPair54())holdCup54();
   step(z,depth||(local||id==='finger0'||id==='torso1'?3:i===0?1:i===1?2:3),arm,i);
   if(mounted&&local&&rawEdges[z].some(t=>t.from===keyItem32(e.a)+1&&t.to===keyItem32(e.b)+1&&t.kind===e.kind)){
    actor.connect(keyItem32(e.a)+1,keyItem32(e.b)+1,i+1,e.kind)
   }
  }finally{changing32=false}
  request()
+ revealCup54();
+ // Keep the result of an explicit trace tap in view on short phones.
+ // Do not move the page on model rotation, animation frames or a restored URL.
+ if(route32?.loop&&!probe35&&innerWidth<=940){
+  const selected=route32;
+  requestAnimationFrame(()=>{
+   if(route32!==selected||selected.structural||$('#trace32').hidden)return;
+   const why=$('#why32').getBoundingClientRect();
+   const spill=Math.ceil(why.bottom+8-innerHeight);
+   if(spill>0&&why.height&&$('#forward32').getBoundingClientRect().top>spill+8)
+    window.scrollBy({top:spill,behavior:'instant'})
+  })
+ }
 }
 function cross32(e,arm=lastHand32,fromBody=false){
- const reverse=key32()===e.b&&(stage>0||!fromBody);
+ // Mirrored motors share a part key. The other elbow is a new endpoint.
+ const reverse=key32()===e.b&&(!sided(zone)||side===arm)&&(stage>0||!fromBody);
  const id=reverse?e.a:e.b;
  jump32(e,id,!reverse?e.step:e.a==='torso0'&&e.b==='hand0'?3:stepNodes32.indexOf(id),arm)
 }
@@ -1032,6 +2005,38 @@ function activeStep32(){
  if(!stage&&!mounted)return -1;
  return stepNodes32.indexOf(key32())
 }
+// The hand lesson is a sequence. For joint feedback, follow the same
+// sensor, computer and actuator as the existing loop test instead.
+const readings48={
+ foot:['腳底把承重變化傳給主控。主控用它判斷重量移向哪邊，再調整腳踝。','The foot reports its load. The computer uses weight shifts to adjust the ankle.'],
+ shoulder:['肩膀回報手臂抬到的角度。主控比對目標，修正抬手動作。','The shoulder reports its angle. The computer compares it with the target to adjust the reach.'],
+ waist:['腰部回報上身轉了多少。主控比對目標角度，調整轉身幅度。','The waist reports how far the torso has turned. The computer checks the angle against the target.'],
+ hip:['髖部回報大腿相對骨盆的角度。主控據此修正跨步幅度。','The hip reports the thigh angle relative to the pelvis. The computer uses it to adjust the step.'],
+ knee:['膝部回報推桿承受的力。主控用它判斷腿部負荷，調整支撐力。','The knee reports the force on its pushrod. The computer uses this load to adjust leg support.'],
+ ankle:['腳踝回報推桿受力的變化。主控用它調整腳掌踩地的力道。','The ankle reports changes in pushrod force. The computer uses them to adjust how the foot presses down.']
+};
+function jointTrace48(e,d){
+ const feedback=e.kind===4&&e.b==='torso0',command=e.kind===1&&e.a==='torso0';
+ if(!feedback&&!command)return null;
+ const k=feedback?keyZone32(e.a):e.b==='ankle0'&&e.via==='foot'?'foot':keyZone32(e.b);
+ if(!Object.hasOwn(readings48,k))return null;
+ const index=units31.findIndex(u=>u[0]===k);
+ if(index<0)return null;
+ const loop=pairing35(index,d);
+ if(feedback?loop.sensor!==e.a:loop.drive!==e.b)return null;
+ // Both foot load and ankle thrust can inform this drive. Retain which
+ // reading led here, without creating another contact in the fault model.
+ if(k==='foot')loop.lines.command.via=k;
+ return loop
+}
+function explain48(loop,e){
+ if(e.kind===4)return tr(...readings48[loop.k]);
+ const joint=names(loop.output);
+ if(loop.k==='foot')return tr('主控把修正指令送給腳踝馬達，調整支撐。腳底再量一次，確認承重變化。','The computer commands the ankle motor to adjust support. The foot measures the new load.');
+ return ['knee','ankle'].includes(loop.k)?
+   tr('主控指揮'+joint+'馬達調整推桿出力，感測器再回報受力變化。','The computer adjusts the '+joint.toLowerCase()+' motor. The sensor measures the new pushrod force.'):
+   tr('主控指揮'+joint+'馬達修正角度，感測器再回報轉到的位置。','The computer adjusts the '+joint.toLowerCase()+' motor. The sensor reports the new angle.')
+}
 function routeLines32(){
  const k=key32(),e=route32?.e;let list=[];
  const add=edge=>{
@@ -1045,7 +2050,8 @@ function routeLines32(){
   add(supply32(dest));
   if(zone==='head')add(lessons32[1]);
   else if(k==='torso0'){
-    if(route32?.idx===3||route32?.idx===7){add(route32.idx===3?lessons32[3]:lessons32[7]);add(lessons32[4])}
+    if(route32?.loop){add(route32.loop.lines.measure);add(route32.loop.lines.command)}
+    else if(route32?.idx===3||route32?.idx===7){add(route32.idx===3?lessons32[3]:lessons32[7]);add(lessons32[4])}
     else{add(lessons32[1]);add(lessons32[2])}
   }else if(zone==='elbow'){add(lessons32[3]);add(lessons32[2])}
   else if(zone==='hand'){add(lessons32[4]);add(lessons32[5])}
@@ -1054,7 +2060,7 @@ function routeLines32(){
   else{
     const sensor=units31.find(v=>v[0]===zone);
     if(sensor)add(edge32(zone+sensor[1],'torso0',4));
-    if(zone!=='foot')add(edge32('torso0',zone+'0',1))
+    if(zone!=='foot')add(route32?.loop?.lines.command||edge32('torso0',zone+'0',1))
   }
  }
  if(e&&!list.some(l=>l.a===e.a&&l.b===e.b&&l.kind===e.kind)){
@@ -1069,64 +2075,79 @@ function routeLines32(){
 }
 function drawRail32(){
  const wrap=$('#trace32'),rail=$('#stations32'),p=route32?.e.kind===0;
- const n=p?ports32.indexOf(route32.id):activeStep32(),labels=p?nameP32():nameS32(),nodes=p?ports32:stepNodes32;
+ const loop=route32?.loop;
+ const nodes=loop?[loop.sensor,'torso0',loop.drive]:p?ports32:stepNodes32;
+ const n=loop?nodes.indexOf(route32.id):p?ports32.indexOf(route32.id):activeStep32();
+ const labels=loop?[units31[loop.index][2+Number(en)],nn32('torso0'),names(loop.output)+tr('馬達',' motor')]:p?nameP32():nameS32();
+ const visit=i=>loop?jump32(i===2?loop.lines.command:loop.lines.measure,nodes[i],-1,loop.d):p?goPower32(i):advance32(i);
  wrap.setAttribute('aria-label',tr('逐站追蹤','Trace connections'));wrap.dataset.power=p?'yes':'no';wrap.style.setProperty('--line32',palette[route32?.e.kind??1]);
  $('#signal32').textContent=tr('訊號','Signal');$('#power32').textContent=tr('電力','Power');
  $('#signal32').setAttribute('aria-pressed',String(!p));$('#power32').setAttribute('aria-pressed',String(p));
- $('#signal32').onclick=()=>advance32(0);$('#power32').onclick=()=>goPower32(0);
+ $('#signal32').onclick=()=>{
+  if(loop){visit(0);return}
+  const u=units31.find(u=>key32(u[0],u[1])===key32());
+  if(u&&Object.hasOwn(readings48,u[0]))jump32(edge32(key32(),'torso0',4),'torso0',-1,arm33());
+  else advance32(0)
+ };$('#power32').onclick=()=>goPower32(0);
  rail.replaceChildren();
  for(const [i,label] of labels.entries()){
   if(i&&(!p||i<3)){let bar=document.createElement('i');bar.setAttribute('aria-hidden','true');if(p)bar.textContent=i===1?'→':tr('分支','Ports');else if(i<=n)bar.className='lit32';rail.append(bar)}
   const b=document.createElement('button');b.textContent=label;b.dataset.stop=i;
   b.title=fullName32(nodes[i]);b.ariaLabel=label+' · '+b.title;
   if(i===n)b.setAttribute('aria-current','step');
-  b.onclick=()=>p?goPower32(i):advance32(i);rail.append(b)
+  b.onclick=()=>visit(i);rail.append(b)
  }
  const prev=$('#back32'),next=$('#forward32'),flip=$('#both32');
  prev.textContent=tr('‹ 回上一步','‹ Back');prev.disabled=!history32.length&&!route32;
  prev.onclick=back32;
- next.textContent=p?(n===0?tr('到配電 →','Board →'):n===1?tr('到相機 →','Camera →'):tr('回配電','Board')):n<0?tr('從相機開始 →','Camera →'):n===7?tr('再調握力 →','Adjust →'):tr('下一站 →','Next →');
- next.onclick=()=>p?goPower32(n===1?2:1):advance32(n===7?4:n+1);
+ if(loop){
+  next.textContent=[tr('到主控 →','CPU →'),names(loop.output)+' →',tr('回感測器','Sensor')][n];
+  next.onclick=()=>visit((n+1)%3)
+ }else{
+  next.textContent=p?(n===0?tr('到配電 →','Board →'):n===1?tr('到相機 →','Camera →'):tr('回配電','Board')):n<0?tr('從相機開始 →','Camera →'):n===7?tr('再調握力 →','Adjust →'):tr('下一站 →','Next →');
+  next.onclick=()=>p?goPower32(n===1?2:1):advance32(n===7?4:n+1);
+ }
  flip.hidden=!route32;
  let title=$('#link32'),why=$('#why32');
  if(route32){
    const {e,id}=route32;
-   title.textContent=nn32(e.a)+' → '+nn32(e.b);
-   why.textContent=(en?e.english:e.zh)+(e.kind===0&&id==='torso1'?tr(' 各支路分別供電。',' Each branch has its own feed.'):'');
+   const label=id=>loop?labels[nodes.indexOf(id)]:nn32(id);
+   title.textContent=[e.a,e.b].map(id=>deviceSide33(keyZone32(id),arm33())+label(id)).join(' → ');
+   why.textContent=loop?explain48(loop,e):(en?e.english:e.zh)+(e.kind===0&&id==='torso1'?tr(' 各支路分別供電。',' Each branch has its own feed.'):'');
    const other=e.a===id?e.b:e.a;
-   flip.textContent=(id===e.b?tr('回查','From '):tr('追到','Go to '))+nn32(other);
+   flip.textContent=(id===e.b?tr('回查','From '):tr('追到','Go to '))+label(other);
    flip.onclick=()=>cross32(e);
  }
 }
+const lineKey52=(a,b,kind)=>[a,b,kind].join(':');
 function cableDOM(){
- drawRail32();showStructure33();
+ drawRail32();showStructure33();cupCaption54();
  if(mounted&&actor)actor.routes32(routeLines32().map(({a,b,kind})=>({a,b,kind})));
  const el=$('#cables31');
- const selected=document.activeElement;
- const old=selected?.matches('.stream31:focus-visible')?selected.closest('.run31')?.dataset:null;
  el.replaceChildren();
  for(const e of routeLines32()){
   const {a,b,kind:i}=e;
   let row=document.createElement('div');row.className='run31';row.dataset.kind=i;row.dataset.from=a;row.dataset.to=b;row.style.setProperty('--flow',palette[i]);
   row.dataset.hot=route32&&route32.e.a===a&&route32.e.b===b&&route32.e.kind===i?'yes':'no';
-  const target=id=>{let btn=document.createElement('button');btn.dataset.key32=id;btn.textContent=nn32(id);btn.title=fullName32(id);btn.ariaLabel=btn.title;btn.onclick=()=>jump32(e,id,id===b?e.step:id==='torso0'&&b==='hand0'?3:stepNodes32.indexOf(id));return btn};
-  let btn=document.createElement('button');btn.className='stream31';
+  const line=lineKey52(a,b,i);
+  const target=id=>{let btn=document.createElement('button');btn.dataset.focus52=line+':'+id;btn.dataset.key32=id;btn.textContent=nn32(id);btn.title=fullName32(id);btn.ariaLabel=btn.title;btn.onclick=()=>jump32(e,id,id===b?e.step:id==='torso0'&&b==='hand0'?3:stepNodes32.indexOf(id));return btn};
+  let btn=document.createElement('button');btn.className='stream31';btn.dataset.focus52=line;
   const label=signalWord32(e),dest=key32()===b?a:b;
-  btn.title=label+' · '+nn32(a)+' → '+nn32(b)+' · '+tr('查看','Inspect ')+fullName32(dest);btn.ariaLabel=btn.title;
+  btn.title=label+' · '+fullName32(a)+' → '+fullName32(b)+' · '+tr('查看','Inspect ')+fullName32(dest);btn.ariaLabel=btn.title;
   btn.innerHTML='<span>'+label+'</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path stroke="currentColor" d="M0 5H98" opacity=".6"/><path stroke="currentColor" d="M88 1L98 5L88 9" fill="none" stroke-width="1.6"/><circle fill="currentColor" cx="10" cy="5" r="3.3"/><circle fill="currentColor" cx="60" cy="5" r="2.3"/></svg>';
   btn.onclick=()=>chooseLine33(e);row.append(target(a),btn,target(b));el.append(row);
-  if(old&&old.from===a&&old.to===b&&Number(old.kind)===i)btn.focus({preventScroll:true})
  }
 }
 
 function readPath32(){
  let saved=query.get('trace');if(!saved||!stage)return;
- const [a,b,kind,n,arm]=saved.split('.');
+ const [a,b,kind,n,arm,via]=saved.split('.');
  if(!good32(a)||!good32(b)||![a,b].includes(key32())||!/^\d$/.test(kind)||+kind>4)return;
  const candidate=lessons32[+n];
  let e=candidate?.a===a&&candidate?.b===b&&candidate.kind===+kind?candidate:edge32(a,b,+kind);
  if(!valid32(a,b,+kind))return;
- route32={e,id:key32(),idx:stepNodes32[+n]===key32()?+n:key32()==='elbow2'&&e.step===3?2:key32()==='finger2'&&e.step===6?5:-1};
+ if(via==='foot'&&a==='torso0'&&b==='ankle0'&&e.kind===1)e.via=via;
+ route32={e,id:key32(),loop:jointTrace48(e,arm==='l'?'-':'+'),idx:stepNodes32[+n]===key32()?+n:key32()==='elbow2'&&e.step===3?2:key32()==='finger2'&&e.step===6?5:-1};
  lastHand32=arm==='l'?'-':'+'
 }
 function valid32(a,b,k){
@@ -1148,7 +2169,7 @@ function followPart(k,i){
 }
 function drawNetwork(){
  const wrap=$('#board31'),show=screenMode==='wire';wrap.hidden=!show;if(!show)return;
- $('#net31').textContent=names(zone)+tr(' · 功能接線示意',' · Functional diagram');
+ $('#net31').textContent=region40(zone)+tr(' · 功能接線示意',' · Functional diagram');
  const set=$('#filters31'),list=$('#terminals31');set.replaceChildren();list.replaceChildren();
  let edges=rawEdges[zone],types=[...new Set(edges.map(e=>e.kind))];
  const cross=[
@@ -1160,18 +2181,34 @@ function drawNetwork(){
  if(zone==='head')cross.splice(0,3,{kind:0,a:['torso',1],b:['head',2]},{kind:1,a:['head',2],b:['torso',0]});
  if(['foot','finger'].includes(zone))cross.splice(1,1);
  if(zone==='wrist')cross.splice(2,1);
+ // A route can arrive at a controller with many inputs. Keep the selected
+ // branch available for the reverse trip even when it is not a default example.
+ const incoming=route32?.e;
+ if(incoming&&keyZone32(incoming.a)!==keyZone32(incoming.b)
+  &&[keyZone32(incoming.a),keyZone32(incoming.b)].includes(zone)
+  &&!cross.some(r=>key32(...r.a)===incoming.a&&key32(...r.b)===incoming.b&&r.kind===incoming.kind)){
+   const endpoint=id=>[keyZone32(id),keyItem32(id)];
+   cross.push({kind:incoming.kind,a:endpoint(incoming.a),b:endpoint(incoming.b)})
+ }
  types=[...new Set([-1,...types,...cross.map(e=>e.kind)])].sort((a,b)=>a-b);
  if(!types.includes(filter))filter=-1;
  for(const i of types){
   let btn=document.createElement('button');btn.textContent=i<0?tr('全部','All'):signals31()[i];btn.setAttribute('aria-pressed',filter===i);
-  btn.onclick=()=>{filter=i;focusedEdge=null;drawNetwork();cableDOM();renderFault33();request()};set.append(btn)
+  btn.dataset.focus52='filter:'+i;
+  btn.onclick=()=>{
+   const restore=retain37();
+   filter=i;focusedEdge=null;drawNetwork();cableDOM();renderFault33();restore();request()
+  };set.append(btn)
  }
  const active=focusedEdge==null?null:edges[focusedEdge];
  for(const [n,e] of [...edges,...cross].entries()){
    if(filter>=0&&filter!==e.kind)continue;
    let a=e.a||[zone,e.from-1],b=e.b||[zone,e.to-1],btn=document.createElement('button');btn.style.setProperty('--flow',palette[e.kind]);
    btn.innerHTML='<span>'+toName(...a)+'</span><i>'+signals31()[e.kind]+' →</i><span>'+toName(...b)+'</span>';
-   btn.setAttribute('aria-pressed',e===active);btn.onclick=()=>{
+   btn.title=btn.ariaLabel=fullName32(key32(...a))+' → '+fullName32(key32(...b))+' · '+signals31()[e.kind];
+  btn.dataset.focus52=lineKey52(key32(...a),key32(...b),e.kind);
+  const tracked=e.a&&incoming&&btn.dataset.focus52===lineKey52(incoming.a,incoming.b,incoming.kind);
+  btn.setAttribute('aria-pressed',String(e===active||!!tracked));btn.onclick=()=>{
     if(armed33&&canOpen33(e)){chooseLine33(edge32(key32(...a),key32(...b),e.kind));return}
     if(e.a){cross32(edge32(key32(...a),key32(...b),e.kind));return}
     jump32(edge32(key32(...a),key32(...b),e.kind),key32(...b));
@@ -1182,34 +2219,99 @@ function drawNetwork(){
 }
 function sensorDOM(){
  const visible=screenMode==='sense';$('#sense31').hidden=!visible;$('#advanced31').hidden=!visible;
- if(!visible){closeExtras();return}
- const now=units31.findIndex(u=>u[0]===zone&&u[1]===pick);if(now>=0)sensorId=now;
+ if(!visible){closeExtras(false);return}
+ const now=probe35?probe35.index:units31.findIndex(u=>u[0]===zone&&u[1]===pick);if(now>=0)sensorId=now;
  let row=$('#chips31');row.replaceChildren();
  units31.forEach((u,i)=>{let b=document.createElement('button');b.textContent=u[2+Number(en)];b.setAttribute('aria-pressed',i===now);b.onclick=()=>selectSensor(i);row.append(b)});
  const u=units31[sensorId],label=$('#measure31');label.replaceChildren();
  let strong=document.createElement('strong');strong.textContent=now>=0?u[2+Number(en)]+'  / ':tr('選感測器','Select a sensor');strong.style.color=tinges[1];
- label.append(strong,now>=0?u[4+Number(en)]:tr('　點下方標記或選一個感測位置。',' · Choose a location.'));
- $$('[data-deep]').forEach((b,i)=>b.textContent=tr(['全部資料','六鏡視野','人員與遮擋'],['All records','Camera coverage','Occlusion'])[i]+(en?' · 中文':''))
+ if(now>=0){
+  const level=partLabel(0,u[1],u[0])[1],scope=document.createElement('span');
+  proofNode(scope,level);
+  scope.textContent=sym[level]+' '+evidenceLabel50(level);
+  label.append(strong,scope,'　',u[4+Number(en)])
+ }else label.append(strong,tr('　點下方標記或選一個感測位置。',' · Choose a location.'));
+ $$('[data-deep]').forEach((b,i)=>b.textContent=tr(['全部資料','六鏡視野','人員與遮擋'],['All records','Camera coverage','Occlusion'])[i]+(en?' · 中文':''));
+ const frame=$('#inline31 iframe'),active=$('[data-deep][aria-pressed=true]');
+ if(frame&&active)frame.title=active.innerText
 }
-function selectSensor(i){
- clear32();
- let u=units31[i];sensorId=i;focusedEdge=null;if(mounted)actor.stop();
- step(u[0],u[1]===0?1:3,side,u[1]);
+function selectSensor(i,d=probe35?.d||arm33()){
+ clear32();lastHand32=d;
+ const u=units31[i];sensorId=i;focusedEdge=null;if(probe35)probe35=pairing35(i,d);if(mounted)actor.stop();
+ step(u[0],u[1]===0?1:3,d,u[1]);
  const selected=$('#chips31 [aria-pressed=true]');if(selected)$('#chips31').scrollLeft=selected.offsetLeft-$('#chips31').offsetLeft-10
 }
-function closeExtras(){
- if($('#inline31').firstChild)$('#inline31').replaceChildren();$('#dismiss31').hidden=true;$$('[data-deep]').forEach(b=>b.removeAttribute('aria-pressed'))
+// Share the open experiment, never the person's position or camera settings.
+let watchPanel71=null,trial72='',incoming72='';
+function rememberPanel71(){
+ if(!ready&&!initializing42)readIntent51=true;
+ saveView71()
 }
-$('#dismiss31').onclick=closeExtras;
+function closeExtras(save=true){
+ watchPanel71?.disconnect();watchPanel71=null;trial72='';
+ if($('#inline31').firstChild)$('#inline31').replaceChildren();
+ $('#dismiss31').hidden=true;
+ $$('[data-deep]').forEach(b=>b.removeAttribute('aria-pressed'));
+ if(save)rememberPanel71()
+}
+function restorePanel71(){
+ if(screenMode!=='sense'||$('#inline31').firstChild)return;
+ const button=$$('[data-deep]').find(b=>b.dataset.deep===query.get('extra'));
+ if(!button)return;
+ incoming72=query.get('trial')||'';
+ try{button.click()}finally{incoming72=''}
+ $('#advanced31').scrollIntoView({block:'start'})
+}
+$('#dismiss31').onclick=()=>closeExtras();
 $$('[data-deep]').forEach(b=>b.onclick=()=>{
- const same=b.getAttribute('aria-pressed')==='true';closeExtras();if(same)return;
+ const same=b.getAttribute('aria-pressed')==='true',restore=incoming72;
+ // Reuse the live camera setup when the outer controls switch the inner view.
+ const doc72=$('#inline31 iframe')?.contentDocument;
+ if(!same&&b.dataset.deep!=='sensor'&&doc72?.documentElement.dataset.surface==='field'){
+  const tab=doc72.getElementById(b.dataset.deep==='field'?'wt-edit':'wt-lab');
+  if(tab&&watchPanel71){tab.click();return}
+ }
+ closeExtras(same);if(same)return;
  b.setAttribute('aria-pressed','true');let el=document.createElement('iframe');el.title=b.innerText;
  el.src='optimus.html?surface='+(b.dataset.deep==='sensor'?'sensor':'field')+'#lab-'+({person:'occlusion',sensor:'sight',field:'occlusion'})[b.dataset.deep];
- el.onload=()=>{if(b.dataset.deep==='field')el.contentDocument.getElementById('wt-edit')?.click()};$('#inline31').append(el);$('#dismiss31').hidden=false
+ el.onload=()=>{
+  // The two views share a frame with its own switch. Follow the actual active view.
+  if(!el.isConnected||b.dataset.deep==='sensor')return;
+  const doc=el.contentDocument,lab=doc?.getElementById('wt-lab');
+  if(!lab)return;
+  const syncPanel=()=>{
+   if(!el.isConnected)return;
+   const key=lab.getAttribute('aria-pressed')==='true'?'person':'field';
+   const current=$$('[data-deep]').find(x=>x.dataset.deep===key);
+   if(!current||current.getAttribute('aria-pressed')==='true')return;
+   $$('[data-deep]').forEach(x=>x.removeAttribute('aria-pressed'));
+   current.setAttribute('aria-pressed','true');el.title=current.innerText;rememberPanel71()
+  };
+  const target=b.dataset.deep==='field'?doc.getElementById('wt-edit'):lab;
+  if(target?.getAttribute('aria-pressed')==='false')target.click();
+  watchPanel71?.disconnect();
+  watchPanel71=new MutationObserver(syncPanel);
+  watchPanel71.observe(lab,{attributes:true,attributeFilter:['aria-pressed']});
+  doc.addEventListener('optimus-trial',event=>{
+   const value=event.detail;
+   if(!el.isConnected||typeof value!=='string'||value.length>1400||!/^1_[0-9.e_-]+$/.test(value))return;
+   if(trial72===value)return;
+   trial72=value;syncPanel();rememberPanel71()
+  });
+  if(restore)doc.dispatchEvent(new doc.defaultView.CustomEvent('optimus-restore',{detail:restore}));
+  syncPanel()
+ };
+ $('#inline31').append(el);$('#dismiss31').hidden=false;rememberPanel71()
 });
 function renderControls31(){
  const status=screenMode==='demo';stageEl.classList.toggle('live',mounted);
  $$('[data-mode]').forEach((b,i)=>{b.textContent=tr(['整機拆解','動作示範','感測器','接線'],['Anatomy','Motion','Sensors','Wiring'])[i];b.setAttribute('aria-pressed',b.dataset.mode===screenMode)});
+ const motion=$('#motion31');
+ if(paused58&&!mounted){
+  const label={cup:tr('回到拿杯','↩ Cup'),tidy:tr('回到收納','↩ Tidy'),door:tr('回到門檻','↩ Sill')}[paused58.pose.task];
+  motion.textContent=label;
+  motion.title=motion.ariaLabel=en?'Return to paused '+({cup:'cup pickup',tidy:'tabletop task',door:'threshold crossing'})[paused58.pose.task]:label+'的暫停位置'
+ }else{motion.removeAttribute('aria-label');motion.removeAttribute('title')}
  $('#transport31').hidden=!mounted;$('#badge31').hidden=!mounted;
  const copy={rew31:['重播','Replay'],settings31:['水杯','Cup'],far31:['試遠杯','Far cup'],center31:['杯位復原','Reset cup'],focus31:['拉近／全景','Focus'],local31:driving?['Ⅱ 暫停原理','Ⅱ Part']:['▶ 播放原理','▶ Part']};
  for(const [k,t] of Object.entries(copy)){if(k==='rew31')$('#'+k).ariaLabel=t[+en];else $('#'+k).textContent=t[+en]}
@@ -1219,14 +2321,34 @@ function renderControls31(){
  $('#more').textContent=screenMode==='wire'?tr('收起接線','Hide wiring'):tr('展開接線','Show wiring');
  if(mounted)$('#tip span').textContent=stage?tr('姿勢已保留 · 播放可繼續','Pose held · Play to resume'):tr('點機身暫停拆解','Tap to pause & open');
  else if(small)$('#tip span').textContent=tr('點機身拆解 · 拖曳旋轉','Tap to open · Drag to orbit');
- sensorDOM();drawNetwork();cableDOM();mechanism31();renderFault33();
+ sensorDOM();drawNetwork();cableDOM();mechanism31();renderFault33();renderProbe35();showMap36();renderCase39();story36();status37();
 }
-function setMode31(next){
- clear32();
- if(next==='demo'){if(mounted&&screenMode==='demo'&&actor.read().running)playFilm(false);else startFilm();return}
+// A manual visit to anatomy may suspend one paused example. Keep only
+// plain data after removing the frame. The parent owns the current faults.
+let paused58=null;
+function remember58(){
+ const pose=actor.read();
+ if(pose.running)return null;
+ const model=JSON.parse(JSON.stringify({pose,saved:actor.capture58()}));
+ return {...model,high:highSill45,route:route32,history:history32.slice(),hand:lastHand32}
+}
+function restoreMotion58(held){
+ home36=held.pose.task==='tidy';door45=held.pose.task==='door';highSill45=held.high;
+ actor.restore58(held.saved,held.pose);
+ lastHand32=held.hand;route32=held.route;history32=held.history;
+ paused58=null;driving=false;
+ sampleFilm(true);request();revealPose45(true)
+}
+function setMode31(next,remember=true){
+ if(next==='body'&&mounted)paused58=remember?remember58():null;
+ active36='';
+ probe35=null;clear32();
+ if(next==='demo'){if(mounted&&screenMode==='demo'&&actor.read().running)playFilm(false);else startFilm(null,paused58);return}
  if(mounted){actor.stop();driving=false}
- if(next==='body'){driving=!reduce.matches;$('#cup31').hidden=true;$('#settings31').setAttribute('aria-expanded','false');
-   surface31.hidden=true;mounted=false;surface31.querySelector('iframe')?.remove();actor=null;lastRead='';showcase=null;screenMode='body';filter=-1;focusedEdge=null;reset();return
+ if(next==='body'){home36=false;door45=false;highSill45=false;driving=!reduce.matches;$('#cup31').hidden=true;$('#settings31').setAttribute('aria-expanded','false');
+   surface31.hidden=true;mounted=false;surface31.querySelector('iframe')?.remove();actor=null;lastRead='';showcase=null;screenMode='body';filter=-1;focusedEdge=null;
+   // Returning to anatomy preserves the selected part and all open contacts.
+   step(zone,stage,side,pick);return
  }
  screenMode=next;filter=-1;focusedEdge=null;
  if(next==='sense'){
@@ -1238,28 +2360,40 @@ function setMode31(next){
 }
 $$('[data-mode]').forEach(b=>b.onclick=()=>setMode31(b.dataset.mode));
 $('#more').onclick=()=>{if(screenMode==='wire'){screenMode=mounted?'demo':'body';focusedEdge=null;filter=-1;sync();request()}else setMode31('wire')};
-function startFilm(){
+function startFilm(linked=null,held=null){
+ returnHome35=false;
  if(mounted){screenMode='demo';filter=-1;focusedEdge=null;playFilm(true);return}
  if(surface31.querySelector('iframe'))return;
  const f=document.createElement('iframe');f.title=tr('Optimus 動作與原位拆解','Live motion and cutaway');
  surface31.hidden=false;$('#waiting31').textContent=tr('載入動作…','Loading motion…');
  f.onload=()=>{
+   if(linked&&(route32!==linked||!canPair54())){f.remove();surface31.hidden=true;return}
    actor=f.contentWindow.motionLab;if(!actor){f.remove();surface31.hidden=true;$('#tip span').textContent=tr('動作載入失敗，請重試','Motion unavailable · Retry');return}
    screenMode='demo';mounted=true;driving=true;filter=-1;focusedEdge=null;lastRead='';
    actor.start();actor.trace(flowMask);actor.listen32(onLive32);if(cuts33.size)actor.stop();
+   if(held){restoreMotion58(held);return}
+   paused58=null;
+   if(linked){enterCup54();return}
+   const restorePanel=returnScene&&query.get('mode')==='sense';
    if(returnScene){
-    const t=Number(query.get('at'));actor.seek(Number.isFinite(t)?t:0);
+    const t=Number(query.get('at')),gap=Number(query.get('gap'));
+    if(door45&&[1,2,3].includes(gap)&&Math.abs(t-3.59)<.001){actor.compare(gap);highSill45=gap!==1}
+    else actor.seek(Number.isFinite(t)?t:0);
     if(stage)actor.choose(zone,side==='+'?-1:1,limit(stage),pick+1);
     screenMode=['wire','sense'].includes(query.get('mode'))?query.get('mode'):'demo';
     driving=false;returnScene=false
    }
-   sampleFilm(true);request()
+   sampleFilm(true);request();
+   if(restorePanel)restorePanel71();
+   if(!door45&&screenMode==='demo'&&innerHeight<=510)revealPose45(true);
+   showTask46()
  };
- f.src='optimus.html?surface=motion&v=33'+(en?'&lang=en':'')+'#cup';surface31.append(f)
+ const task=held?.pose.task||(home36?'tidy':door45?'door':'cup');
+ f.src='optimus.html?surface=motion&v=36'+(task==='tidy'?'&lesson=tidy':task==='door'?'&lesson=door'+((held?held.high:highSill45)?'&sill=high':''):'')+(en?'&lang=en':'')+'#cup';surface31.append(f)
 }
 function playFilm(on){
  if(on&&cuts33.size)return;
- if(on)clear32();
+ if(on){active36='';probe35=null;clear32()}
  if(!mounted)return;
  if(on){screenMode='demo';focusedEdge=null;actor.play()}else actor.stop();
  driving=on;sampleFilm(true);request()
@@ -1271,27 +2405,29 @@ function sampleFilm(force=false){
  const a=actor.read(),cut=!!a.region;
  const b=showcase,transition=!!b&&a.running!==b.running;
  if(transition&&!changing32)driving=a.running;
- if(!changing32&&screenMode==='sense'&&a.region&&a.region!==b?.region&&a.layer===1&&a.sel===1){
+ if(!probe35&&!changing32&&screenMode==='sense'&&a.region&&a.region!==b?.region&&a.layer===1&&a.sel===1){
   const u=units31.find(r=>r[0]===a.region);if(u&&u[1]>0){actor.choose(a.region,a.side,4,u[1]+1);return sampleFilm(true)}
  }
  showcase=a;
- const key=[a.running,a.region,a.side,a.sel,a.layer,a.focus,a.piece,a.walk,a.phase,a.orbit,a.rate,en].join('|');
+ const beats=storyBeats45(),guided=home36||door45,beat=guided?beat36(a.time):-1;
+ const key=[beat,a.sample,a.near,a.running,a.region,a.side,a.sel,a.layer,a.focus,a.piece,a.walk,a.phase,a.orbit,a.rate,en].join('|');
  if(key!==lastRead||force){
   lastRead=key;
   if(cut){
     if(zone!==a.region){focusedEdge=null;filter=-1}
     zone=a.region;side=a.side<0?'+':'-';stage=a.layer>2?3:a.layer;pick=clamp(a.sel-1,0,3)
   }else{
-    zone=keys.includes(a.focus)?a.focus:'head';stage=0;pick=clamp(a.piece-1,0,3);side=a.walk===4?'-':'+'
+    zone=guided?keyZone32(beats[beat][2]):keys.includes(a.focus)?a.focus:'head';stage=0;pick=guided?keyItem32(beats[beat][2]):clamp(a.piece-1,0,3);side=door45?(beats[beat][7]>0?'-':'+'):a.walk===4?'-':'+'
   }
   mix=from=stage;timeStart=0;sync();request();
-  const phase=a.walk>=0?tr(['測距','轉移重心','右腳跨步','換腳支撐','左腳跟進','站穩'],['Range','Balance','Right step','Transfer','Left step','Plant'])[a.walk]:tr(['辨識','規劃','伸手','對準','握住','提起'],['Locate','Plan','Reach','Align','Grip','Lift'])[a.phase];
+  const phase=guided?beats[beat][3+Number(en)]:a.walk>=0?tr(['測距','轉移重心','右腳跨步','換腳支撐','左腳跟進','站穩'],['Range','Balance','Right step','Transfer','Left step','Plant'])[a.walk]:tr(['辨識','規劃','伸手','對準','握住','提起'],['Locate','Plan','Reach','Align','Grip','Lift'])[a.phase];
   $('#badge31 span').textContent=cut?names(zone)+tr(' · 暫停',' · Held'):phase||'Optimus';
   $('#badge31').dataset.playing=a.running?'yes':'no';
-  $('#play31').textContent=a.running?tr('Ⅱ 暫停','Ⅱ Pause'):a.time>=a.duration-.01?tr('↻ 重播','↻ Replay'):tr('▶ 播放','▶ Play');
+  $('#play31').textContent=a.running?tr('Ⅱ 暫停','Ⅱ Pause'):a.sample===2?tr('調整再播','Lift & play'):a.time>=a.duration-.01?tr('↻ 重播','↻ Replay'):tr('▶ 播放','▶ Play');
   $('#play31').setAttribute('aria-pressed',a.running);$('#rate31').textContent=a.rate+'×';$('#orbit31').disabled=!!a.region;$('#orbit31').setAttribute('aria-pressed',a.orbit)
  }
- if(a.running&&a.time>=a.duration-.01&&a.time>0&&!a.returning)actor.stop();
+ // The motion clock clamps at its actual endpoint. Stopping it early can leave Replay one frame short.
+ if(door45)loadMeter45(a.crossing);
  $('#seek31').max=a.duration;$('#seek31').value=a.time;
  clock31.textContent=a.time.toFixed(1)+(small?'s':' / '+a.duration.toFixed(1)+'s');
  $('#water31').value=a.ml;$('#ml31').textContent=a.ml+' mL';$('#grip31').textContent=a.distance+(problem33('finger','+')?tr(' · 握力未知',' · Grip unavailable'):tr(' · 模擬握力 ',' · Grip ')+a.grip+'%');
@@ -1308,6 +2444,7 @@ $('#settings31').onclick=()=>{$('#cup31').hidden=!$('#cup31').hidden;$('#setting
 $('#water31').oninput=e=>{actor.water(+e.target.value);sampleFilm()};
 for(let [k,id] of Object.entries({far31:'sample18',center31:'center17',focus31:'zoom16',rate31:'speed16',orbit31:'orbit23'}))$('#'+k).onclick=()=>{actor.toggle(id);sampleFilm(true);request()};
 $('#local31').onclick=()=>{driving=!driving;lastTick=0;renderControls31();request()};
+
 
 const detailMats={};
 function animatePart(m){
@@ -1361,6 +2498,7 @@ function annotate31(project,v,a,top,bottom,pw){
  }
 }
 
+
 // Use the same sampled points for strokes, motion and picking. Distances are CSS pixels.
 function nearest32(lines,x,y,touch,skip=[]){
  if(skip.some(p=>Math.hypot(p[0]-x,p[1]-y)<(touch?7.5:5.5)))return null;
@@ -1391,6 +2529,7 @@ function at32(pts,u){
  return [x+(xx-x)*k,y+(yy-y)*k,Math.atan2(yy-y,xx-x)]
 }
 
+
 function onLive32(r){
  if(!r||!good32(r.a)||!good32(r.b))return;
  const e=edge32(r.a,r.b,r.kind);
@@ -1408,17 +2547,18 @@ function pathSVG32(e,start,end,bend=0,local=false){
  const hue=palette[e.kind],lit=route32?.e.a===e.a&&route32.e.b===e.b&&route32.e.kind===e.kind;
  const d=pts.map(([a,b],i)=>(i?'L':'M')+a.toFixed(1)+' '+b.toFixed(1)).join('');
  const tone=lit?2.9:2,state=lineState33(e);
+ if(!state)flowPositions.push([mx,my]);
  if(state){
   const red=state==='open',col=red?'#ff735e':'#899eac',[tx,ty]=at32(pts,.5);
   wires+='<g data-ray="'+e.a+'-'+e.b+'" data-kind="'+e.kind+'" data-state="'+state+'"><path d="'+d+'" stroke="#091118dd" stroke-width="5" fill="none"/><path d="'+d+'" fill="none" stroke="'+col+'" stroke-dasharray="6 5" stroke-width="2.6"/>';
   if(red)wires+='<g transform="translate('+tx+' '+ty+')"><circle r="8" fill="#411b24" stroke="#ff8468" stroke-width="1.4"/><path d="M-3 -3L3 3 M3 -3L-3 3" stroke="#fff" stroke-width="2"/></g>';
   wires+='</g>';bodyHits32.push({points:pts,e,local});return
  }
- wires+='<g data-ray="'+e.a+'-'+e.b+'" data-kind="'+e.kind+'"><path d="'+d+'" fill="none" stroke="#050b14ca" stroke-width="'+(tone+2.4)+'"/><path d="'+d+'" fill="none" stroke="'+hue+'" stroke-width="'+tone+'"/><path d="M-5 -3.7L2 0L-5 3.7" fill="none" stroke="'+hue+'" stroke-width="2.1" transform="translate('+x+' '+y+') rotate('+(angle*180/PI)+')"/><circle cx="'+mx+'" cy="'+my+'" r="'+(lit?4.2:3.5)+'" fill="'+hue+'" stroke="#0c1822" stroke-width=".8"/></g>';
+ wires+='<g data-ray="'+e.a+'-'+e.b+'" data-kind="'+e.kind+'"><path d="'+d+'" fill="none" stroke="#050b14ca" stroke-width="'+(tone+2.4)+'"/><path d="'+d+'" fill="none" stroke="'+hue+'" stroke-width="'+tone+'"/><path d="M-5 -3.7L2 0L-5 3.7" fill="none" stroke="'+hue+'" stroke-width="2.1" transform="translate('+x+' '+y+') rotate('+(angle*180/PI)+')"/><circle data-flow-dot="" r="'+(lit?4.2:3.5)+'" fill="'+hue+'" stroke="#0c1822" stroke-width=".8"/></g>';
  bodyHits32.push({points:pts,e,local})
 }
 function linksBody32(project,v,a,top,bottom,pw){
- bodyHits32=[];partCenters32=[];
+ bodyHits32=[];partCenters32=v.pickDisks.map(p=>[p.x,p.y]);
  for(const {k,d,issue} of impact33){
   const {x,y}=project(target(0,k,d));if(x<2||x>pw-3||y<0||y>H)continue;
   const c=['power','command','pull','cooling'].includes(issue)?'#ff755e':'#ffbf70';
@@ -1452,6 +2592,8 @@ function linksBody32(project,v,a,top,bottom,pw){
   shown.add(name)
  }
  const lift=small?15:24;
+ // Reserve the visible joint dot for advancing layers, even on a compact viewport.
+ if(stage)partCenters32.push([a.x,a.y]);
  if(!stage){
    for(const k of keys)for(const arm of sided(k)?['+','-']:['+']){
     const c=project(target(0,k,arm));partCenters32.push([c.x,c.y])
@@ -1481,6 +2623,7 @@ function linksBody32(project,v,a,top,bottom,pw){
  }
 }
 
+
 // Each entry describes one illustrated mechanism, not an as-built bill of materials.
 const sections33={
  head:['頭部','Head','視覺模組','Vision','鏡組擷取不同方向的影像，介面板整理資料，再經頸部線束送給主控。','The cameras share an interface. A flexible neck harness carries images to the computer.'],
@@ -1492,7 +2635,7 @@ const sections33={
  finger:['指','Digits','拉索與觸覺','Flexion & touch','拉索繞過指節轉軸，拉緊時指節彎曲。指腹另有觸覺訊號，供主控調整握力。','Off-axis tendon tension flexes the finger. A separate tactile signal lets the controller regulate grip.'],
  waist:['腰','Waist','軀幹轉向','Torso rotation','馬達經減速機構帶動轉盤，感測環回報轉角，讓上身能相對骨盆轉動。','A geared motor turns the torso relative to the pelvis. A sensor ring measures the rotation.'],
  hip:['髖','Hip','支撐與擺腿','Leg support','減速機構提高輸出力矩，透過輸出軸轉動大腿。感測器回報角度，協助調整站姿。','A reducer increases torque at the hip shaft. The thigh rotates and angle feedback helps coordinate stance.'],
- knee:['膝','Knee','推桿屈伸','Knee drive','馬達轉動螺桿，推桿改變膝蓋角度。推力感測器量到的是軸向負荷。','A motor-driven screw moves a pushrod to bend the knee. A load cell measures axial force.'],
+ knee:['膝','Knee','推桿屈伸','Knee drive','馬達轉動螺桿，推桿改變膝蓋角度。推力感測器量到的是軸向負荷。','A motor-driven screw moves a pushrod to bend the knee. The force sensor measures the push or pull.'],
  ankle:['踝','Ankle','足部姿態','Foot orientation','螺桿推拉連桿，調整腳掌相對小腿的角度。推力回授協助分配負荷。','A screw drives a link to tilt the foot relative to the shin. Force feedback helps distribute load.'],
  foot:['足','Foot','承重與感測','Load path','腳跟與前掌把地面作用力傳到承力架。力量感測器回報負荷，腳趾關節讓前掌可彎曲。','Heel and forefoot transfer load to a frame. A sensor reads ground force while the toe joint lets the forefoot bend.']
 };
@@ -1512,12 +2655,14 @@ function showStructure33(){
  }
  const open=stage||mounted;
  $('#link32').textContent=open?names(zone)+' · '+sections33[zone][2+Number(en)]:tr('整機構造','Anatomy');
- $('#why32').textContent=open?sections33[zone][4+Number(en)]:tr('選一個部位，從外殼拆到驅動、傳動與感測器。點流線可查看另一端。','Choose a region to inspect its drive, transmission and sensors. Tap a line to follow a connection.');
+ const note=zone==='knee'&&pick===2?kneeLoad60.trace[+en]:sections33[zone][4+Number(en)];
+ $('#why32').textContent=open?note:tr('選一個部位，從外殼拆到驅動、傳動與感測器。點流線可查看另一端。','Choose a region to inspect its drive, transmission and sensors. Tap a line to follow a connection.');
  const prev=$('#back32'),next=$('#forward32');
  prev.disabled=!stage;prev.textContent=tr('‹ 收回','‹ Close');prev.onclick=()=>step(zone,stage-1,side);
  next.textContent=stage===3?tr('回整機','Whole'):!stage?tr('拆開'+names(zone)+' →','Open '+names(zone)):tr('下一層 →','Deeper →');
  next.onclick=()=>step(zone,(stage+1)%4,side)
 }
+
 
 // The lab models independent power branches, commands and telemetry.
 // Broken contacts are stored separately. Derived failures never open another switch.
@@ -1666,6 +2811,61 @@ function restore33(id){
  recovered33=before.filter(({k,d})=>!problem33(k,d));
  repaired33=true;sync();request()
 }
+// These switches address the same edges as the model and the systems view.
+// An open upstream feed does not move any of the branch switches.
+const feeds55=[
+ ['main','torso3','torso1',0,'配電輸入','Board input'],
+ ['cpu','torso1','torso0',0,'主控電源','CPU power'],
+ ['fan','torso1','torso2',0,'風扇電源','Fan power'],
+ ['speed','torso0','torso2',1,'風扇調速','Fan speed']
+];
+function chestScope55(){
+ return zone==='torso'&&stage&&!mounted&&!probe35&&!active36&&(!route32||route32.structural)
+}
+function chest55(why){
+ const group=$('#chest55'),local=chestScope55();
+ group.hidden=!(local&&armed33);
+ if(!local)return;
+ if(!armed33){
+  if(!cuts33.size&&!repaired33)why.textContent=tr('展開只改變視圖，主控與風扇仍有電。用「斷線實驗」比較供電和調速。教學示意，非維修步驟。','Opening the chest leaves the computer and fan powered. Test faults to compare power and speed control. Teaching model only, no service procedure.');
+  return
+ }
+ group.setAttribute('aria-label',tr('胸腔供電與風扇調速 · 教學模擬','Chest power and fan control · Teaching model'));
+ const states={};
+ feeds55.forEach(([key,a,b,k,zh,eng],i)=>{
+  const edge=edge32(a,b,k),state=states[key]=lineState33(edge,'+'),open=state==='open';
+  let btn=group.children[i];
+  if(!btn){
+   btn=document.createElement('button');btn.type='button';btn.dataset.feed=key;
+   btn.append(document.createElement('span'),document.createElement('b'));
+   btn.onclick=()=>{if(!group.hidden&&armed33)chooseLine33(edge,'+')};
+   group.append(btn)
+  }
+  const label=tr(zh,eng),value=k===0?(state?tr('失電','No power'):tr('有電','Powered')):
+   open?tr('斷線','Open'):state?tr('無法生效','Blocked'):tr('可送達','Available');
+  btn.dataset.state=state||'ok';btn.setAttribute('aria-pressed',String(open));
+  btn.firstChild.textContent=label;btn.lastChild.textContent=value;
+  btn.title=btn.ariaLabel=label+' · '+value+' · '+(open?tr('接回','Reconnect'):tr('切斷','Cut'))
+ });
+ if(!cuts33.size){
+  if(!repaired33)why.textContent=[
+   tr('試著切斷主控電源。風扇有自己的供電支路，調速指令卻來自主控。','Cut CPU power in the model. The fan has a separate feed but relies on the computer for speed commands.'),
+   tr('比較配電輸入及單一支路。切斷輸入會同時影響主控與風扇。','Compare the board input with a single branch. Losing the input affects both the computer and fan.'),
+   tr('先試「風扇調速」。主控送指令，配電板供電，看看哪一條仍接通。','Try Fan speed. The computer sends commands and the board supplies power. Which line stays live?'),
+   tr('電池儲存能量。試著切斷配電輸入，看看主控和風扇的電從哪裡來。','The battery stores energy. Cut the board input in the model to see what powers the computer and fan.')
+  ][pick];
+  return
+ }
+ // Other faults retain their own diagnosis even while this panel is visible.
+ const latest=Array.from(cuts33.values()).at(-1).e;
+ if(!feeds55.some(([,a,b,k])=>a===latest.a&&b===latest.b&&k===latest.kind))return;
+ const {main,cpu,fan}=states;
+ why.textContent=main?tr('配電板失去輸入，主控、風扇與驅動支路失電。電池仍有儲能。接回輸入不會接回另行切斷的線。','The board, computer, fan and drives lose power. The battery still stores energy. Restoring the input leaves separate cuts open.'):
+  cpu&&fan?tr('配電板有電，主控與風扇兩條支路都失電。接回一條，另一條仍斷開。','The board has power. Both the CPU and fan feeds are open. Reconnecting one leaves the other open.'):
+  cpu?tr('主控失電。風扇仍有電，但收不到新的調速指令，轉速未知。','The computer is off. The fan still has power but receives no new speed commands. Its speed is unknown.'):
+  fan?tr('主控有電，風扇失電，主動送風停止。調速訊號無法供電。','The computer has power. The fan has none and forced airflow stops. A speed signal cannot supply power.'):
+  tr('主控與風扇都有電。調速指令中斷，風扇轉速未知。','The computer and fan have power. The speed command is interrupted. Fan speed is unknown.')
+}
 function renderFault33(){
  const n=cuts33.size,ready=n===0,current=problem33(zone,arm33(),pick);
  const panel=$('#experiment33'),tip=$('#hint33'),toggle=$('#fault33'),heal=$('#heal33');
@@ -1701,6 +2901,7 @@ function renderFault33(){
    btn.textContent=lineName33(e,d)+' · '+signalWord32(e)+' ↺ '+tr('接回','Repair');btn.onclick=()=>restore33(id);list.append(btn)
   }
  }
+ chest55(why);
  panel.querySelector('#impact33')?.remove();
  if(n){
   const label=document.createElement('span');label.id='impact33';
@@ -1725,6 +2926,714 @@ function renderFault33(){
 }
 $('#fault33').onclick=()=>{armed33=!armed33;repaired33=false;sync();request()};
 $('#heal33').onclick=()=>restore33();
+
+
+// A pinned sensor remains the reference while the viewer inspects either endpoint.
+// Shared feeds deliberately reuse the very same contact and fault key.
+let probe35=null;
+function pairing35(index,d){
+ const [k,i]=units31[index],sensor=key32(k,i);
+ const output=({head:door45?'hip':'elbow',finger:'hand',foot:'ankle'})[k]||k;
+ const drive=output+'0',shared=k===output;
+ const sensorSupply=supply32(shared?drive:sensor);
+ const lines={
+   main:supply32("torso1"),
+   sensorSupply,cpuSupply:supply32('torso0'),driveSupply:shared?sensorSupply:supply32(drive),
+   measure:edge32(sensor,'torso0',k==='head'?1:4),command:edge32('torso0',drive,1)
+ };
+ return {index,k,i,sensor,d,output,drive,shared,lines}
+}
+function restoreProbe35(){
+ if(!stage||query.get('mode')!=='sense')return;
+ const saved=query.get('check')?.match(/^([a-z]+)-(r|l)$/);
+ if(!saved)return;
+ const index=units31.findIndex(u=>u[0]===saved[1]);
+ if(index>=0){lastHand32=saved[2]==='l'?'-':'+';probe35=pairing35(index,lastHand32)}
+}
+function startProbe35(){
+ // When tracing back to the computer, retain the source and side of that path.
+ const e=route32?.e;
+ const endpoint=zone==='torso'&&e?[e.a,e.b].map(keyZone32).find(z=>z!=='torso'):null;
+ const k=route32?.loop?.k||endpoint||zone;
+ const sensor=k==='hand'||k==='wrist'?'finger':k;
+ const index=Math.max(0,units31.findIndex(v=>v[0]===sensor));
+ probe35=pairing35(index,arm33());
+ screenMode='sense';selectSensor(index);
+ $('#loop35 [data-unit35="sensor"]').focus({preventScroll:true})
+}
+function stopProbe35(){
+ // A system check belongs to its sensor, even while inspecting the CPU or a remote drive.
+ const source=(active36==='sense'||active36==='control')&&!mounted?probe35:null;
+ probe35=null;
+ if(source)selectSensor(source.index,source.d);
+ else{clear32();sync();request()}
+ const again=$(active36?'#check36':'#verify35');
+ again.focus({preventScroll:true});
+ if(source)again.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+ if(source&&armNote67())$('#lesson36').scrollIntoView({block:'nearest',behavior:'instant'})
+}
+$('#verify35').onclick=startProbe35;
+$('#leaveLoop35').onclick=stopProbe35;
+// A fault adds diagnosis rows above the controls. Only follow an explicit action,
+// never a render tick, a scene drag or a page load.
+function revealOutcome35(){
+ if(!probe35)return;
+ requestAnimationFrame(()=>{
+  const panel=$('#loop35');if(panel.hidden)return;
+  const overflow=$('#result35').getBoundingClientRect().bottom+8-innerHeight;
+  if(overflow>0||canvas.getBoundingClientRect().bottom<120)
+   window.scrollBy({top:Math.ceil(overflow),behavior:'instant'})
+ })
+}
+for(const el of $$('#verify35,#loop35,#experiment33'))el.addEventListener('click',revealOutcome35);
+function renderProbe35(){
+ const panel=$('#loop35'),open=!!probe35&&screenMode==='sense';
+ $('#verify35').textContent=tr('驗證迴路','Test loop');
+ $('#verify35').setAttribute('aria-expanded',String(open));
+ panel.hidden=!open;$('#trace32').hidden=open;
+ if(!open)return;
+ const {index,k,i,sensor,d,output,drive,shared,lines}=probe35;
+ const z=units31[index],prefix=key=>deviceSide33(key,d);
+ panel.dataset.sensor=k+(sided(k)?d:'');
+ $('#leaveLoop35').textContent=tr('結束驗證','Close test');
+ $('#loop35 strong').textContent=tr('感測與驅動','Sensor to drive')+' · '+prefix(k)+z[2+Number(en)];
+ $('#loop35 .lineHead35 span').textContent=tr('工程推演 · '+(shared?'感測與馬達共用支路':'感測與驅動分開供電'),'Model · '+(shared?'Shared drive and sensor feed':'Independent feeds'));
+ const state={};
+ for(const key in lines)state[key]=lineState33(lines[key],d)||'ok';
+ const on=key=>state[key]==='ok';
+ const armSignal=active36==='sense'&&armNotes67[sensor]?(k==='shoulder'?tr('角度','Angle'):tr('推力','Force')):'';
+ const sensorName=k==='head'?tr('相機','Camera'):k==='finger'?tr('觸覺','Touch'):k==='foot'?tr('足底受力','Foot load'):['elbow','knee','ankle'].includes(k)?toName(k,i):tr('角度感測','Angle sensor');
+ const motorName=output==='hand'?tr('收索機構','Winder'):names(output)+tr('馬達',' motor');
+ const sensorsOn=on('sensorSupply'),cpuOn=on('cpuSupply'),driveOn=on('driveSupply');
+ const destName=prefix(output)+motorName;
+ const ref={sensor:[sensor,sensorName,sensorsOn],cpu:['torso0',tr('主控電腦','Computer'),cpuOn],drive:[drive,destName,driveOn]};
+ for(const button of $$('#loop35 [data-unit35]')){
+  const [id,label,onNow]=ref[button.dataset.unit35];
+  button.textContent=label;
+  button.setAttribute('aria-pressed',String(!!stage&&key32()===id&&(!sided(zone)||side===d)));
+  button.dataset.power=onNow?'on':'off';
+  button.title=tr('拆開','Inspect ')+fullName32(id,d);
+  button.onclick=()=>{const n=keyItem32(id);step(keyZone32(id),n===0?1:n===1?2:3,d,n)}
+ }
+ for(const button of $$('#loop35 [data-line35]')){
+  const key=button.dataset.line35,edge=lines[key],s=state[key];
+  const title=key==='measure'&&armSignal?armSignal:key==='main'?tr('電池 → 配電板','Battery → Board'):edge.kind===0?tr('供電','Power'):signalWord32(edge);
+  const note=s==='open'?tr('已切斷','Open'):s==='blocked'?tr('受阻','Blocked'):tr('接通','On');
+  const act=armed33?(s==='open'?tr('接回','Repair '):tr('切斷','Cut ')):tr('追線','Trace ');
+  button.dataset.state=s;
+  button.style.setProperty('--line',palette[edge.kind]);
+  button.title=button.ariaLabel=act+lineName33(edge,d)+' · '+title+' · '+note;
+  button.textContent=title+' '+(s==='open'?'×':s==='blocked'?'–':key==='main'?'':edge.kind===0?'↓':'→');
+  let status=document.createElement('small');status.textContent=note;button.appendChild(status);
+  button.onclick=()=>chooseLine33(edge,d)
+ }
+ if(phase39()){readings39(state);return}
+ const measure=armSignal||(k==='head'?tr('影像','Frames'):k==='finger'?tr('接觸資料','Touch data'):k==='foot'?tr('足底負荷','Foot load'):tr('量測值','Reading'));
+ const result=[];
+ if(!sensorsOn)result.push(tr('感測器失電','Sensor unpowered'));
+ if(!cpuOn)result.push(tr('主控失電','Computer unpowered'));
+ result.push(on('measure')?tr(measure+'可送到主控',measure+' can reach the computer'):tr(measure+'未知',measure+' unavailable'));
+ if(!driveOn)result.push(tr('驅動失電，無法出力','No drive power'));
+ else if(!on('command'))result.push(tr('驅動有電，收不到新指令','Drive powered but no new command'));
+ else if(!on('measure'))result.push(tr('指令仍可送達，無法用這筆資料修正動作','Commands can arrive without this input for correction'));
+ else result.push(tr('主控可依此調整'+destName,'The computer can adjust the '+motorName));
+ $('#result35').textContent=result.join(tr('。',' · '))+tr('。','.')+' '+(armed33?tr('點箭頭切斷，再點接回。','Tap a link to cut or reconnect.'):tr('點裝置拆解，點箭頭追線。','Select a device or follow an arrow.'))
+}
+
+
+// The six engineering views and the eight topic questions refer to the same devices.
+const systems36=[["frame","機構","上身重量由哪裡承接？","Structure","What supports the torso?","waist3","hip3","knee3","ankle3","foot1"],["drive","驅動與關節","馬達轉動，手肘怎麼彎曲？","Actuators & joints","How does a motor bend the elbow?","elbow0","elbow1","elbow3","shoulder1","wrist1","hand0","hand2","finger0"],["sense","感測","相機、指腹、腳底分別量到什麼？","Sensing","What can cameras, fingertips and feet detect?","head0","finger3","foot0","knee2","shoulder2","elbow2"],["control","運算控制與通訊","主控怎麼把影像轉成動作指令？","Control & communication","How does the computer turn images into commands?","torso0","head0","head1","head2","elbow0","elbow2","hand0","finger3"],["power","電源配電","配電板如何分送電力？","Power distribution","Which loads draw power from the board?","torso1","torso3","torso0","elbow0","torso2"],["cooling","散熱安全維修","風扇沒電和收不到調速訊號，有何不同？","Cooling & service","How does losing fan power differ from losing speed control?","torso2","torso0","torso1"]];
+const system36=id=>systems36.find(s=>s[0]===id);
+let active36=system36(query.get('system'))?.[0]||'';
+const lessons36={
+ frame:['上身的重量經腰部、髖、膝與腳踝傳到腳掌。點零件，沿著支撐路徑往下看。','Load travels through the waist, hips, knees and ankles to the feet. Follow the supporting parts.'],
+ drive:['手肘馬達轉動螺桿，螺桿把旋轉變成推拉，連接頭再帶動前臂。其他關節可用不同傳動。','The elbow motor turns a screw. Linear motion at the rod end bends the forearm. Other joints use different transmissions.'],
+ sense:['選感測器，按「驗證迴路」追到主控。試著點肩膀和手肘，比較兩種回報。','Pick a sensor and test its loop to the computer. Try the shoulder and elbow to compare their readings.'],
+ control:['影像經介面板與頸部線束送到主控。主控依影像和關節回授調整指令，驅動器再控制馬達。','Images reach the computer through the interface and neck harness. It uses joint feedback to refine commands to the motor drives.'],
+ power:['電池儲存能量，配電板將電力分送給主控、馬達和風扇。訊號線傳指令，無法代替供電。','The battery stores energy. The board supplies the computer, motors and fan in parallel. A command cannot replace power.'],
+ cooling:['主控晶片的熱傳到散熱器。風扇讓空氣流過鰭片。風扇運轉需要電力，調速另需指令。','Heat moves from the computer to the heat sink. The fan moves air past its fins. Power runs the fan and a separate command sets its speed.']
+};
+function related36(){
+ const k=key32();
+ if(k==='torso2')return 'cooling';
+ if(k==='torso1'||k==='torso3')return 'power';
+ if(k==='torso0'||k==='head1'||k==='head2')return 'control';
+ if(units31.some(([z,i])=>k===z+i))return 'sense';
+ return ['waist','hip','foot'].includes(zone)||pick===3?'frame':'drive'
+}
+function inspect36(id){
+ const k=keyZone32(id),i=keyItem32(id),d=arm33();
+ if(mounted)actor.stop();
+ filter=-1;focusedEdge=null;
+ step(k,Math.min(i+1,3),d,i)
+}
+function byPart36(){
+ active36='';probe35=null;clear32();screenMode=mounted?'demo':'body';filter=-1;focusedEdge=null;sync();request();
+ $('#systems36').focus({preventScroll:true})
+}
+const placement63={
+ hip3:['輸出軸接在減速機構與大腿之間，把轉動傳給大腿，讓腿能前後擺動。','The output shaft connects the reducer to the thigh. It transfers the turning force that swings the leg.'],
+ wrist1:['雙連桿把致動器的推拉傳到手掌固定座，讓手掌轉向。彎曲手指另靠拉索。','Twin links carry a push or pull from the drives to the palm mount, tilting the hand. Separate tendons bend the fingers.']
+};
+// Use the same sensor IDs and fault graph in the lesson and the loop view.
+const armNotes67={
+ shoulder2:['前臂平托一本書，再疊一本。姿勢相同，肩膀角度不變。換看手肘，出力也一樣嗎？','Hold a book on a level forearm. Add a second book without moving. The shoulder stays at the same angle. What changes at the elbow?'],
+ elbow2:['前臂保持水平，在同一處再疊一本書。手肘推力增加。這顆感測器量的是機構的推力，不能直接當成書的重量。','Stack a second book in the same spot. Keeping the forearm level takes more force at the elbow. The sensor measures the force in the actuator.']
+};
+function armNote67(){
+ if(active36!=='sense'||!stage)return;
+ // The computer is shared by both paths. Keep the example of the incoming wire.
+ const link=route32?.e,id=key32();
+ const source=id==='torso0'&&link?.kind===4&&link.b===id?link.a:id;
+ return armNotes67[source]
+}
+// A grip example using the existing hardware views. No simulated repair or force values.
+const grip70={
+ hand0:['轉開罐蓋前，收索機構拉緊手指。轉動手腕時，怎麼避免手指越握越緊？點「導槽」。','The winder closes the fingers around a jar lid. How can the wrist turn without tightening the grip? Select Guides.'],
+ hand2:['導向件讓轉腕時較不容易誤拉手指。一般設計中，滑輪比導管摩擦小，卻要留空間裝輪座。接著點「屈曲拉索」。','Guides limit extra pull as the wrist turns. Pulleys can have less friction than tubes but need mounts. Tap Tendon.'],
+ finger0:['拉索拉動指節。整條拉索省去中間接頭。分成兩段方便拆裝維修，但要把接頭固定好。','A tendon bends a finger. One piece needs no middle connector. Two sections are easier to service but need a secure connection.']
+};
+function showMap36(){
+ const map=$('#map36'),entry=$('#systems36'),s=system36(active36);
+ entry.textContent=tr('六大系統','Systems');
+ entry.setAttribute('aria-expanded',String(!!s));
+ map.hidden=!s||!!probe35;
+ if(map.hidden)return;
+ $('#trace32').hidden=true;
+ $('#byPart36').textContent=tr('‹ 按部位','‹ Anatomy');
+ $('#mapName36').textContent=s[en?3:1];
+ const kneeExample=active36==='sense'&&stage&&key32()==='knee2';
+ const selected=stage&&s.includes(key32())&&placement63[key32()];
+ // Keep the elbow introduction for the elbow. Other drives have their own anatomy notes.
+ const otherDrive=active36==='drive'&&stage&&zone!=='elbow'&&s.slice(5).some(id=>keyZone32(id)===zone);
+ const fallback=otherDrive?sections33[zone].slice(4):lessons36[active36];
+ const grip=active36==='drive'&&stage&&grip70[key32()];
+ const note=grip||armNote67()||selected||(kneeExample&&kneeLoad60.example)||(active36==='power'&&powerNotes37[key32()])||fallback;
+ $('#mapNote36').textContent=note[+en];
+ $('#mapStatus36').textContent=tr('教學推演','Illustrative')+(active36!=='power'?'':
+  armed33?tr(' · 點線切斷或接回',' · Tap to cut or repair'):tr(' · 點線追到另一端',' · Tap to trace'));
+ const tabs=$('#choices36'),names36=tr(['機構','驅動','感測','控制','配電','散熱'],['Frame','Drive','Sense','Control','Power','Cooling']);
+ systems36.forEach((sys,n)=>{
+  let b=tabs.children[n]||document.createElement('button');
+  b.dataset.sys=sys[0];b.textContent=names36[n];b.title=b.ariaLabel=sys[en?3:1];
+  b.setAttribute('aria-pressed',String(sys===s));b.onclick=()=>{active36=sys[0];inspect36(sys[5])};
+  if(!b.parentNode)tabs.append(b)
+ });
+ const parts=$('#devices36'),list=s.slice(5);
+ if(stage&&active36===related36()&&!list.includes(key32()))list.unshift(key32());
+ list.forEach((id,n)=>{
+  const k=keyZone32(id),i=keyItem32(id),b=parts.children[n]||document.createElement('button');
+  b.dataset.device=id;b.textContent=(k==='torso'?'':region40(k)+' · ')+toName(k,i);
+  if(stage&&key32()===id)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
+  b.onclick=()=>inspect36(id);if(!b.parentNode)parts.append(b)
+ });
+ while(parts.children.length>list.length)parts.lastElementChild.remove();
+ const check=$('#check36');check.hidden=active36!=='sense'&&active36!=='control';
+ check.textContent=tr('驗證迴路 →','Test loop →');
+ branch36();
+}
+$('#systems36').onclick=()=>{
+ active36=stage?related36():'frame';
+ if(!stage)inspect36(system36(active36)[5]);else{sync();request()}
+ $('#choices36 [aria-pressed=true]')?.focus({preventScroll:true})
+};
+$('#byPart36').onclick=byPart36;
+$('#check36').onclick=startProbe35;
+// Each button reuses the model's existing connection and fault state.
+const branches36={
+ sense:[['angle','shoulder2','torso0',4,'肩角 → 主控','Angle → CPU'],['force','elbow2','torso0',4,'肘推力 → 主控','Force → CPU']],
+ power:[['main','torso3','torso1',0,'電池 → 配電','Battery → Board'],['cpu','torso1','torso0',0,'配電 → 主控','Board → CPU'],['motor','torso1','elbow0',0,'配電 → 右肘','Board → R elbow','+'],['motorLeft','torso1','elbow0',0,'配電 → 左肘','Board → L elbow','-'],['fan','torso1','torso2',0,'配電 → 風扇','Board → Fan']],
+ control:[['image','head0','torso0',1,'相機 → 主控','Camera → CPU'],['command','torso0','elbow0',1,'主控 → 肘馬達','CPU → Elbow'],['feedback','elbow2','torso0',4,'推力 → 主控','Load → CPU'],['grip','torso0','hand0',1,'主控 → 收索','CPU → Winder'],['touch','finger3','torso0',4,'指腹 → 主控','Touch → CPU']],
+ cooling:[['heat','torso0','torso2',2,'熱傳 · 晶片 → 鰭片','Heat · Chip → Fins'],['fan','torso1','torso2',0,'供電 · 配電 → 風扇','Power · Board → Fan'],['speed','torso0','torso2',1,'調速 · 主控 → 風扇','Speed · CPU → Fan']]
+};
+function powerReading43(off){
+ if(off('main'))return tr('總電源已斷，兩肘都失電。接回總電源後，另行切斷的支路仍會斷開。','Main feed open. Both elbows lose power. Reconnecting the feed leaves individual breaks open.');
+ const right=off('motor'),left=off('motorLeft');
+ const arms=right&&left?tr('兩肘的支路都已切斷。','Both elbow branches are open.'):
+  right?tr('右肘失電，左肘仍有電。','Right elbow off. The left elbow stays powered.'):
+  left?tr('左肘失電，右肘仍有電。','Left elbow off. The right elbow stays powered.'):
+  tr('左右肘都有電。','Both elbows have power.');
+ const cpu=off('cpu')?tr('主控失電，兩肘都收不到新指令。','The computer is off. Neither elbow gets new commands.'):'';
+ const fan=off('fan')?tr('風扇失電。','Fan off.'):'';
+ if(cpu||fan)return [arms,cpu,fan].filter(Boolean).join(' ');
+ if(left||right)return arms+tr(' 兩肘各有一條供電支路。',' Each elbow has its own feed.');
+ return arms+(armed33?tr(' 試著切斷右肘支路，再切斷總電源。',' Cut the right elbow feed, then the main feed.'):
+  tr(' 開啟「斷線實驗」，試試只切斷右肘。',' Select “Test faults” to cut just the right elbow feed.'))
+}
+function branch36(){
+ const box=$('#links36'),out=$('#lesson36'),rows=active36==='sense'&&!armNote67()?null:branches36[active36],arm=arm33();
+ box.hidden=out.hidden=!rows;
+ if(!rows){box.replaceChildren();out.textContent='';return}
+ const states={};
+ rows.forEach(([k,a,b,kind,zh,eng,fixedSide],i)=>{
+  const direction=fixedSide||arm;
+  const el=box.children[i]||document.createElement('button'),edge=edge32(a,b,kind);
+  const state=states[k]=kind===2?'heat':lineState33(edge,direction)||'ok';
+  const open=state==='open',blocked=state==='blocked';
+  const label=tr(zh,eng)+(!fixedSide&&axis33(edge)?tr(arm==='-'?'（左）':'（右）',arm==='-'?' (L)':' (R)'):'');
+  const action=armed33&&canOpen33(edge)?open?tr('接回','Restore'):tr('切斷','Cut'):tr('追線','Trace');
+  el.dataset.link36=k;el.dataset.state=state;
+  el.style.setProperty('--edge',palette[kind]);el.textContent=label+' · '+(open?tr('已斷','Open'):blocked?tr('受阻','Blocked'):kind===2?tr('看熱流','Trace'):tr('接通','On'));
+  el.title=el.ariaLabel=action+' · '+el.textContent;
+  if(fixedSide&&stage&&key32()==='elbow0'&&side===fixedSide)el.setAttribute('aria-current','location');
+  else el.removeAttribute('aria-current');
+  el.onclick=()=>chooseLine33(edge,direction);if(!el.parentNode)box.append(el)
+ });
+ while(box.children.length>rows.length)box.lastElementChild.remove();
+ const off=k=>states[k]!=='ok';
+ if(active36==='sense'){
+  if(off('angle')&&off('force'))out.textContent=tr('主控兩筆都收不到。讀數未知，不代表角度或推力為零。','The computer receives neither reading. Unknown does not mean zero.');
+  else if(off('force'))out.textContent=tr('主控只收到肩膀角度。姿勢相同，手肘出力仍可能不同。','Only shoulder angle reaches the computer. The same pose can take different amounts of force.');
+  else if(off('angle'))out.textContent=tr('主控只收到手肘推力。單靠推力，無法知道肩膀轉了多少。','Only elbow force reaches the computer. It cannot tell how far the shoulder turned.');
+  else out.textContent=tr('兩筆都能送到主控。','Both readings reach the computer. ')+(armed33?tr('點一條回授線，看看還能收到什麼。','Cut one line. Which reading remains?'):tr('開啟「斷線實驗」，試著切斷一條回授線。','Use Test faults to cut one signal.'))
+ }else if(active36==='cooling'){
+  const why=off('fan')?tr('風扇失電，無法主動送風。先追查總電源和風扇支路。','Fan unpowered. Check the main feed and the fan branch in the model.'):
+    off('speed')?tr('風扇仍有電，主控無法送達調速指令。實際轉速未知。','Fan still powered. Speed commands cannot arrive. Actual speed is unknown.'):
+    tr('風扇有電，調速指令可送達。熱傳路徑只能追蹤，不能像電線一樣切斷。','Fan powered. Speed commands can arrive. Heat transfer is a physical path, not a switch.');
+  out.textContent=why+tr(' 這裡不推算溫度或保護停機時間。',' No temperature or shutdown time is predicted.')
+ }else if(active36==='power'){
+  out.textContent=powerReading43(off)
+ }else{
+  const elbow=off('command')?tr('手肘收不到新指令。','Elbow commands cannot arrive. '):
+   off('feedback')?tr('肘部指令可送達，但缺少推力回報。','Elbow commands pass without load feedback. '):
+   tr('肘部推力回報主控，用於修正手臂動作。','Elbow load feedback helps correct arm motion. ');
+  const grip=off('grip')?tr('收索端收不到新指令。','Grip commands cannot arrive. '):tr('收索端能收到抓握指令。','Grip commands reach the winder. ');
+  const touch=off('touch')?tr('主控收不到指腹回報。','Touch feedback is missing.'):tr('指腹可回報接觸。','Touch feedback can return.');
+  out.textContent=(off('image')?tr('影像中斷。','Video interrupted. '):'')+elbow+grip+touch;
+ }
+}
+function showEndpoints36(event){
+ if(!active36||probe35)return;
+ // A device tap needs the model in view. A wire tap needs the diagnosis below it.
+ const control=event.target.closest('[data-device],[data-sys],#systems36');
+ const pairedLines=active36==='power'||!!armNote67();
+ const trace=pairedLines&&!armed33&&event.target.closest('[data-link36]');
+ if(control||trace){
+  if(event.detail!==0)requestAnimationFrame(()=>{
+   if($('#map36').hidden)return;
+   const y=$('#partName').getBoundingClientRect().top;
+   const top=trace?$('#stage').getBoundingClientRect().top:y-6;
+   if(top<0)window.scrollBy({top:Math.floor(top),behavior:'instant'})
+  });
+  return
+ }
+ requestAnimationFrame(()=>{
+  const el=$('#map36');if(el.hidden)return;
+  // On the narrowest screens show the branch labels and their consequence together.
+  if(pairedLines&&armed33&&event.target.closest('[data-link36],#fault33,#heal33,[data-cut33]')){
+   $('#lesson36').scrollIntoView({block:'nearest',behavior:'instant'});return
+  }
+  const diff=Math.ceil(el.getBoundingClientRect().bottom-innerHeight+4);
+  if(diff>0&&el.clientHeight<innerHeight)window.scrollBy({top:diff,behavior:'instant'})
+ })
+}
+for(const el of $$('#systems36,#map36,#experiment33'))el.addEventListener('click',showEndpoints36);
+
+// Original household exercise. The same WebGL scene and fault model stay active.
+let door45=query.get('lesson')==='door'&&query.get('mode')!=='body',highSill45=door45&&query.get('sill')==='high';
+let home36=query.get('lesson')==='tidy'&&query.get('mode')!=='body';
+const beats36=[
+ [0,1.4,'head0','辨識','Locate','相機觀察桌上的輕罐和空定位圈。這段示意預先設定了兩個位置。','The camera faces a tin and a target ring. Both positions are preset in this exercise.'],
+ [2,3.1,'torso0','規劃','Plan','主控先確認距離，再規劃向上提、橫移、放下的路徑。電池經配電板供應運算和關節用電。','The computer plans a lift, transfer and descent. The battery feeds the computer and joints through the board.'],
+ [4.3,7.5,'elbow0','伸手','Reach','主控發出關節指令。手肘的驅動器控制馬達，螺桿把轉動變成推拉。','The elbow drive receives a command. A screw converts motor rotation into linear motion.'],
+ [8.5,10.6,'finger3','握住','Grip','手掌收緊拉索，手指包住罐身。觸覺回授可協助主控調節握力。','Tendons curl the fingers around the tin. Touch feedback can help regulate grip.'],
+ [10.65,14,'shoulder2','移動','Carry','先提離桌面，再橫移。肩部角度回授讓主控比較目標姿勢與實際姿勢。','The tin clears the table before moving sideways. Shoulder angle feedback helps compare the current pose with the target.'],
+ [15.55,17.36,'wrist1','放下','Lower','腕部保持罐身直立。罐底到達定位圈時，手指仍握住罐身。','The wrist holds the tin upright. The hand keeps its grip until the base meets the marked spot.'],
+ [17.42,18.9,'finger3','鬆手','Release','罐底已落在桌面，手指才放鬆並收回。接觸時刻按動畫設定，沒有真機讀值。','After set-down, the fingers open and the arm withdraws. Contact timing is scripted, with no robot telemetry.']
+];
+const doorBeats45=[
+ [0,1.31,'head0','看門檻','Scan','相機把影像送往主控，協助估計門檻高度。這裡用預設高度規劃腳尖路徑。','Camera images help the computer estimate height. This model uses a preset sill to plan toe clearance.',-1],
+ [1.65,2.62,'hip2','移重心','Shift','左髖支撐骨盆，右腳先卸重。橘色虛線表示估計重心往地面的投影。','The left hip steadies the pelvis as the right foot unloads. The dashed amber line projects the estimated center of mass onto the floor.',1],
+ [2.73,3.59,'knee2','抬右膝','R knee','左腳承重，右膝彎曲抬高腳尖。切換門檻高度，比較同一刻的膝蓋和鞋底。','The left foot takes the load. The right knee bends to lift the foot. Change sill height to compare this same pose.',-1],
+ [4.45,5.82,'foot0','換支撐','Transfer','右腳已落地。主控參考右腳掌的受力回報，讓重心移到右側，再抬左腳。','The right foot has landed. Load feedback helps the computer decide when to shift weight and free the left foot.',-1],
+ [6.02,6.88,'ankle2','左腳跟進','L ankle','右腳支撐身體。左膝抬高，腳踝控制腳尖角度，讓腳跟也越過門檻再落地。','The right foot supports the body. The left ankle sets the toe angle. The heel must also clear the sill before landing.',1],
+ [7.74,8.41,'foot0','再落地','Land','左腳接觸地面，足底感測回報承重變化。試著從左腳追到主控，再看腳踝接到的指令。','The left foot touches down. Follow its load signal to the computer, then inspect the command to the ankle.',1],
+ [8.95,9.38,'waist2','站穩','Settle','雙腳重新分擔重量。主控能比對足底受力與腰部角度，判斷上身是否回正。','Both feet share the load again. The computer can compare foot loads and waist angle to check posture.',-1]
+];
+const storyBeats45=()=>door45?doorBeats45:beats36;
+function atPose45(t,id,d){
+ if(cuts33.size||!mounted)return;
+ active36='';probe35=null;clear32();screenMode='demo';driving=false;
+ if(door45)lastHand32=d>0?'-':'+';
+ actor.seek(t);actor.choose(keyZone32(id),d,[1,2,4,4][keyItem32(id)],keyItem32(id)+1);
+ sampleFilm(true);request()
+}
+function loadMeter45(crossing){
+ if(!crossing)return;
+ const r=Math.round(100*crossing.right.share);
+ for(const [id,share] of [['L',100-r],['R',r]]){
+  const b=$('#load'+id+'45');
+  if(b.dataset.share===String(share))continue;
+  b.dataset.share=share;b.style.setProperty('--share',share+'%');
+  b.querySelector('span').textContent=share+'%'
+ }
+}
+function tryGap46(n){
+ if(!mounted||!door45||cuts33.size)return;
+ active36='';probe35=null;clear32();screenMode='demo';driving=false;
+ actor.compare(n);highSill45=n!==1;
+ sampleFilm(true);request();revealPose45(true)
+}
+$('#try46').onclick=()=>{tryGap46(1);$('#states46 button').focus({preventScroll:true})};
+for(const button of $$('#states46 button'))button.onclick=()=>tryGap46(+button.dataset.gap);
+function lesson46(open){
+ const n=open?showcase?.sample||0:0;
+ const parent=$('#transport31');
+ parent.classList.toggle('comparing46',!!n);
+ $('#lesson46').hidden=!open;
+ $('#compare46').hidden=!n;
+ $('#sill45').hidden=!!n;
+ const start=$('#try46');
+ start.hidden=!!n;start.disabled=!!cuts33.size;
+ start.textContent=cuts33.size?tr('門檻比較已暫停','Comparison paused'):tr('門檻變高，腳要抬多高？　比一比 →','A higher sill. How much lift?   Compare →');
+ if(!n)return;
+ const names=tr(['低門檻','只升門檻','腳也抬高'],['Low sill','Raise sill','Lift foot too']);
+ $('#states46').setAttribute('aria-label',tr('右腳抬到最高點，切換三種條件','Compare three poses at the top of the right step'));
+ for(const el of $$('#states46 button')){
+  const i=+el.dataset.gap;
+  el.textContent=i+'  '+names[i-1];el.disabled=!!cuts33.size;
+  el.setAttribute('aria-pressed',String(i===n))
+ }
+ const note=$('#note46');
+ note.dataset.tight=String(n===2);
+ const percent=showcase.gap;
+ note.style.setProperty('--gap',percent+'%');
+ $('#note46 strong').textContent=tr('腳底空隙','Sole gap');
+ $('#note46 b').textContent=percent+'%';
+ $('#note46 p').textContent=cuts33.size?tr('腳底空隙由暫停的姿勢算出，與承重回授分開。','The gap comes from the paused pose, independently of load feedback.'): [
+  tr('右腳抬到最高，左腳承重。把此刻的空隙當作 100%，試試「只升門檻」。','The left foot supports the body. This gap at peak right lift is our 100% reference. Raise just the sill.'),
+  tr('腳走原路，空隙只剩約四分之一。換大馬達也不會自動改變路徑。試試「腳也抬高」。','Same foot path, about a quarter of the gap. A bigger motor alone would not change that path. Lift the foot too.'),
+  tr('右膝多彎一些，空隙回到原來大小。左腳仍要穩住身體。這一刻留得下空間，整步還得看腳尖和腳跟。','More knee bend restores the gap. The left foot still bears the load. This instant alone cannot tell us if the toe and heel clear the entire step.')
+ ][n-1]
+}
+// The pose defines the percentages. Re-evaluate signal availability even
+// when the simulation is paused and the cached load shares have not changed.
+function footReading53(el,d){
+ const old=el.querySelector('small');
+ if(!cuts33.size){old?.remove();return}
+ const missing=feedback33('foot',d);
+ const line=old||document.createElement('small');
+ line.classList.toggle('missing53',!!missing);
+ line.textContent=!computer33()?tr('主控失電','CPU off'):!supplyOK33('foot0',d)?tr('感測器失電','Sensor off'):missing?tr('回授中斷','No feedback'):tr('可回報','Can report');
+ el.title=line.textContent;
+ if(!old)el.append(line)
+}
+function pausedNote53(){
+ const repair=tr('接回所有斷線後可繼續。','Reconnect all lines to continue.');
+ if(!door45)return tr('收納動作已暫停。','Tabletop task paused. ')+repair;
+ const left=feedback33('foot','-'),right=feedback33('foot','+');
+ if(left||right){
+  const feet=left&&right?tr('雙腳','either foot'):left?tr('左腳','the left foot'):tr('右腳','the right foot');
+  return tr('百分比是模型估算的承重。主控收不到'+feet+'的讀值，缺少資料不等於 0%。','The model estimates the load. The computer has no reading from '+feet+'. Missing data does not mean 0%. ')+repair
+ }
+ const state=tr('雙腳仍能回報承重。','Both feet can still report load. ');
+ for(const d of ['-','+']){
+  const reason=motor33('ankle',d);
+  if(!reason)continue;
+  const side=d==='-'?tr('左','The left '):tr('右','The right ');
+  return state+side+(reason==='power'?tr('腳踝馬達失電。','ankle motor has no power. '):tr('腳踝馬達收不到指令。','ankle motor receives no command. '))+repair
+ }
+ return state+repair
+}
+function sceneControls45(){
+ const open=door45&&mounted;
+ lesson46(open);
+ if(open)actor.language(en);
+ const entering=open&&!stageEl.classList.contains('door45');
+ stageEl.classList.toggle('door45',open);
+ if(entering&&innerHeight<=510)revealPose45(true);
+ $('#transport31').classList.toggle('door45',open);
+ $('#doorLab45').hidden=!open;
+ const task=$('#door45');
+ task.disabled=!!cuts33.size;
+ task.textContent=open?tr('桌面收納','Tabletop'):tr('跨門檻','Threshold');
+ if(!open)return;
+ $('#sill45').setAttribute('aria-label',tr('切換門檻高度並暫停','Compare heights and pause'));
+ $('#sill45 span').textContent=tr('門檻高度','Sill height');
+ $('#weights45 span').textContent=tr('模擬承重','Model load');
+ for(const [s,v] of [['low',false],['high',true]]){
+  const el=$('#'+s+'45');el.disabled=!!cuts33.size;
+  el.textContent=v?tr('高','High'):tr('低','Low');
+  el.setAttribute('aria-pressed',String(highSill45===v));
+ }
+ for(const [id,d] of [['L',1],['R',-1]]){
+  const el=$('#load'+id+'45');el.disabled=!!cuts33.size;
+  el.querySelector('b').textContent=d===1?tr('左腳','Left'):tr('右腳','Right');
+  el.title=tr('拆開','Inspect ')+fullName32('foot0',d===1?'-':'+');
+  footReading53(el,d===1?'-':'+');
+  el.setAttribute('aria-pressed',String(!!stage&&zone==='foot'&&side===(d>0?'-':'+')));
+ }
+}
+for(const [id,d] of [['L',1],['R',-1]])$('#load'+id+'45').onclick=()=>{
+ if(!door45||!mounted||cuts33.size)return;
+ actor.stop();atPose45(actor.read().time,'foot0',d)
+};
+for(const [s,v] of [['low',false],['high',true]])$('#'+s+'45').onclick=()=>{
+ if(!door45||!mounted||cuts33.size)return;
+ highSill45=v;actor.sill(v);driving=false;sampleFilm(true);request()
+};
+// After a deliberate action in the scrolled control panel, expose the selected pose.
+// Leave normal scrolling and continuous scrubbing alone.
+function revealPose45(first=false){
+ if(!mounted||(!small&&innerHeight>510))return;
+ requestAnimationFrame(()=>{
+  if(mounted&&(first===true||stageEl.getBoundingClientRect().top<0))
+    stageEl.scrollIntoView({block:'start',behavior:'instant'})
+ })
+}
+$('#transport31').addEventListener('click',e=>{
+ if(e.target.closest('button')&&e.detail>0&&(door45||e.target.closest('.time31 button:not(#settings31),#zoom36,[data-moment36]')))revealPose45()
+});
+$('#seek31').addEventListener('change',revealPose45);
+const beat36=t=>storyBeats45().reduce((n,b,j)=>t>=b[0]?j:n,0);
+function story36(){
+ if(!mounted)return;
+ const guided=home36||door45,bar=$('#transport31'),anchor=$('#experiment33');
+ if(bar.nextElementSibling!==anchor)anchor.before(bar);
+ sceneControls45();$('#zoom36').hidden=!guided;$('#settings31').hidden=guided;$('#tidy36').hidden=!guided;
+ $('#switch36').disabled=!!cuts33.size;$('#switch36').textContent=guided?tr('改看拿杯','Cup demo'):tr('試試桌面收納','Tabletop task');
+ $('#demoName36').textContent=door45?tr('跨過玄關門檻｜未來生活情境／教學模擬，非 Optimus 實測','Step over a threshold · Future scenario / teaching simulation. No Optimus test data.'):home36?tr('桌面收納 · Future Lab 原創示意，非實機演示','Tabletop task · Future Lab concept, not a hardware demo'):tr('跨步拿杯 · 教學示意','Cup pickup · Teaching model');
+ if(!guided||!showcase)return;
+ const near=$('#zoom36');near.hidden=false;near.textContent=showcase.near?tr('看全景','Full view'):door45&&!stage?tr('看雙腳','Feet'):tr('看近景','Close-up');near.setAttribute('aria-pressed',String(showcase.near));
+ const n=beat36(showcase.time),row=$('#beats36'),b=storyBeats45()[n];
+ storyBeats45().forEach(([at,t,id,zh,eng,,,d=-1],i)=>{
+  const button=row.children[i]||document.createElement('button');
+  button.textContent=tr(zh,eng);button.dataset.moment36=i;button.disabled=!!cuts33.size;
+  button.title=tr('暫停拆解','Pause and inspect ')+fullName32(id,d>0?'-':'+');
+  if(n===i)button.setAttribute('aria-current','step');else button.removeAttribute('aria-current');
+  button.onclick=()=>{
+   if(cuts33.size)return;
+   atPose45(t,id,d)
+  };
+  if(!button.parentNode)row.append(button)
+ });
+ $('#beatNote36').textContent=cuts33.size?pausedNote53():showcase.sample?tr('空隙依教學模型計算。點左腳查看受力回授，播放時會依門檻高度調整步伐。','Gaps come from the teaching model. Inspect the left foot for load feedback. Playback uses the matched step height.'):b[5+Number(en)]+(door45?tr(' 點階段或左右腳暫停拆解。',' Tap a stage or foot to inspect.'):tr(' 點階段暫停拆解。',' Select a stage to inspect it.'))
+}
+$('#zoom36').onclick=()=>{if(mounted&&(home36||door45)){actor.toggle('zoom16');sampleFilm(true);request()}};
+// All three examples open from the same control. A repaired experiment should
+// never arm the next lesson. Open faults keep their existing repair guard.
+function changeTask46(next){
+ if(!mounted||cuts33.size)return;
+ armed33=false;lastFault33=null;repaired33=false;recovered33=[];lastHand32='+';
+ setMode31('body',false);
+ home36=next==='tidy';door45=next==='door';
+ focusTask46=true;startFilm()
+}
+let focusTask46=false;
+function showTask46(){
+ if(!focusTask46)return;
+ focusTask46=false;
+ requestAnimationFrame(()=>{
+  if(!mounted)return;
+  const r=stageEl.getBoundingClientRect();
+  if(r.top<0||r.bottom>innerHeight)stageEl.scrollIntoView({block:'start',behavior:'instant'});
+  $('#play31').focus({preventScroll:true})
+ })
+}
+$('#switch36').onclick=()=>changeTask46(home36||door45?'cup':'tidy');
+$('#door45').onclick=()=>changeTask46(door45?'tidy':'door');
+// Use a short, device-specific explanation on the first route from the guide.
+const powerNotes37={
+ torso1:['電池送來電力，配電板把電分給主控、馬達和風扇。點下方的「電池組」看電從哪裡來。','The board splits battery power among the computer, motors and fan. Select Battery to see the source.'],
+ torso3:['電池組儲存能量。電先送到配電板，再分給不同裝置。','The battery stores energy. Power goes to the board before it reaches each device.'],
+ torso0:['主控電腦要用電才能處理影像和發出動作指令。電力和指令走不同路徑。','The computer needs power to process images and issue commands. Data travels separately.'],
+ torso2:['風扇用電讓空氣帶走熱量。點「散熱」可比較失電和調速訊號中斷。','The fan uses electricity to move air. Choose Cooling to compare power loss with loss of speed control.'],
+ elbow0:['馬達靠電力出力，主控透過另一條訊號線告訴它怎麼動。','Electricity powers the motor. A separate signal tells its drive how to move.']
+};
+function retain37(){
+ const old=document.activeElement;
+ const host=old?.closest('#steps,#chips31,#stations32,#filters31,#terminals31,#flow,#cables31,#cuts33,#credits');
+ if(!host||!old.matches('button,a'))return ()=>{};
+ // A redraw can reorder the power branches, so row number alone is not a location.
+ const identity=old.dataset.focus52,keyboard=old.matches(':focus-visible');
+ const index=identity?-1:Array.from(host.querySelectorAll('button,a')).indexOf(old);
+ return ()=>{
+  if(old.isConnected||document.activeElement!==document.body)return;
+  const list=host.querySelectorAll('button,a');
+  const next=identity?Array.from(list).find(el=>el.dataset.focus52===identity):list[Math.min(index,list.length-1)];
+  const target=next?.offsetWidth&&!next.disabled?next:canvas;
+  target.focus({preventScroll:true});
+  if(identity&&keyboard)target.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'})
+ }
+}
+function status37(){
+ const b=$('#whole37');b.hidden=!(stage||active36||probe35);b.textContent=tr('裝回整機','Reassemble');
+ b.title=tr('收回零件並保留斷線狀態 · Esc','Reassemble and keep existing faults · Esc');b.setAttribute('aria-keyshortcuts','Escape');
+ const current=stage?fullName32(key32(),side)+tr('，拆解第 '+stage+' 層。',' · Layer '+stage+'. '):tr('整機。','Model. ');
+ canvas.ariaLabel=current+tr('方向鍵旋轉，Enter 逐層拆解，Escape 裝回整機。','Arrow keys rotate. Enter advances a layer. Escape reassembles.');
+ for(const a of $$('header a,#readout a'))a.tabIndex=0
+}
+function whole37(){
+ active36='';probe35=null;filter=-1;focusedEdge=null;clear32();
+ screenMode=mounted?'demo':'body';
+ if(mounted)actor.stop();
+ step(zone,0,side,0);
+ if(mounted)sampleFilm(true);
+ const target=mounted?$('#play31'):canvas;
+ (target.disabled?$('#fault33'):target).focus({preventScroll:true});
+ if(stageEl.getBoundingClientRect().top<0)stageEl.scrollIntoView({block:'start',behavior:'instant'})
+}
+$('#whole37').onclick=whole37;
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Escape'||e.defaultPrevented||e.isComposing||$('#refs').open)return;
+ if(e.target.closest('select,input,textarea,[contenteditable]'))return;
+ if($('#inline31').firstChild){
+  const opener=$('[data-deep][aria-pressed=true]');
+  closeExtras();opener?.focus();e.preventDefault();return
+ }
+ if(stage||active36||probe35){e.preventDefault();whole37()}
+});
+function fitSystem37(){
+ requestAnimationFrame(()=>{
+  if($('#map36').hidden)return;
+  const bottom=$('#mapNote36').getBoundingClientRect().bottom;
+  if(bottom>innerHeight-8)window.scrollBy({top:Math.ceil(bottom+8-innerHeight),behavior:'instant'})
+ })
+}
+
+// A case is a reading of the existing elbow loop. Only actual wire interactions
+// change cuts33. Leaving the exercise never heals someone else's experiment.
+let case39=null;
+function phase39(){
+ if(!case39||!probe35||probe35.k!=='elbow'||probe35.d!=='+'||!armed33||screenMode!=='sense'||mounted)return '';
+ const {lines,d,drive,sensor}=probe35;
+ const path=id=>!lineState33(lines[id],d);
+ const feeds=path('main')&&path('cpuSupply')&&path('sensorSupply')&&path('driveSupply')&&computer33()&&supplyOK33(drive,d)&&supplyOK33(sensor,d);
+ const report=path('measure')&&!feedback33('elbow',d);
+ const motor=motor33('elbow',d);
+ if(cuts33.size){
+  if(cuts33.size>1)return 'multiple';
+  if(feeds&&report&&motor==='command'&&lineState33(lines.command,d)==='open')return 'repair';
+  return 'contrast'
+ }
+ if(!feeds||!report||!path('command')||motor)return 'contrast';
+ return case39.passed?'passed':case39.matched?'verify':'diagnose'
+}
+function explain39(phase){
+ const {lines,d}=probe35;
+ const open=id=>lineState33(lines[id],d)==='open';
+ if(phase==='contrast'){
+  const mismatch=open('main')?tr('電池到配電板的線斷了，整機都會失電，範圍比題目大。','A broken battery feed cuts power to the whole robot.'):
+   open('cpuSupply')?tr('主控失電，連推力回報都收不到。題目中的主控仍在接收資料。','The computer lost power, so it cannot receive force readings. The case still has readings.'):
+   open('driveSupply')?tr('馬達和感測器共用這條電源。切斷後兩者都沒電，推力回報也消失。','The motor and sensor share this feed. Both lose power and the force reading disappears.'):
+   open('measure')?tr('這條線把推力送回主控。切斷後回報消失，但新指令還能送達。','Force readings stop here. Commands can still reach the elbow.'):
+   tr('這條線沒有單獨切斷右肘的指令。','This break does not isolate the right elbow command.');
+  return [tr('結果不同 · 接回後再試','Different result · Reconnect and retry'),mismatch]
+ }
+ if(phase==='multiple')return [tr('有多處斷線 · 先縮小範圍','Multiple breaks · Isolate one'),tr('請接回多餘的線，只留一處斷線。也可以全部接回，再從頭試。','Reconnect wires until just one is open, or restore all to try again.')];
+ if(phase==='repair')return [tr('02 / 03　找到原因 · 點「指令 ×」接回','02 / 03　Found it · Tap Cmd × to repair'),tr('馬達仍有電，推力也能回報。中斷的是主控送往驅動器的新指令。','The motor has power and force readings return. The break stops new commands from reaching the drive.')];
+ if(phase==='verify')return [tr('03 / 03　已接回 · 驗證三條路','03 / 03　Reconnected · Check all paths'),tr('再查一次供電、推力回報和動作指令，確認都能通過。','Check power, force feedback and the command path together.')];
+ if(phase==='passed')return [tr('驗證通過 · 右肘迴路接通','Verified · Right elbow loop connected'),tr('電力讓馬達能出力，指令告訴它怎麼動，回授幫主控修正。本次只驗證模擬線路。','Power enables the motor. Commands direct it. Feedback guides corrections. This verifies the simulated paths only.')];
+ return [tr('01 / 03　故障推理 · 教學示意','01 / 03　Right elbow · Simulation'),tr('右肘有電，主控也收到推力回報，卻無法讓它改變動作。點一條線重現故障。','The elbow has power and sends force readings, but ignores new commands. Tap one wire to match.')]
+}
+// The experiment is a voluntary stop, not an automatically injected fault.
+function entry39(){
+ const b=$('#try39');
+ if(b.hidden||!armed33||zone!=='elbow'||query.get('lab')!=='fault'||document.activeElement!==document.body)return;
+ b.focus({preventScroll:true});b.scrollIntoView({block:'nearest',behavior:'instant'})
+}
+function readings39(state){
+ const bar=$('#result35');
+ const cells=[['driveSupply','供電','Power'],['measure','回授','Feedback'],['command','指令','Command']];
+ const parts=cells.map(([line,zh,english])=>{
+  const value=state[line],label=document.createElement('span');
+  label.dataset.path39=value;
+  label.textContent=tr(zh,english)+' '+(value==='ok'?tr('通','on'):value==='open'?tr('斷','open'):tr('阻','blocked'));
+  return label
+ });
+ if(bar.childElementCount!==3||parts.some((el,i)=>el.textContent!==bar.children[i].textContent))bar.replaceChildren(...parts)
+}
+function reveal39(){
+ requestAnimationFrame(()=>{
+  if(!case39)return;
+  const a=$('#case39').getBoundingClientRect(),b=$('#result35').getBoundingClientRect();
+  const bottom=Math.min(b.bottom-innerHeight+10,a.top-10);
+  if(a.top<0||b.bottom>innerHeight-6)window.scrollBy({top:Math.ceil(a.top<0?a.top-8:bottom),behavior:'instant'})
+ })
+}
+function renderCase39(){
+ const host=$('#experiment33'),start=$('#try39'),panel=$('#case39'),act=$('#check39');
+ const phase=phase39();
+ const invite=armed33&&!chestScope55()&&!mounted&&!probe35&&!cuts33.size&&!repaired33&&!active36;
+ start.hidden=!invite;panel.hidden=!phase;
+ if(invite||phase)host.dataset.lesson=phase||'invite';else delete host.dataset.lesson;
+ if(!phase){
+  case39=null;delete panel.dataset.phase;
+  if(invite){
+   start.querySelector('span').textContent=tr('故障推理','Try a case');
+   start.querySelector('b').textContent=tr('手肘有電，為什麼不動？','Power is on. Why won’t the elbow move?')
+  }
+  return
+ }
+ if(cuts33.size){case39.matched=phase==='repair';case39.passed=false}
+ const changed=panel.dataset.phase!==phase;
+ panel.dataset.phase=phase;
+ const [cue,note]=explain39(phase);
+ $('#cue39').textContent=cue;$('#reason39').textContent=note;
+ $('#leaveLoop35').textContent=tr('自由探索','Explore freely');
+ act.hidden=!['verify','passed'].includes(phase);
+ act.textContent=phase==='passed'?tr('再試一次','Try again'):tr('驗證線路','Check paths');
+ if(changed){
+  if(phase==='verify'||phase==='passed')act.focus({preventScroll:true});
+  else if(phase==='diagnose'||document.activeElement===act)$('#cue39').focus({preventScroll:true});
+  reveal39()
+ }
+}
+function startCase39(){
+ if(cuts33.size||!armed33||mounted)return;
+ const i=units31.findIndex(u=>u[0]==='elbow');
+ if(i<0)return;
+ case39={matched:false,passed:false};active36='';clear32();filter=-1;focusedEdge=null;
+ probe35=pairing35(i,'+');lastHand32='+';screenMode='sense';sensorId=i;
+ step('elbow',1,'+',0)
+}
+$('#try39').onclick=startCase39;
+$('#check39').onclick=()=>{
+ const phase=phase39();
+ if(phase==='passed'){startCase39();return}
+ if(phase!=='verify')return;
+ case39.passed=true;step('elbow',1,'+',0)
+};
+
+// A reload of this history entry can resume the case. Opening a shared URL
+// starts clean. Store the contacts, never inferred failures or generated text.
+// A burst of taps can exhaust the browser's history write allowance.
+// Keep the scene responsive. After a refusal, save only the final position.
+let historyTimer44=0;
+function storeCase42(dest,retry=0){
+ const queued=!!historyTimer44;
+ clearTimeout(historyTimer44);historyTimer44=0;
+ const phase=phase39();
+ const saved=phase?{phase,lines:Array.from(cuts33.values(),({e,d})=>[e.a,e.b,e.kind,d])}:null;
+ const prev=history.state?.elbowLesson;
+ const unchanged=dest===location.pathname+location.search||dest===location.href.split('#')[0];
+ if(unchanged&&JSON.stringify(prev??null)===JSON.stringify(saved))return;
+ const state={...history.state};
+ if(saved)state.elbowLesson=saved;else delete state.elbowLesson;
+ const later=attempt=>{
+  historyTimer44=setTimeout(()=>storeCase42(dest,attempt),attempt===1?650:10000)
+ };
+ if(queued&&!retry){later(1);return}
+ try{history.replaceState(Object.keys(state).length?state:null,'',dest)}
+ catch(err){if(err.name==='SecurityError'&&retry<2)later(retry+1)}
+}
+function resumeCase42(){
+ if(!armed33||screenMode!=='sense'||probe35?.k!=='elbow'||probe35.d!=='+')return;
+ const saved=history.state?.elbowLesson;
+ if(!Array.isArray(saved?.lines))return;
+ const rows=new Map();
+ for(const line of saved.lines){
+  if(!Array.isArray(line))return;
+  const [a,b,kind,d]=line;
+  if(!good32(a)||!good32(b)||!['+','-'].includes(d)||![0,1,4].includes(kind)||!valid32(a,b,kind))return;
+  const e=edge32(a,b,kind);
+  rows.set(cid33(e,d),{e,d})
+ }
+ for(const [id,entry] of rows)cuts33.set(id,entry);
+ case39={matched:['verify','passed'].includes(saved.phase),passed:saved.phase==='passed'};
+ repaired33=case39.matched&&!cuts33.size
+}
+
 function choose(i,jump=false){
  if(!changing32)clear32();
  if(i<0||i>=4)return;
@@ -1734,7 +3643,11 @@ function choose(i,jump=false){
  if((jump||stage)&&limit(stage)<=i)step(zone,n,side,i);
  else{pick=i;sync();request()}
 }
+let returnHome35=false;
 function step(k,n,s,part=Math.max(0,limit(n)-1)){
+ // Layer controls work before the slow-load notice. Only initial route setup is automatic.
+ if(!ready&&!initializing42)readIntent51=true;
+ returnHome35=false;
  if(!changing32)clear32();
  const fresh=k!==zone||side!==s&&sided(k);
  if(fresh){filter=-1;focusedEdge=null}
@@ -1745,13 +3658,44 @@ function step(k,n,s,part=Math.max(0,limit(n)-1)){
  else timeStart=performance.now();
  sync();request()
 }
-function reset(){cuts33.clear();armed33=false;lastFault33=null;repaired33=false;clear32();if(mounted){actor.view('front');actor.seek(0);sampleFilm(true);return}detailRot=.34;detailElev=.21;detailZoom=1;rot=.28;elev=.045;zoom=1;step('torso',0,'+')}
-function resizeBy(f){if(mounted){actor.view(f>1?'plus':'minus');return}zoom=clamp(zoom*f,.7,2.65);request()}
+function reset(){
+ active36='';
+ probe35=null;lastHand32='+';filter=-1;focusedEdge=null;cuts33.clear();armed33=false;lastFault33=null;repaired33=false;clear32();
+ detailRot=.34;detailElev=.21;detailZoom=1;rot=.28;elev=.045;zoom=1;
+ if(mounted){returnHome35=false;actor.view('front');actor.seek(0);sampleFilm(true);return}
+ screenMode='body';
+ // Reassemble the current meshes at their original joint before refocusing the chest.
+ if(ready&&!reduce.matches&&mix>.001){
+  step(zone,0,side,pick);returnHome35=true;
+ }else step('torso',0,'+')
+}
+function resizeBy(f){if(mounted){actor.view(f>1?'plus':'minus');return}zoom=clamp(zoom*f,.7,2.65);requestPose()}
 function hit(e){
  const rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top,j=0,v=views[j];if(x>=split())return {detail:true};
+ // Use the drawn footprint for detached pieces, including rings and open linkages.
+ for(const p of v.pickDisks||[])if(Math.hypot(x-p.x,y-p.y)<p.r)return {part:p.i};
+ if(stage&&mix>.06){
+  const p=target(j).applyMatrix4(v.robot.matrixWorld);
+  if(Math.hypot(x-split()/2-p.x,y-H/2+p.y)<(e.pointerType==='touch'?7.5:5.5))return {key:regions(zone)}
+ }
  cast.setFromCamera({x:2*x/split()-1,y:1-2*y/H},v.camera);
  const hits=cast.intersectObjects([...v.parts.filter(m=>m.visible),v.body,...(v.pin.visible?[v.pin]:[])],true);
- if(hits.length)return hits[0].object.userData;
+ const front=hits[0]?.object.userData;
+ if(front){
+  // At the palm boundary a fingertip can sit in front of the palm landmark.
+  // Resolve only neighbouring pieces on the visible hand, never the far arm.
+  if(/^(hand|finger|wrist)[+-]$/.test(front.key)){
+   const d=front.key.at(-1);
+   let best=e.pointerType==='touch'?7.5:5.5,near=front;
+   for(const k of ['hand','finger','wrist']){
+    const p=target(j,k,d).applyMatrix4(v.robot.matrixWorld);
+    const dist=Math.hypot(x-split()/2-p.x,y-H/2+p.y);
+    if(dist<best){best=dist;near={key:k+d}}
+   }
+   return near
+  }
+  return front
+ }
  if(!stage){
   for(const k of ['head','torso','knee','hand']){
    let t=target(j,k,j?'-':'+').applyMatrix4(v.robot.matrixWorld);
@@ -1768,7 +3712,7 @@ function act(e){
  if(!keys.includes(k))return;
  if(screenMode==='sense'){
    let n=units31.findIndex(u=>u[0]===k);
-   if(n>=0&&(!stage||h.key!==regions(zone))){side=s;selectSensor(n);return}
+   if(n>=0&&(!stage||h.key!==regions(zone))){selectSensor(n,sided(units31[n][0])?s:undefined);return}
  }
  step(k,h.key===regions(zone)?(stage+1)%4:1,s)
 }
@@ -1783,61 +3727,189 @@ canvas.onpointerdown=e=>{
 canvas.onpointermove=e=>{
  if(!ready)return;
  if(pointers.has(e.pointerId))pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
- if(pointers.size>1){let v=distance();if(v>5&&gap>5){if(pinchDetail){detailZoom=clamp(detailZoom*v/gap,.55,2.5);request()}else resizeBy(v/gap)}gap=v;return}
+ if(pointers.size>1){let v=distance();if(v>5&&gap>5){if(pinchDetail){detailZoom=clamp(detailZoom*v/gap,.55,2.5);requestPose()}else resizeBy(v/gap)}gap=v;return}
  if(!grab){if(e.pointerType==='mouse'){let r=staticPick32(e)||hit(e),k=r?.key||'';canvas.style.cursor=r?'pointer':'grab';if(k!==over){over=k;request()}}return}
  const dx=e.clientX-grab.x,dy=e.clientY-grab.y;
  if(Math.hypot(dx,dy)>5)grab.moved=true;
- if(grab.moved&&grab.detail){detailRot=grab.detailRot+dx*.014;detailElev=grab.detailElev+dy*.012;request()}
- else if(grab.moved){rot=grab.rot+dx*.011;elev=clamp(grab.elev+dy*.008,-1.14,1.14);request()}
+ if(grab.moved&&grab.detail){detailRot=grab.detailRot+dx*.014;detailElev=grab.detailElev+dy*.012;requestPose()}
+ else if(grab.moved){rot=grab.rot+dx*.011;elev=clamp(grab.elev+dy*.008,-1.14,1.14);requestPose()}
 };
 canvas.onpointerleave=()=>{over='';request()};
 canvas.onpointerup=e=>{pointers.delete(e.pointerId);if(grab&&!grab.moved){if(grab.ray)chooseLine33(grab.ray.e,arm33(),true);else act(e)}grab=null};
 canvas.onpointercancel=e=>{pointers.delete(e.pointerId);grab=null};
-canvas.onwheel=e=>{if(!ready||e.ctrlKey)return;e.preventDefault();let f=Math.exp(clamp(-e.deltaY*.0015,-.23,.23));if(e.clientX-canvas.getBoundingClientRect().left>=split()){detailZoom=clamp(detailZoom*f,.55,2.5);request()}else resizeBy(f)};
+canvas.onwheel=e=>{if(!ready||e.ctrlKey)return;e.preventDefault();let f=Math.exp(clamp(-e.deltaY*.0015,-.23,.23));if(e.clientX-canvas.getBoundingClientRect().left>=split()){detailZoom=clamp(detailZoom*f,.55,2.5);requestPose()}else resizeBy(f)};
 canvas.onkeydown=e=>{
  if(e.key==='ArrowLeft'||e.key==='ArrowRight')rot+=e.key==='ArrowLeft'?-.22:.22;
  else if(e.key==='ArrowDown'||e.key==='ArrowUp')elev=clamp(elev+(e.key==='ArrowUp'?-.12:.12),-1.14,1.14);
  else if(e.key==='Enter'||e.key===' ')step(zone,(stage+1)%4,side);
- else if(e.key==='Escape')reset();else return;
- e.preventDefault();request()
+ else if(e.key==='Escape')whole37();else return;
+ e.preventDefault();requestPose()
 };
-sel.onchange=()=>{const s=sel.value;
- if(screenMode==='sense'){
-  const n=units31.findIndex(u=>u[0]===s.replace(/[+-]$/,''));if(n>=0){side=s.endsWith('-')?'-':'+';selectSensor(n);return}
+sel.onchange=()=>{
+ const s=sel.value,k=s.replace(/[+-]$/,''),d=sided(k)?s.at(-1):side;
+ // Compare matching parts without selecting the last item on the open layer.
+ // A pinned loop owns its sensor and must change the circuit side as well.
+ if(!probe35&&stage&&k===zone&&d!==side&&pick>=0&&pick<limit(stage)){
+  step(k,stage,d,pick);return
  }
- step(s.replace(/[+-]$/,''),Math.max(stage,1),/[+-]$/.test(s)?s.at(-1):side)};
+ if(screenMode==='sense'){
+  const n=units31.findIndex(u=>u[0]===k);
+  if(n>=0){selectSensor(n,sided(k)?d:undefined);return}
+ }
+ step(k,Math.max(stage,1),d)
+};
 $('#prevPt').onclick=()=>choose((pick+3)%4,true);$('#nextPt').onclick=()=>choose((pick+1)%4,true);$('#spinPart').onclick=()=>{detailRot+=PI*.5;request()};
 $('#turn').onclick=()=>{if(mounted){actor.view('turn');return}rot+=PI;request()};
 $('#minus').onclick=()=>resizeBy(1/1.18);$('#plus').onclick=()=>resizeBy(1.18);$('#reset').onclick=reset;
 $('#advance').onclick=()=>step(zone,(stage+1)%4,side);
-$('#lang').onclick=()=>{en=!en;sync();if(loadFail)failed();request()};
-$('#sources').onclick=sourceBox;$('#close').onclick=()=>$('#refs').close();
-function failed(){
- ready=false;loadFail=true;busy.hidden=false;
- busy.textContent=tr('無法顯示 3D。仍可用下方部位選單和拆解步驟查看各零件，或重新載入再試。','3D unavailable. Inspect parts and layers using the menu below, or reload to retry.');
+$('#lang').onclick=()=>{en=!en;sync();request()};
+$('#typeB').onclick=$('#sources').onclick=sourceBox;
+$('#sources').setAttribute('aria-haspopup','dialog');
+$('#close').onclick=()=>$('#refs').close();
+$('#refs').addEventListener('close',()=>{sourceTrigger37?.focus({preventScroll:true});sourceTrigger37=null});
+// Recovery keeps the text controls and lesson independent of the WebGL canvas.
+let prepared42=false,loadingTimer42,initializing42=true;
+const busyTitle42=$('#loading42'),busyNote42=$('#loadInfo42'),retry42=$('#retry42'),read42=$('#read42');
+const source42=$('#source42');
+source42.onclick=sourceBox;
+// Do not use the layer buttons as a part index. The last layer reveals two parts.
+const part51=$('#part51'),proof51=$('#proof51'),retry51=$('#retry51');
+function textParts51(open){
+ sel.closest('nav').classList.toggle('reading51',open);
+ $('#readout').classList.toggle('reading51',open);
+ part51.hidden=proof51.hidden=retry51.hidden=!open;
+ if(!open)return;
+ part51.ariaLabel=tr('選擇零件','Choose a part');
+ const key=zone+document.documentElement.lang;
+ if(part51.dataset.list!==key){
+  part51.replaceChildren();
+  for(let i=0;i<4;i++)part51.add(new Option('0'+(i+1)+' · '+caption(i),i));
+  part51.dataset.list=key
+ }
+ part51.value=String(pick);
+ proof51.textContent=tr('看資料依據','View source');
+ proof51.ariaLabel=proof51.textContent+' · '+fullName32(key32(),side);
+ retry51.textContent=retry42.textContent
+}
+part51.onchange=()=>choose(Number(part51.value),true);
+proof51.onclick=sourceBox;
+retry51.onclick=()=>{
+ stageEl.scrollIntoView({block:'start',behavior:'instant'});
+ retry42.click()
+};
+
+function shield42(blocked){
+ for(const child of stageEl.children){
+  if(child!==busy&&child instanceof HTMLElement&&child.inert!==blocked)child.inert=blocked
+ }
+}
+function notice42(state){
+ const initial=state==='initial';
+ const titles={
+  initial:tr('載入 Optimus…','Loading Optimus…'),
+  slow:tr('3D 模型還在載入','Still loading the 3D model'),
+  lost:tr('3D 畫面暫時中斷','3D view interrupted'),
+  unsupported:tr('這次無法啟動 3D','3D could not start'),
+  missing:tr('無法載入模型','Could not load the model')
+ };
+ const covered=stageEl.contains(document.activeElement)&&!busy.contains(document.activeElement);
+ shield42(true);
+ busy.dataset.load=state;busy.hidden=false;
+ busyTitle42.textContent=titles[state];
+ const lesson=!!phase39(),invite=!lesson&&!$('#try39').hidden;
+ busyNote42.hidden=source42.hidden=retry42.hidden=read42.hidden=initial;
+ if(initial)return;
+ const note=state==='lost'?tr('恢復後會自動重繪。','The view will return automatically.'):
+  state==='slow'?tr('可以先看下方說明。','Explore the controls below while you wait.'):
+  state==='missing'?tr('模型資料暫時無法讀取。先選部位和零件，重試會保留選擇。','Model data is unavailable. Choose a part to read about it. Retry keeps your selection.'):
+  tr('瀏覽器未能啟動立體畫面。可先選部位和零件，閱讀用途與資料依據。','The browser could not start the 3D view. Choose a region and part to read its description and sources.');
+ busyNote42.textContent=note+(lesson?tr(' 課程可繼續。',' You can continue the lesson.'):'');
+ read42.textContent=lesson?tr('繼續故障課','Continue case'):invite?tr('前往故障課','Open case'):tr('查看零件','View parts');
+ retry42.textContent=tr('重試 3D','Retry 3D');
+ source42.textContent=fullName32(key32(),side)+tr(' · 看依據',' · Source');
+ textParts51(true);
+ if(covered)read42.focus({preventScroll:true})
+}
+// Avoid saturating browser history while a visitor rapidly scans a text list.
+// Only batch address updates during a 3D outage, never selection or lesson state.
+let readIntent51=false,pendingURL51='',addressTimer51=0,writeAfter51=0;
+function saveLocation51(dest,flush=false){
+ clearTimeout(addressTimer51);pendingURL51='';
+ if(!ready&&readIntent51&&!phase39()){
+  const now=performance.now();
+  if(!flush&&now<writeAfter51){
+   pendingURL51=dest;
+   addressTimer51=setTimeout(()=>saveLocation51(dest,true),Math.ceil(writeAfter51-now));
+   return
+  }
+  writeAfter51=now+180
+ }
+ storeCase42(dest)
+}
+function flushLocation51(){if(pendingURL51)saveLocation51(pendingURL51,true)}
+retry42.onclick=()=>{flushLocation51();location.reload()};
+read42.onclick=()=>{
+ const target=phase39()?$('#cue39'):!$('#try39').hidden?$('#try39'):sel;
+ target.focus({preventScroll:true});
+ if(target===sel)sel.closest('nav').scrollIntoView({block:'start',behavior:'instant'});
+ else target.scrollIntoView({block:'center',behavior:'instant'})
+};
+function failed(state){
+ clearTimeout(loadingTimer42);
+ ready=false;loadFail=true;
+ if(raf){cancelAnimationFrame(raf);raf=0}
+ grab=null;pointers.clear();lastTick=0;
+ if(mounted&&actor?.read().running)playFilm(false);
+ notice42(state)
+}
+function show42(){
+ if(!prepared42||gl.getContext().isContextLost())return;
+ clearTimeout(loadingTimer42);
+ gl.autoClear=false;gl.setClearColor(0x000000,0);gl.setScissorTest(true);
+ flushLocation51();
+ resize();loadFail=false;ready=true;lastTick=0;posePending=true;
+ draw(performance.now());
+ shield42(false);
+ if(sourceTrigger37===source42||sourceTrigger37===proof51)sourceTrigger37=$('#typeB');
+ if([part51,proof51,retry51].includes(document.activeElement))sel.focus({preventScroll:true});
+ textParts51(false);
+ if(busy.contains(document.activeElement))canvas.focus({preventScroll:true});
+ busy.hidden=true
 }
 async function init(){
- readPath32();sync();
+ const mode=query.get('mode');
+ const direct=!query.has('at')&&stage&&['sense','wire'].includes(mode);
+ if(direct)screenMode=mode;
+ readPath32();restoreProbe35();resumeCase42();sync();initializing42=false;
+ notice42('initial');
+ loadingTimer42=setTimeout(()=>{if(!ready&&!loadFail)notice42('slow')},2000);
  try{
-   gl=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});gl.autoClear=false;
-   gl.setClearColor(0x000000,0);gl.setScissorTest(true);
+   gl=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
+   canvas.addEventListener('webglcontextlost',event=>{
+    event.preventDefault();failed('lost')
+   });
+   canvas.addEventListener('webglcontextrestored',()=>{
+    if(busy.dataset.load!=='lost')return;
+    if(!prepared42){loadFail=false;notice42('slow');return}
+    try{show42()}catch{failed('unsupported')}
+   });
    const r=await fetch('optimus-parts.bin');if(!r.ok)throw Error('models '+r.status);
    let buffer=await r.arrayBuffer();
    if(new Uint8Array(buffer)[0]===31)buffer=await new Response(new Blob([buffer]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-   unpack(buffer);prepare(0);resize();ready=true;draw(performance.now());busy.hidden=true;
-   canvas.addEventListener('webglcontextlost',failed);
-   new ResizeObserver(resize).observe(stageEl);
+   unpack(buffer);prepare(0);prepared42=true;show42();
+   new ResizeObserver(()=>{if(ready)resize()}).observe(stageEl);
    setInterval(()=>monitor31(performance.now()),75);
    document.addEventListener('visibilitychange',()=>{lastTick=0;if(document.hidden&&actor)playFilm(false);else request()});
    new IntersectionObserver(([i])=>{inView31=i.isIntersecting;if(inView31){lastTick=0;request()}}).observe(stageEl);
-   const mode=query.get('mode');
+   // A choice made during loading overrides the guide's initial destination.
+   if(readIntent51){sync();request();return}
    if(query.has('at')&&['demo','wire','sense'].includes(mode)){returnScene=true;startFilm()}
    else if(mode==='demo')startFilm();
-   else if(mode==='wire'&&stage){screenMode='wire';sync();request()}
-   else if(mode==='sense'&&stage){screenMode='sense';sync();request()}
+   else if(direct){sync();request()}
    else if(['sense','wire'].includes(mode))setMode31(mode);else renderControls31();
-   if(mode==='sense'&&query.get('extra')==='person'){$('[data-deep="person"]').click();$('#advanced31').scrollIntoView({block:'start'})}
- }catch(e){console.error(e);failed()}
+   if(active36&&!mounted)fitSystem37();else entry39();
+   if(mode==='sense'&&!returnScene)restorePanel71()
+ }catch(e){console.error(e);failed(!gl||prepared42?'unsupported':'missing')}
 }
 init();
 })();
