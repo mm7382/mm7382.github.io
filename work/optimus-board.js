@@ -146,9 +146,9 @@ window.makeBoard92 = function makeBoard92(T, kind) {
   }
   function text(c,s,x,y,size,col=silk,limit=50) {
     c.save(); c.translate(x,y); c.scale(1,-1);
-    c.fillStyle = col; c.font = 'bold '+size+'px monospace';
+    c.fillStyle = col; c.font = 'bold '+(size*16)+'px monospace';
     c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.fillText(s,0,0,limit); c.restore();
+    c.scale(1/16,1/16); c.fillText(s,0,0,limit*16); c.restore();
   }
   function dot(c,x,y,r,col) {
     c.fillStyle = col; c.beginPath(); c.arc(x,y,r,0,Math.PI*2); c.fill();
@@ -164,7 +164,7 @@ window.makeBoard92 = function makeBoard92(T, kind) {
   function via(c,x,y,r=.29) {
     dot(c,x,y,r+.09,'#0b2124'); dot(c,x,y,r,'#c19b54'); dot(c,x,y,r*.53,'#171e22');
   }
-  const face = sheet(16), caps = sheet(14), reverse = sheet(8);
+  const face = sheet(16), caps = sheet(18), reverse = sheet(8);
   rect(face,0,0,160,100,mask);
   rect(reverse,0,0,160,100,mask);
   // Parallel copper under solder mask, with lateral fan-out at the package edges.
@@ -198,6 +198,20 @@ window.makeBoard92 = function makeBoard92(T, kind) {
         track(face,[[x,v],[u,v]],trace,.18); via(face,u,v,.22); via(reverse,u,v,.22);
       }
     }
+  }
+  // Pad contact darkening, cast shadows and a broad studio reflection in the solder mask.
+  const sheen=face.createLinearGradient(-50,45,60,-36);
+  for(const [t,c] of [[0,'#02151a50'],[.27,'#579dab16'],[.55,'#09212521'],[.92,'#00081142']]) sheen.addColorStop(t,c);
+  face.fillStyle=sheen;face.fillRect(-80,-50,160,100);
+  for(const {x,y,w,h,z} of parts){
+    face.save();
+    face.shadowColor='rgba(0,6,12,.83)';
+    face.shadowBlur=10+z*4;face.shadowOffsetX=z*7;face.shadowOffsetY=z*9;
+    face.fillStyle='rgba(0,6,12,.76)';
+    face.fillRect(x-w*.48,y-h*.47,w*.96,h*.94);
+    face.shadowBlur=9;face.shadowOffsetX=5;face.shadowOffsetY=7;
+    face.fillRect(x-w*.5,y-h*.5,w,h);
+    face.restore();
   }
   // Fine surface mottling is baked once, without a noise shader or frame updates.
   for (let i=0;i<27000;i++) {
@@ -244,7 +258,8 @@ window.makeBoard92 = function makeBoard92(T, kind) {
   substrate.translate(0,0,-1.6);
   const {position,uv} = substrate.attributes;
   for(let i=0;i<position.count;i++) uv.setXY(i,position.getX(i)/160+.5,position.getY(i)/100+.5);
-  const top = new T.MeshStandardMaterial({map:inkTexture(face),roughness:.41,metalness:.12});
+  const lacquer=inkTexture(face);
+  const top = new T.MeshStandardMaterial({map:lacquer,roughness:.48,metalness:.17});
   const side = new T.MeshStandardMaterial({color:0x8e8157,roughness:.65});
   // Cap triangles are non-indexed. Separate the underside so legends never appear in reverse.
   const bottom = new T.MeshStandardMaterial({map:inkTexture(reverse),roughness:.51,metalness:.14});
@@ -355,7 +370,7 @@ window.makeBoard92 = function makeBoard92(T, kind) {
       casework('plastic',0x17513e,x,y,.55,w,h,.86);
       casework('black',0x121b21,x,y,1.41,w-5.7,h-5.7,.49);
       casework('metal',0x9da4aa,x,y,1.9,26,26,.89);
-      casework('satin',0xcdd0cd,x,y,2.79,23.3,23.3,z-2.79);
+      casework('satin',0xadb5b7,x,y,2.79,23.3,23.3,z-2.79);
       for (let i=-7;i<=7;i++) for(const d of [-1,1]) {
         const o = d*14.82;
         if(Math.abs(i)===7) {disk('metal',gold,x+i*2.1,y+o,1.41,.78,.08);continue;}
@@ -457,6 +472,16 @@ window.makeBoard92 = function makeBoard92(T, kind) {
         disk('metal',gold,sx,sy,-1.71,.84,.12);
         disk('black',resin,sx,sy,-1.73,.43,.04);
       }
+    }
+  }
+  // The heat spreader is brushed metal; the substrate coating remains matte.
+  if(cpu) {
+    const u=caps.createLinearGradient(-12,10,12,-10);
+    for(const [t,c] of [[0,'#3840497a'],[.32,'#ffffff36'],[.44,'#ffffff08'],[.84,'#30394358'],[1,'#0d182158']])u.addColorStop(t,c);
+    caps.fillStyle=u; caps.fillRect(-11.22,-11.22,22.44,22.44);
+    for(let i=0;i<285;i++){
+      caps.fillStyle=noise()<.5?'#080f1921':'#ffffff2c';
+      caps.fillRect(-11.2+noise()*4,-11.1+i*.078,13+noise()*5,.034)
     }
   }
   const print = new T.BufferGeometry();

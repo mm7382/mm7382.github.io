@@ -1166,7 +1166,125 @@ body:not([data-first89]) header #start89{display:inline-flex;align-items:center;
  #actions89 svg{width:18px;height:18px}
 }
 @media(prefers-reduced-motion:reduce){#actions89 button{transition:none}}
-</style></head><body>
+
+/* Chest inspection shares the original canvas and camera. */
+body[data-chest92]{--top92:54px;--split92:41%;--photo92:100%;background:#080e13;color:#edf5f7}
+body[data-chest92] header{min-height:0!important;height:var(--top92)!important;display:flex!important;gap:12px;align-items:center;padding:0 clamp(12px,2.6vw,44px)!important;flex-wrap:nowrap!important}
+body[data-chest92] header .brand{margin-right:auto}
+body[data-chest92] :is(#tabs31,#start89,.home,#readout,#ground34),body[data-chest92] #desk>:not(#stage),body[data-chest92] #desk #stage>:not(.pane,#view,#chest92,#busy),body[data-chest92] #desk #stage .pane.b,body[data-chest92] #stage .name,body[data-chest92] #stage:after,body[data-chest92] #stage:before{display:none!important}
+body[data-chest92] main,body[data-chest92] #desk{display:block!important;width:100%!important;max-width:none!important;min-height:0!important;height:auto!important;padding:0!important;border:0!important;margin:0!important}
+body[data-chest92] #desk #stage{width:100%!important;height:calc(100vh - var(--top92))!important;height:calc(100dvh - var(--top92))!important;min-height:290px!important;max-height:none!important;display:block!important;border:0;background:radial-gradient(ellipse at 70% 39%,#243a41,transparent 42%),linear-gradient(134deg,#121f29,#0c171e 74%,#111d24)}
+body[data-chest92] #desk #stage .pane:first-child{display:block!important;width:var(--split92)!important;height:var(--photo92)!important;position:absolute;inset:0 auto auto 0!important;overflow:hidden;background:linear-gradient(165deg,#120f0d33 10%,#1b19171a 50%,#10141988),url(optimus-atelier.webp) 30% 40%/cover no-repeat!important;filter:none;opacity:1}
+body[data-chest92] #stage .pane:first-child:after{background:linear-gradient(90deg,transparent 85%,#13181d38)}
+body[data-chest92] #stage #view{width:100%!important;height:100%!important;inset:0!important;display:block!important}
+#chest92:not([hidden]){position:absolute;inset:0;z-index:12;display:grid;grid-template-columns:var(--split92) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;user-select:none;pointer-events:none;color:#f6fafc;letter-spacing:0;line-height:1.4;text-align:left;--gold:#ffb360;--cyan:#80e8e2;--pad:clamp(18px,3vw,58px)}
+#chest92 [hidden]{display:none!important}
+#robot92,#board92{position:relative;min-height:0;min-width:0;pointer-events:auto;touch-action:none;cursor:grab;overflow:hidden}
+#robot92{border-right:1px solid #fbdcb92e}
+#robot92:active,#board92:active{cursor:grabbing}
+#inset92{position:absolute;top:22px;left:clamp(16px,2.7vw,60px);color:#f6faf7;font-weight:650;text-shadow:0 1px 5px #000,0 1px 15px #0009;pointer-events:none}
+#inset92 span{display:block;font-size:11px;letter-spacing:.21em}
+#inset92 b{display:block;font-size:clamp(17px,1.5vw,27px);margin-top:3px}
+#module92{display:flex;flex-direction:column;min-width:0;min-height:0}
+#title92{padding:clamp(14px,3.4vh,44px) var(--pad) 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
+#count92{font:600 12px/1.4 ui-monospace,monospace;color:var(--cyan);letter-spacing:.09em;display:flex;align-items:center;gap:9px}
+#count92:before{content:"";width:22px;height:2px;background:currentColor}
+#label92{margin:.18em 0 0;padding:0;line-height:1.2;font-size:clamp(23px,2.25vw,40px);font-weight:730;letter-spacing:-.02em;color:inherit}
+#truth92{color:#ffc483;font-size:13px;white-space:nowrap}
+#board92{flex:1;outline-offset:-3px}
+#ink92{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none}
+#ink92 .run92{stroke-dasharray:4 11;animation:signal92 1s linear infinite}
+@keyframes signal92{to{stroke-dashoffset:-30}}
+@media(prefers-reduced-motion:reduce){#ink92 .run92{animation:none}}
+#details92{padding:0 var(--pad) clamp(13px,2.5vh,30px);pointer-events:auto;position:relative;max-height:44%;overflow:auto;scrollbar-width:thin}
+#hint92{color:#b0c4cd;font-size:13px;text-align:center;padding:0 0 clamp(9px,1.8vh,20px);border-bottom:1px solid #badff226}
+#part92{position:relative;display:flex;gap:9px;align-items:center;padding:clamp(7px,1.45vh,17px) 0 0;line-height:1.25}
+#chip92,#name92{color:#fff;font-size:18px;font-weight:700}
+#chip92{color:var(--cyan);font:650 15px ui-monospace,monospace}
+#chest92 #choice92{border:0;background:transparent;color:#f0f5f9;cursor:pointer;padding:0 2px 0 0;margin:0;font-size:clamp(16px,1.28vw,21px);font-weight:650;max-width:90%;height:34px;min-height:0;width:auto;text-align:left}
+#choice92 option{background:#15232c;color:#fff}
+#explain92{color:#d4e1e7;font-size:clamp(14px,1.15vw,18px);line-height:1.52;margin:4px 0 6px;user-select:text;max-width:68ch}
+#links92{display:flex;align-items:center;gap:10px;overflow-x:auto;scrollbar-width:thin;flex-shrink:0}
+#chest92 #links92 button{color:var(--cyan);white-space:nowrap;border:none;background:transparent;padding:5px 3px;line-height:1.4;font-size:14px;min-height:36px;display:inline-flex;align-items:center;gap:6px;flex-shrink:0}
+#chest92 #links92 button[data-net=power]{color:#ffc37b}
+#chest92 #links92 button:hover{text-decoration:underline;text-underline-offset:4px}
+#nav92{display:flex;align-items:center;justify-content:center;gap:12px;grid-column:1/-1;margin:0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));pointer-events:auto;border-top:1px solid #bddef52e;background:#0c151dfc}
+#chest92 #nav92 button{height:48px;border-radius:9px;min-width:0;width:min(17vw,220px);font-size:16px;font-weight:670;background:#14212b;border:1px solid #354550;color:#f3f6fb;display:flex;align-items:center;justify-content:center;gap:.6em;white-space:nowrap;padding:0 6px;cursor:pointer}
+#chest92 #nav92 button#next92:not(:disabled),#chest92 #nav92 button#restore92:last-child.emph92{background:var(--gold);color:#201508;border-color:var(--gold)}
+#chest92 #nav92 button:disabled{opacity:.43;cursor:default}
+#chest92 #nav92 button:not(:disabled):hover{filter:brightness(1.2)}
+#chest92 #nav92 button svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+#chest92 :focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
+
+@media(max-width:780px),(max-height:520px){
+ body[data-chest92]{--top92:46px;--split92:36%}
+ body[data-chest92] header{gap:7px!important}
+ body[data-chest92] header .brand{font-size:14px}
+ body[data-chest92] header button{height:34px!important;min-height:0!important;width:auto!important;font-size:13px}
+ #chest92:not([hidden]){--pad:15px}
+ #nav92{gap:7px;padding:9px 10px calc(9px + env(safe-area-inset-bottom))}
+ #chest92 #nav92 button{width:auto;flex:1 1 auto;max-width:184px;height:44px;gap:4px;font-size:14px}
+ #title92{padding-top:12px}
+ #label92{font-size:21px}
+ #count92,#truth92,#hint92{font-size:12px}
+ #inset92{top:14px}
+ #inset92 span{font-size:10px}
+ #hint92{padding-bottom:7px}
+ #details92{padding-bottom:5px}
+ #part92{padding-top:3px}
+ #explain92{margin:1px 0 3px;line-height:1.4}
+ #chest92 #links92 button{font-size:13px;min-height:34px}
+ #chest92 #choice92{height:33px}
+}
+@media(max-width:780px) and (orientation:portrait){
+ body[data-chest92]{--split92:100%;--photo92:clamp(95px,27%,310px)}
+ #chest92:not([hidden]){grid-template-columns:100%;grid-template-rows:var(--photo92) minmax(0,1fr) auto}
+ #robot92{border:0;border-bottom:1px solid #e9cca14a}
+ #module92{background:none}
+ #title92{padding-top:10px}
+ #details92{max-height:45%}
+ #inset92 b{font-size:15px}
+}
+@media(max-height:630px){
+ #hint92{display:none}
+ #title92{padding-top:6px}
+ #count92:before{display:none}
+ #label92{font-size:17px}
+ #count92{font-size:10px}
+ #nav92{padding:5px 7px calc(5px + env(safe-area-inset-bottom))}
+ #chest92 #nav92 button{height:39px;font-size:13px}
+ #chest92 #nav92 button svg{width:13px}
+ #details92{max-height:44%;padding-bottom:2px}
+ #part92{padding-top:0}
+ #chest92 #choice92,#name92{height:27px;font-size:14px}
+ #explain92{font-size:13px}
+ #chest92 #links92 button{min-height:29px;font-size:13px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ body[data-chest92]{--top92:40px;--split92:34%}
+ #count92{display:inline-block;margin-right:7px}
+ #label92{display:inline}
+ #title92{padding-top:4px}
+ #truth92{font-size:10px}
+ #chest92 #nav92 button{height:36px}
+ #details92{max-height:43%}
+}
+
+#chest92 #board92{contain:layout paint}
+#chest92 #ink92{filter:none}
+body[data-chest92] #stage .pane:first-child:before{display:none!important}
+body[data-chest92] #stage #view{filter:drop-shadow(1px 12px 11px #0005)}
+#chest92 #links92{mask-image:linear-gradient(90deg,#000 97%,transparent)}
+#chest92 #links92>button:last-child{margin-right:12px}
+#chest92 #links92>button+button{border-left:1px solid #99bdd337;padding-left:11px}
+@media(max-height:620px) and (orientation:portrait){body[data-chest92]{--photo92:21%}}
+@media(max-width:360px){#chest92 #nav92 button{font-size:12px}#chest92 #nav92 button svg{display:none}}
+
+#chest92 #links92 button[data-net=ground]{color:#c9baff}
+#hint92 span{margin-right:.48em}
+@media(max-width:440px){#hint92{font-size:11.5px}#hint92 span{margin-right:.14em}}
+
+</style><script src="optimus-board.js?v=92"></script></head><body>
 <header><a class="brand" href="/" aria-label="Future Lab">FUTURE LAB</a><a class="home" href="optimus.html#guide"></a><button id="start89" type="button"></button><nav id="tabs31" aria-label="Optimus">
 <button id="body31" data-mode="body"></button><button id="motion31" data-mode="demo"></button><button id="sensors31" data-mode="sense"></button><button id="wire31" data-mode="wire"></button><button id="ai73" aria-controls="lab73" aria-expanded="false">AI</button><button id="radio75" aria-controls="radioPanel75" aria-pressed="false" disabled>通訊</button></nav><button id="sources"></button><button id="lang"></button></header>
 <main><div id="desk">
@@ -1189,6 +1307,22 @@ body:not([data-first89]) header #start89{display:inline-flex;align-items:center;
  <button id="play89"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4z"/></svg><span></span></button>
  <button id="systems89"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="6" rx="1.2"/><rect x="2" y="16" width="6" height="6" rx="1.2"/><rect x="16" y="16" width="6" height="6" rx="1.2"/><path d="M12 8v4M5 16v-4h14v4"/></svg><span></span></button>
 </nav>
+<section id="chest92" hidden>
+  <div id="robot92"><div id="inset92"><span>OPTIMUS</span> <b></b></div></div>
+  <div id="module92">
+    <div id="title92"><div><div id="count92"></div><h2 id="label92"></h2></div><div id="truth92"></div></div>
+    <div id="board92" tabindex="0" role="group">
+      <svg id="ink92" aria-hidden="true"></svg>
+    </div>
+    <div id="details92">
+      <div id="hint92"></div>
+      <div id="part92"><label for="choice92" id="chip92"></label><select id="choice92"></select><strong id="name92" hidden></strong></div>
+      <p id="explain92" aria-live="polite"></p>
+      <div id="links92"></div>
+    </div>
+  </div>
+  <nav id="nav92"><button id="prev92"></button><button id="next92"></button><button id="restore92"></button></nav>
+</section>
 <div id="radioView75" hidden>
  <svg id="rfOverlay" aria-hidden="true">
   <defs><marker id="rfTip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#60effd"/></marker><marker id="rfBack" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#ceadff"/></marker></defs>
@@ -1747,7 +1881,7 @@ function sync(){
  $('h1').textContent=sections[zone][2+Number(en)];legends();updateNotes();
  $('#scope').textContent=tr('Future Lab 獨立教學重建。外觀參考 Tesla Optimus Gen 2 影片。胸標、分件接縫與關節護罩由 Future Lab 設計。證據標記對應文字敘述，內部形狀、比例、位置和拆解順序均為推測。配線、流向、運動速度與讀值僅示意工作原理。斷線實驗假設關節馬達與感測器共用支路，指腹觸覺獨立供電。動作暫停是教學設定，實機保護行為未確認。','Independent teaching model based on Tesla Optimus Gen 2 footage. Future Lab designed the chest mark, panel seams and joint covers. Evidence tags refer to the statements. Internal shapes, proportions, placements and assembly order, wiring, speeds and readings are illustrative. This lab assumes a shared supply for a joint and its sensor, with independent tactile power. Motion is held for study. Actual protection logic is unknown.');
  $('#prevPt').ariaLabel=tr('上一件','Previous part');$('#nextPt').ariaLabel=tr('下一件','Next part');$('#spinPart').textContent=tr('轉動特寫','Turn part');
- renderControls31();labels89();focus37();
+ renderControls31();labels89();focus37();chest92.sync();
  if(!busy.hidden&&busy.dataset.load)notice42(busy.dataset.load);
  saveView71()
 }
@@ -1773,6 +1907,7 @@ function sourceBox(event){
  else if(level===0)status.append(tr(' · 影片所示功能',' · Function shown in the film'));
  else if(level===2)status.append(tr(' · 連結僅供背景參考',' · Link provided for context'));
  note.textContent=$('#B p').textContent;
+ if(chest92.on)note.textContent+=tr(' 本頁的元件、走線和分層由 Future Lab 設計，說明主要功能關係。Tesla 實機板型、料號、腳位和實際配置未核實。',' Future Lab designed these illustrative boards and paths to explain functional relationships. Tesla board layouts, parts, pins and placement are unverified.');
  const origin=$('#B a').cloneNode(true);origin.tabIndex=0;
  origin.append(tr('（需連網）',' (online)'));
  panel.replaceChildren(status,note,origin);
@@ -1803,7 +1938,7 @@ const shared=new Map();
 function metal(i){
  if(shared.has(i))return shared.get(i);
  let c=new T.Color(samples[i]).convertLinearToSRGB();
- let u=new T.ShaderMaterial({side:T.DoubleSide,uniforms:{demo:{value:0},elapsed:{value:0},aperture:{value:new T.Vector4(0,0,0,0)},tint:{value:c},mode:{value:i},lit:{value:0},tone:{value:new T.Color(0xffb066)}},
+ let u=new T.ShaderMaterial({side:T.DoubleSide,uniforms:{chestBay92:{value:0},demo:{value:0},elapsed:{value:0},aperture:{value:new T.Vector4(0,0,0,0)},tint:{value:c},mode:{value:i},lit:{value:0},tone:{value:new T.Color(0xffb066)}},
  vertexShader:`varying vec3 n;varying vec3 v;varying vec4 panel47;attribute float fixed47;attribute float move31;uniform float demo,elapsed;mat2 turn(float t){float c=cos(t),s=sin(t);return mat2(c,s,-s,c);}
  void main(){
  vec3 pos=position,norm=normal;
@@ -1813,12 +1948,17 @@ function metal(i){
  if(demo==4.0){pos.y+=sin(elapsed*1.7)*8.;}
  if(demo==5.0){pos.xy=turn(elapsed*.86)*pos.xy;norm.xy=turn(elapsed*.86)*norm.xy;}
  vec4 a=modelViewMatrix*vec4(pos,1.);v=-a.xyz;panel47=vec4(position,fixed47);n=normalMatrix*norm;gl_Position=projectionMatrix*a;}`,
- fragmentShader:`varying vec3 n;varying vec3 v;varying vec4 panel47;uniform vec4 aperture;uniform float demo,elapsed;uniform vec3 tint,tone;uniform float mode,lit;
+ fragmentShader:`varying vec3 n;varying vec3 v;varying vec4 panel47;uniform vec4 aperture;uniform float chestBay92,demo,elapsed;uniform vec3 tint,tone;uniform float mode,lit;
  float s(float x){return clamp(x,0.,1.);}
  float strip(float x,float w){return 1.-smoothstep(0.,w,abs(x));}
  void main(){
    vec3 raw=panel47.xyz;
    float edge=distance(raw,aperture.xyz)-aperture.w+panel47.w*256.;
+   if(chestBay92>.0){
+     vec2 q=abs(raw.xy-aperture.xy)-vec2(82.5,56.)*chestBay92;
+     edge=length(max(q,vec2(0.)))+min(max(q.x,q.y),0.)-5.25*chestBay92;
+     edge=max(edge,8.-raw.z);
+   }
    if(aperture.w>.1&&edge<0.)discard;
    vec3 N=normalize(n),V=normalize(v);if(dot(N,V)<0.)N=-N;
    vec3 R=reflect(-V,N);
@@ -1882,7 +2022,7 @@ function metal(i){
    }
    f=max(vec3(0.),f);f=min(f,vec3(.83))+.17*(1.-exp(-max(vec3(0.),f-.83)/.17));
    f=mix(f,tone,lit*(.085+.35*fr+.12*sky));
-   if(aperture.w>.1&&edge<3.3)f=mix(f,tone,.88);if(demo>0.){
+   if(aperture.w>.1&&edge<3.3)f=chestBay92>.0?mix(f,vec3(.22,.245,.26),.74):mix(f,tone,.88);if(demo>0.){
  float t=elapsed;
  if(demo==1.||demo==2.){if(mode==8.)f+=vec3(.43,.25,.06)*pow(.5+.5*cos(atan(raw.y,raw.x)*3.-t*4.),4.);}
  else if(demo==3.0||demo==4.0)f+=vec3(.27,.12,.03)*strip(raw.y-42.*sin(t*1.7),7.);
@@ -2133,6 +2273,7 @@ function requestPose(){posePending=true;request()}
 function draw(now){
  raf=0;if(!ready)return;
  if(radio75.active){radio75.frame(now);return}
+ if(chest92.on){chest92.draw(now);return}
  if(driving&&lastTick)tick+=Math.min(.11,Math.max(0,(now-lastTick)*.001));lastTick=now;
  if(!first89&&driving&&!document.hidden&&inView31){if(!posePending&&!timeStart&&nextDraw31>now){request();return}nextDraw31=now+30;request()}
  posePending=false;
@@ -4723,7 +4864,7 @@ read42.onclick=()=>{
 function failed(state){
  if(radio75.active)radio75.leave(false);
  clearTimeout(loadingTimer42);
- ready=false;loadFail=true;
+ ready=false;loadFail=true;chest92.sync();
  if(raf){cancelAnimationFrame(raf);raf=0}
  grab=null;pointers.clear();lastTick=0;
  if(mounted&&actor?.read().running)playFilm(false);
@@ -4734,7 +4875,7 @@ function show42(){
  clearTimeout(loadingTimer42);
  gl.autoClear=false;gl.setClearColor(0x000000,0);gl.setScissorTest(true);
  flushLocation51();
- resize();loadFail=false;ready=true;lastTick=0;posePending=true;radio75.render();
+ resize();loadFail=false;ready=true;lastTick=0;posePending=true;radio75.render();chest92.sync();
  draw(performance.now());
  shield42(false);
  if(sourceTrigger37===source42||sourceTrigger37===proof51)sourceTrigger37=$('#typeB');
@@ -6200,6 +6341,384 @@ function wrist79(panel){
  };
  return {render,readout81,send81,follow81,reset81,get active(){return !!state.mode},draw(...args){(rig??=assembly80(state)).draw(...args)},tap(e){return rig?.select(e)},begin(e){return rig?.begin(e)}}
 })();
+
+// In-place chest inspection. These two circuits illustrate signal and power paths,
+// not the component map, pinout or service sequence of a Tesla product.
+const chest92=(()=>{
+ const ui=$('#chest92'),board=$('#board92'),glass=$('#ink92'),selector=$('#choice92'),robotArea=$('#robot92'),nav=$('#nav92');
+ const catalogue={
+  processor:['主處理器','Processor','讀取影像資料，計算下一個動作，再交給通訊晶片。','Reads image data, plans a move and sends it to the transceiver.'],
+  memory:['工作記憶體','Working memory','暫存影像和運算結果，讓主處理器隨時讀寫。','Holds images and intermediate results for the processor to read and write.'],
+  regulator:['降壓轉換器','Buck regulator','切換輸入電壓，搭配電感和電容，提供較低且穩定的電壓。','Switches the supply and works with the inductor and capacitors to produce a lower, steady voltage.'],
+  camera:['影像接收器','Image receiver','接收頭部相機送來的資料，整理成主處理器可讀的影像。','Converts incoming camera data into frames the processor can read.'],
+  transceiver:['關節通訊晶片','Joint transceiver','把動作指令轉成線路訊號，也接收關節傳回的狀態。','Converts commands to bus signals and receives joint feedback.'],
+  flash:['快閃記憶體','Flash memory','斷電後仍保存程式，開機時供處理器讀取。','Stores code without power so the processor can read it at startup.'],
+  clock:['時脈振盪器','Oscillator','提供規律的脈波，讓處理器按節拍執行指令。','Provides regular pulses to time processor operations.'],
+  input:['主板電源接頭','Power inlet','從配電板接收電力，送到主板上的降壓轉換器。','Brings power from the distribution board to the onboard regulator.'],
+  image:['相機接頭','Camera connector','頭部相機的影像從這裡進入主板，先送往影像接收器。','Head camera data enters here and goes to the image receiver.'],
+  joint:['關節訊號接頭','Joint data port','將指令送到關節驅動器，也把感測回饋送回主控。馬達另有供電。','Carries commands and sensor feedback. Motor power takes a separate path.'],
+  battery:['電池輸入接頭','Battery inlet','把電池的直流電送往保險絲，再分配給各支路。','Routes battery power through the fuse before it splits into branches.'],
+  compute:['主控供電接頭','Compute supply','經過降壓和濾波，電力從這裡送到主控板的電源入口。','Feeds the main board after conversion and filtering.'],
+  actuator:['驅動供電接頭','Drive supply','供電給關節驅動器。動作指令另走主控板的訊號接頭。','Feeds the joint drives. Motion commands arrive via a separate data port.'],
+  fan:['風扇供電接頭','Fan supply','把轉換後的電力送往散熱模組，讓風扇帶走熱量。','Powers the fans that move air across the heat sink.'],
+  fuse:['保險絲','Fuse','持續過大的電流會使熔絲熔斷，切斷下游供電。','A sustained overcurrent melts the link and interrupts the downstream supply.'],
+  monitor:['電流監測晶片','Current monitor','讀取分流電阻的壓差。這個示例用監測結果控制三路電源開關。','Reads the shunt voltage. This example uses that reading to control three power switches.'],
+  mosfet:['功率開關','Power MOSFET','讓小訊號控制一條供電支路的通斷。','Uses a control signal to switch a power branch on or off.'],
+  shunt:['電流感測電阻','Current shunt','電流通過時產生微小壓差，監測晶片藉此估算總電流。','Produces a small voltage drop that the monitor uses to estimate total current.'],
+  capacitor:['濾波電容','Filter capacitor','在附近電路突然需要電流時快速放電，減少電壓波動。','Supplies brief local bursts of current to reduce voltage ripple.'],
+  resistor:['電阻','Resistor','限制電流或設定訊號電位。高亮線標出它配合的電路。','Limits current or sets a signal level. The highlight identifies its associated circuit.'],
+  inductor:['功率電感','Power inductor','儲存磁能，讓轉換器輸出的電流變化更平緩。','Stores energy in a magnetic field to smooth the converter current.'],
+  diode:['保護二極體','Protection diode','在突波出現時提供分流路徑，協助保護相連電路。','Provides a path for transient current to help protect the connected circuit.']
+ };
+ const boards=[],scenes=[],inserts=[],smallPart=t=>['capacitor','resistor','diode'].includes(t);
+ const label=p=>tr(...catalogue[p.type]),at=id=>asset?.parts.find(p=>p.id===id);
+ const headings=()=>tr(['主控電腦','配電板','散熱模組','電池組'],['Main computer','Power distribution','Cooling module','Battery pack']);
+ const icon=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';
+ let handoff=null,lastSVG='',on=false,index=-1,asset=null,chosen='',since=0,rig92=null,yaw=.17,pitch=.04;
+ let magnify=1,dx=0,dy=0,pitchB=.24,yawB=-.31,points=[],lines=[],camera92=null,bounds=null;
+ const isBoard=()=>index===0||index===1;
+ function resetB(){magnify=1;dx=dy=0;pitchB=.24;yawB=-.31}
+ function open(n,id=''){
+   const prior=document.activeElement;const keyboard=nav.contains(prior)&&prior.matches(':focus-visible');
+   n=clamp(n,0,3);step('torso',Math.min(3,n+1),'+',n);
+   if(id&&on)select(id);
+   if(on&&keyboard&&prior.disabled)(index===3?$('#restore92'):$('#next92')).focus({preventScroll:true});
+ }
+ function relation(e){
+   const a=at(e.a),b=at(e.b);
+   return e.kind==='ground'?'return':smallPart(b.type)?'local':(a.type==='processor'&&['memory','transceiver'].includes(b.type)||b.type==='joint'&&a.type==='transceiver')?'both':'flow'
+ }
+ function contents(){
+   const h=headings(),p=at(chosen),links=$('#links92');
+   $('#details92').scrollTop=0;links.replaceChildren();links.scrollLeft=0;
+   $('#inset92 b').textContent=tr('胸腔','Chest');
+   $('#count92').textContent=tr('胸腔','CHEST')+'   0'+(index+1)+' / 04';
+   $('#label92').textContent=h[index];$('#truth92').textContent=tr('△ 教學推演','△ Illustrative');
+   $('#hint92').textContent=(isBoard()?tr('點元件追線','Tap a component to trace')+(p?tr(' · 點空白看全板',' · Tap background to reset'):''):tr('拖曳旋轉','Drag to rotate'))+tr(' · 雙指或滾輪縮放',' · Pinch or scroll to zoom');
+   if(p){
+     const hint=$('#hint92');
+     hint.replaceChildren();
+     for(const [net,txt] of [['power',tr('供電','Power')],['signal',tr('訊號','Data')],['ground',tr('回路','Return')]]){
+        if(!neighbours().some(e=>e.kind===net))continue;
+        const span=document.createElement('span');span.textContent='● '+txt+'  ';span.style.color=net==='power'?'#ffc37b':net==='ground'?'#c9baff':'#79efdf';hint.append(span)
+     }
+     hint.append(tr(' · 再點放大，點空白復原',' · Tap again to zoom, background to reset'))
+   }
+   board.ariaLabel=h[index]+' · '+$('#hint92').textContent;
+   selector.hidden=$('#chip92').hidden=!isBoard();$('#name92').hidden=isBoard();
+   $('#name92').textContent=tr(['','','風扇與散熱片','電芯與匯流排'],['','','Fans and heat sink','Cells and busbars'])[index];
+   $('#chip92').textContent='PCBA';
+   selector.ariaLabel=tr('選擇電路板元件','Choose a component');
+   if(isBoard()&&selector.dataset.board!==index+":"+en){
+     selector.dataset.board=index+":"+en;
+     selector.replaceChildren(new Option(tr('全部元件','All components'),''));
+     for(const q of asset.parts)selector.add(new Option(q.id+'  '+label(q),q.id));
+   }
+   if(isBoard())selector.value=chosen;
+   const summary=tr(['相機送來的影像，如何變成手臂的動作指令？','電池輸出的電力，如何分到電腦、關節和風扇？','熱從晶片傳到散熱片，風扇讓空氣流過鰭片，把熱帶走。','電芯儲存能量，匯流排把電流送到配電板，再分給主控與關節。'],['How does a camera image become an arm command?','How does battery power reach the computer, joints and fans?','Heat passes from the chip to the heat sink. Fans move air through its fins to carry heat away.','Cells store energy. Busbars carry current to the distribution board, which feeds the computer and joints.']);
+   $('#explain92').textContent=p?tr(...catalogue[p.type].slice(2))+(p.type==='mosfet'?tr(' 此路供應',' This branch powers ')+tr(['主控。','關節。','風扇。'],['the computer.','the joints.','the fans.'])[Number(p.id[1])-1]:''):summary[index];
+   function link(txt,cb,net,id){
+     const el=document.createElement('button');el.textContent=txt;el.dataset.net=net;el.dataset.to=id;
+     el.onclick=()=>{const keyboard=el===document.activeElement&&el.matches(':focus-visible');cb();if(keyboard&&on)(selector.hidden?board:selector).focus({preventScroll:true})};links.append(el)
+   }
+   const jump=(n,id,txt)=>link(txt,()=>open(n,id),'power',n+'-'+id);
+   const trace=(id,txt,type)=>link(txt,()=>select(id),type,id);
+   if(!p){
+     if(index===0){
+       trace('J2',tr('J2 相機輸入','J2 Camera in'),'signal');trace('U1',tr('U1 處理器','U1 Processor'),'signal');trace('J1',tr('J1 電源入口','J1 Power in'),'power')
+     }else if(index===1){
+       trace('J1',tr('J1 電池輸入','J1 Battery'),'power');trace('RS1',tr('RS1 電流感測','RS1 Shunt'),'power');trace('U1',tr('U1 監測','U1 Monitor'),'signal')
+     }else if(index===2){jump(1,'J4',tr('← 配電板 J4','← Supply J4'));link(tr('主控熱源 U1','Heat source U1'),()=>open(0,'U1'),'signal','0-U1')}
+     else jump(1,'J1',tr('配電板 J1 →','Distribution J1 →'))
+   }else{
+     if(index===0&&p.id==='J1')jump(1,'J2',tr('← 配電板 J2','← Supply J2'));
+     if(index===1){
+       if(p.id==='J1')jump(3,'',tr('← 電池組','← Battery'));
+       if(p.id==='J2')jump(0,'J1',tr('→ 主控板 J1','→ Main J1'));
+       if(p.id==='J4')jump(2,'',tr('→ 散熱模組','→ Cooling'))
+     }
+     for(const e of neighbours()){
+       const q=at(p.id===e.a?e.b:e.a),r=relation(e);
+       const a=r==='return'?tr('回路','Return'):r==='local'?'·':r==='both'?'↔':p.id===e.a?'→':'←';
+       trace(q.id,a+' '+q.id+' '+label(q),e.kind);
+     }
+     if(index===0&&['joint','image'].includes(p.type)||p.type==='actuator')link(tr('追到整機 ↗','Full wiring ↗'),()=>{handoff={index,chosen};setMode31('wire')},'signal','wire');
+   }
+   nav.ariaLabel=tr('胸腔拆裝','Chest layers');
+   $('#prev92').innerHTML=icon('M15 5l-7 7 7 7')+tr('上一層','Previous');
+   $('#next92').innerHTML=tr('下一層','Next')+icon('M9 5l7 7-7 7');
+   $('#restore92').innerHTML=icon('M4 11a8 8 0 1 1 2 7M4 5v6h6')+tr('裝回整機','Reassemble');
+   $('#prev92').disabled=index===0;$('#next92').disabled=index===3;
+   $('#restore92').classList.toggle('emph92',index===3);
+ }
+ function neighbours(){
+    return asset.edges.filter(e=>e.a===chosen||e.b===chosen).sort((a,b)=>Number(relation(a)==='local')-Number(relation(b)==='local'))
+ }
+ function select(id){
+   const p=at(id);
+   if(p&&magnify>1.08&&id!==chosen){
+     const off=V(p.x,p.y,p.z).applyEuler(asset.group.rotation).multiplyScalar(asset.group.scale.x);
+     dx=-off.x;dy=off.y
+   }
+   chosen=p?id:'';
+   if(!p)resetB();
+   contents();requestPose()
+ }
+
+ function soften(scene){
+   const hemi=new T.HemisphereLight(0xeefaff,0xc4d9ec,1.06);
+   function lamp(col,p,x,y,z){const l=new T.DirectionalLight(col,p);l.position.set(x,y,z);scene.add(l)}
+   scene.add(hemi);lamp(0xfff1dd,2.58,-5,7,5);lamp(0xbde9ff,1.22,5,-1,3);lamp(0xffffff,.74,-.7,1,6)
+ }
+ function setup(n){
+   if(boards[n])return boards[n];
+   const v=views[0];
+   if(v.on!=='torso')equip(v);
+   const a=n<2?window.makeBoard92(T,n?'power':'cpu'):{group:v.parts[n].clone(),parts:[],edges:[]};
+   if(n>=2){
+     const sz=v.parts[n].userData.halfSpan;a.width=sz[0]*2;a.height=sz[1]*2;
+     a.group.visible=true;a.group.traverse(m=>{if(m.isMesh)m.material=metal(m.userData.mat)})
+   }
+   const s=new T.Scene();soften(s);s.add(a.group);scenes[n]=s;boards[n]=a;
+   const insert=a.group.clone();insert.scale.setScalar(174/Math.max(a.width,a.height));insert.rotation.set(0,0,0);insert.position.set(0,0, n<2?1:0);
+   if(n<2){
+     const shell=new T.MeshStandardMaterial({color:0x323a42,roughness:.4,metalness:.54});
+     const looms=[0xf49636,0x19222a,0x687781,0x19222a].map(color=>new T.MeshStandardMaterial({color,roughness:.5,metalness:.19}));
+     for(const p of a.parts.filter(p=>p.id[0]==='J')){
+        const side=Math.sign(p.x),x=p.x,y=p.y;
+        const saddle=new T.Mesh(new T.BoxGeometry(p.w*.79,p.h*.8,3),shell);
+        saddle.position.set(x,y,p.z+1);insert.add(saddle);
+        for(let i=0;i<3;i++){
+          const v=y+(i-1)*2.25;
+          const curve=new T.CatmullRomCurve3([V(x,v,p.z+1),V(x+side*3,v,p.z+6),V(side*82,v,p.z+7),V(side*88,v,p.z+3),V(side*89,v,-2)]);
+          const wire=new T.Mesh(new T.TubeGeometry(curve,14,.97,8,false),looms[i+(n===0&&p.type!=='input'?1:0)]);
+          insert.add(wire)
+        }
+     }
+   }
+   insert.visible=false;inserts[n]=insert;rig92.add(insert);return a
+ }
+ function mount(){
+   const v=views[0];if(rig92)return;
+   soften(v.scene);camera92=new T.OrthographicCamera(-1,1,1,-1,.1,6500);camera92.position.z=3000;
+   rig92=G();v.robot.add(rig92);rig92.position.set(0,985,74);
+   const metal92=(c,m=.58,r=.38)=>new T.MeshStandardMaterial({color:c,metalness:m,roughness:r});
+   const plate=metal92(0x142028),alloy=metal92(0x93a1a9),rubber=metal92(0x0c1219,.22),gold=metal92(0xd5a156);
+   function add(g,m,x,y,z){const obj=new T.Mesh(g,m);obj.position.set(x,y,z);rig92.add(obj);return obj}
+   const box92=(x,y,z,w,h,d,m)=>add(new T.BoxGeometry(w,h,d),m,x,y,z);
+   box92(0,0,-8,204,147,8,plate);box92(0,0,-3,184,125,3,rubber);
+   for(let i=-7;i<=7;i++){
+     box92(i*6.8,-61,-.8,4.4,2.7,1.4,plate);
+     box92(i*6.8,61,-.8,4.4,2.7,1.4,plate)
+   }
+   for(let s of [-1,1]){
+     box92(94*s,0,-4,6,140,13,alloy);box92(0,68*s,-3,181,4,10,alloy);
+     for(let t of [-1,1]){
+       add(new T.CylinderGeometry(2.8,2.8,8,16),gold,s*79.4,t*46.8,-2).rotation.x=PI/2;
+       add(new T.CylinderGeometry(2.3,2.3,1.6,18),alloy,s*79.4,t*46.8,2.6).rotation.x=PI/2;
+       box92(s*79.4,t*46.8,3.5,2.8,.6,.3,rubber)
+     }
+   }
+ }
+ function syncChest(){
+   const next=!!(window.makeBoard92&&ready&&!first89&&!loadFail&&stage>0&&zone==='torso'&&!mounted&&screenMode==='body'&&!active36&&!probe35&&!armed33&&!cuts33.size&&!grip73.open&&!route32&&!radio75.active);
+   if(first89||zone!=='torso'||!stage||!['body','wire'].includes(screenMode))handoff=null;
+   if(!next&&!on)return;
+   const changed=next!==on;on=next;ui.hidden=!on;document.body.toggleAttribute('data-chest92',on);
+   if(on){
+     mount();
+     if(changed){since=performance.now();yaw=.15;pitch=.035;rig92.visible=true;window.scrollTo({top:0,behavior:'instant'})}
+     if(index!==pick){chosen='';index=pick;asset=setup(index);resetB()}
+     if(handoff){if(handoff.index===index&&at(handoff.chosen))chosen=handoff.chosen;handoff=null}
+     contents();timeStart=0;mix=stage;
+     canvas.tabIndex=-1;
+     if(changed&&document.activeElement===canvas)board.focus({preventScroll:true});
+   }else{
+     canvas.tabIndex=0;
+     index=-1;chosen='';rig92.visible=false;glass.replaceChildren();lastSVG='';
+     for(const m of Object.values(hotMats[2])){m.uniforms.aperture.value.set(0,0,0,0);m.uniforms.chestBay92.value=0}
+   }
+   if(ready){resize();requestPose()}
+ }
+ function rect(el){
+   const c=canvas.getBoundingClientRect(),r=el.getBoundingClientRect();
+   return {x:Math.round(r.left-c.left),y:Math.round(c.bottom-r.bottom),w:Math.max(1,Math.round(r.width)),h:Math.max(1,Math.round(r.height))}
+ }
+ function paint(s,c,r){
+    c.left=-r.w/2;c.right=r.w/2;c.top=r.h/2;c.bottom=-r.h/2;c.updateProjectionMatrix();
+    gl.setViewport(r.x,r.y,r.w,r.h);gl.setScissor(r.x,r.y,r.w,r.h);gl.render(s,c)
+ }
+ function project(x,y,z){
+    const p=V(x,y,z).applyMatrix4(asset.group.matrixWorld);
+    return [+(bounds.w/2+p.x).toFixed(2),+(bounds.h/2-p.y).toFixed(2)]
+ }
+ function draw(now){
+    posePending=false;lastTick=0;
+    const v=views[0],r=rect(robotArea),b=rect(board);
+    bounds=b;
+    if(v.on!==zone)equip(v);
+    for(const part of v.parts)part.visible=false;
+    gl.setScissor(0,0,W,H);gl.clear();
+    const t=reduce.matches?1:clamp((now-since)/670,0,1),ease=1-Math.pow(1-t,3);
+    if(t<1)request();
+    const scale=lerp(Math.min(r.w/560,r.h/1340),Math.min(r.w/396,r.h/(r.w>r.h*1.32?465:636)),ease);
+    v.robot.rotation.set(pitch,yaw,0,'YXZ');v.robot.scale.setScalar(scale);
+    const center=V(0,lerp(660,r.w>r.h*1.32?1080:1033,ease),lerp(0,40,ease));
+    v.robot.position.copy(center.applyEuler(v.robot.rotation).multiplyScalar(-scale));
+    v.pin.visible=false;
+    for(const g of v.body.children){
+      const hit=g.children[0].userData.key==='torso';
+      illuminate(g,hit?2:0,hit)
+    }
+    for(const m of Object.values(hotMats[2])){m.uniforms.aperture.value.set(0,985,64,114*ease);m.uniforms.chestBay92.value=ease}
+    rig92.visible=ease>.5;rig92.scale.setScalar(clamp((ease-.48)/.52,.04,1)*.89);
+    inserts.forEach((o,i)=>o.visible=i===index);
+    paint(v.scene,v.camera,r);
+    const g=asset.group,fit=Math.min(b.w*.916/(asset.width+2),b.h*.89/(asset.height+2));
+    g.rotation.set(pitchB,yawB,0,'YXZ');g.scale.setScalar(fit*magnify);
+    dx=clamp(dx,-Math.max(0,(asset.width*fit*magnify-b.w*.8)/2),Math.max(0,(asset.width*fit*magnify-b.w*.8)/2));
+    dy=clamp(dy,-Math.max(0,(asset.height*fit*magnify-b.h*.8)/2),Math.max(0,(asset.height*fit*magnify-b.h*.8)/2));
+    g.position.set(dx,-dy,0);paint(scenes[index],camera92,b);
+    projectParts()
+ }
+ function projectParts(){
+    const p=at(chosen),u=asset.group.scale.x;
+    points=[];lines=[];
+    let svg='';
+    for(const q of asset.parts){
+      const [x,y]=project(q.x,q.y,q.z),w=q.w*u,h=q.h*u;
+      points.push({x,y,w,h,q});
+      svg+='<circle data-pin="'+q.id+'" cx="'+x+'" cy="'+y+'" r="2" fill="transparent"/>';
+    }
+    if(p){
+      const list=neighbours(),seen=new Set();
+      for(const e of list){
+        const a=at(e.a),b=at(e.b),r=relation(e),color=e.kind==='power'?'#ffbc64':e.kind==='ground'?'#c9baff':'#6bfff5';
+        const path=e.points.map(([x,y],i)=>project(x,y,i===0?a.z:i===e.points.length-1?b.z:.3));
+        const d=path.join(' '),id=p===a?b.id:a.id;
+        lines.push({path,id});
+        svg+='<polyline points="'+d+'" fill="none" stroke="#001018" stroke-width="4" stroke-linejoin="round" opacity=".7"/><polyline points="'+d+'" stroke="'+color+'" stroke-width="1.8" fill="none" stroke-linejoin="round" opacity=".95"/>';
+        if(r==='flow')svg+='<polyline points="'+d+'" stroke="#fff" stroke-width="2.3" fill="none" class="run92"/>';
+        if(!seen.has(id)){
+          const [x,y]=p===a?path.at(-1):path[0];seen.add(id);
+          svg+='<circle cx="'+x+'" cy="'+y+'" r="4.5" fill="'+color+'" stroke="#041014" stroke-width="1.6"/>';
+        }
+      }
+      const [x,y]=project(p.x,p.y,p.z),w=Math.max(18,p.w*u+7),h=Math.max(16,p.h*u+7);
+      const bx=clamp(x,bounds.w*.05+9,bounds.w*.95-9),by=clamp(y-h/2-13,14,bounds.h-14);
+      if(x>=0&&y>=0&&x<=bounds.w&&y<=bounds.h)svg+='<rect x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" rx="4" stroke="#dbfff9" stroke-width="1.9" fill="none"/><rect x="'+(bx-22)+'" y="'+(by-11)+'" width="44" height="22" rx="4" fill="#94f5e4"/><text x="'+bx+'" y="'+(by+4)+'" fill="#041312" font-size="13" text-anchor="middle" font-weight="700">'+p.id+'</text>';
+    }
+    if(lastSVG!==svg){glass.innerHTML=svg;lastSVG=svg}
+ }
+
+ function zoomAt(f,x,y){
+   const v=clamp(magnify*f,.86,7),k=v/magnify;
+   dx=x-(x-dx)*k;dy=y-(y-dy)*k;magnify=v;requestPose()
+ }
+ function pinpoint(x,y){
+   let best=Infinity,hit=null;
+   for(const t of points){
+     const rx=Math.abs(x-t.x),ry=Math.abs(y-t.y);
+     const d=Math.hypot(Math.max(0,rx-t.w/2),Math.max(0,ry-t.h/2));
+     const cost=d*4+Math.hypot(rx/(2+t.w/2),ry/(2+t.h/2));
+     if(d<=7&&cost<best){hit=t.q.id;best=cost}
+   }
+   if(!hit){
+     for(const l of lines)for(let i=1;i<l.path.length;i++){
+       const [a,b]=l.path[i-1],vx=l.path[i][0]-a,vy=l.path[i][1]-b;
+       const t=clamp(((x-a)*vx+(y-b)*vy)/(vx*vx+vy*vy||1),0,1);
+       const d=Math.hypot(x-a-vx*t,y-b-vy*t);
+       if(d<6&&d<best){best=d;hit=l.id}
+     }
+   }
+   return hit
+ }
+ function gestures(el,isRobot){
+   const pts=new Map();let moved=false,span=0;
+   const distance=()=>{const [p,q]=[...pts.values()];return Math.hypot(p.x-q.x,p.y-q.y)};
+   el.onpointerdown=e=>{
+     if(e.button!==0||!on)return;
+     if(!pts.size)moved=false;
+     pts.set(e.pointerId,{x:e.clientX,y:e.clientY,ox:e.clientX,oy:e.clientY});
+     el.setPointerCapture(e.pointerId);
+     if(pts.size>1){moved=true;span=distance()}
+   };
+   el.onpointermove=e=>{
+     const a=pts.get(e.pointerId);
+     if(!a){
+       if(!isRobot&&on&&isBoard()&&e.pointerType==='mouse'){const b=el.getBoundingClientRect();el.style.cursor=pinpoint(e.clientX-b.x,e.clientY-b.y)?'pointer':'grab'}
+       return
+     }
+     const x=e.clientX-a.x,y=e.clientY-a.y;a.x=e.clientX;a.y=e.clientY;
+     if(Math.hypot(a.x-a.ox,a.y-a.oy)>5)moved=true;
+     if(!moved)return;
+     if(pts.size>1){
+       const d=distance(),b=el.getBoundingClientRect(),[p,q]=pts.values();
+       if(!isRobot&&span>1)zoomAt(d/span,(p.x+q.x-b.left-b.right)/2,(p.y+q.y-b.top-b.bottom)/2);
+       span=d;return
+     }
+     if(isRobot){yaw=clamp(yaw+x*.008,-1.25,1.25);pitch=clamp(pitch+y*.006,-.49,.49)}
+     else if(magnify>1.08){dx+=x;dy+=y}
+     else{const lim=isBoard()?.82:PI;pitchB=clamp(pitchB+y*.007,-lim,lim);yawB=clamp(yawB+x*.007,-lim,lim)}
+     requestPose()
+   };
+   el.onpointercancel=el.onlostpointercapture=e=>{pts.delete(e.pointerId)};
+   el.onpointerup=e=>{
+     if(!pts.delete(e.pointerId)||moved||!on)return;
+     const b=el.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
+     if(isRobot){
+       const ray=new T.Raycaster(),v=views[0];
+       if(isBoard()){
+         const insert=inserts[index];let closest=null,distance=Infinity;
+         const s=insert.scale.x*rig92.scale.x*v.robot.scale.x;
+         for(const q of asset.parts){
+           const pt=V(q.x,q.y,q.z).applyMatrix4(insert.matrixWorld);
+           const rx=x-b.width/2-pt.x,ry=y-b.height/2+pt.y;
+           if(Math.abs(rx)>q.w*s*.53+2||Math.abs(ry)>q.h*s*.53+2)continue;
+           const d=Math.hypot(rx/(q.w*s+1),ry/(q.h*s+1));
+           if(d<distance){closest=q.id;distance=d}
+         }
+         if(closest){select(closest);return}
+       }
+       ray.setFromCamera(new T.Vector2(2*x/b.width-1,1-2*y/b.height),v.camera);
+       const key=ray.intersectObjects(v.body.children,true)[0]?.object.userData.key||'';
+       const k=key.replace(/[+-]$/,'');
+       if(k!=='torso'&&keys.includes(k)){step(k,1,sided(k)?key.at(-1):'+');return}
+       if(k==='torso'&&index<3)open(index+1);
+       return
+     }
+     const hit=pinpoint(x,y);
+     if(!hit){select('');return}
+     if(hit===chosen&&magnify<5.9)zoomAt(1.8,x-b.width/2,y-b.height/2);
+     select(hit)
+   }
+ }
+ gestures(board,false);gestures(robotArea,true);
+ board.addEventListener('wheel',e=>{
+    if(!on)return;e.preventDefault();
+    const r=board.getBoundingClientRect();zoomAt(Math.exp(-clamp(e.deltaY*(e.deltaMode?16:1),-180,180)*.0019),e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)
+ },{passive:false});
+ board.onkeydown=e=>{
+   if(['+','=','-','0'].includes(e.key)){e.preventDefault();if(e.key==='0')select('');else zoomAt(e.key==='-'?.8:1.25,0,0)}
+   if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){
+      e.preventDefault();const x=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0,y=e.key==='ArrowUp'?-1:e.key==='ArrowDown'?1:0;
+      if(magnify>1.08){dx-=x*40;dy-=y*40}
+      else{pitchB=clamp(pitchB+.1*y,-.82,.82);yawB=clamp(yawB+.1*x,-.82,.82)}
+      requestPose()
+   }
+ };
+ document.addEventListener('keydown',e=>{
+   if(!on||$('#refs').open||e.target===selector||e.isComposing)return;
+   if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();if(chosen||magnify!==1){select('');board.focus({preventScroll:true})}else $('#restore92').click()}
+ },true);
+ selector.onchange=()=>select(selector.value);
+ $('#prev92').onclick=()=>open(index-1);
+ $('#next92').onclick=()=>open(index+1);
+ $('#restore92').onclick=()=>$('#start89').click();
+ if(window.ResizeObserver)new ResizeObserver(()=>{if(on)requestPose()}).observe(board);
+ return {get on(){return on},sync:syncChest,draw}
+})();
+
 init();
 })();
 </script></body></html>
