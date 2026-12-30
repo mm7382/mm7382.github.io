@@ -667,9 +667,64 @@ nav.controls.reading51 #retry51{color:#ffce97;border-color:#8b704f}
 @media(max-width:650px){
  html:lang(en) #choices36{grid-template-columns:repeat(3,minmax(max-content,1fr));min-width:min-content}
 }
+/* In-place control lesson. The animated links follow the same three parts as the 3D trace. */
+#tabs31 #ai73{color:#86ead4;font-weight:700}
+#tabs31 #ai73[aria-pressed=true]{border-color:#86ead4}
+#lab73:not([hidden]){display:grid;grid-template-columns:1.18fr 1fr;background:linear-gradient(112deg,#112124,#12181d 50%,#1b1926);border-block:1px solid #4c565b;--fresh:#83ead1;--warm:#ffc073;--violet:#c6b1fe;color:#f5f3ef;font-size:14px;line-height:1.5}
+#lab73[hidden]{display:none}
+#lab73>div{min-width:0;padding:14px clamp(14px,2.3vw,36px)}
+#lab73 .remote73{border-left:1px solid #445057}
+#lab73 p{margin:7px 0 0;line-height:1.53;color:#d6dfe4;text-wrap:pretty}
+#lab73 .row73,#lab73 .ops73,#lab73 .measure73{display:flex;align-items:center;gap:10px}
+#lab73 .ops73{margin-top:9px;flex-wrap:wrap;gap:7px}
+#lab73 button{font:inherit;color:inherit;line-height:1.35;padding:7px 11px;border:1px solid #47565e;border-radius:7px;min-height:38px;background:#ffffff05;cursor:pointer}
+#lab73 button:not(:disabled):hover{background:#ffffff15;border-color:#a6d7cf}
+#lab73 button:focus-visible,#lab73 a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#lab73 button:disabled{color:#a7a4b5;cursor:default;border-style:dashed}
+#lab73 #title73{font-size:17px}
+#lab73 #badge73{color:var(--fresh);font-size:13px}
+#lab73 #quit73{margin-left:auto;height:32px;min-height:32px;width:34px;padding:0;font-size:22px}
+#lab73 .chain73{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(13px,1.6vw,28px);margin:11px 0 12px}
+#lab73 .chain73 button{position:relative;overflow:visible;min-width:0;padding:7px 1px;--flow:var(--fresh);color:var(--flow)}
+#lab73 .chain73 button:nth-child(n+3){--flow:var(--warm)}
+#lab73 .chain73 button b,#lab73 .chain73 button small{display:block}
+#lab73 .chain73 small{color:#c5d0d4;font-size:12px}
+#lab73 .chain73 button[aria-pressed=true]{border-color:currentColor;background:#ffffff0b;box-shadow:inset 0 -2px currentColor}
+#lab73 .chain73 button:not(:last-child):after{content:"›";position:absolute;left:100%;width:clamp(13px,1.6vw,28px);top:50%;margin-top:-14px;font-size:22px;line-height:28px;pointer-events:none}
+#lab73 .measure73>div{flex:1;min-width:0;font-variant-numeric:tabular-nums}
+#lab73 #reading73{font-size:14px;color:#e4fffa;font-weight:600}
+#lab73 .track73{height:5px;background:#3f484d;margin:9px 3px 5px 0;position:relative;border-radius:4px}
+#lab73 .track73 i{display:block;background:var(--fresh);height:100%;border-radius:4px}
+#lab73 .track73 u{position:absolute;top:-4px;height:13px;width:3px;background:var(--warm)}
+#lab73 #correct73:not(:disabled){color:#102522;background:var(--fresh);font-weight:750;border-color:transparent}
+#lab73 #learn73:not(:disabled){color:var(--warm);border-color:var(--warm)}
+#lab73 #cloud73{display:flex;align-items:center;gap:8px;flex:1;min-width:0;color:var(--violet);background:none;border:0;padding:2px 0}
+#cloud73 i{flex:1;height:2px;background:repeating-linear-gradient(to right,currentColor 0 7px,transparent 7px 13px)}
+#lab73 #net73{display:flex;align-items:center;gap:7px;border-color:var(--violet);white-space:nowrap}
+#net73 i{display:block;width:25px;background:#675991;border-radius:9px;padding:3px}
+#net73 i:before{content:"";width:10px;height:10px;display:block;background:white;border-radius:50%;margin-left:auto}
+#lab73.off73 #cloud73,#lab73.off73 #net73{color:#ffad99;border-color:#ffad99}
+#lab73.off73 #cloud73 i{background:linear-gradient(90deg,currentColor 40%,transparent 40% 60%,currentColor 60%);position:relative}
+#lab73.off73 #cloud73 i:after{content:"×";position:absolute;inset:-12px 0 auto;font-size:18px}
+#lab73.off73 #net73 i{background:#a74332}
+#lab73.off73 #net73 i:before{margin-left:0}
+#details73{margin-top:8px;font-size:13px}
+#details73 summary{cursor:pointer;color:#c4cbd4}
+#details73 a{color:#a5dced;display:inline-block;margin:6px 14px 0 0;text-decoration:underline}
+#desk:has(#lab73:not([hidden])) #stage{height:clamp(398px,calc(100svh - 370px),721px)}
+@keyframes link73{from{background-position:0}to{background-position:26px}}
+@keyframes pulse73{0%{transform:translateX(-2px);opacity:.48}100%{transform:translateX(2px);opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ #lab73.play73:not(.off73) #cloud73 i{animation:link73 1.35s linear infinite}
+ #lab73.play73:not(.blocked73) .chain73 button:not(:last-child):after{animation:pulse73 .86s linear infinite}
+ #lab73 .track73 i{transition:width .34s}
+}
+@media(max-width:980px){#lab73:not([hidden]){grid-template-columns:1fr}#lab73 .remote73{border:0;border-top:1px solid #404651}#lab73>div{padding:10px 15px}#lab73 .row73{flex-wrap:wrap}#lab73 button{min-height:42px}#lab73 .chain73{margin-block:8px}}
+@media(max-width:760px){#tabs31 button{padding-inline:3px!important;font-size:clamp(12px,3.2vw,14px)!important}#lab73 #title73{font-size:15px}#lab73 #badge73,#lab73 .chain73 small{font-size:11px}#lab73 .chain73 button{font-size:13px}#lab73>div{padding:9px 12px}#lab73 #reading73{font-size:13px}#lab73 button{padding:7px 9px}#lab73 #what73{margin-top:5px}#lab73 .row73{gap:7px}#desk:has(#lab73:not([hidden])) #stage{height:clamp(340px,44svh,509px)}}
+@media(max-width:370px){#tabs31 button{font-size:11px!important}#lab73 .row73{gap:4px}#lab73 .chain73 button{font-size:12px}#lab73 .ops73{gap:5px}#lab73 #badge73{max-width:102px}#lab73 .ops73 button{font-size:12px}}
 </style></head><body>
 <header><a class="brand" href="/" aria-label="Future Lab">FUTURE LAB</a><a class="home" href="optimus.html#guide"></a><nav id="tabs31" aria-label="Optimus">
-<button id="body31" data-mode="body"></button><button id="motion31" data-mode="demo"></button><button id="sensors31" data-mode="sense"></button><button id="wire31" data-mode="wire"></button></nav><button id="sources"></button><button id="lang"></button></header>
+<button id="body31" data-mode="body"></button><button id="motion31" data-mode="demo"></button><button id="sensors31" data-mode="sense"></button><button id="wire31" data-mode="wire"></button><button id="ai73" aria-controls="lab73" aria-expanded="false">AI</button></nav><button id="sources"></button><button id="lang"></button></header>
 <main><div id="desk">
 <div id="stage">
 <div class="pane"><div id="ground34" aria-hidden="true"><i></i><i></i></div><div class="name"><span>FUTURE LAB</span><b>Optimus</b><small id="typeA"></small></div></div>
@@ -684,6 +739,43 @@ nav.controls.reading51 #retry51{color:#ffce97;border-color:#8b704f}
  <button type="button" id="read42" hidden></button><button type="button" id="retry42" hidden></button>
  <button type="button" id="source42" aria-controls="refs" aria-haspopup="dialog" hidden></button>
 </div></div></div>
+<section id="lab73" aria-labelledby="title73" hidden>
+ <div class="loop73">
+  <div class="row73">
+   <strong id="title73"></strong><span id="badge73"></span>
+   <button id="quit73" type="button">×</button>
+  </div>
+  <div class="chain73" role="group">
+   <button data-path73="touch"><b></b><small></small></button>
+   <button data-path73="cpu"><b></b><small></small></button>
+   <button data-path73="pull"><b></b><small></small></button>
+   <button data-path73="force"><b></b><small></small></button>
+  </div>
+  <div class="measure73">
+   <div><span id="reading73"></span><div class="track73" aria-hidden="true"><i></i><u></u></div></div>
+   <button type="button" id="correct73"></button>
+  </div>
+  <p id="what73" role="status"></p>
+ </div>
+ <div class="remote73">
+  <div class="row73">
+   <button type="button" id="cloud73">
+    <svg width="24" height="22" viewBox="0 0 26 22" fill="none" aria-hidden="true"><path d="M7 18a5 5 0 0 1-1-10A7 7 0 0 1 20 8a5 5 0 0 1 0 10Z" stroke="currentColor" stroke-width="1.8"/></svg>
+    <b></b><i aria-hidden="true"></i>
+   </button>
+   <button type="button" id="net73"><i aria-hidden="true"></i><span></span></button>
+  </div>
+  <p id="connection73" role="status"></p>
+  <div class="ops73"><button id="goal73"></button><button id="learn73"></button><button id="reset73"></button></div>
+  <p id="experience73" role="status"></p>
+  <details id="details73"><summary></summary>
+   <p id="transport73"></p><p id="basis73"></p>
+   <a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-5-force-control/" target="_blank" rel="noopener noreferrer"></a>
+   <a href="https://www.physicalintelligence.company/blog/pistar06" target="_blank" rel="noopener noreferrer"></a>
+   <a href="https://github.com/Physical-Intelligence/openpi/blob/main/docs/remote_inference.md" target="_blank" rel="noopener noreferrer"></a>
+  </details>
+ </div>
+</section>
 <section id="experiment33">
  <div class="switch33"><button id="whole37" type="button" hidden></button><button id="fault33" type="button" aria-pressed="false"><svg width="22" height="18" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M0 10h5m14 0h5M8 9l9-7"/><circle cx="6" cy="10" r="2.1"/><circle cx="18" cy="10" r="2.1"/></svg><span></span></button><span id="hint33"></span><button id="heal33" hidden></button></div>
  <div id="diagnosis33" role="status" aria-live="polite" aria-atomic="true"><b id="status33"></b><span id="cause33"></span></div>
@@ -1060,7 +1152,7 @@ function sync(){
  saveView71()
 }
 function saveView71(){
- if(!initializing42){let q=new URLSearchParams();if(home36&&mounted)q.set('lesson','tidy');if(door45&&mounted){q.set('lesson','door');if(showcase?.sample)q.set('gap',showcase.sample);if(highSill45)q.set('sill','high')}if(active36)q.set('system',active36);if(probe35&&screenMode==='sense')q.set('check',probe35.k+(probe35.d==='-'?'-l':'-r'));if(armed33)q.set('lab','fault');if(screenMode!=='body')q.set('mode',screenMode);
+ if(!initializing42){let q=new URLSearchParams();if(home36&&mounted)q.set('lesson','tidy');if(door45&&mounted){q.set('lesson','door');if(showcase?.sample)q.set('gap',showcase.sample);if(highSill45)q.set('sill','high')}if(active36)q.set('system',active36);if(probe35&&screenMode==='sense')q.set('check',probe35.k+(probe35.d==='-'?'-l':'-r'));if(armed33)q.set('lab','fault');else if(grip73.open)q.set('lab','ai');if(screenMode!=='body')q.set('mode',screenMode);
  const extra=screenMode==='sense'&&$('[data-deep][aria-pressed=true]');
  if(extra)q.set('extra',extra.dataset.deep);
  if(extra&&extra.dataset.deep!=='sensor'&&trial72)q.set('trial',trial72);
@@ -2303,6 +2395,122 @@ $$('[data-deep]').forEach(b=>b.onclick=()=>{
  };
  $('#inline31').append(el);$('#dismiss31').hidden=false;rememberPanel71()
 });
+// Local grip experiment. No observations, commands or training examples leave the page.
+const lab73=$('#lab73'),entry73=$('#ai73');
+const freshGrip73=()=>({open:false,online:true,target:6,force:3,start:3,guesses:{4:3,6:3},selected:'touch',message:'intro',previous:3,steps:0});
+let grip73=freshGrip73();
+const routes73={
+ touch:{link:7,part:'finger3',zh:['感測','指腹觸覺','指腹把接觸讀值送回胸腔主控。點下一站，看看主控如何判斷。'],en:['Sense','Fingertip','The fingertip sends a contact reading back to the computer in the chest. Select the next stop to compare it with the target.']},
+ cpu:{link:7,part:'torso0',zh:['回饋','主控電腦','主控比較目標和讀值。太小就收緊，太大就放鬆。回饋能修正當下這一握。'],en:['Compare','Computer','The controller compares the target with the reading. Too low means tighten. Too high means loosen. This corrects the current grasp.']},
+ pull:{link:4,part:'hand0',zh:['控制','手掌收索','主控送出指令，手部驅動器帶動收索機構，改變拉索的張力。'],en:['Control','Winder','The controller signals the hand drive. Its winder changes tendon tension.']},
+ force:{link:5,part:'finger0',zh:['動作','手指拉索','拉索把力傳到手指。指腹再量一次，新的讀值回到主控，形成閉環。'],en:['Act','Tendon','Tendon tension moves the fingers. A fresh touch reading returns to the computer and closes the loop.']},
+ cloud:{link:0,part:'head0'}
+};
+function blocked73(){
+ return [4,5,7].some(i=>lineState33(lessons32[i],'+'))||!!problem33('finger','+',3)||!!problem33('hand','+',0)
+}
+function point73(key){
+ const r=routes73[key];
+ grip73.selected=key;
+ jump32(lessons32[r.link],r.part,-1,'+',false);
+}
+function open73(){
+ if(mounted&&actor?.read().running)playFilm(false);
+ setMode31('body');armed33=false;grip73.open=true;
+ point73(grip73.selected)
+}
+function resetTrial73(goal){
+ const s=grip73;
+ if(!Object.hasOwn(s.guesses,goal))return;
+ s.target=goal;s.start=s.force=s.guesses[goal];s.steps=0
+}
+function adjust73(){
+ const s=grip73;
+ if(blocked73())return;
+ if(s.force===s.target){resetTrial73(s.target);s.message='retry';point73('touch');return}
+ s.previous=s.force;
+ s.force+=clamp(s.target-s.force,-2,2);s.steps++;s.message='adjust';
+ point73('pull')
+}
+function practice73(){
+ const s=grip73;
+ if(blocked73()||s.force!==s.target||s.start===s.target)return;
+ // A toy scalar policy: move the starting estimate halfway toward a successful example.
+ s.previous=s.start;
+ s.guesses[s.target]=s.start+Math.sign(s.target-s.start)*Math.ceil(Math.abs(s.target-s.start)/2);
+ resetTrial73(s.target);s.message='practice';point73('cpu')
+}
+function toggleNetwork73(){
+ grip73.online=!grip73.online;
+ renderGrip73()
+}
+function requestGoal73(){
+ if(!grip73.online||!imageOK33()||!computer33())return;
+ resetTrial73(grip73.target===6?4:6);grip73.message='goal';point73('cpu')
+}
+function renderGrip73(){
+ const s=grip73,z=tr,put=(sel,t)=>{$(sel).textContent=t};
+ entry73.textContent=z('AI 控制','AI control');
+ if(screenMode!=='body'||mounted||active36||probe35||armed33)s.open=false;
+ lab73.hidden=!s.open;
+ entry73.setAttribute('aria-pressed',s.open);entry73.setAttribute('aria-expanded',s.open);
+ if(!s.open)return;
+ $('#body31').setAttribute('aria-pressed','false');
+ // The same piece may be selected from a live signal, body hit or the lesson controls.
+ const activePart=stage&&Object.keys(routes73).find(k=>routes73[k].part===key32());
+ if(activePart&&s.selected!==activePart){s.selected=activePart;s.message='inspect'}
+ if(!activePart)s.message='inspect';
+ const blocked=blocked73(),conn=s.online&&imageOK33()&&computer33(),settled=s.force===s.target;
+ const error=s.target-s.force;
+ lab73.classList.toggle('off73',!conn);lab73.classList.toggle('blocked73',blocked);lab73.classList.toggle('play73',driving);
+ put('#title73',z('握力如何自我調整？','Grip control'));
+ put('#badge73',blocked?z('機身線路中斷','Local fault'):z('● 機身控制中 · 示意','● Local control · Demo'));
+ $('#quit73').ariaLabel=z('結束 AI 教學','Close AI lesson');
+ $('.chain73').ariaLabel=z('點選流向，拆開對應零件','Trace a signal and open the part');
+ for(const b of $$('#lab73 [data-path73]')){
+   const k=b.dataset.path73,r=routes73[k],t=en?r.en:r.zh;
+   b.querySelector('b').textContent=t[0];b.querySelector('small').textContent=t[1];
+   b.setAttribute('aria-pressed',s.selected===k&&key32()===r.part&&stage>0);
+ }
+ const read=z('握力','Grip'),target=z('目標','Target');
+ put('#reading73',read+' '+(blocked?'—':s.force)+'　'+target+' '+s.target+'　'+z('模擬值','Sim.'));
+ $('#lab73 .track73 i').style.width=(blocked?0:s.force*12.5)+'%';
+ $('#lab73 .track73 u').style.left=(s.target*12.5)+'%';
+ put('#correct73',settled?z('再試一次','Try again'):z('修正一次','Adjust once'));
+ $('#correct73').disabled=blocked;
+ const r=routes73[s.selected];
+ let note=s.selected==='cloud'?z('相機影像先進入主控。本例由機身整理物件狀態，再透過網路詢問外部 AI。','Camera images reach the computer. Here it prepares an object description for the remote AI.'):(en?r.en:r.zh)[2];
+ if(s.selected==='cloud'&&!conn)note=z('影像到達機身後，外部推論通道不可用。沒有送出新請求，也沒有收到新指令。','External inference is unavailable. No new request goes out and no new command comes back.');
+ if(s.message==='intro')note=z('點上方流線看零件。指腹讀到 3，目標是 6。按「修正一次」，看主控怎麼調整握力。','Tap the flow to inspect parts. Touch reads 3 against a target of 6. Select Adjust once to follow the correction.');
+ if(s.message==='adjust')note=z('第 '+s.steps+' 次修正，收索機構讓握力從 '+s.previous+' 變成 '+s.force+'。','Correction '+s.steps+' moved the grip from '+s.previous+' to '+s.force+'. ')+(settled?z('已達目標。點「學習後重試」比較起手握力。','Target reached. Try learning from this grasp.'):z('指腹再回報，還差 '+Math.abs(error)+'。','Feedback shows a remaining gap of '+Math.abs(error)+'.'));
+ if(s.message==='practice')note=z('新一輪從 '+s.start+' 開始。'+(settled?'第一次就達到目標。':'再用回饋修正剩下的差距。'),'The next grasp starts at '+s.start+'. '+(settled?'It met the target immediately.':'Use feedback to close the remaining gap.'));
+ if(s.message==='retry')note=z('同一個目標，沿用上次學到的起始值 '+s.start+'。','Same target. The starting estimate is '+s.start+'.');
+ if(s.message==='goal')note=z('主控接受新目標 '+s.target+'，重新試握。接下來由機身依指腹回饋決定用力大小。','The computer accepts a new target of '+s.target+'. Local feedback now adjusts the grip.');
+  if(!activePart&&s.message==='inspect')note=z('目前選取其他零件。點上方任一站，回到右手握力迴路。','Inspecting another part. Select a stop above to return to right-hand grip control.');
+ put('#what73',blocked?z('握力迴路缺少電力或訊號。先在下方接回機身斷線，外部 AI 無法替代指腹感測或馬達。','A local power or signal path is broken. Reconnect it below. Remote AI cannot replace touch or a motor.'):note);
+ put('#cloud73 b',z('外部 AI','Remote AI'));
+ $('#cloud73').ariaLabel=z('查看相機影像如何送往外部 AI','Trace camera input for remote AI');
+ $('#net73').setAttribute('aria-pressed',String(!s.online));
+ put('#net73 span',s.online?z('切斷網路','Disconnect'):z('重新連線','Reconnect'));
+ put('#connection73',!s.online?z('網路已切斷。收不到新目標，機身保留目標 '+s.target+'。'+(blocked?'機身線路也有故障。':'仍可用指腹回饋修正握力。'),'Offline. No new target can arrive. Target '+s.target+' stays local. '+(blocked?'A local fault also needs repair.':'Grip feedback still works.')):!conn?z('網路已連線，機身的影像或主控線路中斷，無法取得新目標。','Online, but the camera or computer path is down. No new target is available.'):z('已連線 · 主控經網路送出物件描述 → 外部 AI 建議握力 → 機身核對後採用。僅模擬通訊。','Online · The computer sends an object description. Remote AI suggests a target. The robot checks it locally. Simulated only.'));
+ $('#goal73').disabled=!conn;
+ put('#goal73',s.target===6?z('請 AI 改抓軟物','Ask AI: soft object'):z('請 AI 改抓硬物','Ask AI: firm object'));
+ put('#learn73',z('學習後重試','Learn & retry'));$('#learn73').disabled=blocked||!settled||s.start===s.target;
+ put('#reset73',z('重設','Reset'));
+ put('#experience73',s.message==='practice'?z('自我學習 · 起手握力 '+s.previous+' → '+s.start+'，初始誤差 '+Math.abs(s.target-s.previous)+' → '+Math.abs(error)+'。這次更新會影響下一握。','Learning · Initial grip '+s.previous+' → '+s.start+'. Starting error '+Math.abs(s.target-s.previous)+' → '+Math.abs(error)+'. The next grasp keeps this change.'):z('自我學習 · 達標後，讓模型從成功經驗更新下一握的起始值。','Learning · Reach the target, then use the successful grasp to improve the next starting estimate.'));
+ put('#details73 summary',z('教學推演與來源 · 非 Tesla 實機規格','Simulation and sources · Not Tesla specifications'));
+ put('#transport73',z('機身程式透過 Wi-Fi 或有線網路連到推論伺服器。以 openpi 為例，用戶端以 WebSocket 傳送觀測資料，伺服器回傳動作。本教學只用兩個預設目標示範，不代表 Optimus 使用這套協定。','A robot can reach an inference server over Wi-Fi or Ethernet. In openpi, a client sends observations over WebSocket and receives actions. Here we simulate two suggested targets. The protocol used by Optimus is unconfirmed.'));
+ put('#basis73',z('本例每次最多修正 2 格。練習時，下一握的起始值向成功值靠近一半，取整數。這是簡化的更新規則。真實訓練可用示範、失敗與人工修正，經測試再部署。本頁沒有訓練神經網路，也不會把資料送往 AI。實機斷網後的行為未知。','Each step changes the grip by up to two units. Practice moves the starting estimate halfway toward a successful result, rounded toward the goal. This is a toy rule. Real training can use demonstrations, failures and corrections before evaluation and deployment. No neural net is trained or data sent to AI here. Actual Optimus offline behavior is unknown.'));
+ $$('#details73 a').forEach((a,i)=>a.textContent=z(['力回饋','從經驗學習','遠端推論'],['Force feedback','Learning from experience','Remote inference'])[i]+' ↗')
+}
+entry73.onclick=()=>{if(grip73.open){grip73.open=false;sync();request()}else open73()};
+$('#quit73').onclick=()=>{grip73.open=false;sync();request();entry73.focus()};
+for(const b of $$('#lab73 [data-path73],#cloud73'))b.onclick=()=>{grip73.message='inspect';point73(b.dataset.path73||'cloud')};
+$('#net73').onclick=toggleNetwork73;
+$('#correct73').onclick=adjust73;
+$('#learn73').onclick=practice73;
+$('#goal73').onclick=requestGoal73;
+$('#reset73').onclick=()=>{grip73=freshGrip73();grip73.open=true;point73('touch')};
 function renderControls31(){
  const status=screenMode==='demo';stageEl.classList.toggle('live',mounted);
  $$('[data-mode]').forEach((b,i)=>{b.textContent=tr(['整機拆解','動作示範','感測器','接線'],['Anatomy','Motion','Sensors','Wiring'])[i];b.setAttribute('aria-pressed',b.dataset.mode===screenMode)});
@@ -2321,7 +2529,7 @@ function renderControls31(){
  $('#more').textContent=screenMode==='wire'?tr('收起接線','Hide wiring'):tr('展開接線','Show wiring');
  if(mounted)$('#tip span').textContent=stage?tr('姿勢已保留 · 播放可繼續','Pose held · Play to resume'):tr('點機身暫停拆解','Tap to pause & open');
  else if(small)$('#tip span').textContent=tr('點機身拆解 · 拖曳旋轉','Tap to open · Drag to orbit');
- sensorDOM();drawNetwork();cableDOM();mechanism31();renderFault33();renderProbe35();showMap36();renderCase39();story36();status37();
+ sensorDOM();drawNetwork();cableDOM();mechanism31();renderFault33();renderProbe35();showMap36();renderCase39();story36();status37();renderGrip73();
 }
 // A manual visit to anatomy may suspend one paused example. Keep only
 // plain data after removing the frame. The parent owns the current faults.
@@ -2340,6 +2548,7 @@ function restoreMotion58(held){
  sampleFilm(true);request();revealPose45(true)
 }
 function setMode31(next,remember=true){
+ grip73.open=false;
  if(next==='body'&&mounted)paused58=remember?remember58():null;
  active36='';
  probe35=null;clear32();
@@ -3659,6 +3868,7 @@ function step(k,n,s,part=Math.max(0,limit(n)-1)){
  sync();request()
 }
 function reset(){
+ grip73=freshGrip73();
  active36='';
  probe35=null;lastHand32='+';filter=-1;focusedEdge=null;cuts33.clear();armed33=false;lastFault33=null;repaired33=false;clear32();
  detailRot=.34;detailElev=.21;detailZoom=1;rot=.28;elev=.045;zoom=1;
@@ -3907,7 +4117,8 @@ async function init(){
    else if(mode==='demo')startFilm();
    else if(direct){sync();request()}
    else if(['sense','wire'].includes(mode))setMode31(mode);else renderControls31();
-   if(active36&&!mounted)fitSystem37();else entry39();
+   if(query.get('lab')==='ai'&&!mounted&&!active36&&!mode&&!armed33)open73();
+   else if(active36&&!mounted)fitSystem37();else entry39();
    if(mode==='sense'&&!returnScene)restorePanel71()
  }catch(e){console.error(e);failed(!gl||prepared42?'unsupported':'missing')}
 }
