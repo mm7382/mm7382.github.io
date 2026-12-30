@@ -1116,8 +1116,58 @@ body[data-pane85="rise"] #desk #joint82 #lines83:empty{display:none}
 body[data-pane85="rise"] #desk #transport31 #joint82 #lines83{margin-top:6px}
 body[data-pane85="action"]:not([data-extra85]) #transport31.door45{padding-bottom:6px}
 
+/* First visit. The existing canvas, rig and lights remain live. */
+#intro89,#actions89,#start89{display:none}
+body[data-first89] header{min-height:0;height:60px;flex-wrap:nowrap;gap:clamp(12px,2.2vw,30px);padding-inline:clamp(16px,4.6vw,80px)}
+body[data-first89] header #tabs31,body[data-first89] #desk>:not(#stage),body[data-first89] #readout,
+body[data-first89] #stage>:is(.pane.b,#tool,#inspect,#tip,#operation31,#circuit31),
+body[data-first89] #stage:after,body[data-first89] #stage .name{display:none!important}
+body[data-first89] #stage{display:block;height:max(475px,calc(100svh - 60px));overflow:hidden;isolation:isolate}
+body[data-first89] #stage>.pane:first-child{position:absolute;inset:0;background-position:center center}
+body[data-first89] #stage>.pane:first-child:before{background:linear-gradient(90deg,#080b11ed,#0a0d13ab 22%,#0f10151a 58%,#0c0f151c),linear-gradient(0deg,#060a11e8,transparent 25%)}
+body[data-first89] #view{mask-image:none;touch-action:none}
+body[data-first89] #intro89{display:block;position:absolute;z-index:3;pointer-events:none;top:41%;left:6%;transform:translateY(-50%);max-width:40%;color:#f9fafc;text-shadow:0 2px 18px #1113188c}
+#intro89 strong{display:block;font:650 clamp(57px,7.2vw,112px)/1.03 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;letter-spacing:-.052em}
+#intro89 p{font-size:clamp(18px,1.7vw,28px);font-weight:600;line-height:1.42;letter-spacing:.015em;margin:17px 0 12px;text-wrap:balance}
+#intro89 small{display:block;color:#ede4d8;font-size:clamp(13px,1.02vw,17px);font-weight:500}
+body[data-first89] #actions89{position:absolute;display:flex;align-items:center;gap:4px;z-index:5;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(720px,90%);background:#10151bf5;border:1px solid #ffffff38;box-shadow:0 10px 30px #0a0c1080;padding:6px;border-radius:16px}
+#actions89 button{display:flex;align-items:center;justify-content:center;gap:12px;min-height:62px;color:#fafbff;flex:1 1 0;border:0;padding:0;border-radius:10px;line-height:1.3;font-size:17px;font-weight:650;letter-spacing:.02em;transition:background .15s}
+#actions89 button:first-child{background:#ffb56b;color:#241405}
+#actions89 button:hover{background:#303944}
+#actions89 button:first-child:hover{background:#ffc58b}
+#actions89 svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+#actions89 button:focus-visible,#start89:focus-visible{outline:3px solid #93e7ef;outline-offset:2px}
+body[data-first89] #markers button[data-id=chest89]{padding:0 13px;color:#fff6e8;background:#181612ed;border:1px solid #ffc88dbd;border-radius:8px;font-size:15px;min-height:44px;white-space:nowrap}
+body[data-first89] #markers button[data-id=chest89]:hover{color:#ffbe77;border-color:currentColor}
+body:not([data-first89]) header>a.home{display:none}
+body:not([data-first89]) header #start89{display:inline-flex;align-items:center;justify-content:center;margin-right:auto;padding:0 6px;white-space:nowrap;color:#ffc88c;font-size:14px;min-height:40px}
+@media(max-width:720px){
+ body[data-first89] header{height:50px;gap:12px;padding-inline:14px}
+ body[data-first89] header :is(.brand,.home,#lang,#sources){font-size:12px;white-space:nowrap}
+ body[data-first89] header .home{margin-right:auto;padding-left:9px}
+ body[data-first89] #stage{height:max(438px,calc(100svh - 50px))}
+ body[data-first89] #stage>.pane:first-child:before{background:linear-gradient(180deg,#0b0e15f5,#151619ba 16%,#0f12172b 38%,#1011141c 68%,#090d14e6)}
+ body[data-first89] #intro89{left:10px;right:10px;top:16px;text-align:center;transform:none;max-width:none}
+ #intro89 strong{font-size:clamp(36px,6svh,52px)}
+ #intro89 p{font-size:16px;margin:5px 0 3px}
+ #intro89 small{font-size:12px}
+ body[data-first89] #actions89{width:calc(100% - 24px);gap:2px;padding:4px;bottom:max(12px,env(safe-area-inset-bottom));border-radius:14px}
+ #actions89 button{flex-direction:column;gap:6px;font-size:14px;min-height:66px;line-height:1.2;letter-spacing:0}
+ #actions89 svg{width:22px;height:22px}
+ body[data-first89] #markers button[data-id=chest89]{font-size:13px;padding:0 9px}
+}
+@media(max-width:370px){body[data-first89] header{padding-inline:8px;gap:7px}body[data-first89] header .brand{font-size:10px}#actions89 button{font-size:12px}}
+@media(max-height:570px) and (orientation:landscape){
+ body[data-first89] header{height:44px}
+ body[data-first89] #stage{height:max(286px,calc(100svh - 44px))}
+ body[data-first89] #intro89{top:37%;left:4%;right:auto;max-width:38%;transform:translateY(-50%);text-align:left}
+ #intro89 strong{font-size:clamp(32px,6vw,55px)}#intro89 p{font-size:14px;margin:6px 0}#intro89 small{font-size:11px}
+ body[data-first89] #actions89{bottom:6px;padding:3px;width:min(560px,94%)}#actions89 button{flex-direction:row;min-height:44px;font-size:14px;gap:7px}
+ #actions89 svg{width:18px;height:18px}
+}
+@media(prefers-reduced-motion:reduce){#actions89 button{transition:none}}
 </style></head><body>
-<header><a class="brand" href="/" aria-label="Future Lab">FUTURE LAB</a><a class="home" href="optimus.html#guide"></a><nav id="tabs31" aria-label="Optimus">
+<header><a class="brand" href="/" aria-label="Future Lab">FUTURE LAB</a><a class="home" href="optimus.html#guide"></a><button id="start89" type="button"></button><nav id="tabs31" aria-label="Optimus">
 <button id="body31" data-mode="body"></button><button id="motion31" data-mode="demo"></button><button id="sensors31" data-mode="sense"></button><button id="wire31" data-mode="wire"></button><button id="ai73" aria-controls="lab73" aria-expanded="false">AI</button><button id="radio75" aria-controls="radioPanel75" aria-pressed="false" disabled>通訊</button></nav><button id="sources"></button><button id="lang"></button></header>
 <main><div id="desk">
 <div id="stage">
@@ -1133,6 +1183,12 @@ body[data-pane85="action"]:not([data-extra85]) #transport31.door45{padding-botto
  <button type="button" id="read42" hidden></button><button type="button" id="retry42" hidden></button>
  <button type="button" id="source42" aria-controls="refs" aria-haspopup="dialog" hidden></button>
 </div></div>
+<div id="intro89"><strong role="heading" aria-level="1">Optimus</strong><p></p><small></small></div>
+<nav id="actions89">
+ <button id="open89"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span></span></button>
+ <button id="play89"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4z"/></svg><span></span></button>
+ <button id="systems89"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="6" rx="1.2"/><rect x="2" y="16" width="6" height="6" rx="1.2"/><rect x="16" y="16" width="6" height="6" rx="1.2"/><path d="M12 8v4M5 16v-4h14v4"/></svg><span></span></button>
+</nav>
 <div id="radioView75" hidden>
  <svg id="rfOverlay" aria-hidden="true">
   <defs><marker id="rfTip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#60effd"/></marker><marker id="rfBack" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#ceadff"/></marker></defs>
@@ -1625,6 +1681,52 @@ function updateNotes(){
  }
 
 }
+// The welcome view uses the normal ray caster and renderer. Deep links skip it.
+let first89=!['mode','part','step','trace','item','side','lab','system','check','lesson','at','extra','trial'].some(k=>query.has(k));
+let film89=false;
+function entry89(on){
+ first89=on;
+ document.body.toggleAttribute('data-first89',on);
+ if(ready){resize();requestPose()}
+}
+function labels89(){
+ $('#start89').textContent=tr('‹ 入口','‹ Start');
+ $('#start89').ariaLabel=tr('回到三個入口','Return to start');
+ $('#intro89 p').textContent=tr('點選部位，拆開看它怎麼動。','Tap a body part to see how it moves.');
+ $('#intro89 small').textContent=tr('Gen 2 外觀參考 · 內部為教學示意','Gen 2 exterior · Illustrative internals');
+ $('#actions89').ariaLabel=tr('開始探索','Start exploring');
+ $('#open89 span').textContent=tr('自由拆解','Disassemble');
+ $('#play89 span').textContent=paused58?tr('回到動作','Resume'):tr('觀看動作','Watch motion');
+ $('#systems89 span').textContent=tr('探索系統','Systems');
+ if(first89)canvas.ariaLabel=tr('點部位拆解，拖曳旋轉。也可按方向鍵旋轉，按 Enter 拆開胸腔。','Tap a body part to open it. Drag or use arrow keys to rotate. Press Enter to open the chest.');
+}
+function begin89(){
+ if(!first89)return;
+ entry89(false);
+ if(!ready&&!initializing42)readIntent51=true;
+ if($('#actions89').contains(document.activeElement)||marks.contains(document.activeElement))canvas.focus({preventScroll:true})
+}
+$('#open89').onclick=()=>step('torso',1,'+');
+$('#play89').onclick=()=>{
+ begin89();film89=!paused58;
+ setMode31('demo')
+};
+$('#systems89').onclick=()=>{
+ begin89();active36='frame';inspect36(system36('frame')[5]);fitSystem37();
+ $('#choices36 [aria-pressed=true]')?.focus({preventScroll:true})
+};
+$('#start89').onclick=()=>{
+ if(mounted&&actor?.read().running)playFilm(false);
+ if(!mounted&&surface31.querySelector('iframe')){surface31.querySelector('iframe').remove();surface31.hidden=true}
+ film89=false;
+ if(mounted||radio75.active||grip73.open||screenMode!=='body'||surface31.querySelector('iframe'))setMode31('body');
+ closeExtras(false);clear32();probe35=null;active36='';filter=-1;focusedEdge=null;
+ timeStart=0;from=mix=0;rot=.28;elev=.045;zoom=1;over='';returnHome35=false;
+ step('torso',0,'+');entry89(true);sync();
+ window.scrollTo({top:0,behavior:'instant'});$('#open89').focus({preventScroll:true})
+};
+// If a phone rotates while the welcome view is open, CSS relays its viewport size via the existing observer.
+entry89(first89);
 function sync(){
  const focus37=retain37();
  checkRoute32();
@@ -1645,7 +1747,7 @@ function sync(){
  $('h1').textContent=sections[zone][2+Number(en)];legends();updateNotes();
  $('#scope').textContent=tr('Future Lab 獨立教學重建。外觀參考 Tesla Optimus Gen 2 影片。胸標、分件接縫與關節護罩由 Future Lab 設計。證據標記對應文字敘述，內部形狀、比例、位置和拆解順序均為推測。配線、流向、運動速度與讀值僅示意工作原理。斷線實驗假設關節馬達與感測器共用支路，指腹觸覺獨立供電。動作暫停是教學設定，實機保護行為未確認。','Independent teaching model based on Tesla Optimus Gen 2 footage. Future Lab designed the chest mark, panel seams and joint covers. Evidence tags refer to the statements. Internal shapes, proportions, placements and assembly order, wiring, speeds and readings are illustrative. This lab assumes a shared supply for a joint and its sensor, with independent tactile power. Motion is held for study. Actual protection logic is unknown.');
  $('#prevPt').ariaLabel=tr('上一件','Previous part');$('#nextPt').ariaLabel=tr('下一件','Next part');$('#spinPart').textContent=tr('轉動特寫','Turn part');
- renderControls31();focus37();
+ renderControls31();labels89();focus37();
  if(!busy.hidden&&busy.dataset.load)notice42(busy.dataset.load);
  saveView71()
 }
@@ -1895,12 +1997,17 @@ function drawPane(v){
  const {robot,body,pin,camera,j,tone,scene,prefix}=v,pw=split(),left=0;
  if(v.on!==zone)equip(v);
  let q=clamp(mix,0,1),t=target(j),top=small?72:lerp(20,83,q),bottom=small?82:W<=1000?98:42;
+ const short89=innerHeight<=570&&innerWidth>innerHeight;
+ if(first89){
+   top=short89?10:small?124:Math.max(24,H*.045);
+   bottom=short89?68:small?Math.max(107,H-$('#actions89').offsetTop+14):Math.max(125,H*.14);
+ }
  let h=H-top-bottom,cy=top+h*.5,wide=pw>430,extra=zone==='finger'||zone==='hand'||zone==='foot'||zone==='wrist';
  let s0=Math.min(h/1326,pw*.76/480),s1=Math.min(h*(armed33||cuts33.size?1:1.045)/1326,pw*(small?.57:.46)/440);
  let scale=lerp(s0,s1,q)*zoom;
  robot.scale.setScalar(scale);robot.rotation.set(elev,rot,0,'YXZ');
  let center=V(0,660,0).lerp(t,q*clamp(zoom*.86,.82,1));if(zoom<=1.2||armed33||cuts33.size)center.set(0,660,0);center.x*=small?.84:.78;
- let cx=lerp(pw*.5,pw*(small?.252:.236),q);robot.position.set(cx-pw*.5,H*.5-cy,0).sub(center.applyEuler(robot.rotation).multiplyScalar(scale));
+ let cx=first89?pw*(small&&!short89?.5:.579):lerp(pw*.5,pw*(small?.252:.236),q);robot.position.set(cx-pw*.5,H*.5-cy,0).sub(center.applyEuler(robot.rotation).multiplyScalar(scale));
  let chosen=regions(zone);
  for(let g of body.children){
   let key=g.children[0].userData.key,hit=key===chosen;
@@ -1924,7 +2031,15 @@ function drawPane(v){
  const ground=$('#ground34');
  ground.style.cssText='transform:translate('+foot.x.toFixed(1)+'px,'+foot.y.toFixed(1)+'px);width:'+(scale*365).toFixed(1)+'px;height:'+Math.max(9,scale*56).toFixed(1)+'px;opacity:'+clamp(1-Math.abs(elev)*1.35,0,1);
 
- if(!stage&&q<.1&&zoom<=1.32&&screenMode!=='sense'){
+ if(first89){
+  if(zoom<1.26&&Math.cos(rot)>.56&&Math.abs(elev)<.6){
+    const p=project(target(0,'torso','+')),end={x:Math.min(pw-(small?48:72),p.x+Math.min(195,pw*.30)),y:p.y+(small?-1:1)*Math.min(49,H*.054)};
+    if(end.x-p.x>65&&p.y>top&&p.y<H-bottom){
+      line(p,end,tone);dot(p,tone,small?4:5);
+      tag('chest89',0,end.x,end.y,tr('胸腔','Chest'),tr('拆開胸腔','Open the chest'),()=>step('torso',1,'+'))
+    }
+  }
+ }else if(!stage&&q<.1&&zoom<=1.32&&screenMode!=='sense'){
   let regs=wide?['head','torso','hand','knee','shoulder','elbow','waist','foot']:['head','torso','hand','knee'];
   for(let i=0;i<regs.length;i++){
    let k=regs[i],ss=i>3?'-':'+',b=project(target(j,k,ss)),x=left+pw*(i>3?.823:.177);
@@ -1937,7 +2052,7 @@ function drawPane(v){
    dot(b,tone,small?2.9:3.7)
   }
  }
- if(j===0&&!stage&&q<.05&&screenMode==='body'&&!grip73.open&&!armed33&&!cuts33.size&&!active36&&!probe35&&zoom<=1.25&&Math.cos(rot)>.3&&pw>156){
+ if(!first89&&j===0&&!stage&&q<.05&&screenMode==='body'&&!grip73.open&&!armed33&&!cuts33.size&&!active36&&!probe35&&zoom<=1.25&&Math.cos(rot)>.3&&pw>156){
    const point=project(V(135,1066,68)),x=pw*(wide?.823:.811),y=wide?H*.218:Math.max(91,H*.227);
    if(point.x>8&&point.x<pw-8&&point.y>62){
     line(point,{x,y},'#ffbd66');dot(point,'#ffbd66',3.4);
@@ -1965,11 +2080,11 @@ function drawPane(v){
    tag('part-'+j+i,j,labelX,labelY,mini?String(i+1):nm,label,()=>choose(i),pick===i||pick<0&&i===slots-1,mini)
   }
  }
- annotate31(project,v,a,top,bottom,pw);
+ if(first89){bodyHits32=[];partCenters32=[]}else annotate31(project,v,a,top,bottom,pw);
  camera.left=-pw*.5;camera.right=pw*.5;camera.top=H*.5;camera.bottom=-H*.5;camera.updateProjectionMatrix();
  gl.setViewport(left,0,pw,H);gl.setScissor(left,0,pw,H);gl.clear();gl.render(scene,camera)
 }
-function split(){return Math.round(W*(small?.55:.57))}
+function split(){return first89?W:Math.round(W*(small?.55:.57))}
 const detail=new T.Scene(),lens=new T.OrthographicCamera(-1,1,1,-1,.1,6500);
 lens.position.z=3000;
 let large=null,detailKey='';
@@ -2019,13 +2134,14 @@ function draw(now){
  raf=0;if(!ready)return;
  if(radio75.active){radio75.frame(now);return}
  if(driving&&lastTick)tick+=Math.min(.11,Math.max(0,(now-lastTick)*.001));lastTick=now;
- if(driving&&!document.hidden&&inView31){if(!posePending&&!timeStart&&nextDraw31>now){request();return}nextDraw31=now+30;request()}
+ if(!first89&&driving&&!document.hidden&&inView31){if(!posePending&&!timeStart&&nextDraw31>now){request();return}nextDraw31=now+30;request()}
  posePending=false;
  if(timeStart){let x=clamp((now-timeStart)/480,0,1);mix=lerp(from,stage,x*x*(3-2*x));if(x>=1){timeStart=0;if(returnHome35){returnHome35=false;step("torso",0,"+")}}else request()}
  wires='';flowPositions.length=0;used.clear();
  if(mounted){if(views[0].on!==zone)equip(views[0]);gl.setScissor(0,0,split(),H);gl.clear()}
  else views.forEach(drawPane);
- drawDetail();
+ if(!first89)drawDetail();
+ else if(previousDial){dialLayer.replaceChildren();previousDial=''}
  paintOverlay();
  for(let id in buttonMap)if(!used.has(id)){
   const b=buttonMap[id];
@@ -3088,7 +3204,7 @@ function startFilm(linked=null,held=null){
    if(linked&&(route32!==linked||!canPair54())){f.remove();surface31.hidden=true;return}
    actor=f.contentWindow.motionLab;if(!actor){f.remove();surface31.hidden=true;$('#tip span').textContent=tr('動作載入失敗，請重試','Motion unavailable · Retry');return}
    screenMode='demo';mounted=true;driving=true;filter=-1;focusedEdge=null;lastRead='';
-   actor.start();actor.trace(flowMask);actor.listen32(onLive32);if(cuts33.size)actor.stop();practice80.send81();
+   actor.start();if(film89&&!cuts33.size&&!held)actor.play();film89=false;actor.trace(flowMask);actor.listen32(onLive32);if(cuts33.size)actor.stop();practice80.send81();
    if(held){restoreMotion58(held);return}
    paused58=null;
    if(linked){enterCup54();return}
@@ -3259,6 +3375,7 @@ function onLive32(r){
 }
 let partCenters32=[];
 function staticPick32(evt){
+ if(first89||anatomyOnly89())return null;
  let b=canvas.getBoundingClientRect(),x=evt.clientX-b.left,y=evt.clientY-b.top;
  if(x>split()||mounted)return null;
  return nearest32(bodyHits32,x,y,evt.pointerType==='touch',partCenters32)
@@ -3279,8 +3396,13 @@ function pathSVG32(e,start,end,bend=0,local=false){
  wires+='<g data-ray="'+e.a+'-'+e.b+'" data-kind="'+e.kind+'"><path d="'+d+'" fill="none" stroke="#050b14ca" stroke-width="'+(tone+2.4)+'"/><path d="'+d+'" fill="none" stroke="'+hue+'" stroke-width="'+tone+'"/><path d="M-5 -3.7L2 0L-5 3.7" fill="none" stroke="'+hue+'" stroke-width="2.1" transform="translate('+x+' '+y+') rotate('+(angle*180/PI)+')"/><circle data-flow-dot="" r="'+(lit?4.2:3.5)+'" fill="'+hue+'" stroke="#0c1822" stroke-width=".8"/></g>';
  bodyHits32.push({points:pts,e,local})
 }
+// In anatomy, the joint owns the touch. Only draw and pick paths for an active lesson or explicit wiring.
+function anatomyOnly89(){
+ return screenMode==='body'&&!route32&&!armed33&&!cuts33.size&&!active36&&!probe35&&!grip73.open&&!practice80.active
+}
 function linksBody32(project,v,a,top,bottom,pw){
  bodyHits32=[];partCenters32=v.pickDisks.map(p=>[p.x,p.y]);
+ if(anatomyOnly89())return;
  for(const {k,d,issue} of impact33){
   const {x,y}=project(target(0,k,d));if(x<2||x>pw-3||y<0||y>H)continue;
   const c=['power','command','pull','cooling'].includes(issue)?'#ff755e':'#ffbf70';
@@ -4384,6 +4506,7 @@ function choose(i,jump=false){
 }
 let returnHome35=false;
 function step(k,n,s,part=Math.max(0,limit(n)-1)){
+ if(first89&&n)begin89();
  // Layer controls work before the slow-load notice. Only initial route setup is automatic.
  if(!ready&&!initializing42)readIntent51=true;
  returnHome35=false;
@@ -4591,6 +4714,7 @@ function saveLocation51(dest,flush=false){
 function flushLocation51(){if(pendingURL51)saveLocation51(pendingURL51,true)}
 retry42.onclick=()=>{flushLocation51();location.reload()};
 read42.onclick=()=>{
+ begin89();
  const target=phase39()?$('#cue39'):!$('#try39').hidden?$('#try39'):sel;
  target.focus({preventScroll:true});
  if(target===sel)sel.closest('nav').scrollIntoView({block:'start',behavior:'instant'});
