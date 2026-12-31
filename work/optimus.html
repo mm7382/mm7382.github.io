@@ -7340,6 +7340,8 @@ function motionPath17(plan,t){
  const W=[99+(T[0]-163)*reach+64*align+dx,-209+(T[1]+147)*spread+62*align+dy,733+134*s(3.05,5.56)-17*align+dz];
  return {cup,W,lift,reach,align}
 }
+// Shoulder comparison uses the same rig and camera. Its static load is independent of the pickup.
+let leverPose104=null;
 function solve16(t){
  const pl=rig17.plan;
  if(!pl.ok)t=min(t,8.54);
@@ -7365,6 +7367,10 @@ function solve16(t){
  const angle=rise?(landing+(1.02-landing)*rise.roll+.39*rise.shift)*(1-rise.stand):basePitch,leanFrame=trunk18(angle);
  if(fx)leanFrame.m=leanFrame.m.map(v=>rx82(v,fx.lean));
  const body=bone16(waistAxis18,add(waistAxis18,offset),leanFrame.m),S=body.at(restS16);
+ if(leverPose104?.drawing){
+   cup=[S[0]+leverPose104.cm/cm17,S[1],S[2]-104];
+   W=add(cup,[-82,-44,0])
+ }
  const swingLeft=.331*swing+(fx?.counter||0);
  const sideRot=rise?(swingLeft+(1.17-swingLeft)*ease16(rise.t,.28,1.74))*(1-rise.stand)+angle*ease16(rise.t,.31,1.67):swingLeft;
  const rot=rise&&(rise.fore||rise.back)?angle+((rise.back?1.48:1.22)*ease16(fault82.age,.1,1.8))*(1-rise.stand):sideRot,cs=cos(rot),sn=sin(rot),hinge=[-3,149,1033];
@@ -7534,6 +7540,11 @@ function poseAvatar16(p){
  avatar16.changed=true
 }
 function camera16(){
+ if(leverPose104?.drawing){
+   const p=focus23=add(motion16.pose.S,[141,0,-8]);
+   scale=min(w/725,(h-12)/647);
+   cx=w*.5-dot(p,right)*scale;cy=h*.5+dot(p,up)*scale;return
+ }
  if(rig17.drag&&rig17.drag.moved){({cx,cy,scale}=rig17.drag);return}
  if(rig17.top){scale=min((h-77)/644,w/835)*mag;const p=focus23=[327,-163,873];cx=w*.5-dot(p,right)*scale;cy=h*.52+dot(p,up)*scale;return}
  const zoom=motion16.focus;
@@ -8598,6 +8609,49 @@ function walkingPins21(gait){
  }
 }
 function draw16(){
+ const lesson=leverPose104;
+ if(!lesson)return paintRig104();
+ // Do not seek, replace or re-plan the paused user's pickup. The measurement exists for this draw only.
+ const m=motion16,pose=m.pose,time=m.t,plan=rig17.plan,top=rig17.top,view=[yaw,tilt,mag];
+ try{
+  lesson.drawing=true;
+  yaw=PI/2;tilt=0;mag=1;rig17.top=false;rig17.plan=lesson.plan;m.t=14;
+  m.pose=lesson.pose??(lesson.pose=solve16(m.t));
+  paintRig104()
+ }finally{
+  lesson.drawing=false;
+  m.pose=pose;m.t=time;rig17.plan=plan;rig17.top=top;[yaw,tilt,mag]=view
+ }
+}
+function measure104({S,cup}){
+ const [x,y]=project(S),[u,v]=project(cup),size=clamp(w/43,12,17);
+ const a=Math.max(28,y-132*scale),end=Math.min(h-22,v+167*scale);
+ const cyan='#90f5e9',gold='#ffb369';
+ const span=hypot(cup[0]-S[0],cup[1]-S[1])*cm17;
+ ctx.save();ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=2;
+ const segment=(x1,y1,x2,y2,c)=>{ctx.strokeStyle=c;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()};
+ const badge=(s,x,y,c)=>{
+  ctx.font='700 '+size+'px system-ui, sans-serif';ctx.textBaseline='middle';ctx.textAlign='center';
+  const box=ctx.measureText(s).width+18;
+  x=clamp(x,box/2+4,w-4-box/2);
+  ctx.fillStyle='rgba(8,19,27,.94)';ctx.beginPath();ctx.roundRect(x-box/2,y-size*.94,box,size*1.88,5);ctx.fill();
+  ctx.fillStyle=c;ctx.fillText(s,x,y+1)
+ };
+ ctx.shadowColor='#09131b';ctx.shadowBlur=4;
+ ctx.setLineDash([4,5]);segment(x,y,x,a,cyan);segment(u,v,u,a,gold);ctx.setLineDash([]);
+ segment(x,a,u,a,cyan);for(const px of [x,u])segment(px,a-6,px,a+6,cyan);
+ for(const [xx,yy,col] of [[x,y,cyan],[u,v,gold]]){
+  ctx.strokeStyle=col;ctx.fillStyle='#10252b';ctx.beginPath();ctx.arc(xx,yy,7,0,2*PI);ctx.fill();ctx.stroke();
+  ctx.fillStyle=col;ctx.beginPath();ctx.arc(xx,yy,2.5,0,2*PI);ctx.fill()
+ }
+ ctx.lineWidth=3;segment(u,v+8,u,end,gold);
+ for(const i of [-1,1])segment(u,end,u+i*7,end-10,gold);
+ badge(Math.round(span)+' cm',(u+x)/2,a,cyan);
+ badge(leverPose104.en?'Shoulder':'肩關節',x-52,y,cyan);
+ badge(leverPose104.en?'Weight  9.81 N':'重力  9.81 N',u,Math.min(h-19,end+21),gold);
+ ctx.restore()
+}
+function paintRig104(){
  if(engine16===undefined)engine16=renderer16();
  if(engine16?.gl.isContextLost())engine16=null;
  if(!motion16.pose)motion16.pose=solve16(motion16.t);
@@ -8607,6 +8661,7 @@ function draw16(){
  const bitmap=engine16?engine16.run(scene16):software16(scene16);
  ctx.setTransform(pix,0,0,pix,0,0);ctx.clearRect(0,0,w,h);
  if(!engine16){factoryLite23(ctx);grounding21(ctx,mod16.pose)}ctx.drawImage(bitmap,0,0,w,h);
+ if(leverPose104?.drawing){measure104(motion16.pose);dirty=false;return}
  orbitCopy23();
  placeTags();dirty=false
 }
@@ -9731,7 +9786,7 @@ const phases=['完整外觀','打開外殼','移出驅動端','拆出傳動端',
 function refreshPins(){
  overZone=0;overKey=null;pins.replaceChildren();hot=[];
  const addTag=(key,name,ev)=>{
-   const b=button(name,()=>{if(region)choose(+key);else openPart(key,mod16.on&&fault82&&isArm(key)?fault82.d:mod16.on&&isLeg(key)?legSide45(key):mod16.on&&drive81.watch?-1:side)},pins);b.dataset.key=key;
+   const b=button(name,()=>{if(region)choose(+key);else tapPart106(key,mod16.on&&fault82&&isArm(key)?fault82.d:mod16.on&&isLeg(key)?legSide45(key):mod16.on&&drive81.watch?-1:side)},pins);b.dataset.key=key;
    b.dataset.num=(botNames.indexOf(key)+1).toString().padStart(2,'0');
    b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')onHoverA(region?+key+1:botNames.indexOf(key)+1)});
    b.addEventListener('pointerleave',()=>onHoverA(0));
@@ -10069,6 +10124,29 @@ function choose(i){
  if(i===sel&&l<4&&i<=Math.ceil(l)&&!inBay()){showStep(min(4,Math.floor(l+.01)+1));return}
  showStep(max(i,l),i)
 }
+// Only a direct pick in the cup lesson can request the linked inspection.
+let armTap106=null;
+function joints106(p,d){
+ return d===1?[p.other.map.shoulder.at(reflect85(restS16)),p.other.points.elbow,p.other.map.wrist.at(reflect85(restW16))]:[p.S,p.E,p.W]
+}
+// In side views a wire or the opposite shoulder can lie under a joint.
+// Prefer only its small centre, measured at pointer-down before the pose moves.
+function nearJoint106(x,y,touch){
+ if(!armTap106||region||!mod16.on||!mod16.pose||fault82||doorTask45||tidyTask36)return;
+ let best=touch?10:7,hit;
+ for(const d of [-1,1]){
+  const joints=joints106(mod16.pose,d);
+  for(let i=0;i<2;i++){
+   const a=project(joints[i]),dist=hypot(a[0]-x,a[1]-y);
+   if(dist<best){hit=[i?'elbow':'shoulder',d];best=dist}
+  }
+ }
+ return hit
+}
+function tapPart106(k,d=side){
+ if(!region&&mod16.on&&!fault82&&!doorTask45&&!tidyTask36&&(k==='shoulder'||k==='elbow')&&armTap106?.(k,d))return;
+ openPart(k,d)
+}
 function openPart(k,d=side,at=1){
  if(!areas.includes(k))return;
  if(mod16.on){setOrbit23(false);mod16.run=false;mod16.last=0;overZone=0}
@@ -10239,6 +10317,7 @@ screen.addEventListener('pointerdown',e=>{
  down={id:e.pointerId,x:e.clientX,y:e.clientY,a:yaw,b:tilt,moved:false};
  const r=screen.getBoundingClientRect();
  const x=e.clientX-r.left,y=e.clientY-r.top;
+ down.joint106=nearJoint106(x,y,e.pointerType==='touch');
  if(mod16.on&&mod16.run){down.hit=pickAt(x,y);down.clock=mod16.t;down.rev=mod16.returning}
  if(traceCB32&&!(fault82&&!region&&activePins83(mod16.pose).some(({a})=>hypot(x-a[0],y-a[1])<10)))down.line32=nearest32(liveLines32,x,y,e.pointerType==='touch',targets.map(v=>v[1]));
  if(!region&&hitCup17(x,y)){
@@ -10267,9 +10346,10 @@ for(let name of ['pointerup','pointercancel','lostpointercapture'])screen.addEve
  if(end17(e,name!=='pointerup')){down=null;screen.style.cursor='grab';return}
  if(cupResume&&!mod16.run&&!region&&!down.hit){toggle16();down=null;return}
  let tap=!down.moved&&name==='pointerup',first=down.hit,pressed=down;down=null;if(!tap)return;
- if((first||pressed.line32)&&pressed.clock!==undefined&&pressed.rev===mod16.returning&&mod16.run&&abs(mod16.t-pressed.clock)<.45){
+ if((first||pressed.line32||pressed.joint106)&&pressed.clock!==undefined&&pressed.rev===mod16.returning&&mod16.run&&abs(mod16.t-pressed.clock)<.45){
    yaw=pressed.a;tilt=pressed.b;mod16.run=false;mod16.last=0;updateTime16(pressed.clock,true)
  }
+ if(pressed.joint106&&armTap106?.(...pressed.joint106))return;
  if(pressed.line32&&traceCB32){traceCB32(pressed.line32);return}
  let r=screen.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,q=first??pickAt(x,y);
  const st=tween?tween.to:level;
@@ -10293,14 +10373,14 @@ for(let name of ['pointerup','pointercancel','lostpointercapture'])screen.addEve
  }
  if(abs(q)>32){
    const name=botNames[abs(q)-33],which=q<0?1:-1;
-   if(name===region&&side===which)choose(round(st));else openPart(name,which);return
+   if(name===region&&side===which)choose(round(st));else tapPart106(name,which);return
  }
  if(q){
    if(region)choose(q-1);
-   else openPart(botNames[abs(q)-1],q<0?1:-1)
+   else tapPart106(botNames[abs(q)-1],q<0?1:-1)
  }else{
    let hit=targets.map(t=>[t[0],hypot(t[1][0]-x,t[1][1]-y)]).filter(t=>t[1]<17).sort((a,b)=>a[1]-b[1])[0];
-   if(hit){if(region)choose(+hit[0]);else openPart(hit[0])}
+   if(hit){if(region)choose(+hit[0]);else tapPart106(hit[0])}
  }
 });
 screen.addEventListener('pointerleave',()=>onHoverA(0));
@@ -10449,6 +10529,40 @@ if(window.parent!==window && new URLSearchParams(location.search).get('surface')
  }
  const stop=()=>{setOrbit23(false);if(mod16.run){mod16.run=false;mod16.last=0;updateTime16(mod16.t,true);requestA()}};
  window.motionLab={
+ listenArm106(fn){armTap106=fn},
+ armPose106(d=-1){
+   const p=mod16.pose;if(!p)return null;
+   const [S,E,W]=joints106(p,d);
+   const a=unit(sub(E,S)),b=unit(sub(W,E));
+   const rad=Math.acos(clamp(dot(a,b),-1,1)),upper=Math.atan2(a[0],-a[2]);
+   return {rad,upper,shoulder:project(S),elbow:project(E),time:toTime21(mod16.t)}
+ },
+ inspectTime106(seconds,d){
+  if(!mod16.on||region||fault82||!Number.isFinite(seconds))return null;
+  mod16.run=false;mod16.last=0;
+  updateTime16(fromTime21(clamp(seconds,0,toTime21(rig17.plan.ok?D16:8.54))));requestA();
+  return this.armPose106(d)
+ },
+ endArm106(saved,pose,resume){
+  this.restore58(saved,{...pose,region:''});
+  // Continue from the exact stored simulation tick, even on the last fraction of a second.
+  mod16.last=0;
+  mod16.run=!!(resume&&pace81()&&(mod16.returning||rig17.plan.ok&&mod16.t<D16));
+  setOrbit23(!!(mod16.run&&pose.orbit));requestA()
+ },
+ lever(cm,en){
+  if(cm&&(!mod16.on||region||doorTask45||tidyTask36||fault82||rig17.drag||![20,50].includes(cm)))return false;
+  const ui=[pins,ink,cupHandle17];
+  if(cm){
+   stop();
+   const saved=leverPose104?.saved||ui.map(node=>node.style.visibility);
+   leverPose104={cm,en,saved,plan:plan17(336,-168,300,0)};
+   for(const node of ui)node.style.visibility='hidden'
+  }else if(leverPose104){
+   ui.forEach((node,i)=>node.style.visibility=leverPose104.saved[i]);leverPose104=null
+  }
+  requestA();return true
+ },
  drive81(next){
   const d=drive81;
   const ratio=[10,20,40].includes(next.ratio)?next.ratio:20;

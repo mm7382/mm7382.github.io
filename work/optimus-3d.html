@@ -446,6 +446,9 @@ header .home{margin-right:0}#sources{margin-left:auto}
 #evidence37{border-bottom:1px solid #404953;margin:0 0 14px;padding:0 0 10px}
 #evidence37 p{margin-bottom:3px;line-height:1.65}
 #evidence37 strong{font-size:14px}
+#evidence37 [data-evidence-part]{border-top:1px solid #404953;margin-top:10px;padding-top:12px}
+#evidence37 [data-evidence-part] strong{color:#fff}
+#evidence37 [data-evidence-part] a{display:block;line-height:1.5;padding-block:7px;overflow-wrap:anywhere}
 #refs #close{position:sticky;top:0;background:#141b24;line-height:38px}
 @media(max-width:600px){#refs{padding:16px}#refs h2{font-size:19px;line-height:1.45}#evidence37{font-size:15px}}
 
@@ -1284,6 +1287,265 @@ body[data-chest92] #stage #view{filter:drop-shadow(1px 12px 11px #0005)}
 #hint92 span{margin-right:.48em}
 @media(max-width:440px){#hint92{font-size:11.5px}#hint92 span{margin-right:.14em}}
 
+/* Keep the evidence link separate from the status and let Feedback fit as a word. */
+@media (min-width:761px){
+ #stage.open:not(.live):not(.learning80) #operation31{margin-top:12px}
+}
+@media (max-width:760px){
+ #stage.open:not(.live) #operation31{top:78px}
+ html:lang(en) #cables31 .run31{grid-template-columns:minmax(0,1fr) max(56px,29%) minmax(0,1fr)}
+ html:lang(en) #path35{grid-template-columns:1fr max(70px,19%) minmax(62px,1fr) max(48px,15%) 1fr}
+}
+
+/* Voice direction lives on the same renderer as anatomy. Only the active lesson changes the stage. */
+#desk #map36 .hear103,#desk #sense31 .hear103,#readout .hear103{background:#12313a;color:#a5f2e8;border:1px solid #538c8d;border-radius:6px;min-height:42px;padding:6px 12px;font-size:14px;line-height:1.3;cursor:pointer;white-space:nowrap}
+#readout .hear103{margin:0 0 12px}
+#desk #sense31 .hear103{margin-right:6px;float:left}
+body[data-listen103] :is(#tabs31,#sources,.home,#readout,#ground34),body[data-listen103] #desk>:not(#stage,#acLesson103),body[data-listen103] #desk #stage>:not(.pane,#view,#listen103,#busy),body[data-listen103] #stage .pane.b,body[data-listen103] #stage .name,body[data-listen103] #stage:before,body[data-listen103] #stage:after{display:none!important}
+body[data-listen103] header{height:56px!important;min-height:0!important;display:flex!important;gap:16px}
+body[data-listen103] .brand{margin-right:auto}
+body[data-listen103] main{display:block!important;min-height:0!important;width:100%;max-width:none;padding:0}
+body[data-listen103] #desk{display:grid!important;grid-template-columns:minmax(0,1fr) clamp(362px,34vw,495px);padding:0;margin:0;width:100%;background:#101820}
+body[data-listen103] #desk #stage{display:block!important;height:calc(100svh - 56px)!important;min-height:550px;max-height:1080px;position:relative;min-width:0;border:0}
+body[data-listen103] #stage>.pane:first-child{display:block;position:absolute;inset:0;width:100%;height:100%;background-size:cover;background-position:16% center;background-color:#171c22;background-blend-mode:normal}
+body[data-listen103] #stage>.pane:first-child:before{background:#0f12184d}
+body[data-listen103] #desk #stage #view{width:100%!important;height:100%!important;inset:0!important;display:block!important;mask-image:none;pointer-events:none}
+#listen103{position:absolute;z-index:7;inset:0;isolation:isolate;--aqua:#91f3ea;--amber:#ffd28c}
+#listen103 button,#acLesson103 button{cursor:pointer;font:inherit;font-weight:650;line-height:1.22;min-height:44px;border-radius:7px}
+#listen103 button{border:1px solid #929ba2;background:#0d161fef;padding:9px 14px;color:#f9fafb}
+#acTop103,#acFoot103{display:flex;align-items:center;gap:10px;position:absolute;right:4%;left:4%;z-index:2}
+#acTop103{top:4%;justify-content:space-between}
+#acTop103 span{color:#faf6ec;font:600 12px ui-monospace,monospace;letter-spacing:.08em;text-shadow:0 1px 3px #000}
+#acFoot103{bottom:4%;justify-content:space-between}
+#listen103 #acFoot103 button{min-width:108px}
+#listen103 #acBack103{background:#101820dc}
+#listen103 #acTop103 span{font-size:11px;letter-spacing:.09em}
+#listen103 .person103 svg{pointer-events:none}
+#listen103 .person103[aria-pressed=true] .hair{fill:#29666e}
+#listen103 .person103[aria-pressed=true] .voice{stroke-width:4}
+#echo103 #acTicks103{fill:none;stroke:#e7f4ef;stroke-width:1.7}
+#listen103 #echo103 path{stroke-linecap:round}
+#listen103 #acFoot103 button[aria-pressed=true]{color:#ffd28c;border-color:#ffd28c;background:#34291d}
+
+#listen103 .person103{position:absolute;top:42%;width:clamp(100px,16%,147px);transform:translateY(-50%);padding:12px 4px 15px;background:#0f1720f2;border-color:#bdc7cc;font-size:clamp(14px,1.25vw,18px)}
+#personL103{left:5%}#personR103{right:5%}
+.person103 svg{display:block;width:76%;margin:0 auto 8px;overflow:visible}
+.person103 .bust{fill:currentColor}.person103 .hair{fill:#577483}
+.person103 .voice{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;opacity:.4}
+#listen103 button:is(:hover,[aria-pressed=true]):not(#acFace103){color:var(--aqua);border-color:var(--aqua);background:#103339}
+#listen103 .person103[aria-pressed=true] .voice{opacity:1}
+#listen103 #acFace103{position:absolute;background:transparent;border:none;transform:translate(-50%,-50%);padding:0;cursor:zoom-in}
+#echo103{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none}
+#echo103>g{color:#dbdedf}
+#echo103>g path{stroke:currentColor;stroke-width:1.8;stroke-dasharray:5 5}
+#echo103>g circle{fill:currentColor}
+#echo103>g circle:nth-of-type(2){fill:#0b1e26;stroke:currentColor;stroke-width:2}
+#arc103{stroke:#eaf1f5bf;stroke-width:1.5}
+#turn103,#eye103{stroke-width:4;stroke-linecap:round;stroke:var(--amber)}
+#eye103{stroke:var(--aqua);stroke-width:3}
+#acLesson103{border-left:1px solid #36434d;color:#e4ecf0;font-size:16px;line-height:1.5;align-self:center;padding:clamp(24px,2.8vw,48px);min-width:0;overflow-wrap:anywhere}
+#acLesson103 small{color:#ffcd90;letter-spacing:.04em;font-weight:650}
+#acLesson103 h2{margin:.4em 0 0;font-size:clamp(25px,2.1vw,33px);line-height:1.27;color:#f9fafb;text-wrap:balance}
+#acLesson103 p{margin:8px 0 14px;color:#ced9df}
+#acLesson103 #message103{min-height:3em;color:#a8f2e7}
+#meter103{border-block:1px solid #364853;padding:15px 0 12px}
+.acRow,.ear103,#angles103{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.acRow{margin-bottom:8px;font-size:15px}.acRow b{color:#a5efe5}
+.ear103{font-size:14px;min-height:32px;color:#c3cfd5}.ear103 b{text-align:right;width:6.3em;font:600 13px ui-monospace,monospace}
+.ear103 span{width:4.7em}.ear103 svg{height:28px;flex:1;min-width:0;stroke:#506373}
+.ear103 svg g{stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+#angles103{padding:15px 0 6px}
+#angles103 div{flex:1;font-size:14px;line-height:1.5;color:#ccd9e2}
+#angles103 b{display:block;color:#f5f7f9;font-size:clamp(20px,1.8vw,27px);font-variant-numeric:tabular-nums}
+#angles103 div:nth-child(2) b{color:#91f3ea}#angles103 div:last-child b{color:#ffd28c}
+#acLesson103 #acWhy103{font-size:14px;min-height:3em}
+#acOpen103{border:0;width:100%;color:#10222a;background:#99ede5;padding:12px}
+#acOpen103:hover{background:#c1fff7}
+#about103{color:#c1ced6;font-size:14px;margin-top:10px}
+#about103 summary{cursor:pointer;padding:9px 0;min-height:40px}
+#about103 a{color:#a5eeeb;text-decoration:underline;text-underline-offset:4px;display:inline-block;padding:7px 0}
+@media(max-width:925px){
+ body[data-listen103] header{height:48px!important}
+ body[data-listen103] #desk{display:block!important}
+ body[data-listen103] #desk #stage{height:clamp(294px,43svh,480px)!important;min-height:0}
+ #acTop103{top:10px}#acTop103 span{font-size:10px}
+ #listen103 #acFoot103 button{min-width:0;padding:9px 12px;font-size:13px}
+ #acFoot103{bottom:10px;left:3%;right:3%}#listen103 button{font-size:14px;padding:8px 12px}
+ #listen103 .person103{top:44%;width:clamp(74px,21%,110px);font-size:13px;padding:8px 2px 10px}
+ #personL103{left:3%}#personR103{right:3%}.person103 svg{width:69%;margin-bottom:3px}
+ #acLesson103{padding:16px clamp(16px,5vw,45px) 22px;font-size:15px;border:0}
+ #acLesson103 h2{font-size:22px;margin-top:4px}
+ #acLesson103 #message103{min-height:0;margin:5px 0 11px}
+ #meter103{padding:9px 0}.acRow{margin:0 0 4px}
+ #angles103{padding:9px 0 0}#acLesson103 #acWhy103{min-height:0;margin:4px 0 10px}
+ #desk #sense31 .hear103{margin-bottom:4px;float:none}
+ #listen103 #acTop103 span{font-size:10px}
+ @media(max-height:640px) and (orientation:landscape){body[data-listen103] #desk #stage{height:76svh!important}}
+}
+
+/* Compare one cause on the existing pickup stage, without adding another control row. */
+#transport31 #try104{color:#a0f2e7;border-color:#4a877e;min-height:44px}
+#try104[hidden],#lever104[hidden]{display:none!important}
+#transport31 .example36:has(#try104:not([hidden])){flex-wrap:wrap;gap:5px}
+#transport31 .example36:has(#try104:not([hidden])) #demoName36{flex:1 0 100%}
+#transport31 .example36:has(#try104:not([hidden])) button{flex:1 1 auto}
+body[data-lever104] :is(#tabs31,#sources,.home,#readout,#ground34),body[data-lever104] #desk>:not(#stage),body[data-lever104] #desk #stage>:not(#left31,#lever104,#busy),body[data-lever104] #stage:after{display:none!important}
+body[data-lever104] header{height:56px!important;min-height:0!important;display:flex!important;gap:14px}
+body[data-lever104] .brand{margin-right:auto}
+body[data-lever104] main,body[data-lever104] #desk{display:block!important;min-height:0!important;width:100%;max-width:none;margin:0;padding:0}
+body[data-lever104] #desk #stage{display:grid!important;grid-template-columns:minmax(0,1fr) clamp(376px,36vw,545px);min-height:max(600px,100svh - 56px)!important;height:auto!important;max-height:none!important;background:#101820}
+body[data-lever104] #stage #left31{display:block!important;width:100%!important;height:auto!important;position:relative!important;inset:auto!important;grid-column:1;grid-row:1;pointer-events:none}
+#lever104{position:relative;grid-column:2;grid-row:1;z-index:4;align-self:center;display:grid;gap:16px;padding:clamp(20px,2.5vw,44px);color:#f2f6fa;line-height:1.5;font-size:15px;background:#101820}
+#lever104 h2{font-size:clamp(24px,2vw,32px);letter-spacing:-.02em;line-height:1.28;margin:5px 0 8px;text-wrap:balance}
+#lever104 p{margin:0;color:#c8d3dc}
+#lever104 small,#lever104 a{color:#95e9dd}
+#lever104 small{font-weight:700;letter-spacing:.06em}
+#lever104 .pair104{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#lever104 button{font:inherit;font-weight:650;border:1px solid #49626e;color:#daeaee;padding:10px 6px;border-radius:8px;min-height:46px;background:#162530;cursor:pointer;line-height:1.35;white-space:normal}
+#lever104 [aria-pressed=true]{background:#92e9dd;color:#07171f;border-color:#92e9dd}
+#lever104 button:hover,#lever104 #arm104{border-color:#95e9dd;color:#95e9dd}
+#lever104 button[aria-pressed=true]:hover{color:#07171f}
+#lever104 :focus-visible{outline:3px solid #ffbc75;outline-offset:3px}
+#lever104 .data104{border-block:1px solid #34434e;padding:16px 0;display:grid;gap:12px}
+#lever104 .level104{display:grid;align-items:center;gap:12px;grid-template-columns:auto 1fr max-content;font-variant-numeric:tabular-nums;color:#abbdc8;font-size:14px}
+#lever104 .level104 i{border-radius:1px;height:7px;background:linear-gradient(90deg,#789298 var(--span),#273642 var(--span))}
+#lever104 .level104.active{color:#fff}
+#lever104 .level104.active i{background:linear-gradient(90deg,#ffb369 var(--span),#273642 var(--span))}
+#lever104 #now104{font-weight:650;color:#ffbf82}
+#lever104 summary{padding-block:6px;cursor:pointer;color:#b4d5dc}
+#lever104 details{font-size:14px}
+#lever104 details p{margin:6px 0 10px}
+#lever104 details a{display:inline-block;padding-block:5px;margin-right:14px;text-decoration:underline}
+@media(max-width:790px){
+ body[data-lever104] #desk #stage{display:block!important;min-height:0!important}
+ body[data-lever104] #stage #left31{height:clamp(260px,39svh,430px)!important}
+ #lever104{font-size:14px;padding:16px 18px;gap:10px}
+ #lever104 .data104{padding:10px 0;gap:9px}
+ #lever104 h2{font-size:22px;margin:4px 0 6px}
+ #lever104 .pair104{gap:7px}
+ #lever104 #now104{font-size:clamp(12px,3.5vw,15px)}
+ #lever104 details summary{padding-block:9px}
+ body[data-lever104] #brand{min-width:0}
+}
+/* Keep the selected shoulder or elbow under the material study. */
+#flexOpen105[hidden],#sleeve105[hidden],#lesson105[hidden],#sleeve105 button[hidden]{display:none!important}
+#stage #flexOpen105{position:absolute;left:calc(var(--split)*.5);transform:translateX(-50%);bottom:6px;z-index:6;min-height:42px;font:650 14px/1.25 system-ui;color:#a4f4e3;background:#102a31f5;border:1px solid #6bcdbd;border-radius:7px;padding:8px 14px;cursor:pointer;white-space:nowrap}
+#desk #stage #flexOpen105:not([hidden]){display:block!important}
+#stage:has(#flexOpen105:not([hidden])) #tip{display:none!important}
+body[data-flex105] :is(#tabs31,#sources,.home,#readout,#ground34),body[data-flex105] #desk>:not(#stage,#lesson105),body[data-flex105] #desk #stage>:not(.pane,#view,#sleeve105,#busy),body[data-flex105] #stage .pane.b,body[data-flex105] #stage .name,body[data-flex105] #stage:before,body[data-flex105] #stage:after{display:none!important}
+body[data-flex105] header{height:54px!important;min-height:0!important;display:flex!important;gap:12px}
+body[data-flex105] main{display:block!important;width:100%;max-width:none;min-height:0!important;padding:0}
+body[data-flex105] #desk{display:grid!important;grid-template-columns:minmax(0,1fr) clamp(373px,34vw,505px);padding:0;margin:0;width:100%;background:#101820;align-items:stretch}
+body[data-flex105] #desk #stage{display:block!important;height:calc(100svh - 54px)!important;min-height:570px;max-height:1150px;position:relative;min-width:0;border:0}
+body[data-flex105] #stage>.pane:first-child{display:block;position:absolute;inset:0;width:100%;height:100%;background-size:cover;background-position:16% center;background-color:#171c22;background-blend-mode:normal}
+body[data-flex105] #stage>.pane:first-child:before{background:radial-gradient(ellipse at 48% 44%,#161f2663,#11171eab 60%,#0a1118ed)}
+body[data-flex105] #desk #stage #view{width:100%!important;height:100%!important;inset:0!important;display:block!important;mask-image:none;pointer-events:none;filter:drop-shadow(2px 10px 9px #0005)}
+#sleeve105{position:absolute;inset:0;z-index:7;touch-action:pan-y;cursor:grab;user-select:none}
+#sleeve105 #guides105{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:#b6cfda;stroke-width:1.35;filter:drop-shadow(0 1px 1px #000)}
+#guides105 circle{fill:#0d1923;stroke-width:2}#guides105 g.active{stroke:#ffc380;stroke-width:2}
+#sleeve105 button,#lesson105 button{font:650 15px/1.26 system-ui;min-height:45px;padding:9px 14px;border:1px solid #566976;border-radius:7px;color:#eff5fa;background:#13222cef;cursor:pointer}
+#sleeve105 button{position:absolute}
+#sleeve105 .tap105{transform:translateY(-50%);background:#121d25f5;box-shadow:0 3px 7px #090e124f}
+#sleeve105 .tap105[aria-pressed=true]{background:#37281d;color:#ffce93;border-color:#ffb668}
+#sleeve105 #angle105{position:absolute;left:5%;top:24px;color:#efeee6;font:650 13px ui-monospace,monospace;letter-spacing:.08em}
+#sleeve105 #fold105{top:14px;right:5%;color:#90eddf;border-color:#538d89}
+#lesson105{align-self:center;color:#ecf4f7;display:grid;gap:20px;line-height:1.55;padding:26px clamp(19px,2.35vw,40px);font-size:16px}
+#lesson105 h2{font-size:clamp(24px,2.1vw,33px);line-height:1.3;margin:6px 0 0;text-wrap:balance}
+#lesson105 small,#lesson105 a{color:#97e8de;font-weight:650}
+#lesson105 small{letter-spacing:.05em;font-size:13px}
+#lesson105 p{margin:0;color:#d7e2e9}
+#lesson105 .pose105,#lesson105 .return105{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#lesson105 .pose105 button[aria-pressed=true]{background:#8ae6d9;color:#0b2128;border-color:#8ae6d9}
+#lesson105 #explain105{padding:15px 0;border-block:1px solid #334550}
+#explain105 b{color:#ffbd76;font-size:17px}
+#lesson105 #explain105 p{margin-top:5px}
+#lesson105 #hint105{font-size:14px;color:#adc1cd}
+#lesson105 #return105{color:#9ae7df;border-color:#65a59e}
+#lesson105 details{font-size:14px}#lesson105 summary{cursor:pointer;padding:10px 0;color:#b6cbd6}
+#lesson105 details p{padding:6px 0}#lesson105 a{text-decoration:underline;text-underline-offset:3px}
+#lesson105 button:hover,#sleeve105 button:hover{border-color:#9eede4}
+#lesson105 :focus-visible,#sleeve105 :focus-visible,#flexOpen105:focus-visible{outline:3px solid #ffc286;outline-offset:3px}
+@media(max-width:800px){
+ body[data-flex105] #desk{display:block!important}
+ body[data-flex105] #desk #stage{height:clamp(327px,47svh,540px)!important;min-height:0}
+ #stage #flexOpen105{font-size:12px;min-height:44px;padding:6px 9px;bottom:3px}
+ #lesson105{padding:14px 17px;gap:10px;font-size:14px}
+ #lesson105 h2{font-size:21px;margin:3px 0 0}
+ #lesson105 small{font-size:11px}
+ #lesson105 #explain105{padding:9px 0}
+ #lesson105 #explain105 p{margin-top:2px}
+ #lesson105 #explain105 b{font-size:15px}
+ #lesson105 #hint105{font-size:12px}
+ #sleeve105 button,#lesson105 button{font-size:13px;min-height:44px;padding:6px 9px}
+ #sleeve105 #angle105{left:3%;top:20px;font-size:11px}
+ #sleeve105 #fold105{top:7px;right:3%}
+}
+/* Motion and the local cross-section share a viewport and the same paused pose. */
+#inspect106[hidden],#arm106[hidden],#armGo106[hidden]{display:none!important}
+#desk #context85 #armGo106{color:#98e9df;border-color:#59958e}
+body[data-link106] :is(#tabs31,#sources,.home,#readout,#ground34),body[data-link106] #desk>:not(#stage,#arm106),body[data-link106] #desk #stage>:not(#left31,#view,#inspect106,#busy),body[data-link106] #stage:before,body[data-link106] #stage:after{display:none!important}
+body[data-link106] header{height:54px!important;min-height:0!important;display:flex!important;align-items:center;gap:16px}
+body[data-link106] main,body[data-link106] #desk{display:block!important;min-height:0!important;width:100%;max-width:none;margin:0;padding:0;background:#0e161e}
+body[data-link106] #desk #stage{display:block!important;--edge106:48%;height:clamp(380px,calc(100svh - 301px),950px)!important;min-height:0!important;max-height:none!important;position:relative;background:radial-gradient(ellipse at 74% 51%,#28394a 0%,#111c26 43%,#0b121a 70%)}
+body[data-link106] #desk #stage #left31{width:var(--edge106)!important;height:100%!important;position:absolute!important;inset:0 auto 0 0!important;display:block!important;z-index:3;pointer-events:none}
+body[data-link106] #desk #stage #view{display:block!important;width:100%!important;height:100%!important;inset:0!important;mask-image:none;pointer-events:none}
+#inspect106{position:absolute;inset:0 0 0 var(--edge106);z-index:5;border-left:1px solid #3c515d;pointer-events:none;isolation:isolate;overflow:hidden}
+#pose106{display:flex;align-items:center;position:absolute;top:15px;left:21px;right:21px;color:#b8cbd6;justify-content:space-between;font-size:13px;gap:4px}
+#pose106 strong{font-variant-numeric:tabular-nums;letter-spacing:.03em;font-size:18px;color:#9aece1}
+#pick106{pointer-events:auto;cursor:pointer;position:absolute;inset:0;display:flex;justify-content:center;align-items:end;font:600 13px system-ui;background:none;border:none;padding:0 0 13px;color:#d4e0e6;touch-action:pan-y}
+#pick106 span{border-bottom:1px solid #e5aa68;padding-bottom:3px}
+#point106{width:19px;height:19px;position:absolute;transform:translate(-50%,-50%);border:1.5px solid #ffd39c;box-shadow:0 0 0 5px #edb2623d,0 0 8px #040b0e;pointer-events:none;border-radius:50%;background:transparent}
+#arm106{color:#eaf0f4;font:15px/1.5 system-ui;display:grid;gap:13px;max-width:1380px;margin:auto;padding:17px clamp(18px,3vw,60px) 10px}
+#arm106 small{font-weight:650;color:#9be6dc}
+#arm106 h2{font-size:23px;line-height:1.3;margin:4px 0 0;letter-spacing:-.01em}
+#arm106 p{margin:0;color:#ccdae3}
+#arm106 button{cursor:pointer;min-height:45px;background:#15242f;color:#e7f2f6;border:1px solid #435964;border-radius:7px;font:650 14px/1.25 system-ui;padding:8px 14px}
+#arm106 button:hover{border-color:#87dbd5}
+#arm106 :focus-visible,#pick106:focus-visible{outline:3px solid #ffc276;outline-offset:-3px}
+#examine106{display:grid;grid-template-columns:minmax(178px,1fr) minmax(240px,1.65fr) minmax(330px,2fr) auto;align-items:center;gap:22px}
+#layers106{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+#layers106 button{padding-inline:4px}
+#layers106 button[aria-pressed=true]{border-color:#e1a66e;background:#35291f;color:#ffcb8b}
+#layers106 i{display:block;text-align:center;font:600 11px/1.4 ui-monospace,monospace;opacity:.77;margin-bottom:2px}
+#arm106 #next106{background:#153133;border-color:#6bafa9;color:#a5f6e7}
+#arm106 #resume106{background:#9be9de;border-color:#9be9de;color:#08171e;font-weight:750}
+#track106{display:grid;grid-template-columns:auto 1fr auto auto auto;gap:15px;align-items:center;padding-top:14px;border-top:1px solid #344551}
+#timeline106{margin:0;width:100%;min-width:0;accent-color:#8bdcd2;height:39px;cursor:pointer}
+#stamp106{min-width:54px;font-weight:600;font-variant-numeric:tabular-nums;font-size:14px}
+#about106{color:#a9bec8;font-size:13px}#about106 summary{cursor:pointer;padding:6px 0}
+#about106 a{display:inline-block;padding:8px 16px 8px 0;color:#9bddda;text-decoration:underline}
+@media(max-width:1060px){
+ #examine106{grid-template-columns:1fr auto;gap:10px 18px}
+ #heading106{grid-column:1;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+ #cause106{grid-column:1;grid-row:2}
+ #layers106{grid-row:1;grid-column:2;width:302px}
+ #arm106 #next106{grid-row:2;grid-column:2}
+ body[data-link106] #desk #stage{height:clamp(325px,calc(100svh - 351px),800px)!important}
+}
+@media(max-width:730px){
+ body[data-link106] header{height:46px!important}
+ body[data-link106] #desk #stage{height:clamp(276px,45svh,490px)!important;--edge106:47%}
+ #pose106{top:10px;left:9px;right:9px;font-size:11px}
+ #pose106 strong{font-size:14px}#pick106{padding-bottom:8px;font-size:11px}
+ #arm106{padding:11px 13px 13px;gap:9px;font-size:14px}
+ #arm106 button{padding:7px 9px;font-size:13px}
+ #examine106{grid-template-columns:1fr auto;gap:8px}
+ #heading106{display:block;grid-column:1;grid-row:1}
+ #arm106 h2{font-size:19px;margin-top:1px}
+ #arm106 #next106{grid-row:1;grid-column:2}
+ #cause106{grid-column:1/-1;grid-row:2;line-height:1.45}
+ #layers106{width:100%;grid-column:1/-1;grid-row:3}
+ #layers106 button{padding:5px 1px}#layers106 i{margin:0;font-size:10px}
+ #track106{grid-template-columns:auto minmax(0,1fr) auto;gap:7px;padding-top:8px}
+ #arm106 #preview106{padding-inline:7px}
+ #parts106{grid-row:2;grid-column:1}
+ #resume106{grid-column:2/-1;grid-row:2}
+ #about106{font-size:12px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ body[data-link106] #desk #stage{height:245px!important}
+ #arm106{padding-block:8px}
+}
 </style><script src="optimus-board.js?v=92"></script></head><body>
 <header><a class="brand" href="/" aria-label="Future Lab">FUTURE LAB</a><a class="home" href="optimus.html#guide"></a><button id="start89" type="button"></button><nav id="tabs31" aria-label="Optimus">
 <button id="body31" data-mode="body"></button><button id="motion31" data-mode="demo"></button><button id="sensors31" data-mode="sense"></button><button id="wire31" data-mode="wire"></button><button id="ai73" aria-controls="lab73" aria-expanded="false">AI</button><button id="radio75" aria-controls="radioPanel75" aria-pressed="false" disabled>通訊</button></nav><button id="sources"></button><button id="lang"></button></header>
@@ -1293,10 +1555,29 @@ body[data-chest92] #stage #view{filter:drop-shadow(1px 12px 11px #0005)}
 <div class="pane b"><div class="name"><span id="partGroup"></span><b id="partName"></b><small><button type="button" id="typeB" aria-controls="refs" aria-haspopup="dialog"></button></small></div></div>
 <canvas id="view" tabindex="0"></canvas><svg id="wire" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg><div id="markers"></div>
 <div id="left31" hidden><div id="waiting31" role="status"></div></div>
+<section id="lever104" hidden aria-labelledby="question104">
+ <div><small id="topic104"></small><h2 id="question104"></h2><p id="assume104"></p></div>
+ <div class="pair104" role="group" aria-labelledby="question104">
+  <button id="near104" type="button"></button>
+  <button id="far104" type="button"></button>
+ </div>
+ <div class="data104">
+  <p id="now104" role="status" aria-atomic="true"></p>
+  <div class="level104" id="level20"><span>20 cm</span><i></i><b></b></div>
+  <div class="level104" id="level50"><span>50 cm</span><i></i><b></b></div>
+  <p id="why104"></p>
+ </div>
+ <div class="pair104"><button type="button" id="back104"></button><button type="button" id="arm104"></button></div>
+ <details><summary id="limit104"></summary><p id="units104"></p><p id="spec104"></p>
+ <a href="https://x2-aimdk.agibot.com/en/latest/about_agibot_X2/robot_specifications.html" target="_blank" rel="noopener">AGIBOT X2 ↗</a>
+ <a href="https://www.unitree.com/g1/" target="_blank" rel="noopener">Unitree G1 ↗</a>
+ <a href="https://www.agibot.com/news/newsroom/agibot-unveils-nora-an-advanced-ai-powered-hyper-vb4epx" target="_blank" rel="noopener">NORA ↗</a></details>
+</section>
 <div id="badge31" hidden><i></i><span></span></div>
 <div id="operation31"></div><div id="circuit31"><div id="cables31"></div></div>
 <div id="tool"><button id="turn"></button><button id="minus" class="zoom">−</button><button id="plus" class="zoom">+</button><button id="reset">↺</button></div>
-<div id="inspect"><button id="prevPt" aria-label="Previous">‹</button><button id="local31"></button><button id="spinPart"></button><button id="nextPt" aria-label="Next">›</button></div><div id="tip"><span></span></div><div id="busy"><div>
+<div id="inspect"><button id="prevPt" aria-label="Previous">‹</button><button id="local31"></button><button id="spinPart"></button><button id="nextPt" aria-label="Next">›</button></div><div id="tip"><span></span></div>
+<button type="button" id="flexOpen105" hidden aria-controls="sleeve105 lesson105"></button><div id="busy"><div>
  <div role="status" aria-atomic="true"><strong id="loading42">載入 Optimus　/　Loading 3D model…</strong><p id="loadInfo42" hidden></p></div>
  <button type="button" id="read42" hidden></button><button type="button" id="retry42" hidden></button>
  <button type="button" id="source42" aria-controls="refs" aria-haspopup="dialog" hidden></button>
@@ -1323,6 +1604,42 @@ body[data-chest92] #stage #view{filter:drop-shadow(1px 12px 11px #0005)}
   </div>
   <nav id="nav92"><button id="prev92"></button><button id="next92"></button><button id="restore92"></button></nav>
 </section>
+<div id="inspect106" hidden>
+ <div id="pose106"><span></span><strong></strong></div>
+ <button type="button" id="pick106"><span></span></button>
+ <span id="point106" aria-hidden="true"></span>
+</div>
+<div id="sleeve105" hidden>
+ <svg id="guides105" aria-hidden="true"><g><path/><circle r="4"/></g><g><path/><circle r="4"/></g><g><path/><circle r="4"/></g><g><path/><circle r="4"/></g></svg>
+ <button id="fold105" type="button"></button>
+ <span id="angle105" aria-hidden="true"></span>
+ <button class="tap105" type="button" data-layer105="0" aria-controls="explain105"></button>
+ <button class="tap105" type="button" data-layer105="1" aria-controls="explain105"></button>
+ <button class="tap105" type="button" data-layer105="2" aria-controls="explain105"></button>
+ <button class="tap105" type="button" data-layer105="3" aria-controls="explain105"></button>
+</div>
+<div id="listen103" hidden>
+ <div id="acTop103"><button id="acBack103" type="button"></button><span>FUTURE LAB　/　AUDIO</span></div>
+ <svg id="echo103" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path id="arc103"/><path id="acTicks103"/><path id="eye103"/><path id="turn103"/>
+  <g id="signalL103"><path/><circle r="5"/><circle r="9"/><circle r="3.6"/></g>
+  <g id="signalR103"><path/><circle r="5"/><circle r="9"/><circle r="3.6"/></g>
+ </svg>
+ <button type="button" id="personL103" class="person103" aria-pressed="false">
+   <svg viewBox="0 0 80 72" aria-hidden="true"><g >
+    <path class="bust" d="M7 63Q9 49 23 45L26 37Q17 29 17 20A15 15 0 0 1 47 19L48 22L53 29L48 30L47 37Q46 41 38 40L38 46Q52 50 55 63Z"/>
+    <path class="hair" d="M18 29Q9 13 22 7Q45 -1 47 16Q41 24 30 24Q29 34 33 45L13 49Q19 42 18 29Z"/>
+    <path class="voice" d="M57 25Q61 29 57 33M63 20Q71 29 63 38M69 15Q81 29 69 43"/>
+   </g></svg><span></span></button>
+ <button type="button" id="personR103" class="person103" aria-pressed="false">
+   <svg viewBox="0 0 80 72" aria-hidden="true"><g transform="translate(80 0) scale(-1 1)">
+    <path class="bust" d="M7 63Q9 49 23 45L26 37Q17 29 17 20A15 15 0 0 1 47 19L48 22L53 29L48 30L47 37Q46 41 38 40L38 46Q52 50 55 63Z"/>
+    <path class="hair" d="M24 35Q14 31 17 18Q18 5 33 5Q44 5 47 16Q36 14 32 21L32 28L28 24Q22 25 27 32Z"/>
+    <path class="voice" d="M57 25Q61 29 57 33M63 20Q71 29 63 38M69 15Q81 29 69 43"/>
+   </g></svg><span></span></button>
+ <button type="button" id="acFace103"></button>
+ <div id="acFoot103"><button type="button" id="acBoth103" aria-pressed="false"></button><button type="button" id="acCenter103"></button></div>
+</div>
 <div id="radioView75" hidden>
  <svg id="rfOverlay" aria-hidden="true">
   <defs><marker id="rfTip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#60effd"/></marker><marker id="rfBack" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#ceadff"/></marker></defs>
@@ -1336,6 +1653,47 @@ body[data-chest92] #stage #view{filter:drop-shadow(1px 12px 11px #0005)}
  <div id="rfSteps"><button id="rfPrev">‹</button><div id="rfLayers"></div><button id="rfNext">›</button></div>
 </div>
 </div>
+<section id="arm106" hidden aria-labelledby="which106">
+ <div id="examine106">
+  <div id="heading106"><small id="which106"></small><h2 id="name106"></h2></div>
+  <p id="cause106" aria-live="polite" aria-atomic="true"></p>
+  <div id="layers106" role="group" aria-labelledby="which106"><button type="button" data-slice106="0"><i>01</i><span></span></button><button type="button" data-slice106="1"><i>02</i><span></span></button><button type="button" data-slice106="2"><i>03</i><span></span></button><button type="button" data-slice106="3"><i>04</i><span></span></button></div>
+  <button id="next106" type="button"></button>
+ </div>
+ <div id="track106">
+  <button id="preview106" type="button"></button>
+  <input id="timeline106" type="range" min="0" step=".01">
+  <output id="stamp106" for="timeline106"></output>
+  <button type="button" id="parts106"></button>
+  <button type="button" id="resume106"></button>
+ </div>
+ <details id="about106"><summary></summary><p></p><a href="https://www.agibot.com/news/newsroom/agibot-unveils-nora-an-advanced-ai-powered-hyper-vb4epx" target="_blank" rel="noopener">AGIBOT NORA ↗</a><a href="https://www.1x.tech/discover/neo-home-robot" target="_blank" rel="noopener">1X NEO ↗</a><a href="https://support.fftai.com/en/gr3/getting-started/general-information" target="_blank" rel="noopener">Fourier GR-3 ↗</a></details>
+</section>
+<section id="lesson105" hidden aria-labelledby="why105">
+ <div><small id="kicker105"></small><h2 id="why105"></h2></div>
+ <div class="pose105" role="group" aria-labelledby="why105"><button type="button" id="straight105"></button><button type="button" id="bend105"></button></div>
+ <div id="explain105" aria-live="polite" aria-atomic="true"><b></b><p></p></div>
+ <p id="hint105"></p>
+ <div class="return105"><button type="button" id="return105"></button><button type="button" id="assemble105"></button></div>
+ <details id="about105"><summary></summary>
+ <p><a target="_blank" rel="noopener" href="https://www.agibot.com/news/newsroom/agibot-unveils-nora-an-advanced-ai-powered-hyper-vb4epx">AGIBOT NORA ↗</a> <span></span></p>
+ <p><a target="_blank" rel="noopener" href="https://www.1x.tech/discover/neo-home-robot">1X NEO ↗</a> <span></span></p>
+ <p><a target="_blank" rel="noopener" href="https://support.fftai.com/en/gr3/getting-started/general-information">Fourier GR-3 ↗</a> <span></span></p>
+ <p id="scope105"></p></details>
+</section>
+<section id="acLesson103" hidden aria-labelledby="question103">
+ <small id="acScope103"></small><h2 id="question103"></h2>
+ <p id="message103" role="status" aria-atomic="true"></p>
+ <div id="meter103">
+  <div class="acRow"><strong id="acTime103"></strong><b id="lag103"></b></div>
+  <div id="earL103" class="ear103"><span></span><svg aria-hidden="true" viewBox="0 0 180 30" preserveAspectRatio="none"><path d="M0 15H180"/><g><path d="M0 15V9M4 15v6M8 15V4M12 15v13M16 15V2M20 15v8M24 15V8M28 15v4M32 15v-2"/></g></svg><b></b></div>
+  <div id="earR103" class="ear103"><span></span><svg aria-hidden="true" viewBox="0 0 180 30" preserveAspectRatio="none"><path d="M0 15H180"/><g><path d="M0 15V9M4 15v6M8 15V4M12 15v13M16 15V2M20 15v8M24 15V8M28 15v4M32 15v-2"/></g></svg><b></b></div>
+ </div>
+ <div id="angles103"><div><span></span><b></b></div><div><span></span><b></b></div><div><span></span><b></b></div></div>
+ <p id="acWhy103"></p>
+ <button type="button" id="acOpen103"></button>
+ <details id="about103"><summary></summary><p></p><p></p><p></p><a href="https://www.agibot.com/news/newsroom/agibot-unveils-nora-an-advanced-ai-powered-hyper-vb4epx" target="_blank" rel="noopener noreferrer">AGIBOT · NORA ↗</a>　<a href="https://people.csail.mit.edu/swshon/pdf/shon_2012_localization.pdf#page=2" target="_blank" rel="noopener noreferrer">Shon et al. · TDOA ↗</a>　<a href="https://www.youtube.com/watch?v=Qm3megUZt6s&amp;t=378s" target="_blank" rel="noopener noreferrer">YouTube · 06:18 ↗</a></details>
+</section>
 <section id="radioPanel75" aria-labelledby="rfTitle" hidden>
  <div id="rfTop"><h2 id="rfTitle"></h2><button id="rfExit"></button></div>
  <div id="rfLink">
@@ -1439,7 +1797,7 @@ body[data-chest92] #stage #view{filter:drop-shadow(1px 12px 11px #0005)}
 </section>
 <section id="map36" aria-labelledby="mapName36" hidden>
  <div class="mapBar36"><button id="byPart36"></button><nav id="choices36" aria-label="系統 / Systems"></nav></div>
- <div class="desc36"><strong id="mapName36"></strong><span id="mapStatus36"></span><span id="mapNote36"></span></div>
+ <div class="desc36"><strong id="mapName36"></strong><span id="mapStatus36"></span><button type="button" id="acMap103" class="hear103" aria-controls="listen103" hidden></button><span id="mapNote36"></span></div>
  <div class="row36"><div id="devices36"></div><button id="check36"></button></div>
  <div id="links36"></div><p id="lesson36" role="status"></p>
 </section>
@@ -1466,7 +1824,7 @@ body[data-chest92] #stage #view{filter:drop-shadow(1px 12px 11px #0005)}
  <button type="button" id="fault85" data-pane85="fault"></button>
  <button type="button" id="look85" data-pane85="look"></button>
 </nav>
-<div id="context85" hidden><button id="wire85" type="button"></button><button id="rejoin85" type="button"></button></div>
+<div id="context85" hidden><button id="armGo106" type="button" hidden></button><button id="wire85" type="button"></button><button id="rejoin85" type="button"></button></div>
 <button id="details85" aria-expanded="false" type="button" hidden></button>
 <button id="halt85" type="button" hidden></button>
 <section id="motion81" hidden aria-label="動作連動 / Motion controls">
@@ -1510,17 +1868,17 @@ body[data-chest92] #stage #view{filter:drop-shadow(1px 12px 11px #0005)}
  <div id="note46" role="status" aria-atomic="true"><div><strong></strong><span></span><b></b></div><p></p></div>
 </div>
 </section>
-<div class="example36"><span id="demoName36"></span><button id="zoom36" hidden></button><button id="switch36"></button><button id="door45"></button></div>
+<div class="example36"><span id="demoName36"></span><button id="zoom36" hidden></button><button id="try104" type="button" hidden></button><button id="switch36"></button><button id="door45"></button></div>
 <div id="doorLab45" hidden>
 <div id="sill45" role="group"><span></span><button id="low45"></button><button id="high45"></button></div>
 <div id="weights45"><span></span><button id="loadL45"><b></b> <span></span></button><button id="loadR45"><b></b> <span></span></button></div>
 </div>
 <div id="tidy36" hidden><div id="beats36"></div><p id="beatNote36"></p></div>
 <div id="cup31" hidden><label><span></span><input type="range" min="0" max="450" value="300" step="10" id="water31"></label><output id="ml31"></output><button id="far31"></button><button id="center31"></button><button id="focus31"></button><output id="grip31"></output></div></div>
-<div id="sense31" hidden><div id="chips31"></div><div id="measure31"></div></div>
+<div id="sense31" hidden><button type="button" id="acSensor103" class="hear103" aria-controls="listen103" hidden></button><div id="chips31"></div><div id="measure31"></div></div>
 <nav class="controls"><select id="zone"></select><select id="part51" hidden></select><button type="button" id="proof51" aria-haspopup="dialog" aria-controls="refs" hidden></button><button type="button" id="retry51" hidden></button><div id="steps"></div><button id="advance"></button></nav>
 </div><section id="readout" aria-live="polite"><div class="topic"><h1></h1><div id="legend"></div></div>
-<div class="facts"><article id="A" class="note" style="--tone:var(--a)"></article><article id="B" class="note" style="--tone:var(--b)"></article></div>
+<button type="button" id="acHead103" class="hear103" aria-controls="listen103" hidden></button><div class="facts"><article id="A" class="note" style="--tone:var(--a)"></article><article id="B" class="note" style="--tone:var(--b)"></article></div>
 <div id="board31" hidden><div class="bar31"><h2 id="net31"></h2><div id="filters31"></div></div><div id="terminals31"></div><p id="wireNote31"></p></div>
 <div id="pathway"><span id="flowTitle"></span><div id="flow"></div><button id="more"></button></div><p id="scope"></p>
 <div id="advanced31" hidden><div id="opt31"><button data-deep="sensor"></button><button data-deep="field"></button><button data-deep="person"></button><button id="dismiss31" hidden>×</button></div><div id="inline31"></div></div></section></main>
@@ -1696,6 +2054,58 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const T=THREE, V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z), G=()=>new T.Group(),PI=Math.PI;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),lerp=(x,y,t)=>x*(1-t)+y*t;
 const query=new URLSearchParams(location.search);
+// A playing URL intentionally omits its time. On a history return that rebuilds
+// the document, resume paused in this same tab and entry only. No shared URL data.
+let inspectionView100=null,radioGrip101=null;
+if(self===top){
+ const key95=window.navigation?.currentEntry?.key,slot95='futurelab:optimus:playingEntry';
+ if(key95){
+   try{
+     const raw=sessionStorage.getItem(slot95);
+     if(raw){
+       sessionStorage.removeItem(slot95);
+       const point=JSON.parse(raw);
+       if(point.key===key95&&performance.getEntriesByType('navigation')[0]?.type==='reload'){
+         inspectionView100=point.view;
+         if(query.get('lab')==='radio')radioGrip101=point.radio
+       }
+       if(performance.getEntriesByType('navigation')[0]?.type==='back_forward'&&
+          point.key===key95&&query.get('mode')==='demo'&&!query.has('at')&&
+          Number.isFinite(point.time)&&point.time>0)query.set('at',String(point.time))
+     }
+   }catch{}
+   // A page marked cacheable on exit can still be evicted. Consume the marker
+   // here on a cache hit, or above on a new document after a cache miss.
+   window.addEventListener('pageshow',event=>{
+     if(!event.persisted)return;
+     try{
+       if(JSON.parse(sessionStorage.getItem(slot95))?.key===key95)sessionStorage.removeItem(slot95)
+     }catch{}
+   });
+   window.addEventListener('pagehide',()=>{
+     // Only the accepted local grip survives reload. Never replay an in-flight request.
+     if(radio75.active){
+       const {target,force,guesses,steps}=grip73;
+       try{sessionStorage.setItem(slot95,JSON.stringify({key:key95,radio:{target,force,guesses,steps}}))}catch{}
+       return
+     }
+     if(!mounted||screenMode!=='demo'||armed33||cuts33.size||route32)return;
+     const r=actor?.read();
+     // A paused cutaway already has a time and selection in its link. Keep the
+     // most recent drag only for a reload of this entry, never in a shared URL.
+     if(stage){
+       if(!r?.region||r.running||r.fault82)return;
+       const {yaw,tilt,mag}=actor.capture58();
+       const {task,region,side,layer,sel,time}=r;
+       const view={task,region,side,layer,sel,time,yaw,tilt,mag};
+       try{sessionStorage.setItem(slot95,JSON.stringify({key:key95,view}))}catch{}
+       return
+     }
+     if(!r?.running||!(r.time>0))return;
+     try{sessionStorage.setItem(slot95,JSON.stringify({key:key95,time:+r.time.toFixed(3)}))}catch{}
+   })
+ }
+}
 let en=query.get('lang')==='en',tr=(z,e)=>en?e:z;
 let zone=Object.keys(sections).includes(query.get('part'))?query.get('part'):'torso',stage=clamp(parseInt(query.get('step'))||0,0,3),side=query.get('side')==='l'?'-':'+',pick=clamp((parseInt(query.get('item'))||1)-1,0,3);
 const tinges=['#ffb066','#7bdfea'],sym=['●','◆','△'],keys=Object.keys(sections);
@@ -1850,6 +2260,8 @@ $('#systems89').onclick=()=>{
  $('#choices36 [aria-pressed=true]')?.focus({preventScroll:true})
 };
 $('#start89').onclick=()=>{
+ linkedArm106.leave('entry');sleeve105.leave('entry');lever104.leave('entry');
+ if(voice103.active)voice103.leave('entry');
  if(mounted&&actor?.read().running)playFilm(false);
  if(!mounted&&surface31.querySelector('iframe')){surface31.querySelector('iframe').remove();surface31.hidden=true}
  film89=false;
@@ -1881,19 +2293,87 @@ function sync(){
  $('h1').textContent=sections[zone][2+Number(en)];legends();updateNotes();
  $('#scope').textContent=tr('Future Lab 獨立教學重建。外觀參考 Tesla Optimus Gen 2 影片。胸標、分件接縫與關節護罩由 Future Lab 設計。證據標記對應文字敘述，內部形狀、比例、位置和拆解順序均為推測。配線、流向、運動速度與讀值僅示意工作原理。斷線實驗假設關節馬達與感測器共用支路，指腹觸覺獨立供電。動作暫停是教學設定，實機保護行為未確認。','Independent teaching model based on Tesla Optimus Gen 2 footage. Future Lab designed the chest mark, panel seams and joint covers. Evidence tags refer to the statements. Internal shapes, proportions, placements and assembly order, wiring, speeds and readings are illustrative. This lab assumes a shared supply for a joint and its sensor, with independent tactile power. Motion is held for study. Actual protection logic is unknown.');
  $('#prevPt').ariaLabel=tr('上一件','Previous part');$('#nextPt').ariaLabel=tr('下一件','Next part');$('#spinPart').textContent=tr('轉動特寫','Turn part');
- renderControls31();labels89();focus37();chest92.sync();
+ renderControls31();labels89();focus37();chest92.sync();voice103.labels();lever104.labels();sleeve105.labels();linkedArm106.labels();
  if(!busy.hidden&&busy.dataset.load)notice42(busy.dataset.load);
  saveView71()
 }
 function saveView71(){
  if(radio75.active){radio75.updateAddress();return}
  if(!initializing42){let q=new URLSearchParams();if(home36&&mounted)q.set('lesson','tidy');if(door45&&mounted){q.set('lesson','door');if(showcase?.sample)q.set('gap',showcase.sample);if(highSill45)q.set('sill','high')}if(active36)q.set('system',active36);if(probe35&&screenMode==='sense')q.set('check',probe35.k+(probe35.d==='-'?'-l':'-r'));if(armed33)q.set('lab','fault');else if(grip73.open)q.set('lab','ai');if(screenMode!=='body')q.set('mode',screenMode);
- const extra=screenMode==='sense'&&$('[data-deep][aria-pressed=true]');
+ if(voice103.active)q.set('listen',voice103.address);
+  const extra=screenMode==='sense'&&$('[data-deep][aria-pressed=true]');
  if(extra)q.set('extra',extra.dataset.deep);
  if(extra&&extra.dataset.deep!=='sensor'&&trial72)q.set('trial',trial72);
  if(mounted&&showcase&&!showcase.running)q.set('at',showcase.time.toFixed(3));if(en)q.set('lang','en');if(route32&&stage&&!route32.structural){const {e,idx}=route32;q.set('trace',[e.a,e.b,e.kind,idx,lastHand32==='-'?'l':'r',...(e.via?[e.via]:[])].join('.'))}if(!mounted&&(zone!=='torso'||stage)||stage)q.set('part',zone);if(sided(zone)&&side==='-'&&(!mounted||stage))q.set('side','l');if(stage)q.set('step',stage);if(pick&&(!mounted||stage))q.set('item',pick+1);try{let dest=location.pathname+(q.size?'?'+q:'');saveLocation51(dest)}catch{}}
 }
 let sourceTrigger37=null;
+
+/* Cite the mechanism in the selected part's existing evidence panel.
+   Examples from other platforms describe principles, never Tesla hardware. */
+const engineeringEvidence = {
+ hip3: [
+  ['轉動怎麼傳到大腿？','How does the thigh turn?'],
+  ['Tesla 專利第 109、110、114 段把髖部列為旋轉致動器的用途之一。專利圖中的減速機構 514 連接快、慢兩端。506 是高速端的軸。這裡用低速端帶動大腿，接合方式是教學推演。',
+   'Tesla patent §§109, 110 and 114 describe a possible rotary hip joint. Strain wave gearing 514 connects the fast and slow sides. Shaft 506 is on the fast side. Our model shows the slow side turning the thigh. The attachment is illustrative.']
+ ],
+ elbow1: [
+  ['旋轉怎麼變成推拉？','How does rotation become a push or pull?'],
+  ['Tesla 專利第 111、115 段列出手肘可用線性致動器，並以反置式滾柱螺桿 554 連接旋轉端與直線端。這裡用接頭帶動前臂。實機的接頭與行程未知。',
+   'Tesla patent §§111 and 115 allow a linear elbow actuator and show an inverted roller screw (554) between rotating and translating parts. The rod end moves the forearm in this model. The real attachment and stroke are unknown.']
+ ],
+ shoulder2: [
+  ['馬達轉了，手臂轉了多少？','How far did the arm actually turn?'],
+  ['Tesla 專利第 114 段的 522 量高速端，524 量減速後的輸出角。權利項 7、8 允許主控接收感測資料。本圖以輸出端為例，肩部實際配線未知。',
+   'In Tesla patent §114, sensor 522 reads the fast side and 524 reads the slower output. Claims 7 and 8 describe sensor data reaching a processor. We show the output angle. Actual shoulder wiring is unknown.'],
+  ['tiFeedback']
+ ],
+ elbow0: [
+  ['哪一段讓馬達出力？','What makes the motor turn?'],
+  ['Tesla 專利第 113、117 段及權利項 8 描述主控經通訊網路控制馬達。圖中的指令線省略了驅動器。以 TI 的關節板為例，驅動級調節馬達電流。實機手肘的驅動板與通訊協定未知。',
+   'Tesla patent §§113, 117 and claim 8 describe motor control over a network. The command line here omits the drive stage. In TI’s example that stage regulates motor current. The actual elbow board and protocol are unknown.'],
+  ['tiDrive']
+ ],
+ torso3: [
+  ['為什麼要把供電分成支路？','Why split the battery supply?'],
+  ['Tesla 專利第 116 段及圖 5D 可查到電池組。此處以不同支路分送電力，讓你比較單一支路與總電源中斷的差異。實機的分路配置未知。',
+   'Tesla patent §116 and Fig. 5D show a battery pack. This model uses separate branches to compare one lost feed with a main outage. The actual branch layout is unknown.'],
+  ['pdh']
+ ],
+ torso1: [
+  ['一邊手肘沒電，另一邊呢？','Can one elbow still have power?'],
+  ['Tesla 專利第 116 段提到電池供應馬達。競賽機器人的 REV 配電模組示範一個輸入分送多路。本模型讓兩肘各走一條支路，所以切一側，另一側仍有電。Optimus 是否使用獨立配電板尚未確認。',
+   'Tesla patent §116 describes batteries powering motors. The REV competition robot example splits one supply into several feeds. Here each elbow has its own branch, so opening one leaves the other powered. A separate Optimus distribution board is unconfirmed.'],
+  ['pdh']
+ ],
+ torso2: [
+  ['風扇停了，熱還會往哪裡走？','Where does heat go when the fan stops?'],
+  ['以 Raspberry Pi 5 的實測為例，熱仍會經導熱墊傳到金屬散熱器。風扇能幫助空氣帶走熱量，也會耗電、產生噪音。圖中另設調速線。Tesla 這份專利未交代主控散熱方式。',
+   'In Raspberry Pi 5 tests, heat still passed through pads to a metal heatsink with the fan off. Forced airflow improves cooling but uses power and adds noise. Our model shows a separate speed signal. This Tesla patent does not specify computer cooling.'],
+  ['heat','fan']
+ ]
+};
+function addEngineeringEvidence(panel,id){
+ const entry=engineeringEvidence[{hip1:'hip3',elbow3:'elbow1'}[id]||id];
+ if(!entry)return;
+ const references={
+  tiFeedback:['TI 關節參考設計 · 第 11 頁，雙編碼器','TI joint reference · dual encoders, p. 11','https://www.ti.com/lit/ug/tiduff7a/tiduff7a.pdf#page=11'],
+  tiDrive:['TI 關節參考設計 · 電流控制與驅動級','TI joint reference · current control and drive stage','https://www.ti.com/lit/ug/tiduff7a/tiduff7a.pdf#page=2'],
+  pdh:['WPILib · REV 競賽機器人配電實例','WPILib · REV distribution in competition robots','https://frcdocs.wpilib.org/en/stable/docs/controls-overviews/control-system-hardware.html#rev-power-distribution-hub'],
+  heat:['Raspberry Pi 5 · 風扇開關實測','Raspberry Pi 5 · cooling tests with and without a fan','https://www.raspberrypi.com/news/heating-and-cooling-raspberry-pi-5/'],
+  fan:['Noctua · 四線風扇調速實例，第 6 頁','Noctua · four-wire fan control, p. 6','https://cdn.noctua.at/media/Noctua_PWM_specifications_white_paper.pdf#page=6']
+ };
+ const [question,scope,keys=[]]=entry;
+ const box=document.createElement('section'),heading=document.createElement('strong'),body=document.createElement('p');
+ box.dataset.evidencePart=id;
+ heading.textContent=tr(...question);body.textContent=tr(...scope);
+ box.append(heading,body);
+ for(const key of keys){
+   const [zh,eng,url]=references[key],a=document.createElement('a');
+   a.href=url;a.textContent=tr(zh,eng)+tr('（他機案例，需連網）↗',' (other hardware, online) ↗');
+   a.target='_blank';a.rel='noopener noreferrer';box.append(a)
+ }
+ panel.append(box)
+}
 function sourceBox(event){
  sourceTrigger37=event?.currentTarget||$('#sources');
  if(mounted&&actor?.read().running)playFilm(false);
@@ -1911,6 +2391,7 @@ function sourceBox(event){
  const origin=$('#B a').cloneNode(true);origin.tabIndex=0;
  origin.append(tr('（需連網）',' (online)'));
  panel.replaceChildren(status,note,origin);
+ addEngineeringEvidence(panel,key32());
  c.replaceChildren();
  const labels=tr(['原廠公開　Tesla 影片中可見的外形、動作，或影片明確標示的感測功能。','專利設計　文件提出的做法，未確認用在 Gen 2。','工程推測　用來解釋作用的內構與位置，未經實機拆驗。'],['Official · Appearance, motion and features identified in Tesla footage.','Patent · A possible design, not verified Gen 2 internals.','Inferred · Teaching geometry without a physical teardown.']);
  const guide=zone==='hand'&&pick===2,flexor=zone==='finger'&&pick===0;
@@ -2272,6 +2753,9 @@ let posePending=false;
 function requestPose(){posePending=true;request()}
 function draw(now){
  raf=0;if(!ready)return;
+ if(linkedArm106.active){linkedArm106.draw(now);return}
+ if(sleeve105.active){sleeve105.draw(now);return}
+ if(voice103.active){voice103.draw(now);return}
  if(radio75.active){radio75.frame(now);return}
  if(chest92.on){chest92.draw(now);return}
  if(driving&&lastTick)tick+=Math.min(.11,Math.max(0,(now-lastTick)*.001));lastTick=now;
@@ -2973,6 +3457,11 @@ function drawRail32(){
    const other=e.a===id?e.b:e.a;
    flip.textContent=(id===e.b?tr('回查','From '):tr('追到','Go to '))+label(other);
    flip.onclick=()=>cross32(e);
+   // When a load is already selected, follow that branch instead of the default camera.
+   if(p&&id==='torso1'&&e.a===id&&e.b==='elbow0'){
+     next.textContent=tr('到臂馬達 →','Arm drive →');
+     next.onclick=()=>cross32(e)
+   }
  }
 }
 const lineKey52=(a,b,kind)=>[a,b,kind].join(':');
@@ -3345,7 +3834,7 @@ function startFilm(linked=null,held=null){
    if(linked&&(route32!==linked||!canPair54())){f.remove();surface31.hidden=true;return}
    actor=f.contentWindow.motionLab;if(!actor){f.remove();surface31.hidden=true;$('#tip span').textContent=tr('動作載入失敗，請重試','Motion unavailable · Retry');return}
    screenMode='demo';mounted=true;driving=true;filter=-1;focusedEdge=null;lastRead='';
-   actor.start();if(film89&&!cuts33.size&&!held)actor.play();film89=false;actor.trace(flowMask);actor.listen32(onLive32);if(cuts33.size)actor.stop();practice80.send81();
+   actor.listenArm106?.(linkedArm106.enter);actor.start();if(film89&&!cuts33.size&&!held)actor.play();film89=false;actor.trace(flowMask);actor.listen32(onLive32);if(cuts33.size)actor.stop();practice80.send81();
    if(held){restoreMotion58(held);return}
    paused58=null;
    if(linked){enterCup54();return}
@@ -3356,6 +3845,14 @@ function startFilm(linked=null,held=null){
     else actor.seek(Number.isFinite(t)?t:0);
     if(stage)actor.choose(zone,side==='+'?-1:1,limit(stage),pick+1);
     screenMode=['wire','sense'].includes(query.get('mode'))?query.get('mode'):'demo';
+    if(stage&&screenMode==='demo'&&!route32&&inspectionView100){
+      const v=inspectionView100,p=actor.read(),{yaw,tilt,mag}=v;
+      inspectionView100=null;
+      if(['task','region','side','layer','sel'].every(k=>v[k]===p[k])&&Math.abs(v.time-p.time)<.005&&
+         [yaw,tilt,mag].every(Number.isFinite)&&mag>=.62&&mag<=2.25){
+        actor.restore58({...actor.capture58(),yaw,tilt,mag},p)
+      }
+    }
     driving=false;returnScene=false
    }
    sampleFilm(true);request();
@@ -3364,7 +3861,7 @@ function startFilm(linked=null,held=null){
    showTask46()
  };
  const task=held?.pose.task||(home36?'tidy':door45?'door':'cup');
- f.src='optimus.html?surface=motion&v=85'+(task==='tidy'?'&lesson=tidy':task==='door'?'&lesson=door'+((held?held.high:highSill45)?'&sill=high':''):'')+(en?'&lang=en':'')+'#cup';surface31.append(f)
+ f.src='optimus.html?surface=motion&v=106'+(task==='tidy'?'&lesson=tidy':task==='door'?'&lesson=door'+((held?held.high:highSill45)?'&sill=high':''):'')+(en?'&lang=en':'')+'#cup';surface31.append(f)
 }
 function playFilm(on){
  if(on&&cuts33.size&&!jointLab82.active())return;
@@ -3375,6 +3872,7 @@ function playFilm(on){
 }
 let lastPoll=0;
 function sampleFilm(force=false){
+ if(linkedArm106.active)return;
  if(!actor||!mounted)return;
  if(cuts33.size&&!jointLab82.active()&&actor.read().running)actor.stop();
  const a=actor.read(),cut=!!a.region;
@@ -4487,7 +4985,7 @@ document.addEventListener('keydown',e=>{
 });
 function fitSystem37(){
  requestAnimationFrame(()=>{
-  if($('#map36').hidden)return;
+  if(voice103.active||$('#map36').hidden)return;
   const bottom=$('#mapNote36').getBoundingClientRect().bottom;
   if(bottom>innerHeight-8)window.scrollBy({top:Math.ceil(bottom+8-innerHeight),behavior:'instant'})
  })
@@ -4609,8 +5107,10 @@ function storeCase42(dest,retry=0){
  const saved=phase?{phase,lines:Array.from(cuts33.values(),({e,d})=>[e.a,e.b,e.kind,d])}:null;
  const prev=history.state?.elbowLesson;
  const unchanged=dest===location.pathname+location.search||dest===location.href.split('#')[0];
- if(unchanged&&JSON.stringify(prev??null)===JSON.stringify(saved))return;
+ const boardLine=chest92.boardLine;
+ if(unchanged&&(history.state?.boardLine92??null)===boardLine&&JSON.stringify(prev??null)===JSON.stringify(saved))return;
  const state={...history.state};
+ if(boardLine)state.boardLine92=boardLine;else delete state.boardLine92;
  if(saved)state.elbowLesson=saved;else delete state.elbowLesson;
  const later=attempt=>{
   historyTimer44=setTimeout(()=>storeCase42(dest,attempt),attempt===1?650:10000)
@@ -4862,9 +5362,10 @@ read42.onclick=()=>{
  else target.scrollIntoView({block:'center',behavior:'instant'})
 };
 function failed(state){
+ if(voice103.active)voice103.leave();
  if(radio75.active)radio75.leave(false);
  clearTimeout(loadingTimer42);
- ready=false;loadFail=true;chest92.sync();
+ ready=false;loadFail=true;chest92.sync();voice103.labels();lever104.labels();sleeve105.labels();linkedArm106.labels();
  if(raf){cancelAnimationFrame(raf);raf=0}
  grab=null;pointers.clear();lastTick=0;
  if(mounted&&actor?.read().running)playFilm(false);
@@ -4875,7 +5376,7 @@ function show42(){
  clearTimeout(loadingTimer42);
  gl.autoClear=false;gl.setClearColor(0x000000,0);gl.setScissorTest(true);
  flushLocation51();
- resize();loadFail=false;ready=true;lastTick=0;posePending=true;radio75.render();chest92.sync();
+ resize();loadFail=false;ready=true;lastTick=0;posePending=true;radio75.render();chest92.sync();voice103.labels();lever104.labels();sleeve105.labels();linkedArm106.labels();
  draw(performance.now());
  shield42(false);
  if(sourceTrigger37===source42||sourceTrigger37===proof51)sourceTrigger37=$('#typeB');
@@ -4918,7 +5419,8 @@ async function init(){
    else if(['sense','wire'].includes(mode))setMode31(mode);else renderControls31();
    if(query.get('lab')==='ai'&&!mounted&&!active36&&!mode&&!armed33)open73();
    else if(active36&&!mounted)fitSystem37();else entry39();
-   if(mode==='sense'&&!returnScene)restorePanel71()
+   if(mode==='sense'&&!returnScene)restorePanel71();
+   voice103.restore()
  }catch(e){console.error(e);failed(!gl||prepared42?'unsupported':'missing')}
 }
 function makeRF75(T,metal){
@@ -5349,14 +5851,23 @@ const radio75=(()=>{
   if(!ready||loadFail)return;
   if(active){leave();return}
   if(!rig)rig=build();
-  setMode31('body');driving=false;active=true;dirty=true;began=0;phase='idle';origin();
+  setMode31('body');driving=false;active=true;
+  // Returning to the body from a CPU trace can briefly activate the chest cutaway.
+  chest92.sync();
+  dirty=true;began=0;phase='idle';origin();
   overlay.hidden=panel.hidden=false;document.body.classList.add('rf75');
   level=restore&&/^[0-3]$/.test(query.get('layer'))?Number(query.get('layer')):2;
   part=restore&&Object.hasOwn(items,query.get('device'))?query.get('device'):['shell','cpu','pcb','a'][level];
   if(fromAntenna){level=1;part='a'}
   if(restore){
    if(query.has('delay')&&/^\d{1,4}$/.test(query.get('delay')))delay.value=query.get('delay');
-   grip73.online=query.get('offline')!=='1'
+   grip73.online=query.get('offline')!=='1';
+   const g=radioGrip101;radioGrip101=null;
+   if(g&&[4,6].includes(g.target)&&[4,6].every(n=>Number.isInteger(g.guesses?.[n])&&g.guesses[n]>=3&&g.guesses[n]<=n)&&
+      Number.isInteger(g.steps)&&g.steps>=0&&g.steps<=2&&g.force===Math.min(g.target,g.guesses[g.target]+2*g.steps)){
+     grip73.guesses={4:g.guesses[4],6:g.guesses[6]};
+     resetTrial73(g.target);grip73.force=g.force;grip73.steps=g.steps
+   }
   }
   startPosition=0;position=reduce.matches?level:0;if(level!==position)began=performance.now();
   render();resize();requestPose();entry.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'})
@@ -5740,7 +6251,7 @@ const jointLab82=(()=>{
  $('#fault85').onclick=()=>setPane('fault');
  $('#look85').onclick=()=>setPane('look');
  $('#wire85').onclick=()=>setPane(pane==='wire'?'look':'wire');
- $('#rejoin85').onclick=()=>{if(stage||active36||probe35)whole37();setPane(live?(actor.read().fault82?.rise?'rise':'fault'):'action')};
+ $('#rejoin85').onclick=()=>{if(linkedArm106.backFromParts()){setPane('action');return}if(stage||active36||probe35)whole37();setPane(live?(actor.read().fault82?.rise?'rise':'fault'):'action')};
  function begin85(d){
   if(!actor?.demo84||!actor.demo84(d))return;
   const f=actor.read().fault82;
@@ -6442,7 +6953,24 @@ const chest92=(()=>{
        const a=r==='return'?tr('回路','Return'):r==='local'?'·':r==='both'?'↔':p.id===e.a?'→':'←';
        trace(q.id,a+' '+q.id+' '+label(q),e.kind);
      }
-     if(index===0&&['joint','image'].includes(p.type)||p.type==='actuator')link(tr('追到整機 ↗','Full wiring ↗'),()=>{handoff={index,chosen};setMode31('wire')},'signal','wire');
+     // Map the selected socket to the existing teaching route, not just the chest overview.
+     if(['image','joint','actuator'].includes(p.type)){
+       const power=p.type==='actuator',camera=p.type==='image';
+       const label=camera?tr('← 頭部相機','← Head camera'):power?tr('→ 右肘供電','→ Right elbow power'):tr('→ 右肘指令','→ Right elbow command');
+       const e=power?supply32('elbow0'):lessons32[camera?1:2];
+       const follow=()=>{
+         handoff={index,chosen,line:lineKey52(e.a,e.b,e.kind)};
+         setMode31('wire');
+         jump32(e,power?'torso1':'torso0',power?-1:1,'+',false,3,false);
+         const target=$('#both32');
+         if(!target.hidden){
+           target.focus({preventScroll:true});
+           target.scrollIntoView({block:'nearest',behavior:'instant'})
+         }
+       };
+       link(label,follow,power?'power':'signal','wire');
+       links.prepend(links.lastElementChild)
+     }
    }
    nav.ariaLabel=tr('胸腔拆裝','Chest layers');
    $('#prev92').innerHTML=icon('M15 5l-7 7 7 7')+tr('上一層','Previous');
@@ -6520,9 +7048,31 @@ const chest92=(()=>{
      }
    }
  }
+ // Remember only a wire entered from the board, in this history entry.
+ // Ordinary trace links must not acquire a socket selection on reload.
+ function currentLine(){
+   const e=route32?.e;
+   return screenMode==='wire'&&stage&&e&&!route32.structural&&lastHand32==='+'?lineKey52(e.a,e.b,e.kind):null
+ }
  function syncChest(){
-   const next=!!(window.makeBoard92&&ready&&!first89&&!loadFail&&stage>0&&zone==='torso'&&!mounted&&screenMode==='body'&&!active36&&!probe35&&!armed33&&!cuts33.size&&!grip73.open&&!route32&&!radio75.active);
-   if(first89||zone!=='torso'||!stage||!['body','wire'].includes(screenMode))handoff=null;
+   const inspecting=!!(window.makeBoard92&&!first89&&stage>0&&zone==='torso'&&!mounted&&screenMode==='body'&&!active36&&!probe35&&!armed33&&!cuts33.size&&!grip73.open&&!route32&&!radio75.active);
+   const next=inspecting&&ready&&!loadFail;
+   // WebGL can disappear without the reader leaving the board. Keep its selection
+   // and zoom unless the text fallback or another view changes the target.
+   if(index!==-1&&(!inspecting||pick!==index)){index=-1;chosen=''}
+   const line=currentLine();
+   if(initializing42&&line&&history.state?.boardLine92===line){
+     const {a,b,kind}=route32.e;
+     if(a==='head0'&&b==='torso0'&&kind===1)handoff={index:0,chosen:'J2',line};
+     if(b==='elbow0'&&((a==='torso0'&&kind===1)||(a==='torso1'&&kind===0))){
+       handoff={index:kind===0?1:0,chosen:'J3',line}
+     }
+   }
+   if(handoff){
+     const e=route32?.e;
+     const follows=handoff.line===line;
+     if(first89||!stage||(!follows&&(zone!=='torso'||!['body','wire'].includes(screenMode)||!!e)))handoff=null
+   }
    if(!next&&!on)return;
    const changed=next!==on;on=next;ui.hidden=!on;document.body.toggleAttribute('data-chest92',on);
    if(on){
@@ -6535,7 +7085,7 @@ const chest92=(()=>{
      if(changed&&document.activeElement===canvas)board.focus({preventScroll:true});
    }else{
      canvas.tabIndex=0;
-     index=-1;chosen='';rig92.visible=false;glass.replaceChildren();lastSVG='';
+     rig92.visible=false;glass.replaceChildren();lastSVG='';
      for(const m of Object.values(hotMats[2])){m.uniforms.aperture.value.set(0,0,0,0);m.uniforms.chestBay92.value=0}
    }
    if(ready){resize();requestPose()}
@@ -6716,7 +7266,784 @@ const chest92=(()=>{
  $('#next92').onclick=()=>open(index+1);
  $('#restore92').onclick=()=>$('#start89').click();
  if(window.ResizeObserver)new ResizeObserver(()=>{if(on)requestPose()}).observe(board);
- return {get on(){return on},sync:syncChest,draw}
+ return {get on(){return on},get boardLine(){return handoff&&handoff.line===currentLine()?handoff.line:null},sync:syncChest,draw}
+})();
+
+// Two virtual channels. Signs use screen coordinates, never the robot's anatomical labels.
+// Each example samples the same forward-facing pose. No media capture or inference service.
+const voice103=(()=>{
+ const scene=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,.1,6500);
+ camera.position.z=3000;
+ const body=G(),pivot=G(),panel=$('#acLesson103'),layer=$('#listen103');
+ scene.add(body);body.add(pivot);pivot.position.y=1125;
+ const sides=['L','R'],people=sides.map(k=>$('#person'+k+'103')),both=$('#acBoth103');
+ const choices=['idle','left','right','both'],buttons=[null,...people,both];
+ const deg=PI/180,baseline=.16,speed=343,cap=28,lookCap=18;
+ const left=()=>tr('左','Left'),right=()=>tr('右','Right');
+ const fmt=a=>(a<-.5?'← ':a>.5?'→ ':'')+Math.round(Math.abs(a))+'°';
+ const angle=$$('#angles103 b');
+ let on=false,choice=0,source=null,started=-1,last='',yaw=0,eyes=0,startYaw=0,startEyes=0,delay=0,bearing=null;
+ const put=(s,v)=>{const el=$(s);if(el.textContent!==v)el.textContent=v};
+ const C='#91f3ea',D='#ffcf8a',quiet='#ced8dc';
+ function model(){
+  // Share the original buffers and materials. Isolate just the yaw joint from the exploder.
+  if(body.children.length>1)return;
+  for(const g of views[0].body.children){
+   const k=g.children[0].userData.key;
+   if(!/^(head|torso|shoulder[+-])$/.test(k))continue;
+   const copy=g.clone();
+   copy.traverse(m=>{if(m.isMesh)m.material=metal(m.userData.mat)});
+   if(k==='head'){copy.position.y-=pivot.position.y;pivot.add(copy)}else body.add(copy)
+  }
+ }
+ function labels(){
+  const allowed=!first89&&!mounted&&!radio75.active&&!armed33&&!cuts33.size&&!probe35&&!route32&&!$('#inline31 iframe')&&!grip73.open;
+  const entries=[$('#acMap103'),$('#acSensor103'),$('#acHead103')];
+  const eligible=[active36==='sense',screenMode==='sense'&&!active36,stage&&zone==='head'&&anatomyOnly89()];
+  entries.forEach((el,i)=>{
+   el.hidden=!(allowed&&eligible[i]);el.disabled=!ready;
+   el.textContent=tr('聽聲轉頭 →','Follow a voice →');
+   el.title=tr('點選兩位說話者，試試聲音定位','Try two speakers and compare arrival times')
+  });
+  if(!on)return;
+  put('#acBack103',tr('‹ 返回','‹ Back'));
+  put('#personL103 span',tr('左邊說話','Left speaks'));put('#personR103 span',tr('右邊說話','Right speaks'));
+  put('#acBoth103',tr('兩人同時說','Both speak'));put('#acCenter103',tr('回正','Reset'));
+  put('#acScope103',tr('聲音定位　/　教學示意','SOUND DIRECTION　/　SIMULATION'));
+  put('#question103',tr('聲音從哪邊來？','Which side is speaking?'));
+  put('#acTime103',tr('兩側收音時間差','Arrival time difference'));
+  put('#earL103 span',tr('畫面左側','Left mic'));put('#earR103 span',tr('畫面右側','Right mic'));
+  $$('#angles103 span').forEach((e,i)=>e.textContent=tr(['估計方向','視線方向','頭部轉角'],['Estimate','Gaze','Head turn'])[i]);
+  $('#acFace103').ariaLabel=tr('拆開頭部看視覺相機','Open the head to see the camera');
+  put('#acOpen103',tr('拆開頭部看相機 →','Open head · See camera →'));
+  put('#about103 summary',tr('怎麼算？原廠公開了什麼？','How it works and what is public'));
+  const notes=$$('#about103 p');
+  notes[0].textContent=tr('通用原理｜假設聲源在前方遠處，兩個虛擬麥克風相距 16 公分，聲速取每秒 343 公尺。距離差約為間距乘上方向角的正弦，再除以聲速得到時間差。每次回正後取樣，動畫刻意放慢。兩點無法排除前後鏡像，也不能辨認身分。','Principle · Assume a distant source in front, a 16 cm virtual pair and sound at 343 m/s. The path difference is the spacing times the sine of the angle from straight ahead. Divide by sound speed for the delay. Each slow-motion example samples facing forward. A pair alone cannot distinguish front from back or identify a person.');
+  notes[1].textContent=tr('原廠說明｜AGIBOT 描述 NORA 會轉向輪流說話的人。這裡的雙點配置、頭部上限 28°、視線補足最多 18° 和混音時回正，都是 Future Lab 的教學假設。NORA 的內部演算法與 Optimus 是否這樣運作均未知。','Manufacturer statement · AGIBOT describes NORA directing attention to successive speakers. The pair, 28° head limit, up to 18° of extra gaze and neutral fallback are Future Lab examples. NORA’s algorithm and any equivalent Optimus behavior are unconfirmed.');
+  notes[2].textContent=tr('影片 06:18｜從舞台上的話語看不出誰在控制。這裡的轉頭由你點選觸發，無法用來證明機器人會自主對話。','Video at 06:18 · The stage appearance does not tell us who controlled the speech. Here your tap triggers the turn. It demonstrates no autonomous conversation.');
+  last=''
+ }
+ function select(i,restored=false){
+  choice=i;last='';startYaw=yaw;startEyes=eyes;started=performance.now();
+  // Construct synthetic time stamps for one incident plane wave, then estimate its direction.
+  // In the mixed example there is no unique pair of arrivals. Do not encode that as zero delay.
+  delay=(i===1?-1:i===2?1:0)*baseline*Math.sin(45*deg)/speed;
+  bearing=delay?Math.asin(clamp(delay*speed/baseline,-1,1))/deg:null;
+  buttons.forEach((b,n)=>{if(b)b.setAttribute('aria-pressed',String(i===n))});
+  if(restored||reduce.matches)started=-1;
+  // The normal sensor route can rewrite the address before a restored lesson opens.
+  saveView71();
+  request()
+ }
+ function report(phase){
+  const key=[phase,choice,en].join('/');if(last===key)return;last=key;
+  const mixed=choice===3,done=phase>=3,where=delay<0?left():right(),diff=(Math.abs(delay)*1000).toFixed(2);
+  put('#message103',!choice?tr('點左邊或右邊的人，看哪側先收到聲音。','Tap either speaker. Which mic hears the voice first?'):
+    phase<1?tr('面向正前方，比較兩側收到的聲音。','Facing forward to compare both signals.'):
+    !done?tr('比對同一個聲波到達兩側的時間…','Matching the same sound at both mics…'):
+    mixed?tr('兩個聲音重疊，無法選出單一方向。保持正面。','The voices overlap. There is no single direction to follow, so the head stays centered.'):
+    tr('畫面'+where+'側早了 '+diff+' 毫秒。先移動視線，再轉頭。',where+' mic leads by '+diff+' ms. The gaze shifts first, then the head follows.'));
+  put('#lag103',done?(mixed?tr('無唯一解','Ambiguous'):diff+tr(' 毫秒',' ms')):'—');
+  put('#acWhy103',!choice?tr('虛擬示範，左右以畫面為準。不開啟麥克風或攝影機。','Simulated sources. Left and right follow the screen. No mic or camera access.'):
+   mixed?tr('兩組音波都能配對，不能只挑第一個。試著讓一個人說話。','Two different matches compete. The model waits. Try just one speaker.'):
+   tr('頭部最多轉 28°，視線再補 17°。青線表示視線，金線表示頭部朝向。','The head turns up to 28°. Gaze covers the other 17°. Teal shows gaze, gold shows head direction.'));
+  sides.forEach((k,i)=>{
+   const ear=$('#ear'+k+'103'),wave=ear.querySelector('g'),near=choice===i+1;
+   const heard=phase>=(near||mixed?2:3);
+   ear.style.color=heard?(mixed?D:near?C:quiet):quiet;
+   ear.querySelector('b').textContent=!heard?'—':mixed?tr('重疊','Mixed'):near?tr('先收到','First'):'+'+diff+tr(' ms',' ms');
+   wave.setAttribute('transform','translate('+(near?24:103)+' 0)');wave.style.opacity=heard?'1':'0';
+
+   let second=ear.querySelector('.also103');
+   if(!second){second=wave.cloneNode(true);second.classList.add('also103');second.setAttribute('transform','translate(103 0)');wave.after(second)}
+
+   second.style.opacity=mixed&&heard?'1':'0'
+  });
+  angle[0].textContent=done&&bearing!==null?fmt(bearing):'—'
+ }
+ function open(button,i=0,restored=false){
+  if(!ready||on||mounted||radio75.active||chest92.on||first89||armed33||cuts33.size||probe35||route32||grip73.open)return;
+  model();source=button;on=true;
+  layer.hidden=panel.hidden=false;document.body.setAttribute('data-listen103','');canvas.inert=true;
+  labels();select(i,restored);resize();window.scrollTo({top:0,behavior:'instant'});
+  if(!restored)people[0].focus({preventScroll:true})
+ }
+ function leave(where='back'){
+  if(!on)return;
+  on=false;layer.hidden=panel.hidden=true;document.body.removeAttribute('data-listen103');canvas.inert=false;
+  $('#about103').open=false;started=-1;yaw=eyes=0;lastTick=0;timeStart=0;mix=stage;
+  resize();requestPose();
+  if(where==='back'){
+   saveView71();(source&&!source.hidden?source:canvas).focus({preventScroll:true});
+   if(source&&!source.hidden)source.scrollIntoView({block:'nearest',behavior:'instant'})
+  }else if(where==='camera'){
+   step('head',1,'+',0);canvas.focus({preventScroll:true});stageEl.scrollIntoView({block:'nearest',behavior:'instant'})
+  }
+ }
+ const ease=v=>{const t=clamp(v,0,1);return t*t*(3-2*t)};
+ function drawVoice(now){
+  const elapsed=started<0||reduce.matches?2100:Math.max(0,now-started);
+  const t=elapsed-280,dir=bearing||0,amount=clamp(dir,-cap,cap),settle=1-ease(elapsed/275);
+  yaw=startYaw*settle+amount*ease((t-900)/660);
+  eyes=startEyes*settle+yaw+clamp(dir-yaw,-lookCap,lookCap)*ease((t-635)/235);
+  const phase=!choice?0:t<0?0:t<310?1:t<620?2:3;
+  report(phase);
+  const s=Math.min(H*.50/212,W*.37/136),cx=W/2,cy=H*(W<550?.44:.42);
+  body.scale.setScalar(s);body.position.set(0,H/2-cy-1226*s,0);pivot.rotation.y=yaw*deg;
+  camera.left=-W/2;camera.right=W/2;camera.top=H/2;camera.bottom=-H/2;camera.updateProjectionMatrix();
+  gl.setScissor(0,0,W,H);gl.setViewport(0,0,W,H);gl.clear();gl.render(scene,camera);
+  const pad=$('#acFace103');pad.style.cssText='top:'+cy+'px;left:'+cx+'px;width:'+s*112+'px;height:'+s*174+'px';
+  const arcR=Math.min(s*133,W*.326,cy-58),point=(a,r)=>[cx+Math.sin(a*deg)*r,cy-Math.cos(a*deg)*r];
+  const bar=(a,out,inside)=>'M'+point(a,arcR-inside)+' L'+point(a,arcR+out);
+  $('#arc103').setAttribute('d','M'+point(-60,arcR)+' A'+arcR+' '+arcR+' 0 0 1 '+point(60,arcR));
+  $('#acTicks103').setAttribute('d',[-60,-45,-30,-15,0,15,30,45,60].map(a=>bar(a,0,a%45?4:8)).join(' '));
+  $('#eye103').setAttribute('d',bar(eyes,7,8));$('#turn103').setAttribute('d',bar(yaw,-10,23));
+  [eyes,yaw].forEach((a,i)=>{const text=fmt(a);if(angle[i+1].textContent!==text)angle[i+1].textContent=text});
+  const outer=stageEl.getBoundingClientRect();
+  sides.forEach((k,i)=>{
+   const sign=i?1:-1,m=V(sign*56,108,17).applyMatrix4(pivot.matrixWorld),x=cx+m.x,y=H/2-m.y;
+   const group=$('#signal'+k+'103'),[pulse,ring,dot]=group.querySelectorAll('circle'),box=people[i].getBoundingClientRect();
+   const a=(i?box.left:box.right)-outer.left,b=box.top-outer.top+box.height*.38;
+   const near=choice===i+1,mixed=choice===3,heard=phase>=(near||mixed?2:3);
+   group.style.color=heard?(mixed?D:near?C:quiet):quiet;
+   const ray=group.querySelector('path');
+   ray.style.opacity=!choice||near||mixed?'1':'0';
+   ray.setAttribute('d','M'+a+','+b+' L'+x+','+y);
+   for(const node of [ring,dot]){node.setAttribute('cx',x);node.setAttribute('cy',y)}
+   const u=clamp(t/(near||mixed?310:620),0,1);
+   pulse.style.opacity=choice&&u>0&&u<1?'1':'0';
+   const start=choice===1?people[0]:people[1],rect=start.getBoundingClientRect();
+   const px=mixed?a:(choice===1?rect.right:rect.left)-outer.left;
+   pulse.setAttribute('cx',lerp(px,x,u));pulse.setAttribute('cy',lerp(b,y,u));
+  });
+  if(elapsed<(choice?1850:280))request()
+ }
+ for(const id of ['acMap103','acHead103','acSensor103'])$('#'+id).onclick=e=>open(e.currentTarget);
+ buttons.forEach((b,i)=>{if(b)b.onclick=()=>select(i)});
+ $('#acCenter103').onclick=()=>select(0);
+ $('#acBack103').onclick=()=>leave();
+ $('#acFace103').onclick=$('#acOpen103').onclick=()=>leave('camera');
+ document.addEventListener('keydown',e=>{if(on&&e.key==='Escape'&&!e.isComposing){e.preventDefault();e.stopImmediatePropagation();leave()}},true);
+ return {get active(){return on},get address(){return choices[choice]},labels,leave,draw:drawVoice,restore(){
+   const i=choices.indexOf(query.get('listen'));
+   if(i>=0&&!readIntent51&&(active36==='sense'||screenMode==='sense'||zone==='head'&&stage)&&!query.has('at')&&!query.has('extra')){
+    open($(active36==='sense'?'#acMap103':screenMode==='sense'?'#acSensor103':'#acHead103'),i,true)
+   }
+ }}
+})();
+
+// Cup-only statics. Keep the live motion iframe and return to its original paused frame.
+const lever104=(()=>{
+ const opener=$('#try104'),panel=$('#lever104'),surface=$('#left31');
+ let at=0,lang=null,originalTop=0;
+ const weight=9.81;
+ const moment=cm=>(Math.round(weight*cm+1e-9)/100).toFixed(2);
+ const write=(id,zh,english)=>$('#'+id+'104').textContent=tr(zh,english);
+ const possible=()=>mounted&&screenMode==='demo'&&!home36&&!door45&&!cuts33.size&&!stage&&actor?.lever&&!showcase?.fault82;
+ function labels(){
+  opener.hidden=!possible();
+  write('try','拿近還是拿遠？','Near or far?');
+  if(!at)return;
+  if(en!==lang){lang=en;actor.lever(at,en)}
+  write('topic','右肩  /  靜態教學示意','RIGHT SHOULDER  /  STATIC MODEL');
+  write('question','同一杯水，拿遠為什麼更吃力？','Why is a longer reach harder?');
+  write('assume','假設杯與水共 1 kg，和拿杯動作的水量分開計算。','Cup + water = 1 kg here, independent of the pickup.');
+  write('near','拿近  ·  20 cm','Close  ·  20 cm');
+  write('far','伸遠  ·  50 cm','Far  ·  50 cm');
+  for(const cm of [20,50]){
+   $(cm===20?'#near104':'#far104').setAttribute('aria-pressed',String(cm===at));
+   const row=$('#level'+cm);
+   row.classList.toggle('active',cm===at);
+   row.style.setProperty('--span',cm/50*100+'%');
+   row.querySelector('b').textContent=moment(cm)+' N·m'
+  }
+  const value='9.81 N × '+(at/100).toFixed(2)+' m = '+moment(at)+' N·m';
+  write('now','肩部力矩　'+value,'Torque · '+value);
+  write('why',at===20?'重力向下，藍綠線是水平力臂。拿近一點，杯子沒變輕，肩膀需要抵抗的力矩卻變小了。':'重力沒變。水平力臂從 20 增加到 50 cm，杯子對肩的力矩就變成 2.5 倍。',
+   at===20?'Teal shows the lever arm. Bring the cup closer to reduce torque without changing its weight.':'Same weight, 2.5× the shoulder torque. The horizontal lever arm grew from 20 to 50 cm.');
+  write('back','返回拿杯','Back to pickup');
+  write('arm','拆開右肩','Open shoulder');
+  write('limit','怎麼算？原廠資料能說明什麼？','Assumptions and sources');
+  write('units','只算靜止時杯子重力對肩的力矩。重力加速度取 9.81 m/s²，未計手臂自重、加速、摩擦和安全係數。兩個姿勢是教學假設，不能用來判定實機承載。','Static moment of the cup alone, using g = 9.81 m/s². Excludes arm mass, acceleration, friction and safety factors. These poses do not establish a robot’s payload rating.');
+  write('spec','X2 分開列出全工作空間與特定條件的負載，宇樹 G1 也註明姿勢會影響承載。NORA 公布的 8,000 N 是線性致動器峰值推力，無法單憑它換算成關節力矩或可拿的重量。','X2 distinguishes workspace and conditional loads. Unitree G1 notes the effect of posture. NORA’s 8,000 N peak linear actuator thrust alone cannot tell us joint torque or payload.')
+ }
+ function choose(cm){
+  if(!possible()||!actor.lever(cm,en))return;
+  if(!at){
+   originalTop=window.scrollY;
+   surface.inert=true;
+   panel.hidden=false;
+   document.body.setAttribute('data-lever104','');
+   panel.querySelector('details').open=false;
+   window.scrollTo({top:0,behavior:'instant'})
+  }
+  at=cm;lang=en;labels();$(cm===20?'#near104':'#far104').focus({preventScroll:true})
+ }
+ function leave(next){
+  if(!at)return;
+  actor.lever(0);at=0;panel.hidden=true;surface.inert=false;document.body.removeAttribute('data-lever104');
+  if(next==='shoulder')actor.choose('shoulder',-1,2,2);
+  sampleFilm(true);request();
+  if(next==='entry')return;
+  window.scrollTo({top:next==='shoulder'?0:originalTop,behavior:'instant'});
+  if(!next)opener.focus({preventScroll:true})
+ }
+ opener.onclick=()=>{if(possible()){playFilm(false);choose(20)}};
+ $('#near104').onclick=()=>choose(20);$('#far104').onclick=()=>choose(50);
+ $('#back104').onclick=()=>leave();$('#arm104').onclick=()=>leave('shoulder');
+ document.addEventListener('keydown',e=>{if(at&&e.key==='Escape'&&!e.isComposing){e.preventDefault();e.stopImmediatePropagation();leave()}},true);
+ return {leave,labels}
+})();
+
+// An original section study. Model-space units are illustrations, not measurements.
+function flexibleArm105(T,motion=false){
+ const arm=new T.Group(),fore=new T.Group(),flex=[],materials=[],picks=[];
+ arm.add(fore);
+ const tau=2*Math.PI,span=41,limit=Math.PI/3;
+ const joint=22,webIn=39.5,webOut=49.3,lining=52.1,skin=55;
+ function finish(tint,metal,rough,idx,extra={}){
+  const m=new T.MeshStandardMaterial({color:tint,roughness:rough,metalness:metal,side:T.DoubleSide,...extra});
+  m.userData.layer=idx;materials.push(m);return m
+ }
+ // A repeatable, fine two-over-two twill. Its UVs stay attached as the fabric flexes.
+ const swatch=new Uint8Array(64*64*4);
+ for(let y=0;y<64;y++)for(let x=0;x<64;x++){
+  const u=(x+y)%8,v=(x-y+64)%8,n=(u<4?v:u);
+  const f= Math.round(218+27*Math.sin(n*Math.PI/4)+(x%2?4:-4));
+  swatch.set([f,f,f,255],4*(x+y*64))
+ }
+ const weave=new T.DataTexture(swatch,64,64);
+ weave.wrapS=weave.wrapT=T.RepeatWrapping;weave.repeat.set(16,15);
+ weave.generateMipmaps=true;weave.minFilter=T.LinearMipmapLinearFilter;weave.magFilter=T.LinearFilter;weave.needsUpdate=true;
+ const textile=finish(0xeee8d8,.05,.78,3,{map:weave,bumpMap:weave,bumpScale:.09}),
+ seam=finish(0xc9d6db,.18,.54,3),backing=finish(0x324655,.3,.61,3),
+ rim=finish(0x80e9e0,.21,.45,3),frame=finish(0x889aaa,.56,.36,0),edge=finish(0xd9e1e5,.56,.29,0),
+ cavity=finish(0x273541,.55,.48,0),ink=finish(0x101921,.33,.44,0),rotor=finish(0x182634,.46,.36,1),
+ steel=finish(0xc6d0d5,.66,.28,1),bronze=finish(0xd6833b,.44,.39,1),ring=finish(0x7ae6de,.19,.34,1),
+ cell=finish(0xf69a4a,.19,.42,2),lit=finish(0xffc477,.22,.45,2),deep=finish(0x77452a,.17,.55,2);
+ function place(parent,geo,mat,x=0,y=0,z=0){
+  const m=new T.Mesh(geo,mat);m.position.set(x,y,z);parent.add(m);picks.push(m);return m
+ }
+ const block=(p,x,y,z,w,h,d,m)=>place(p,new T.BoxGeometry(w,h,d),m,x,y,z);
+ function disk(p,x,y,z,r,h,m,k=64){
+  const ob=place(p,new T.CylinderGeometry(r,r,h,k),m,x,y,z);
+  ob.rotation.x=Math.PI/2;return ob
+ }
+ function roll(p,y,r,h,m,b=r){
+  return place(p,new T.CylinderGeometry(r,b,h,72),m,0,y,0)
+ }
+ function trim(p,x,y,z,r,w,m){
+  return place(p,new T.TorusGeometry(r,w,9,72),m,x,y,z)
+ }
+ function screw(p,x,y,z,r){
+  disk(p,x,y,z,r,1.1,edge,18);disk(p,x,y,z+.62,r*.59,.24,ink,6)
+ }
+ function hub(p,y,r,baseZ){
+  const z=baseZ;
+  disk(p,0,y,0,r,2*z,rotor);disk(p,0,y,z+.85,r-.6,1.7,steel);
+  disk(p,0,y,z+2,r*.85,1.2,rotor);
+  trim(p,0,y,z+2.65,r*.66,.82,bronze);
+  disk(p,0,y,z+3,r*.47,1.15,steel);
+  disk(p,0,y,z+3.8,r*.31,.7,rotor,24);
+  trim(p,0,y,z+4.35,r*.22,.64,ring);
+  for(let i=0;i<8;i++)screw(p,r*.758*Math.cos(tau*i/8),y+r*.758*Math.sin(tau*i/8),z+2.82,r*.051);
+  for(let i=0;i<24;i++){
+   const a=tau*i/24;
+   block(p,r*.546*Math.cos(a),y+r*.546*Math.sin(a),z+2.76,1.34,.48,.28,i%6?steel:ring).rotation.z=a
+  }
+ }
+ // Two independent links meet at the joint bearing. No draw-time changes to the original 84 parts.
+ for(const [p,dir]of [[arm,1],[fore,-1]]){
+  block(p,0,dir*69,0,22,102,17,cavity);
+  for(const sign of [-1,1]){
+   block(p,sign*11.7,dir*68,0,4.2,99,21,frame);
+   block(p,sign*11.8,dir*68,10.9,2.3,97,.8,edge);
+   block(p,sign*6.7,dir*66,9.2,2.3,87,1.4,ink)
+  }
+  for(const y of [31,64,93]){
+   block(p,0,dir*y,10.6,20,6.6,3.5,frame);
+   for(const x of [-6,6])screw(p,x,dir*y,13.1,1.7)
+  }
+  for(let k=0;k<5;k++)block(p,0,dir*(39+k*3.4),9.25,9.4,1.48,1.45,edge);
+  block(p,0,dir*78,9.65,3.2,16,1.8,edge);
+  roll(p,dir*104.5,55,3,backing);roll(p,dir*107.5,53,3,frame);roll(p,dir*111,49.8,4,frame);
+  roll(p,dir*115,49,4,ink);roll(p,dir*114,49.5,1.6,rim)
+ }
+ const jointAssembly=motion?new T.Group():arm;
+ if(motion)arm.add(jointAssembly);
+ hub(jointAssembly,0,joint,11);
+ // The index notch is fixed to the output link, not the outer support ring.
+ const marker=block(fore,0,-11.45,14.7,2.4,3.6,1.1,ring);
+ const cap=place(arm,new T.SphereGeometry(1,64,36),edge,0,155,0);
+ cap.scale.set(50,47,30);
+ const shoulderAssembly=motion?new T.Group():arm;
+ if(motion){arm.add(shoulderAssembly);shoulderAssembly.position.y=164}
+ hub(shoulderAssembly,motion?0:164,32,29);
+ roll(arm,124,44.1,14,seam,49.8);
+ roll(fore,-130,49,26,textile,43);
+ roll(fore,-144,43,3,frame,42);roll(fore,-148.5,42,6,ink,38);
+ roll(fore,-153,38,3.2,edge,34);
+ // Fixed material coordinate y. The open sector faces the viewer.
+ function wrap(geo,mat){
+  const m=place(arm,geo,mat),a=geo.attributes;
+  for(const attr of [a.position,a.normal])attr.setUsage(T.DynamicDrawUsage);
+  flex.push({geo,pos:a.position.array.slice(),nor:a.normal.array.slice()});
+  m.frustumCulled=false;return m
+ }
+ const start=Math.PI-.36,arc=Math.PI+.72;
+ const xyz=(r,y,phi)=>[r*Math.cos(phi),y,r*Math.sin(phi)];
+ function sheet(mat,f,cols,rows){
+  const ps=[],uv=[],idx=[];
+  for(let j=0;j<=rows;j++)for(let i=0;i<=cols;i++){
+   const a=i/cols,b=j/rows;ps.push(...f(a,b));uv.push(a,b);
+   const k=j*(cols+1)+i;
+   if(i&&j)idx.push(k-cols-2,k-1,k,k-cols-2,k,k-cols-1)
+  }
+  const geo=new T.BufferGeometry();
+  geo.setAttribute('position',new T.Float32BufferAttribute(ps,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+  geo.setIndex(idx);geo.computeVertexNormals();return wrap(geo,mat)
+ }
+ const across=t=>-103+206*t;
+ for(const [r,m]of [[skin,textile],[lining,backing]])sheet(m,(u,v)=>xyz(r,across(v),start+arc*u),66,100);
+ const cover=sheet(textile,(u,v)=>xyz(skin,across(v),.36+(Math.PI-.72)*u),42,100);
+ cover.visible=false;
+ for(const phi of [start,start+arc])sheet(rim,(u,v)=>xyz(lining+(skin-lining)*u,across(v),phi),2,100);
+ for(const y of [-103,103])sheet(seam,(u,v)=>xyz(lining+(skin-lining)*v,y,start+arc*u),66,2);
+ // Turn each diagonal into a closed-sided prism, batched by material.
+ const bundles=new Map();
+ function strand(a,b,width,mat){
+  const va=new T.Vector3(...a),vb=new T.Vector3(...b);
+  const d=vb.clone().sub(va).normalize();
+  const v=d.clone().cross(Math.abs(d.z)<.9?new T.Vector3(0,0,1):new T.Vector3(1,0,0)).normalize();
+  const w=d.clone().cross(v),lo=[],hi=[];
+  const out=bundles.get(mat)||[];bundles.set(mat,out);
+  for(let k=0;k<6;k++){
+   const e=v.clone().multiplyScalar(width*Math.cos(tau*k/6)).addScaledVector(w,width*Math.sin(tau*k/6));
+   lo.push(va.clone().add(e).toArray());hi.push(vb.clone().add(e).toArray())
+  }
+  for(let k=0;k<6;k++){
+   const j=(k+1)%6;
+   out.push(...lo[k],...lo[j],...hi[j],...lo[k],...hi[j],...hi[k])
+  }
+ }
+ // Rear lattice and two visible cut faces. Short subdivisions keep the cells on the same arc.
+ const levels=Array.from({length:17},(_,i)=>(i-8)*12.75);
+ function line(r,y,a,R,Y,A,w,m){
+  const n=Math.max(1,Math.ceil(Math.abs(Y-y)/3.3));
+  let prev=xyz(r,y,a);
+  for(let i=1;i<=n;i++){
+   const t=i/n,end=xyz(r+(R-r)*t,y+(Y-y)*t,a+(A-a)*t);
+   strand(prev,end,w,m);prev=end
+  }
+ }
+ for(let j=0;j<16;j++){
+  const y=levels[j],Y=levels[j+1];
+  for(const phi of [Math.PI-.435,tau+.435]){
+   for(const r of [webIn,webOut]){
+    line(r,y,phi,r,Y,phi,.88,cell);
+    line(r,y,phi,webIn+webOut-r,Y,phi,1.07,r===webIn?lit:cell)
+   }
+  }
+  for(let i=0;i<12;i++){
+   const a=Math.PI-.39+(Math.PI+.78)*i/12,b=a+(Math.PI+.78)/12;
+   line(42,y,a,42,Y,b,1.07,deep);line(42,y,b,42,Y,a,1.07,deep)
+  }
+ }
+ for(const phi of [start+.058,start+arc-.058]){
+  for(let i=0;i<100;i++){
+   const y=-101+i*2.02;
+   strand(xyz(skin+.22,y,phi),xyz(skin+.22,y+1.5,phi),.42,backing)
+  }
+ }
+ for(const [mat,v]of bundles){
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.computeVertexNormals();wrap(g,mat)
+ }
+ // Tangent circular bend between +span and -span. Offset fibres use the same centre and angle.
+ // The normal uses the inverse local axial stretch, not just the rigid rotation.
+ let last=-1;
+ function bend(a){
+  a=Math.max(0,Math.min(a,limit));if(a===last)return;
+  last=a;fore.rotation.z=a;
+  const radius=a?span/Math.tan(a/2):0,c=Math.cos(a),s=Math.sin(a);
+  const rows=new Map();
+  for(const {geo,pos,nor}of flex){
+   const {position,normal}=geo.attributes,verts=position.array,ns=normal.array;
+   if(!a){verts.set(pos);ns.set(nor)}
+   else for(let i=0;i<pos.length;i+=3){
+    const x=pos[i],y=pos[i+1];if(y>=span)continue;
+    let C=c,S=s,g=1;
+    if(y<=-span){verts[i]=x*c-y*s;verts[i+1]=x*s+y*c}
+    else{
+     let basis=rows.get(y);
+     if(!basis){
+      const h=a*(span-y)/(2*span);basis=[Math.cos(h),Math.sin(h)];rows.set(y,basis)
+     }
+     C=basis[0];S=basis[1];g=(radius-x)*a/(2*span);
+     verts[i]=x*C+radius*(1-C);verts[i+1]=span-(radius-x)*S
+    }
+    const nx=nor[i],ny=nor[i+1]/g,nz=nor[i+2],k=1/Math.max(.00001,Math.sqrt(nx*nx+ny*ny+nz*nz));
+    ns[i]=(nx*C-ny*S)*k;ns[i+1]=(nx*S+ny*C)*k;ns[i+2]=nz*k
+   }
+   position.needsUpdate=normal.needsUpdate=true;geo.boundingSphere=null
+  }
+ }
+ function highlight(n){
+  for(const m of materials){m.emissive.setHex([0xb9d5ff,0x60efe3,0xffa249,0xe4eee9][m.userData.layer]);m.emissiveIntensity=n===m.userData.layer?.19:.016}
+ }
+ function node(a){
+  const [x,y,z]=xyz(webOut,25.5,Math.PI-.435);
+  if(!a)return [x,y,z];
+  const theta=a*(span-y)/(2*span),r=span/Math.tan(a/2);
+  return [x*Math.cos(theta)+r*(1-Math.cos(theta)),span-(r-x)*Math.sin(theta),z]
+ }
+ // A radial bend for motion capture. The rigid ends turn through the full included
+ // angle. Keeping each fibre's radius from the hinge avoids the pinch of a short
+ // constant-curvature arc. Width is illustrative. Keep the map increasing even
+ // at deep flexion (1 + x * dTheta/dy remains positive).
+ function motionRig(){
+  const fixed=new T.Group(),roll=new T.Group();
+  const moving=new Set(flex.map(f=>f.geo));
+  for(const m of [...arm.children])if(m!==fore&&!moving.has(m.geometry))fixed.add(m);
+  arm.add(fixed);
+  const terminals=[...fore.children];fore.add(roll);for(const m of terminals)roll.add(m);
+  // Keep circular bearings round. A relieved inner rail gives the sleeve
+  // clearance when the hand comes close to the shoulder.
+  for(const group of [fixed,roll]){
+   for(const m of group.children){
+    if(m===marker||!m.isMesh||Math.abs(m.position.y)>100)continue;
+    m.scale.x*=.56;m.position.x*=.56
+   }
+   block(group,0,group===fixed?11:-11,0,14,20,14,frame);
+  }
+  const shaft=disk(fixed,0,0,0,11,20,edge),bore=disk(fixed,0,0,10.5,6,.85,ink,24);
+  const cells=picks.filter(m=>moving.has(m.geometry));
+  const width=a=>Math.min(.588,103/(56*Math.tan(a*.5+.032)));
+  function shape(a){
+   a=Math.min(Math.PI-.075,Math.max(a,0));
+   if(last===a)return;
+   last=a;fore.rotation.z=a;
+   const k=width(a),r=56*k,f=a/(2*Math.atan(103/r));
+   fixed.scale.set(k,1,k);roll.scale.set(k,1,k);
+   jointAssembly.scale.set(1.40,1.40*k,1);
+   shoulderAssembly.scale.set(1,k,1);
+   marker.position.y=-11.45*1.40*k;marker.scale.set(1.75,1.4*k,1);
+   const rows=new Map();
+   for(const {geo,pos,nor}of flex){
+    const {position,normal}=geo.attributes,P=position.array,N=normal.array;
+    for(let i=0;i<pos.length;i+=3){
+     const x=pos[i]*k,y=pos[i+1];
+     let b=rows.get(y);
+     if(!b){
+      const q=a*.5-f*Math.atan(y/r);
+      b=[Math.cos(q),Math.sin(q),-f*r/(r*r+y*y)];rows.set(y,b)
+     }
+     const C=b[0],S=b[1],d=b[2];
+     P[i]=x*C-y*S;P[i+1]=x*S+y*C;P[i+2]=pos[i+2]*k;
+     const nx=nor[i]/k,ny=(nor[i+1]+y*d*nx)/(1+x*d),nz=nor[i+2]/k;
+     const q=1/Math.max(1e-8,Math.sqrt(nx*nx+ny*ny+nz*nz));
+     N[i]=q*(nx*C-ny*S);N[i+1]=q*(nx*S+ny*C);N[i+2]=nz*q
+    }
+    position.needsUpdate=normal.needsUpdate=true;geo.boundingSphere=null
+   }
+  }
+  function expose(depth){
+   for(const m of cells)m.visible=m===cover?depth===0:depth<=1;
+   jointAssembly.visible=shoulderAssembly.visible=marker.visible=depth!==3;
+   shaft.visible=bore.visible=depth===3;
+   highlight(3-depth)
+  }
+  return {shape,expose}
+ }
+ return {arm,picks,bend,highlight,limit,cover,node,...(motion?motionRig():{})}
+}
+const sleeve105=(()=>{
+ const button=$('#flexOpen105'),panel=$('#lesson105'),local=$('#sleeve105'),buttons=$$('.tap105'),marks=$$('#guides105 g');
+ const camera=new T.OrthographicCamera(-1,1,1,-1,1,4500),scene=new T.Scene(),ray=new T.Raycaster();
+ let rig,active=false,closed=false,current=2,target=0,angle=0,yaw=0,prevTop=0,turn=null,pressed=null;
+ const possible=()=>!!(ready&&!first89&&!mounted&&stage&&['shoulder','elbow'].includes(zone)&&screenMode==='body'&&!armed33&&!cuts33.size&&!probe35&&!route32&&!grip73.open&&(!active36||active36==='frame'||active36==='drive')&&!radio75.active&&!$('#inline31 iframe'));
+ const names105=()=>tr(['骨架','薄型關節','彈性晶格','外皮'],['Frame','Joint','Lattice','Skin']);
+ function setup(){
+  if(rig)return;
+  rig=flexibleArm105(T);scene.add(rig.arm);
+  scene.add(new T.HemisphereLight(0xfff6ea,0x9db8d8,1.5));
+  for(const [color,power,x,y,z]of [[0xffe0b6,2.36,-4,6,4],[0xb6e9ff,1.56,5,1,4],[0xffc789,2.65,-4,2,-4],[0xfffafa,.65,0,-3,5]]){
+   const light=new T.DirectionalLight(color,power);light.position.set(x,y,z);scene.add(light)
+  }
+  camera.position.z=1200;camera.updateMatrixWorld()
+ }
+ function labels(){
+  button.hidden=active||!possible();
+  button.textContent=tr('外皮怎麼彎？ →','How does it flex? →');
+  if(!active)return;
+  const text=(id,zh,eng)=>$('#'+id+'105').textContent=tr(zh,eng);
+  text('kicker',(side==='+'?'右':'左')+'肩肘　/　原創教學剖面',(side==='+'?'RIGHT':'LEFT')+' ARM  /  CONCEPT SECTION');
+  text('why','手肘彎了，外皮怎麼跟著動？','How does the skin follow a bend?');
+  text('straight','伸直','Straighten');text('bend','彎曲','Bend');
+  text('fold',closed?'剖開外皮':'合上外皮',closed?'Cut away':'Close skin');
+  text('return','返回零件','Back to part');text('assemble','裝回整機','Reassemble');
+  text('hint',closed?'試著彎曲，再剖開外皮看裡面的變化。':'點剖面或標籤看各層作用，左右拖曳看厚度。',closed?'Bend the arm, then cut away the skin to see inside.':'Tap the model or a label. Drag sideways to see the thickness.');
+  const list=names105();
+  buttons.forEach((b,i)=>{
+   b.textContent=list[i];b.hidden=closed;
+   b.setAttribute('aria-pressed',String(i===current));
+   marks[i].classList.toggle('active',i===current)
+  });
+  $('#guides105').style.display=closed?'none':'';
+  $('#straight105').setAttribute('aria-pressed',String(!target));
+  $('#bend105').setAttribute('aria-pressed',String(!!target));
+  const title=tr(['骨架繞著關節轉動','薄型關節留出空間','晶格改變形狀','外皮順著輪廓彎曲'],['Rigid links','Low-profile joint','Cells change shape','A flexible outer skin']);
+  const notes=target?tr([
+    '上臂固定。前臂繞著肘軸轉，兩段骨架的長度都不變。看看中央圓盤上的青色刻度。',
+    '圓盤的中心不動，青色刻度跟著前臂轉。關節做得薄，兩側才能留空間給襯層和外皮。',
+    '彎曲時，肘窩的菱格收攏，肘尖的菱格拉長。骨架沒有變短，變形的是包在外面的襯層。',
+    '肘窩那側的路徑變短，肘尖那側變長。外皮要跟著伸縮，才不會阻礙轉動。'
+   ],[
+    'The forearm pivots while the upper arm stays still. Both rigid links keep their length. Watch the teal index on the hub.',
+    'The axis stays put while the teal index rotates with the forearm. A shallow joint leaves space for the padding and cover.',
+    'Diamonds close up on the inside and stretch over the point of the elbow. The padding changes shape while the links keep their length.',
+    'The inner surface travels a shorter path than the outside. A flexible cover accommodates both without fighting the hinge.'
+   ]):tr([
+    '銀色骨架分成上臂和前臂。點「彎曲」看哪一段在轉，哪一段留在原位。',
+    '中間的圓盤是肘部轉軸。試著彎曲，觀察青色刻度和前臂怎麼一起轉動。',
+    '先看肘部兩側的金色菱格。手臂伸直時，兩邊的間距相同。點「彎曲」比較哪一邊變窄。',
+    '淺色外皮包住襯層，讓接觸表面連續。彎曲時，同一段外皮的兩側需要不同的長度。'
+   ],[
+    'The silver frame has two links. Bend the elbow and see which one moves and which one stays put.',
+    'The disc marks the elbow axis. Bend the arm and follow the teal index as it turns with the forearm.',
+    'The gold diamonds are evenly spaced on both sides. Bend the arm and see which side closes up.',
+    'The light cover wraps the padding. As the elbow bends, the two sides of that cover need different lengths.'
+   ]);
+  $('#explain105 b').textContent=title[current];$('#explain105 p').textContent=notes[current];
+  $('#about105 summary').textContent=tr('哪些是公開資料？','What did each maker publish?');
+  const notesRef=tr(['概念發布分別提到骨架、微晶格人工肌肉、織物外皮及緊湊型關節。','產品發布介紹聚合物晶格構成的柔軟機身。','文件分列柔性覆蓋與頭、軀幹觸覺感測。柔軟本身不能證明肘部有感測器。'],
+   ['The concept announcement describes a skeleton, microlattice artificial muscles, textile skin and compact joints.','The product announcement describes a soft body with polymer lattice structures.','The specification lists soft covering materials and tactile sensors on the head and torso. Softness alone does not establish elbow sensing.']);
+  $$('#about105 span').forEach((el,i)=>el.textContent=notesRef[i]);
+  text('scope','這是 Future Lab 的原創幾何示意。單軸、角度、襯層與接合方式都是教學假設，並非任何原廠的實機剖面或材料測試。','An original Future Lab study. The axis, angle, padding and attachments are illustrative. No manufacturer cross-section or material test is reproduced.');
+  rig.highlight(current);rig.cover.visible=closed;request()
+ }
+ function enter(){
+  if(active||!possible())return;
+  setup();prevTop=scrollY;active=true;target=angle=yaw=0;turn=pressed=null;closed=false;current=2;
+  canvas.inert=true;document.body.setAttribute('data-flex105','');
+  local.hidden=panel.hidden=false;$('#about105').open=false;
+  labels();resize();window.scrollTo({top:0,behavior:'instant'});$('#bend105').focus({preventScroll:true})
+ }
+ function leave(to='part'){
+  if(!active)return;
+  active=false;turn=pressed=null;
+  canvas.inert=false;document.body.removeAttribute('data-flex105');local.hidden=panel.hidden=true;
+  lastTick=0;timeStart=0;mix=stage;resize();labels();requestPose();
+  if(to==='whole'){whole37();stageEl.scrollIntoView({block:'start',behavior:'instant'})}
+  else if(to==='part'){
+   window.scrollTo({top:prevTop,behavior:'instant'});button.focus({preventScroll:true});button.scrollIntoView({block:'nearest',behavior:'instant'})
+  }
+ }
+ function setPose(next){
+  if(target===next)return;
+  target=next;turn={from:angle,time:performance.now()};labels()
+ }
+ function select(i){current=i;labels()}
+ function draw(time){
+  if(turn){
+   const t=reduce.matches?1:clamp((time-turn.time)/820,0,1);
+   angle=lerp(turn.from,target,t*t*(3-2*t));
+   if(t>=1)turn=null;else request()
+  }
+  rig.bend(angle);
+  const dir=side==='+'?1:-1,top=W<540?38:45,sz=Math.min((H-top-16)/360,(W-28)/308);
+  const cx=W/2-dir*23*sz,cy=top+(H-top-16)/2+24*sz;
+  rig.arm.position.set(cx-W/2,H/2-cy,0);rig.arm.scale.set(dir*sz,sz,sz);rig.arm.rotation.y=yaw;
+  camera.left=-W/2;camera.right=W/2;camera.top=H/2;camera.bottom=-H/2;camera.updateProjectionMatrix();
+  gl.setScissor(0,0,W,H);gl.setViewport(0,0,W,H);gl.clear();gl.render(scene,camera);
+  $('#angle105').textContent=tr('肘部 ','ELBOW  ')+Math.round(180*angle/PI)+'°';
+  if(closed)return;
+  const fixed=[[10,67,12],[0,0,17],rig.node(angle),[-51,84,19]];
+  const pad=Math.min(40,Math.round(W*.033));
+  buttons.forEach((b,i)=>{
+   const left=(i>=2)===(dir===1),ty=H*[.276,.451,.565,.32][i];
+   const n=rig.arm.localToWorld(V(...fixed[i]));
+   const pos=left?pad:W-pad-b.offsetWidth;
+   b.style.left=pos+'px';b.style.top=ty+'px';
+   const a=pos+(left?b.offsetWidth:0),x=n.x+W/2,y=H/2-n.y;
+   const [line,pin]=marks[i].children;
+   line.setAttribute('d','M'+a+' '+ty+' H'+lerp(a,x,.50)+' L'+x+' '+y);
+   pin.setAttribute('cx',x);pin.setAttribute('cy',y)
+  })
+ }
+ local.addEventListener('pointerdown',e=>{
+  if(e.target.closest('button')||!e.isPrimary||e.button!==0)return;
+  local.setPointerCapture(e.pointerId);pressed={id:e.pointerId,x:e.clientX,y:e.clientY,start:yaw,drag:false}
+ });
+ local.addEventListener('pointermove',e=>{
+  if(!pressed||pressed.id!==e.pointerId)return;
+  const dx=e.clientX-pressed.x;
+  if(Math.abs(dx)>5){pressed.drag=true;yaw=clamp(pressed.start+dx*.006,-.46,.46);request()}
+ });
+ local.onlostpointercapture=local.onpointercancel=()=>{pressed=null};
+ local.addEventListener('pointerup',e=>{
+  if(!pressed||pressed.id!==e.pointerId)return;
+  const tap=!pressed.drag&&Math.abs(e.clientY-pressed.y)<8;pressed=null;if(!tap||closed)return;
+  const b=local.getBoundingClientRect();
+  ray.setFromCamera({x:(e.clientX-b.left)*2/b.width-1,y:1-(e.clientY-b.top)*2/b.height},camera);
+  const hit=ray.intersectObjects(rig.picks,false).find(i=>i.object.visible);
+  if(hit)select(hit.object.material.userData.layer)
+ });
+ button.onclick=enter;buttons.forEach((b,i)=>b.onclick=()=>select(i));
+ $('#fold105').onclick=()=>{closed=!closed;select(closed?3:2)};
+ $('#straight105').onclick=()=>setPose(0);$('#bend105').onclick=()=>setPose(rig.limit);
+ $('#return105').onclick=()=>leave();$('#assemble105').onclick=()=>leave('whole');
+ document.addEventListener('keydown',e=>{if(!active||e.isComposing)return;
+  if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();leave()}
+  else if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();e.stopImmediatePropagation();yaw=clamp(yaw+(e.key==='ArrowRight'?.1:-.1),-.46,.46);request()}
+ },true);
+ return {get active(){return active},labels,leave,draw}
+})();
+// A pickup inspection owns only a temporary preview clock. Its entry tick, camera
+// and cup plan stay separate from the frame being demonstrated.
+const linkedArm106=(()=>{
+ const pane=$('#inspect106'),rail=$('#arm106'),go=$('#armGo106'),timeline=$('#timeline106');
+ const steps=$$('[data-slice106]'),scene=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,1,4500);
+ let rig=null,link=null,index=0,playing=false,last=0,pose=null,reading='',fromParts=null;
+ const okay=()=>ready&&mounted&&screenMode==='demo'&&!home36&&!door45&&!cuts33.size&&!armed33&&!probe35&&!route32&&!active36&&!grip73.open&&!radio75.active&&actor?.armPose106;
+ const short=()=>tr(['外皮','晶格','關節','骨架'],['Skin','Lattice','Joint','Frame']);
+ const sides=d=>d<0?tr('右','Right '):tr('左','Left ');
+ const activeParts=()=>stage&&['elbow','shoulder'].includes(zone);
+ function setup(){
+  if(rig)return;
+  rig=flexibleArm105(T,true);scene.add(rig.arm);
+  scene.add(new T.HemisphereLight(0xfff8ef,0x99b7d1,1.5));
+  for(const [color,power,x,y,z]of [[0xffe0b6,2.36,-4,6,4],[0xb6e9ff,1.56,5,1,4],[0xffc789,2.65,-4,2,-4],[0xfffafa,.65,0,-3,5]]){
+   const lamp=new T.DirectionalLight(color,power);lamp.position.set(x,y,z);scene.add(lamp)
+  }
+  camera.position.z=1200;camera.updateMatrixWorld()
+ }
+ function reachStart(){return Math.max(0,+timeline.max-(link.savedPose.ok?11:5.54))}
+ function cueReach(){return link.d<0&&(pose.time<reachStart()-.5||pose.time>=+timeline.max-.005)}
+ function readout(){
+  const deg=Math.round(pose.rad*180/PI),s=pose.time.toFixed(1);
+  timeline.value=pose.time;
+  const key=[s,deg,en,playing].join('|');if(reading===key)return;reading=key;
+  $('#pose106 strong').textContent=deg+'°';
+  $('#stamp106').textContent=s+' s';
+  timeline.setAttribute('aria-valuetext',s+tr(' 秒，屈肘 ',' seconds, elbow flexion ')+deg+'°');
+  $('#preview106').textContent=playing?tr('Ⅱ 暫停','Ⅱ Pause'):cueReach()?tr('▶ 看伸手','▶ Reach'):tr('▶ 看連動','▶ Preview');
+  $('#preview106').setAttribute('aria-pressed',String(playing))
+ }
+ function labels(){
+  go.hidden=!!link||!okay()||!activeParts()||!!showcase?.fault82;
+  go.textContent=tr('外皮剖面','Arm layers');
+  if(!link)return;
+  const info=short(),k=link.k,arm=sides(link.d)+(k==='shoulder'?tr('肩','shoulder'):tr('肘','elbow'));
+  $('#pose106 span').textContent=tr('屈肘角度','Elbow angle');
+  $('#which106').textContent=arm+'   /   '+tr('教學剖面','Illustration');
+  $('#name106').textContent=tr(['外皮跟著伸縮','晶格一側收攏','關節傳遞轉動','骨架支撐手臂'],['A flexible skin','Cells change shape','The elbow pivots','Two rigid links'])[index];
+  $('#cause106').textContent=tr([
+   '按播放或拖動時間軸。肩膀帶動上臂，肘部彎曲時，整片外皮跟著改變形狀。',
+   '肘窩的金色網格收攏，肘尖那側展開。試著拖動時間軸，比較兩側間距。',
+   '肩關節帶動上臂。看圓盤上的青色刻度，前臂繞著肘軸轉動，改變手掌到杯子的距離。',
+   '上臂和前臂各自保持長度。兩段的夾角改變，手掌就能伸向杯子。'
+  ],[
+   'Preview or scrub the pickup. The shoulder moves the upper arm and the skin follows the bending elbow.',
+   'Gold cells close on the inside and stretch around the point of the elbow. Scrub to compare the spacing.',
+   'The shoulder moves the upper arm. Watch the teal index turn with the forearm as the hand approaches the cup.',
+   'The links keep their lengths. Changing the angle between them moves the hand toward the cup.'
+  ])[index];
+  if(link.d>0)$('#cause106').textContent=tr('左臂配合身體擺動，這次由右手拿杯。','The left arm follows the body. The right hand picks up the cup. ')+tr(['觀察肩膀和外皮一起移動。','留意左肘的網格間距幾乎不變。','整條手臂擺動時，左肘的角度仍可維持不變。','兩段骨架跟著肩膀移動。'],['Watch the cover follow the shoulder.','The cells at the left elbow barely change.','The arm swings without much change in elbow angle.','Both links move with the shoulder.'])[index];
+  steps.forEach((b,i)=>{b.querySelector('span').textContent=info[i];b.setAttribute('aria-pressed',String(index===i))});
+  const next=index===3?tr('合上外皮','Close skin'):tr('下一層 →','Next layer →');
+  $('#next106').textContent=next;$('#pick106 span').textContent=index===3?next:tr('點剖面看','Tap for ')+info[index+1]+' →';
+  $('#pick106').ariaLabel=next;
+  $('#parts106').textContent=tr('看零件','Parts');
+  const label=link.resume?tr('裝回續播','Resume at'):tr('裝回','Return at');
+  $('#resume106').textContent=label+'  '+link.savedPose.time.toFixed(1)+' s';
+  timeline.ariaLabel=tr('預覽拿杯動作，原始暫停點不變','Preview the pickup without changing the paused position');
+  $('#about106 summary').textContent=tr('動作與剖面如何對應？','How the motion and section are connected');
+  $('#about106 p').textContent=tr('角度來自拿杯模型肩、肘、腕三個位置，伸直為 0°。右圖把屈肘放在同一平面，肩膀採側面投影。預覽不改變原暫停點。外皮與晶格為 Future Lab 教學設計，非實機拆驗。NORA 介紹微晶格人工肌肉與織物，NEO 介紹聚合物晶格，GR-3 分列柔性外覆與頭部、軀幹觸覺。','Elbow flexion is measured from the model’s shoulder, elbow and wrist, with 0° at full extension. The section shows a side projection of the upper arm and the full bend in one plane. Previewing preserves the original pause point. Future Lab illustrates the layers. NORA describes microlattice muscles and textile skin, NEO a polymer lattice, and GR-3 soft coverings and head and torso touch sensors. These are not teardown data.');
+  rig.expose(index);readout();request()
+ }
+ function enter(k,d){
+  if(!okay()||link||!['shoulder','elbow'].includes(k))return false;
+  const p=actor.read();if(p.task!=='cup'||p.fault82||p.region&&p.region!==k)return false;
+  setup();
+  const saved=actor.capture58(),resume=!!(p.returning||p.ok&&p.time<p.duration-.0001&&p.lesson81?.rate);
+  link={saved,savedPose:p,k,d,scroll:scrollY,resume};
+  actor.stop();if(p.region)actor.choose(k,d,0,1);
+  driving=false;playing=false;last=0;index=0;reading='';fromParts=null;
+  pose=actor.armPose106(d);timeline.max=p.ok?p.duration:p.sequence?14.54:8.54;
+  document.body.setAttribute('data-link106','');surface31.inert=canvas.inert=true;
+  pane.hidden=rail.hidden=false;$('#about106').open=false;
+  showcase={...p,region:'',running:false};saveView71();
+  window.scrollTo({top:0,behavior:'instant'});labels();resize();requestPose();$('#next106').focus({preventScroll:true});
+  return true
+ }
+ function leave(how){
+  if(!link)return;
+  const entry=link;playing=false;link=null;last=0;
+  document.body.removeAttribute('data-link106');surface31.inert=canvas.inert=false;
+  pane.hidden=rail.hidden=true;
+  const resume=how==='resume'&&entry.resume;
+  actor.endArm106(entry.saved,entry.savedPose,resume);
+  if(how==='parts'){
+   fromParts=entry;
+   actor.choose(entry.k,entry.d,1,1)
+  }
+  driving=actor.read().running;lastTick=0;resize();sampleFilm(true);requestPose();
+  if(how!=='entry'){
+   window.scrollTo({top:entry.scroll,behavior:'instant'});
+   $(how==='parts'?'#rejoin85':'#play31').focus({preventScroll:true})
+  }
+ }
+ function backFromParts(){
+  const p=fromParts;fromParts=null;
+  if(!p||!okay()||!activeParts())return false;
+  const a=actor.read();
+  if(a.task!==p.savedPose.task||a.region!==p.k||a.side!==p.d||a.fault82||Math.abs(a.time-p.savedPose.time)>.0001)return false;
+  actor.choose(a.region,a.side,0,1);actor.endArm106(p.saved,p.savedPose,p.resume);
+  driving=actor.read().running;lastTick=0;sampleFilm(true);requestPose();$('#play31').focus({preventScroll:true});return true
+ }
+ function select(i){index=i;labels()}
+ function seek(value){
+  const next=actor.inspectTime106(value,link.d);
+  if(next){pose=next;readout();request()}
+ }
+ function draw(now){
+  if(playing&&!document.hidden){
+   const n=last?clamp((now-last)*.001,0,.12):0;last=now;
+   const at=Math.min(+timeline.max,pose.time+n);
+   if(at>=+timeline.max)playing=false;
+   seek(at)
+  }
+  const left=Math.round(surface31.clientWidth),width=W-left;
+  if(width<2||H<2)return;
+  const dir=link.d===1?-1:1,tilt=pose.upper;
+  rig.shape(pose.rad);
+  const s=Math.min((width-12)/334,(H-78)/405);
+  rig.arm.scale.set(dir*s,s,s);rig.arm.rotation.z=dir*tilt;
+  const bias=18*s*dir;
+  rig.arm.position.set(-bias,-9*s,0);
+  camera.left=-width/2;camera.right=width/2;camera.top=H/2;camera.bottom=-H/2;camera.updateProjectionMatrix();
+  gl.setViewport(left,0,width,H);gl.setScissor(left,0,width,H);gl.clear();gl.render(scene,camera);
+  const pin=$('#point106'),p=rig.arm.localToWorld(V(0,link.k==='shoulder'?164:0,0));
+  pin.style.width=pin.style.height=Math.max(20,(link.k==='shoulder'?52:48)*s)+'px';pin.style.left=(width/2+p.x)+'px';pin.style.top=(H/2-p.y)+'px'
+ }
+ go.onclick=()=>enter(zone,side==='+'?-1:1);
+ steps.forEach((b,i)=>b.onclick=()=>select(i));
+ $('#next106').onclick=$('#pick106').onclick=()=>select((index+1)%4);
+ $('#resume106').onclick=()=>leave('resume');$('#parts106').onclick=()=>leave('parts');
+ $('#preview106').onclick=()=>{
+  if(!link)return;
+  if(!playing&&cueReach())seek(reachStart());
+  else if(!playing&&pose.time>=+timeline.max-.005)seek(0);
+  playing=!playing;last=0;readout();request()
+ };
+ timeline.oninput=()=>{if(link){playing=false;seek(Number(timeline.value))}};
+ document.addEventListener('visibilitychange',()=>{if(link){playing=false;last=0;readout();request()}});
+ document.addEventListener('keydown',e=>{
+  if(!link||e.isComposing)return;
+  if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();leave('paused')}
+  else if(e.code==='Space'&&!e.target.closest('button,input,summary,a')){e.preventDefault();$('#preview106').click()}
+ },true);
+ return {get active(){return !!link},enter,labels,draw,leave,backFromParts}
 })();
 
 init();
