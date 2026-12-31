@@ -1581,6 +1581,57 @@ body:not([data-pane85=action]) #transport31 :is(#life107,#tip107),#transport31 :
 #transport31 .example36{display:flex;gap:5px;flex-wrap:wrap}
 #transport31 .example36 button{flex:1}
 #transport31 #tip107{margin-bottom:7px}
+/* First visit: actions are direct. The second row holds exploration and a saved task only. */
+body[data-first89] #actions89{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:7px}
+body[data-first89] #actions89:has(#play89:not([hidden])){grid-template-columns:repeat(3,minmax(0,1fr))}
+#actions89 #play89[hidden]{display:none!important}
+#actions89 #life107{border-top:0;padding:0 0 6px;border-bottom:1px solid #ffffff24;gap:6px}
+#actions89 #life107 button{min-height:57px;background:#25303b;color:#fffaf3;font-weight:650;letter-spacing:0;font-size:16px;border-radius:8px}
+#actions89 #life107 button svg{color:#ffbc79;width:22px;height:22px}
+#actions89 #life107 button:hover,#actions89 #life107 button:focus-visible{background:#384858;border-color:#f7bd7f}
+body[data-first89] #actions89>button{color:#c9d5dc;min-height:43px;font-size:15px;border-radius:7px;gap:8px}
+body[data-first89] #actions89>button svg{height:19px;width:19px;color:#96e5da}
+body[data-first89] #actions89>#play89{background:#15383c;color:#b7fff3}
+#intro89 p{display:flex;align-items:center;gap:.48em;font-size:clamp(15px,1.46vw,24px);letter-spacing:0}
+#intro89 p span{white-space:nowrap}
+#intro89 p span+span:before{content:'→';color:#ffc88b;margin-right:.48em}
+#hold109{display:none}
+#transport31[data-held109] #play31{display:none!important}
+#transport31[data-held109] #hold109{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;min-width:66px;gap:6px;font-size:13px;color:#ffcc96;font-weight:650}
+#hold109:before{content:'';width:4px;height:11px;border-inline:3px solid currentColor}
+#transport31[data-held109] #context85{margin:8px 0 6px;gap:7px}
+#transport31[data-held109] #context85>button{min-height:44px}
+#transport31[data-held109] #rejoin85{flex:1;font-size:15px;line-height:1.18;background:#9fe9d9;color:#0e2729;border-radius:7px}
+#transport31[data-held109] #rejoin85:hover{background:#c6fff1}
+#transport31[data-held109] #rejoin85[data-resume109]:before{content:'';display:inline-block;width:0;height:0;border:5px solid transparent;border-right:none;border-left:8px solid currentColor;margin-right:7px}
+#stage.live #tip span{font-size:14px;padding:5px 10px;background:#0b1118ed;border-radius:6px}
+@media(max-width:760px){
+ body[data-first89] #actions89{gap:3px;padding:5px}
+ #actions89 #life107{gap:4px;padding-bottom:5px}
+ #actions89 #life107 button{min-height:54px;font-size:13px}
+ #actions89 #life107 button svg{width:20px;height:20px}
+ body[data-first89] #actions89>button{font-size:13px;gap:5px;min-height:44px}
+ body[data-first89] #actions89>button svg{height:16px;width:16px}
+ #intro89 p{justify-content:center;font-size:clamp(13px,4vw,16px)}
+ html:lang(en) #intro89 p{font-size:clamp(11px,3.35vw,14px)}
+ #stage.live #tip span{font-size:12px;padding:3px 8px}
+ #transport31[data-held109] #context85>button{min-height:44px;padding-inline:8px}
+ #transport31[data-held109] #rejoin85{font-size:14px}
+}
+@media(max-width:370px){
+ body[data-first89] #actions89>button svg{display:none}
+ #actions89 #life107 button{font-size:12px}
+ #transport31[data-held109] #context85>button{padding-inline:4px}
+}
+@media(min-width:761px) and (max-width:1060px){
+ html:lang(en) #intro89 p{font-size:1.39vw}
+}
+@media(max-height:570px) and (orientation:landscape){
+ body[data-first89] #actions89{padding:3px}
+ #actions89 #life107{padding-bottom:3px}
+ #actions89 #life107 button,body[data-first89] #actions89>button{min-height:36px;font-size:12px}
+ #intro89 p,html:lang(en) #intro89 p{justify-content:flex-start;flex-wrap:wrap;font-size:12px}
+}
 </style><script src="optimus-board.js?v=92"></script></head><body>
 <header><a class="brand" href="/" aria-label="Future Lab">FUTURE LAB</a><a class="home" href="optimus.html#guide"></a><button id="start89" type="button"></button><nav id="tabs31" aria-label="Optimus">
 <button id="body31" data-mode="body"></button><button id="motion31" data-mode="demo"></button><button id="sensors31" data-mode="sense"></button><button id="wire31" data-mode="wire"></button><button id="ai73" aria-controls="lab73" aria-expanded="false">AI</button><button id="radio75" aria-controls="radioPanel75" aria-pressed="false" disabled>通訊</button></nav><button id="sources"></button><button id="lang"></button></header>
@@ -1619,10 +1670,10 @@ body:not([data-pane85=action]) #transport31 :is(#life107,#tip107),#transport31 :
 </div></div>
 <div id="intro89"><strong role="heading" aria-level="1">Optimus</strong><p></p><small></small></div>
 <nav id="actions89">
- <button id="open89"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span></span></button>
- <button id="play89"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4z"/></svg><span></span></button>
- <button id="systems89"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="6" rx="1.2"/><rect x="2" y="16" width="6" height="6" rx="1.2"/><rect x="16" y="16" width="6" height="6" rx="1.2"/><path d="M12 8v4M5 16v-4h14v4"/></svg><span></span></button>
  <div role="group" id="life107"></div>
+ <button id="open89"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span></span></button>
+ <button id="play89" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4z"/></svg><span></span></button>
+ <button id="systems89"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="6" rx="1.2"/><rect x="2" y="16" width="6" height="6" rx="1.2"/><rect x="16" y="16" width="6" height="6" rx="1.2"/><path d="M12 8v4M5 16v-4h14v4"/></svg><span></span></button>
 </nav>
 <section id="chest92" hidden>
   <div id="robot92"><div id="inset92"><span>OPTIMUS</span> <b></b></div></div>
@@ -1853,7 +1904,8 @@ body:not([data-pane85=action]) #transport31 :is(#life107,#tip107),#transport31 :
 </section>
 <div id="transport31" hidden>
  <p id="tip107"></p>
-<div class="time31"><button id="play31"></button><button id="rew31" aria-label="Replay">↺</button><input id="seek31" type="range" min="0" max="20" value="0" step=".01" aria-label="動作進度 / Timeline"><output id="clock31"></output><button id="rate31">1×</button><button id="orbit31">360°</button><button id="settings31" aria-expanded="false"></button></div>
+<div class="time31"><span id="hold109"></span><button id="play31"></button><button id="rew31" aria-label="Replay">↺</button><input id="seek31" type="range" min="0" max="20" value="0" step=".01" aria-label="動作進度 / Timeline"><output id="clock31"></output><button id="rate31">1×</button><button id="orbit31">360°</button><button id="settings31" aria-expanded="false"></button></div>
+<div id="context85" hidden><button id="rejoin85" type="button"></button><button id="armGo106" type="button" hidden></button><button id="wire85" type="button"></button></div>
 <nav id="bar85" aria-label="選擇操作 / Controls">
  <button type="button" id="action85" data-pane85="action"></button>
  <button type="button" id="rise84" data-pane85="rise"></button>
@@ -1861,7 +1913,6 @@ body:not([data-pane85=action]) #transport31 :is(#life107,#tip107),#transport31 :
  <button type="button" id="fault85" data-pane85="fault"></button>
  <button type="button" id="look85" data-pane85="look"></button>
 </nav>
-<div id="context85" hidden><button id="armGo106" type="button" hidden></button><button id="wire85" type="button"></button><button id="rejoin85" type="button"></button></div>
 <button id="details85" aria-expanded="false" type="button" hidden></button>
 <button id="halt85" type="button" hidden></button>
 <section id="motion81" hidden aria-label="動作連動 / Motion controls">
@@ -2093,7 +2144,7 @@ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),lerp=(x,y,t)=>x*(1-t)+y*t;
 const query=new URLSearchParams(location.search);
 // A playing URL intentionally omits its time. On a history return that rebuilds
 // the document, resume paused in this same tab and entry only. No shared URL data.
-let inspectionView100=null,radioGrip101=null;
+let inspectionView100=null,radioGrip101=null,sectionReload108=null;
 if(self===top){
  const key95=window.navigation?.currentEntry?.key,slot95='futurelab:optimus:playingEntry';
  if(key95){
@@ -2104,6 +2155,7 @@ if(self===top){
        const point=JSON.parse(raw);
        if(point.key===key95&&performance.getEntriesByType('navigation')[0]?.type==='reload'){
          inspectionView100=point.view;
+         if(query.get('mode')==='demo'&&query.has('at'))sectionReload108=point.section;
          if(query.get('lab')==='radio')radioGrip101=point.radio
        }
        if(performance.getEntriesByType('navigation')[0]?.type==='back_forward'&&
@@ -2128,6 +2180,12 @@ if(self===top){
      }
      if(!mounted||screenMode!=='demo'||armed33||cuts33.size||route32)return;
      const r=actor?.read();
+     // The linked shoulder/elbow preview can move while its original pickup is frozen.
+     if(linkedArm106.active){
+       const section=linkedArm106.checkpoint();
+       if(section)try{sessionStorage.setItem(slot95,JSON.stringify({key:key95,section}))}catch{}
+       return
+     }
      // A paused cutaway already has a time and selection in its link. Keep the
      // most recent drag only for a reload of this entry, never in a shared URL.
      if(stage){
@@ -2310,7 +2368,7 @@ function lifeUI107(){
   b.setAttribute('aria-pressed',String(id===now));
   b.disabled=!!cuts33.size||!!showcase?.fault82
  }
- if(first89&&nav.parentNode!==$('#actions89'))$('#actions89').append(nav);
+ if(first89&&nav.parentNode!==$('#actions89'))$('#actions89').prepend(nav);
  if(mounted&&!first89){
   const t=$('#transport31');if(nav.parentNode!==t)t.prepend(nav);
   const point=scenes107.find(x=>x[0]===now);
@@ -2337,14 +2395,24 @@ function entry89(on){
  document.body.toggleAttribute('data-first89',on);
  if(ready){resize();requestPose()}
 }
+function returnTask109(task){
+ const scene=scenes107.find(row=>row[0]===task);
+ return scene?tr('回到'+({wipe:'擦桌',pass:'遞物',tidy:'收納',cup:'拿杯',door:'跨步'})[task],'↩ '+scene[2]):tr('回到動作','Resume')
+}
 function labels89(){
  $('#start89').textContent=tr('‹ 入口','‹ Start');
- $('#start89').ariaLabel=tr('回到三個入口','Return to start');
- $('#intro89 p').textContent=tr('點部位拆解，或選一項生活動作。','Tap a part or choose a daily task.');
+ $('#start89').ariaLabel=tr('回到入口','Return to start');
+ const intro=$('#intro89 p');
+ const cues=tr(['選動作','點機身暫停拆解','裝回續播'],['Pick a task','Tap robot to inspect','Resume']);
+ if(intro.lang!==(en?'en':'zh-Hant')){
+   intro.lang=en?'en':'zh-Hant';
+   intro.replaceChildren(...cues.map(label=>{const span=document.createElement('span');span.textContent=label;return span}));
+ }
  $('#intro89 small').textContent=tr('Gen 2 外觀參考 · 內部為教學示意','Gen 2 exterior · Illustrative internals');
  $('#actions89').ariaLabel=tr('開始探索','Start exploring');
  $('#open89 span').textContent=tr('自由拆解','Disassemble');
- $('#play89 span').textContent=paused58?tr('回到動作','Resume'):tr('播放家務','Play tasks');
+ $('#play89').hidden=!paused58&&!cuts33.size;
+ $('#play89 span').textContent=paused58?returnTask109(paused58.pose.task):tr('查看斷線','View cuts');
  $('#systems89 span').textContent=tr('探索系統','Systems');
  lifeUI107();
  if(first89)canvas.ariaLabel=tr('點部位拆解，拖曳旋轉。也可按方向鍵旋轉，按 Enter 拆開胸腔。','Tap a body part to open it. Drag or use arrow keys to rotate. Press Enter to open the chest.');
@@ -2357,7 +2425,7 @@ function begin89(){
 }
 $('#open89').onclick=()=>step('torso',1,'+');
 $('#play89').onclick=()=>{
- if(!paused58&&!cuts33.size){chooseLife107('wipe');return}
+ if(!paused58&&!cuts33.size)return;
  begin89();film89=!paused58;
  setMode31('demo')
 };
@@ -2375,7 +2443,7 @@ $('#start89').onclick=()=>{
  closeExtras(false);clear32();probe35=null;active36='';filter=-1;focusedEdge=null;
  timeStart=0;from=mix=0;rot=.28;elev=.045;zoom=1;over='';returnHome35=false;
  step('torso',0,'+');entry89(true);sync();
- window.scrollTo({top:0,behavior:'instant'});$('#open89').focus({preventScroll:true})
+ window.scrollTo({top:0,behavior:'instant'});($('#play89').hidden?$('#life107 button:not(:disabled)')||$('#open89'):$('#play89')).focus({preventScroll:true})
 };
 // If a phone rotates while the welcome view is open, CSS relays its viewport size via the existing observer.
 entry89(first89);
@@ -3875,9 +3943,9 @@ function renderControls31(){
  $$('[data-mode]').forEach((b,i)=>{b.textContent=tr(['整機拆解','動作示範','感測器','接線'],['Anatomy','Motion','Sensors','Wiring'])[i];b.setAttribute('aria-pressed',b.dataset.mode===screenMode)});
  const motion=$('#motion31');
  if(paused58&&!mounted){
-  const label={cup:tr('回到拿杯','↩ Cup'),tidy:tr('回到收納','↩ Tidy'),door:tr('回到門檻','↩ Sill')}[paused58.pose.task];
+  const label=returnTask109(paused58.pose.task);
   motion.textContent=label;
-  motion.title=motion.ariaLabel=en?'Return to paused '+({cup:'cup pickup',tidy:'tabletop task',door:'threshold crossing'})[paused58.pose.task]:label+'的暫停位置'
+  motion.title=motion.ariaLabel=en?'Return to paused '+({cup:'cup pickup',tidy:'tabletop task',door:'threshold crossing',wipe:'table wiping',pass:'handover'})[paused58.pose.task]:label+'的暫停位置'
  }else{motion.removeAttribute('aria-label');motion.removeAttribute('title')}
  $('#transport31').hidden=!mounted;$('#badge31').hidden=!mounted;
  const copy={rew31:['重播','Replay'],settings31:['水杯','Cup'],far31:['試遠杯','Far cup'],center31:['杯位復原','Reset cup'],focus31:['拉近／全景','Focus'],local31:driving?['Ⅱ 暫停原理','Ⅱ Part']:['▶ 播放原理','▶ Part']};
@@ -3886,7 +3954,7 @@ function renderControls31(){
  $('#local31').setAttribute('aria-pressed',driving);
  $('#water31').previousElementSibling.textContent=tr('水量','Fill');$('#spinPart').textContent=tr('轉動','Turn');
  $('#more').textContent=screenMode==='wire'?tr('收起接線','Hide wiring'):tr('展開接線','Show wiring');
- if(mounted)$('#tip span').textContent=stage?tr('姿勢已保留 · 播放可繼續','Pose held · Play to resume'):tr('點機身暫停拆解','Tap to pause & open');
+ if(mounted)$('#tip span').textContent=stage?tr('點零件看用途','Tap a part to learn more'):tr('點機身暫停拆解','Tap the robot to pause and inspect');
  else if(small)$('#tip span').textContent=tr('點機身拆解 · 拖曳旋轉','Tap to open · Drag to orbit');
  sensorDOM();drawNetwork();cableDOM();mechanism31();renderFault33();renderProbe35();showMap36();renderCase39();story36();status37();renderGrip73();radio75.render();practice80.render();jointLab82.view85(showcase);
 }
@@ -3964,6 +4032,10 @@ function startFilm(linked=null,held=null){
     driving=false;returnScene=false
    }
    sampleFilm(true);request();
+   if(sectionReload108){
+     const record=sectionReload108;sectionReload108=null;
+     if(linkedArm106.reopen(record))return
+   }
    if(restorePanel)restorePanel71();
    if(!door45&&screenMode==='demo'&&innerHeight<=510)revealPose45(true);
    showTask46()
@@ -6304,7 +6376,7 @@ const jointLab82=(()=>{
  const root85=document.body;
  function view85(a){
   if(!mounted||!actor||screenMode!=='demo'){
-   actor?.clean107?.(false);   root85.removeAttribute('data-pane85');pane='action';priorStage=false;previousTask='';previousEvent=false;return
+   actor?.clean107?.(false);$('#transport31').removeAttribute('data-held109');root85.removeAttribute('data-pane85');pane='action';priorStage=false;previousTask='';previousEvent=false;return
   }
   const f=a?.fault82,r=f?.rise,on=!!f,inspecting=!!stage;
   if(a?.task!==previousTask){extra=false;previousTask=a?.task;pane='action'}
@@ -6332,7 +6404,12 @@ const jointLab82=(()=>{
   $('#details85').setAttribute('aria-expanded',String(extra));
   $('#context85').hidden=!['look','wire'].includes(pane);
   put('wire85',pane==='wire'?tr('看零件','Parts'):tr('看接線','Wiring'));
-  put('rejoin85',inspecting&&!on&&!cuts33.size&&a.time<a.duration-.001&&!a.sample?tr('裝回續播','Resume'):inspecting?tr('裝回整機','Reassemble'):on?tr('回到測試','Back to test'):tr('回到動作','Back to motion'));
+  const held109=inspecting&&!on&&!cuts33.size&&!!a?.region&&!a.sample&&!$('#context85').hidden;
+  const resume109=held109&&!!a.lesson81?.rate&&a.ok&&a.time<a.duration-.001;
+  $('#transport31').toggleAttribute('data-held109',held109);
+  $('#rejoin85').toggleAttribute('data-resume109',resume109);
+  put('hold109',tr('已暫停','Paused'));
+  put('rejoin85',resume109?tr('裝回續播','Reassemble & resume'):inspecting?tr('裝回整機','Reassemble'):on?tr('回到測試','Back to test'):tr('回到動作','Back to motion'));
   const stopped=!a?.lesson81?.rate&&!on&&a?.lesson81&&pane!=='tune';
   $('#halt85').hidden=!stopped;
   if(stopped)put('halt85',tr('動作受限 · 到調校查看原因 →','Motion paused · Check tuning →'));
@@ -8161,7 +8238,24 @@ const linkedArm106=(()=>{
   if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();leave('paused')}
   else if(e.code==='Space'&&!e.target.closest('button,input,summary,a')){e.preventDefault();$('#preview106').click()}
  },true);
- return {get active(){return !!link},enter,labels,draw,leave,backFromParts}
+ // Resume a paused illustration only for the original, unchanged pickup.
+ function checkpoint(){
+  if(!link||!pose||!okay())return null;
+  const {k,d,savedPose,saved}=link,{x,y,ml}=saved.rig;
+  return {k,d,index,at:savedPose.time,preview:pose.time,duration:savedPose.duration,x,y,ml}
+ }
+ function reopen(record){
+  if(!okay()||stage||link)return false;
+  const {k,d,index:i,at,preview,duration,x,y,ml}=record;
+  const current=actor.read(),rig=actor.capture58().rig;
+  if(current.task!=='cup'||current.running||current.region||current.fault82||
+     !['shoulder','elbow'].includes(k)||![-1,1].includes(d)||!Number.isInteger(i)||i<0||i>=steps.length||
+     ![at,preview,duration,x,y,ml].every(Number.isFinite)||preview<0||preview>duration+.001||
+     Math.abs(at-current.time)>.001||duration!==current.duration||x!==rig.x||y!==rig.y||ml!==rig.ml)return false;
+  if(!enter(k,d))return false;
+  select(i);seek(preview);return true
+ }
+ return {get active(){return !!link},enter,labels,draw,leave,backFromParts,checkpoint,reopen}
 })();
 
 init();
