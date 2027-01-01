@@ -1888,6 +1888,9 @@ body[data-screen113]:not([data-link106]) #desk #transport31 .time31 button#play3
 body[data-screen113]:not([data-link106]) #desk #transport31 .time31 button#switch113:not([hidden]){background:#392819;color:#ffd5a8;border:1px solid #ffb26b66}
 body[data-screen113]:not([data-link106]) #desk #transport31 .time31 button:hover{filter:brightness(1.17)}
 body[data-screen113]:not([data-link106]) #desk #transport31 .time31 button#rew31:not([hidden]){padding:0;background:none;font-size:23px}
+body[data-screen113]:not([data-link106]) #desk #transport31 .time31 #clock31[data-study131]{
+ display:block!important;flex:none;min-width:0;width:auto;white-space:nowrap;font:600 13px ui-monospace,monospace;color:#ffe5c6
+}
 body[data-screen113]:not([data-link106]) #desk #transport31 .time31 #seek31{
  flex:1 1 auto;width:auto;min-width:20px;height:34px;margin:0;accent-color:#ffbf81
 }
@@ -2475,6 +2478,9 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const T=THREE, V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z), G=()=>new T.Group(),PI=Math.PI;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),lerp=(x,y,t)=>x*(1-t)+y*t;
 const query=new URLSearchParams(location.search);
+// Keep the teacher card's four-second reach visible without retiming the five home scenes.
+let studyCup131=query.get('study')==='cup'||(query.get('mode')==='demo'&&
+ !['lesson','at','part','step','item','trace','side','lab','system'].some(k=>query.has(k)));
 // A playing URL intentionally omits its time. On a history return that rebuilds
 // the document, resume paused in this same tab and entry only. No shared URL data.
 let inspectionView100=null,radioGrip101=null,sectionReload108=null;
@@ -2781,7 +2787,7 @@ function chooseLife107(which){
   changeTask46(which);return
  }
  if(surface31.querySelector('iframe'))return;
- begin89();film89=true;paused58=null;focusTask46=true;
+ studyCup131=false;begin89();film89=true;paused58=null;focusTask46=true;
  armed33=false;active36='';probe35=null;clear32();
  lesson107=which==='cup'?'near':which;
  door45=which==='door';home36=['wipe','pass','tidy'].includes(which);
@@ -2880,7 +2886,7 @@ function sync(){
 }
 function saveView71(){
  if(radio75.active){radio75.updateAddress();return}
- if(!initializing42){let q=new URLSearchParams();if(mounted&&(home36||lesson107==='near'))q.set('lesson',home36?showcase?.task||lesson107:'near');if(door45&&mounted){q.set('lesson','door');if(showcase?.sample)q.set('gap',showcase.sample);if(highSill45)q.set('sill','high')}if(active36)q.set('system',active36);if(probe35&&screenMode==='sense')q.set('check',probe35.k+(probe35.d==='-'?'-l':'-r'));if(armed33)q.set('lab','fault');else if(grip73.open)q.set('lab','ai');if(screenMode!=='body')q.set('mode',screenMode);
+ if(!initializing42){let q=new URLSearchParams();if(mounted&&studyCup131&&lesson107==='near')q.set('study','cup');if(mounted&&(home36||lesson107==='near'))q.set('lesson',home36?showcase?.task||lesson107:'near');if(door45&&mounted){q.set('lesson','door');if(showcase?.sample)q.set('gap',showcase.sample);if(highSill45)q.set('sill','high')}if(active36)q.set('system',active36);if(probe35&&screenMode==='sense')q.set('check',probe35.k+(probe35.d==='-'?'-l':'-r'));if(armed33)q.set('lab','fault');else if(grip73.open)q.set('lab','ai');if(screenMode!=='body')q.set('mode',screenMode);
  if(voice103.active)q.set('listen',voice103.address);
   const extra=screenMode==='sense'&&$('[data-deep][aria-pressed=true]');
  if(extra)q.set('extra',extra.dataset.deep);
@@ -3503,18 +3509,18 @@ function shell38(piece,s,emit){
   }
  }
  if(piece==='cap'){
-  const curve=(z,t)=>blend((1032-z)/42)*(4.5-8*ss(t)+1.6*cc(2*t))-blend((z-1021)/63)*Math.max(0,-ss(t))*8;
+  const curve=(z,t)=>blend((1032-z)/42)*(-8+3*ss(t))-blend((z-1021)/63)*Math.max(0,-ss(t))*8;
   around(1,[[973,-2,156,38,35],[979,-2,156,43,39],[996,-2,155,44,41],[1007,-3,154,40,38]],.93,48);
-  around(2,[[980,-2,156,43,39],[981,-2,156,44,40],[985,-2,156,44,40],[986,-2,156,43,39]],.93,48);
-  around(3,[[981.2,-2,156,44.1,40.2],[982.6,-2,156,44.1,40.2]],.93,48);
-  around(1,[[986,-2,156,43,39],[989,-2,156,46,42],[993,-2,156,46.7,42.3],[998,-2,156,43,40]],.94,48,curve);
-  casing([[990,-2,156,41,37],[990.3,-2,156,45,41],[991.7,-2,156,47.1,43],[995,-2,156,48,44],[1009,-3,155,51,46],[1030,-4,153,54,48],[1045,-5,152,53.4,48.6],[1059,-6,151,49.2,46.1],[1072,-7,150,40.4,38.1],[1082,-7,150,27.5,26.6],[1087,-6,150,14.7,14.1],[1088.5,-6,150,5,5],[1088.7,-6,150,.1,.1]],.86,curve,z=>.68+.31*blend((z-997)/69)+.35*blend((z-1063)/25));
-  // Bearing concentric to the shoulder axle, with a polished land between dark seals.
+  around(2,[[980,-2,156,41,36],[981,-2,156,43,38],[985,-2,156,43,38],[986,-2,156,41,36]],.93,48);
+  around(3,[[981.2,-2,156,43.2,38.2],[982.6,-2,156,43.2,38.2]],.93,48);
+  around(1,[[987,-2,156,40,34],[989,-2,156,43,37],[993,-2,156,44,38],[998,-2,156,42,37]],.94,48,curve);
+  casing([[990,-2,156,41,36],[990.3,-2,156,45,40],[991.7,-2,156,46,41],[995,-2,156,47,41.4],[1009,-3,155,50,42],[1030,-4,153,53,45],[1045,-5,152,53,45.5],[1059,-6,151,49,43.5],[1072,-7,150,40,37],[1082,-7,150,27.5,26.6],[1087,-6,150,14.7,14.1],[1088.5,-6,150,5,5],[1088.7,-6,150,.1,.1]],.86,curve,z=>.68+.31*blend((z-997)/69)+.35*blend((z-1063)/25));
+  // Gen 2 visual study. Not a dimensioned part.
   sweep(1,[[100,47],[109,50.5],[119,51],[123,48]],44,([y,r],u)=>[-2+r*cc(2*pi*u),s*y,1034+r*ss(2*pi*u)]);
   sweep(3,[[112,50.8],[112.6,51.2],[114.8,51.2],[115.1,50.7]],44,([y,r],u)=>[-2+r*cc(2*pi*u),s*y,1034+r*ss(2*pi*u)])
  }
  if(piece==='arm'){
-  casing([[852,-8,166,30,26],[874,-8,164,38,33],[899,-6,161,42,35],[922,-5,160,44,37],[952,-3,158,45,39],[970,-2,156,45.6,41.5],[974,-2,156,45.4,41.3],[975.8,-2,156,45,41],[977,-2,156,43.5,39.5],[977.2,-2,156,39,36]],.85,(z,t)=>clamp01((901-z)/44)*Math.max(0,ss(t))*41,z=>.56+.26*blend((z-888)/88));
+  casing([[852,-8,166,30,26],[874,-8,164,38,33],[899,-6,161,42,35],[922,-5,160,43,35],[952,-3,158,44,37],[970,-2,156,45,40],[974,-2,156,45.4,40.5],[975.8,-2,156,45,40.5],[977,-2,156,44,39],[977.2,-2,156,39,36]],.85,(z,t)=>clamp01((901-z)/44)*Math.max(0,ss(t))*41+blend((z-944)/33)*(2+3*ss(t)),z=>.56+.26*blend((z-888)/88));
  }
  if(piece==='thigh'){
   // Front edge relief, guided only by the visible Gen 2 knee outline.
@@ -4632,7 +4638,7 @@ function startFilm(linked=null,held=null){
    }
  };
  const task=held?.lesson107||held?.pose.task||(door45?'door':lesson107||'cup');
- f.src='optimus.html?surface=motion&v=107'+(['tidy','pass','wipe','near'].includes(task)?'&lesson='+task:task==='door'?'&lesson=door'+((held?held.high:highSill45)?'&sill=high':''):'')+(en?'&lang=en':'')+'#cup';surface31.append(f)
+ f.src='optimus.html?surface=motion&v=107'+(task==='near'&&studyCup131?'&study=cup':'')+(['tidy','pass','wipe','near'].includes(task)?'&lesson='+task:task==='door'?'&lesson=door'+((held?held.high:highSill45)?'&sill=high':''):'')+(en?'&lang=en':'')+'#cup';surface31.append(f)
 }
 function playFilm(on){
  if(on&&cuts33.size&&!jointLab82.active())return;
@@ -4677,7 +4683,7 @@ function sampleFilm(force=false){
  if(door45)loadMeter45(a.crossing);
  const age82=a.fault82?.at??a.time,limit82=a.fault82?.limit??a.duration;
  $('#seek31').max=limit82;$('#seek31').value=age82;
- const scale107=a.fault82?1:(a.tempo||1);clock31.textContent=(age82/scale107).toFixed(1)+(small?'s':' / '+(limit82/scale107).toFixed(1)+'s');
+ clock31.toggleAttribute('data-study131',studyCup131&&a.task==='cup'&&a.tempo===1.4&&!a.fault82);const scale107=a.fault82?1:(a.tempo||1);clock31.textContent=(age82/scale107).toFixed(1)+(small?'s':' / '+(limit82/scale107).toFixed(1)+'s');
  $('#seek31').setAttribute('aria-valuetext',clock31.textContent);
  $('#water31').value=a.ml;$('#ml31').textContent=a.ml+' mL';$('#grip31').textContent=a.distance+(problem33('finger','+')?tr(' · 握力未知',' · Grip unavailable'):tr(' · 模擬握力 ',' · Grip ')+a.grip+'%');
 }
@@ -5691,7 +5697,7 @@ function changeTask46(next){
  if(!mounted||cuts33.size)return;
  armed33=false;lastFault33=null;repaired33=false;recovered33=[];lastHand32='+';
  setMode31('body',false);
- lesson107=next==='cup'?'near':next;home36=['wipe','pass','tidy'].includes(next);door45=next==='door';highSill45=false;film89=true;
+ studyCup131=false;lesson107=next==='cup'?'near':next;home36=['wipe','pass','tidy'].includes(next);door45=next==='door';highSill45=false;film89=true;
  focusTask46=true;startFilm()
 }
 let focusTask46=false;

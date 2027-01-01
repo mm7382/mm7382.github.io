@@ -2648,18 +2648,18 @@ function shell38(piece,s,emit){
   }
  }
  if(piece==='cap'){
-  const curve=(z,t)=>blend((1032-z)/42)*(4.5-8*ss(t)+1.6*cc(2*t))-blend((z-1021)/63)*Math.max(0,-ss(t))*8;
+const curve=(z,t)=>blend((1032-z)/42)*(-8+3*ss(t))-blend((z-1021)/63)*Math.max(0,-ss(t))*8;
   around(1,[[973,-2,156,38,35],[979,-2,156,43,39],[996,-2,155,44,41],[1007,-3,154,40,38]],.93,48);
-  around(2,[[980,-2,156,43,39],[981,-2,156,44,40],[985,-2,156,44,40],[986,-2,156,43,39]],.93,48);
-  around(3,[[981.2,-2,156,44.1,40.2],[982.6,-2,156,44.1,40.2]],.93,48);
-  around(1,[[986,-2,156,43,39],[989,-2,156,46,42],[993,-2,156,46.7,42.3],[998,-2,156,43,40]],.94,48,curve);
-  casing([[990,-2,156,41,37],[990.3,-2,156,45,41],[991.7,-2,156,47.1,43],[995,-2,156,48,44],[1009,-3,155,51,46],[1030,-4,153,54,48],[1045,-5,152,53.4,48.6],[1059,-6,151,49.2,46.1],[1072,-7,150,40.4,38.1],[1082,-7,150,27.5,26.6],[1087,-6,150,14.7,14.1],[1088.5,-6,150,5,5],[1088.7,-6,150,.1,.1]],.86,curve,z=>.68+.31*blend((z-997)/69)+.35*blend((z-1063)/25));
-  // Bearing concentric to the shoulder axle, with a polished land between dark seals.
+around(2,[[980,-2,156,41,36],[981,-2,156,43,38],[985,-2,156,43,38],[986,-2,156,41,36]],.93,48);
+around(3,[[981.2,-2,156,43.2,38.2],[982.6,-2,156,43.2,38.2]],.93,48);
+around(1,[[987,-2,156,40,34],[989,-2,156,43,37],[993,-2,156,44,38],[998,-2,156,42,37]],.94,48,curve);
+casing([[990,-2,156,41,36],[990.3,-2,156,45,40],[991.7,-2,156,46,41],[995,-2,156,47,41.4],[1009,-3,155,50,42],[1030,-4,153,53,45],[1045,-5,152,53,45.5],[1059,-6,151,49,43.5],[1072,-7,150,40,37],[1082,-7,150,27.5,26.6],[1087,-6,150,14.7,14.1],[1088.5,-6,150,5,5],[1088.7,-6,150,.1,.1]],.86,curve,z=>.68+.31*blend((z-997)/69)+.35*blend((z-1063)/25));
+  // Gen 2 visual study. Not a dimensioned part.
   sweep(1,[[100,47],[109,50.5],[119,51],[123,48]],44,([y,r],u)=>[-2+r*cc(2*pi*u),s*y,1034+r*ss(2*pi*u)]);
   sweep(3,[[112,50.8],[112.6,51.2],[114.8,51.2],[115.1,50.7]],44,([y,r],u)=>[-2+r*cc(2*pi*u),s*y,1034+r*ss(2*pi*u)])
  }
  if(piece==='arm'){
-  casing([[852,-8,166,30,26],[874,-8,164,38,33],[899,-6,161,42,35],[922,-5,160,44,37],[952,-3,158,45,39],[970,-2,156,45.6,41.5],[974,-2,156,45.4,41.3],[975.8,-2,156,45,41],[977,-2,156,43.5,39.5],[977.2,-2,156,39,36]],.85,(z,t)=>clamp01((901-z)/44)*Math.max(0,ss(t))*41,z=>.56+.26*blend((z-888)/88));
+casing([[852,-8,166,30,26],[874,-8,164,38,33],[899,-6,161,42,35],[922,-5,160,43,35],[952,-3,158,44,37],[970,-2,156,45,40],[974,-2,156,45.4,40.5],[975.8,-2,156,45,40.5],[977,-2,156,44,39],[977.2,-2,156,39,36]],.85,(z,t)=>clamp01((901-z)/44)*Math.max(0,ss(t))*41+blend((z-944)/33)*(2+3*ss(t)),z=>.56+.26*blend((z-888)/88));
  }
  if(piece==='thigh'){
   // Front edge relief, guided only by the visible Gen 2 knee outline.
@@ -6354,26 +6354,55 @@ function band(m,rs,low,high,q=1,n=30,k=0){
    // A lidded storage tin and an inlaid destination ring. Both share the table frame.
    if(tidyTask36){
     if(wipe107){
-     // A folded cloth rather than a cylindrical grip. Rounded fold, soft edge and two sewn hems.
-     // In pad coordinates the top of the work surface is -55.
-     // Double-folded cotton, pressure zone plus relaxed ripples and stitched selvedge.
-     const smooth117=y=>lim((y-.817)/.18)**2;
-     const textile=(layer,x,y,z,top)=>{
-       let edge=max(abs(x),abs(y)),border=lim((edge-.69)/.31);
-       const wave=1.54*sin(8*x-2*y)+2.27*cos(5*y+2*x)+.50*cos(11*x+6*y);
-       const ripple=top?border*border*(2.15+wave*1.22):0;
-       return [layer*5+4+71*x+1.3*y+border*(1.7*sin(y*5+layer)+2*cos(y*3.1)),
-          layer*2+62*y-3*x+border*1.8*sin(x*6.5+layer),z+max(0,ripple)*smooth117(abs(y))+(top&&layer?.39*lim((.81-y)*9)+.17*lim((.6-abs(x))*3)*lim((.62-abs(y))*4):0)]
+// Folded nap: keep the base on the worktop. Bake relaxed, compressed and
+// both moving hems once; subsequent poses use the same vertex/index buffers.
+const samples=[];
+for(const [free,drag] of [[0,0],[1,0],[0,1],[0,-1]]){
+const runs=32,rows=48;
+for(let ply=0;ply<2;ply++){
+const cut=(u,v,t)=>{
+const a=abs(u),b=abs(v),side=lim((b-.61)*2.58),end=lim((a-.78)*4.6);
+const f=side*side*(1.6-.6*side),loose=max(f,end*end);
+const wave=sin(7*u+1.8*v)+.47*cos(15*u-3*v)+.31*sin(21*u+4*v);
+const curl=(.55+.45*cos(9*v+2*u))*end;
+const x=4+82*u+3.7*v+2*sin(4*v-u)+ply*(3.8-3*v)+loose*2*cos(7*v+u)-drag*loose*(6+3*sin(u*5+v));
+const y=73*v-1.6*u+2*cos(3*u-.3)+side*2.45*wave+ply*(5.6-3*u)-v*end**3*7+drag*loose*2.5*sin(6*u);
+const rim=lim(1.65*(max(f*(v>0?.44:1),end*(u>0?1:lim((b-.4)*2.1)))-.14));
+const fold=lim((u-.863)*7.4)*(.45+.55*sin(7*v+4*u));
+const pile=.38*lim((35-abs(x+17))/16)*lim((23-abs(y-2))/10)-.425*lim((29-abs(x-3))/15)*lim((19-abs(y-51))/9);
+const tram=cos(8*u+1.2*v)+.44*sin(15*u-2*v);
+const relief=free*(2.9+.91*tram+1.44*sin(6*v-3*u))+
+rim*(2.8+1.22*wave+2.3*curl+2.9*drag*sin(7*u-3*v))+fold*1.8;
+const h=7.64+pile+max(-1.51,relief);
+const z0=ply?3.37:.05, z1=ply?h:3.35;
+return [x,y,-55+z0+(z1-z0)*(.5+(t-.5)*lim((1-a)*23))];
      };
-     for(let layer of [0,1]){
-       const z=-54.96+layer*3.64;
-       const rows=[[.03,z],[.96,z],[1,z+.71],[1,z+1.97],[.985,z+3.1],[.963,z+3.61],[.885,z+3.65],[.826,z+3.7],[.701,z+3.66],[.01,z+3.62]];
-       surface(7,rows.map(([f,z],i)=>points(124,w=>textile(layer,sp(cos(w),.27)*f,sp(sin(w),.27)*f,z,i>1))),true,.96)
+const sec=[[1,.46],[.994,.81],[.981,.94],
+...Array.from({length:runs+1},(_,i)=>[.965-1.93*i/runs,1]),
+[-.981,.94],[-.995,.78],[-1,.42],[-.99,.13],[-.968,.03],[-.90,0],
+[-.68,0],[-.36,0],[0,0],[.36,0],[.68,0],[.9,0],[.977,.055],[.994,.24]];
+surface(ply?7:14,Array.from({length:rows+1},(_,i)=>sec.map(([v,t])=>cut(i*2/rows-1,v,t))),true,
+(p,j,i)=>i>=37||i===0||i===1?.68:i===4||i===34?.89:.98);
      }
-     for(const side of [-1,1])for(const f of [.86,.9]){
-       wire(14,Array.from({length:45},(_,i)=>textile(1,-.88+.04*i,side*f,-47.55,true)),f>.89?.76:.43)
+if(!samples.length)pack();
+else{
+const m=parts[6],d=new Float32Array(geom.length);
+for(let i=0;i<d.length;i++)d[i]=geom[i]-m.v[i]-(i%8<3?m.off[i%8]:0);
+geom=[];idx=[];samples.push(d);continue
      }
-     pack();
+samples.push(parts[6].v.slice())
+}
+const pad=parts[6];
+pad.flex130=(t,h)=>{
+const gap=lim((h-820.90)/7.5);
+const d=(stroke116(t+.12).x-stroke116(t-.12).x)/40;
+const bias=(1-gap)*Math.tanh(d),[rest,relax,pos,neg]=samples,delta=bias>0?pos:neg;
+if(gap===pad.gap&&bias===pad.bias)return;
+for(let i=0;i<rest.length;i+=8)for(let k=i;k<i+6;k++)
+pad.v[k]=rest[k]+gap*relax[k]+abs(bias)*delta[k];
+pad.changed=true;pad.gap=gap;pad.bias=bias
+};
+
      // Separate specks disappear on first pad contact, including after a seek.
      for(let j=0;j<14;j++){
       const r=3.5+2.2*(1+sin(4.1*j));
@@ -6390,17 +6419,20 @@ function band(m,rs,low,high,q=1,n=30,k=0){
      lathe(5,[[54,19],[55,17],[56,.1]]);
      for(let j=0;j<22;j++)band(4,[[41,0,0,33.2,33.2],[48,0,0,33.2,33.2]],j*PI/11,j*PI/11+.05,1,2);
      pack();
-     // Receiving glove. The open palm, fingertips, cuff and sleeve move together.
+// Palm supports the base. Each short link pivots about its own pad.
      box(2,22,0,-14,78,80,28,12);
      box(3,22,0,-3,59,66,6,2);
+const digits129=[];
      for(let j=0;j<4;j++){
-      const y=26.5-j*18,L=[47,54,49,39][j];
-      tube(2,[-6,y,-11],[-L,y+1-j*.4,-10],9,8.2,16);
-      tube(1,[-L+2,y,-10],[-L-1,y,-10],8.4,8.1,16);
-      tube(2,[-L,y,-10],[-L-17,y,-5],8,7,16)
+const y=17*(j-1.5),b=[-sqrt(40.25**2-y*y),y,-9];
+tube(2,[-6,y,-10],b,8.4,8,16);
+orb(1,b,[8,8,8],16);
+digits129.push([b,[17,19,18,15][j],[13,14,13,12][j],[.30436,.2429,.25873,.32333][j]])
      }
-     tube(2,[28,-29,-14],[7,-50,-6],14,11,18);
-     tube(2,[7,-50,-6],[-15,-46,9],11,9,18);
+const thumb129=[21,-48,-5];
+tube(2,[38,-26,-15],thumb129,13,10,18);
+orb(1,thumb129,[10,10,10],18);
+
      tube(1,[52,0,-18],[76,0,-22],25,27,28);
      orb(2,[69,0,-21],[23,28,23]);pack();
      // Two links end at a fixed shoulder on the receiving mannequin.
@@ -6437,7 +6469,28 @@ function band(m,rs,low,high,q=1,n=30,k=0){
      tube(5,[6,190,812],[-12,179,628],43,31,30);
      tube(3,[-12,179,628],[-14,178,614],32,32,28);
      orb(2,[-20,177,580],[34,24,54]);
-     pack();return meshes[variant]=parts
+pack();
+// Illustrative handover. Normalized transfer order, no measured finger angles.
+function pad129(L,r,a){
+const e=[L,0,0];
+tube(2,[0,0,0],e,r,a,16);
+tube(1,[1,0,0],[3,0,0],r+.12,r,16);
+orb(2,e,[a,a,a],20);pack()
+}
+for(const [,l,u] of digits129){pad129(l,7.8,7.55);pad129(u,7.4,6.9)}
+pad129(28,9.4,8);
+parts.receive129=(P,C,t,link)=>{
+const held=1-ease16(hypot(C[0]-P[0],C[1]-P[1],C[2]-P[2]-55),1,16);
+for(let j=0;j<4;j++){
+const [o,l,u,q]=digits129[j],h=held*ease16(t,15.37+j*.09,17.08+j*.08);
+const a=.055+(PI/2-.065-.055)*h,b=.18+(PI/2+q-.18)*h;
+const A=add(P,o),B=add(A,[-cos(a)*l,0,sin(a)*l]),D=add(B,[-cos(b)*u,0,sin(b)*u]);
+link(11+j*2,A,B);link(12+j*2,B,D)
+}
+const h=held*ease16(t,15.68,17.27),y=-9+18.12*h,z=7+14*h,A=add(P,thumb129);
+link(19,A,add(A,[-sqrt(784-y*y-z*z),y,z]))
+};
+return meshes[variant]=parts
     }
     const vessel=(x,y,z,scale,mat)=>{
        const profile=(m,pts)=>loft(m,pts.map(([h,r])=>[z+h*scale,x,y,r*scale,r*scale]),1,64);
@@ -7014,7 +7067,7 @@ const household107=new URLSearchParams(location.search).get('lesson');
 const store118=household107==='tidy',drink118=household107==='near',daily118=store118||drink118;
 const wipe107=household107==='wipe',pass107=household107==='pass';
 const tidyTask36=window.parent!==window&&['tidy','wipe','pass'].includes(household107);
-const tempo107=doorTask45?2.15:wipe107?2.8:tidyTask36?3:drink118?5.3:3.5;
+const tempo107=doorTask45?2.15:wipe107?2.8:tidyTask36?3:drink118?(new URLSearchParams(location.search).get("study")==="cup"?1.4:5.3):3.5;
 const tidyGoal36=wipe107?[364,-93,850]:pass107?[396,-142,974]:[381,5,927];
 const release36=t=>tidyTask36?ease16(t,17.42,18.53):0;
 // Future Lab · observed cues / 擦桌動作研究
@@ -8798,7 +8851,7 @@ function renderer16(){
    float w=smoothstep(0.,4.,length(fwidth(p)));
    float fine=(b-.5)*.098+(pore-.5)*.077;
    float deep=(a-.5)*.116+(id-.5)*.081;
-   float joint=1.-smoothstep(.016,.455+fwidth(p.y)*.4,min(v,factor-v));
+float joint=1.-smoothstep(.016,.455+${wipe107?"min(2.25,fwidth(p.y))":"fwidth(p.y)"}*.4,min(v,factor-v));
    return vec3(.628,.488,.371)*(1.+deep+fine*(1.-w)-.234*joint);
  }
  // Soft occlusion follows the actual floor patches rather than the heel.
@@ -8996,7 +9049,7 @@ function renderer16(){
         float vignette=1.-.16*smoothstep(664.,774.,world.z)*(1.-smoothstep(752.,763.,world.z));
         float varnish=pow(max(0.,dot(refl,normalize(vec3(-.61,.34,.68)))),16.);
         vec2 h=world.xy-glassPos.xy;
-        float tablecloth=1.-smoothstep(.80,1.27,length(h/vec2(86.,71.)));
+        float tablecloth=1.-smoothstep(.80,1.27,length((h-vec2(5.,0.))/vec2(96.,82.)));
         vec2 finger=world.xy-vec2(310.,81.);
         float touch=exp(-dot(finger,finger)*.00030)*.22;
         float dark=smoothstep(785.,794.,world.z)*(.38*tablecloth+touch*smoothstep(0.,.4,shade23));
@@ -9009,11 +9062,17 @@ function renderer16(){
         }
         color=vec4((coat*light+varnish*.11+.045*F)*vignette*(1.-.39*shadow)*(1.-dark)*(.73+.27*mask)*(.77+.23*smoothstep(0.,32.,world.z)),1.);
      }else if(prop117<2.5){
-        vec2 xy=world.xy-glassPos.xy;
-        float mottled=value(xy*.59)*.081+grain(gl_FragCoord.xy)*.083;
-        vec3 linen=mat==14?vec3(.95,.89,.76):vec3(.64,.35,.19);
-        float crease=1.-.15*card(world.z-798.6,.69);
-        color=vec4((linen-.069+mottled)*light*crease*(.67+.33*mask)*(1.-.34*shade23),1.);
+        vec2 q=local24.xy;
+        float nap=value(q*.78)*.095+grain(floor(q*1.62))*.061;
+        float napY=sin(q.y*2.25+.35*sin(q.x*.77));
+        float hem=abs(q.y-2.1*cos(.038*q.x)+.052*q.x-2.);
+        float selv=q.x-.095*q.y-1.75*sin(.069*q.y);
+        float band=max(.45*card(hem-56.,1.35),card(selv-70.,3.35)+.84*card(selv-63.5,1.96));
+        vec3 linen=mix(vec3(.329,.507,.499),vec3(.82,.835,.73),band*.84);
+        float edge=smoothstep(795.1,799.7,world.z);
+        float gleam=.05*F+napY*.009;
+        color=vec4((linen+gleam-.075+nap)*light*(.74+.26*edge)*(.55+.45*mask)*(1.-.41*shade23),1.);
+
      }else if(prop117>5.5){
        if(world.z>53.&&viewPos.y>246.)discard;
        vec3 oak=timber117(vec2(world.x+world.z*.61,world.y),71.);
@@ -9285,8 +9344,8 @@ function renderer16(){
      if((num===-3&&(test||pass===1||pass===5))||((pass===1||pass===2)&&region&&num>=0&&num<5&&release[num]>.04))continue;
      if(num===-3&&!wipe107&&!store118){gl.enable(gl.BLEND);gl.depthMask(false)}
      let b=buffers.get(m.v);
-     if(!b){buffers.set(m.v,b=gl.createBuffer());gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,m.v,isBody?gl.DYNAMIC_DRAW:gl.STATIC_DRAW);m.changed=false}
-     else{gl.bindBuffer(gl.ARRAY_BUFFER,b);if(isBody&&m.changed){gl.bufferSubData(gl.ARRAY_BUFFER,0,m.v);m.changed=false}}
+if(!b){buffers.set(m.v,b=gl.createBuffer());gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,m.v,(isBody||m.flex130)?gl.DYNAMIC_DRAW:gl.STATIC_DRAW);m.changed=false}
+else{gl.bindBuffer(gl.ARRAY_BUFFER,b);if((isBody||m.flex130)&&m.changed){gl.bufferSubData(gl.ARRAY_BUFFER,0,m.v);m.changed=false}}
      for(let i=0;i<3;i++)gl.vertexAttribPointer(i,i===2?2:3,gl.FLOAT,false,32,12*i);
      let f=indices.get(idx);
      if(!f){indices.set(idx,f=gl.createBuffer());gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,f);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,idx,gl.STATIC_DRAW)}
@@ -9442,19 +9501,21 @@ function collectScene16(){
     }
    }else if(pass107){
         const P=support107(motion16.t),A=add(P,[69,0,-21]),B=[914,-181,1043];
-    const u=unit(sub(B,A)),distance=hypot(...sub(B,A)),mid=(250**2-260**2+distance**2)/(2*distance);
-    const pole=[-.12,-1,-.04],sideAxis=unit(add(pole,u,-dot(pole,u)));
-    const E=add(add(A,u,mid),sideAxis,sqrt(max(0,250**2-mid**2)));
+ const u=unit(sub(B,A)),len=hypot(...sub(B,A)),mid=(250**2-260**2+len**2)/(2*len);
+ const pole=[-.12,-1,-.04],axis=unit(add(pole,u,-dot(pole,u)));
+ const E=add(add(A,u,mid),axis,sqrt(max(0,250**2-mid**2)));
     const link=(k,a,b)=>{
-     const v=unit(sub(b,a)),normal=unit(cross(Z16,v)),basis=[v,normal,cross(v,normal)];
+ const v=unit(sub(b,a)),normal=unit(cross(k>=11?Y16:Z16,v)),basis=[v,normal,cross(v,normal)];
      push(props[k],add(a,rot16(basis,props[k].off)),-2,1,basis)
     };
     push(props[7],add(P,props[7].off),-2);
     link(8,A,E);link(9,E,B);
+    props.receive129(P,cup,motion16.t,link);
     push(props[10],add([924,-32,0],props[10].off),-2)
    }else push(props[7],props[7].off,-2);
   if(wipe107){
     const yaw=stroke116(motion16.t).yaw,a=cos(yaw),b=sin(yaw),M=[[a,b,0],[-b,a,0],Z16];
+    props[6].flex130(motion16.t,hypot(pose.W[0]-cup[0],pose.W[1]-cup[1])<80?pose.W[2]:850);
     push(props[6],add(cup,rot16(M,props[6].off)),-3,1,M)
   }else push(props[6],add(cup,props[6].off),-3);
   return scene
