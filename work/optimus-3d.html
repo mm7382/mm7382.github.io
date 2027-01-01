@@ -1967,7 +1967,7 @@ body[data-first89] header{background:#10151a}
  body[data-first89] #actions89 #life107{justify-content:space-around;gap:0}
 }
 
-</style><script src="optimus-board.js?v=92"></script></head><body>
+</style><script src="optimus-board.js?v=92"></script><style>@media(max-width:720px){body #life107:not([hidden]):has([data-life107="retry"]){display:grid!important;grid-template-columns:repeat(3,1fr);gap:0}body #life107 button[data-life107]{width:auto!important;min-width:0!important}}</style></head><body>
 <header><a class="brand" href="/pec-ai-agent-training/index.html?lang=zh-Hant" aria-label="Future Lab">FUTURE LAB</a><a class="home" href="optimus.html#guide"></a><button id="start89" type="button"></button><button id="return113" type="button" hidden></button><nav id="tabs31" aria-label="Optimus">
 <button id="body31" data-mode="body"></button><button id="motion31" data-mode="demo"></button><button id="sensors31" data-mode="sense"></button><button id="wire31" data-mode="wire"></button><button id="ai73" aria-controls="lab73" aria-expanded="false">AI</button><button id="radio75" aria-controls="radioPanel75" aria-pressed="false" disabled>通訊</button></nav><button id="sources"></button><button id="lang"></button></header>
 <main><div id="desk">
@@ -2306,7 +2306,7 @@ body[data-first89] header{background:#10151a}
 <div id="board31" hidden><div class="bar31"><h2 id="net31"></h2><div id="filters31"></div></div><div id="terminals31"></div><p id="wireNote31"></p></div>
 <div id="pathway"><span id="flowTitle"></span><div id="flow"></div><button id="more"></button></div><p id="scope"></p>
 <div id="advanced31" hidden><div id="opt31"><button data-deep="sensor"></button><button data-deep="field"></button><button data-deep="person"></button><button id="dismiss31" hidden>×</button></div><div id="inline31"></div></div></section></main>
-<dialog id="refs" aria-labelledby="evidenceTitle37"><button id="close" aria-label="Close">×</button><h2 id="evidenceTitle37"></h2><section id="evidence37"></section><div id="credits"></div><details><summary>模型與軟體授權 / Licenses</summary><pre>Three.js r160
+<dialog id="refs" aria-labelledby="evidenceTitle37"><button id="close" aria-label="Close">×</button><h2 id="evidenceTitle37"></h2><section id="ref135" hidden><strong></strong><p></p><a href="https://youtu.be/QdqXwaX1sqg" target="_blank" rel="noopener">Tesla · Gen 3 ↗</a> · <a href="https://www.teslarati.com/tesla-optimus-gen-3-autonomous/" target="_blank" rel="noopener">Teslarati ↗</a> · <a target="_blank" rel="noopener" href="https://ng.investing.com/news/stock-market-news/teslas-new-gen-3-optimus-robot-can-play-soccer-can-it-work-a-full-shift-2880656">Investing.com ↗</a></section><section id="evidence37"></section><div id="credits"></div><details><summary>模型與軟體授權 / Licenses</summary><pre>Three.js r160
 The MIT License
 
 Copyright © 2010-2023 three.js authors
@@ -2692,6 +2692,7 @@ function updateNotes(){
 }
 // The welcome view uses the normal ray caster and renderer. Deep links skip it.
 const scenes107=[
+ ['retry','拾球','Retry','球滾走了，抓空後再找一次。','Miss, locate the ball and try once more.','M4 12a8 8 0 1 1 8 8M4 6v6h6'],
  ['wipe','擦桌子','Wipe','看手掌如何壓住抹布，來回擦掉污漬。','Watch the hand guide the cloth across the marks.','M3 16h18v4H3zM5 16l1-4h12l1 4M10 12V7a2 2 0 1 1 4 0v5M3 4v4M1 6h4M20 5v5M18 7h4'],
  ['pass','遞東西','Pass','看對方掌心托住罐底，手指才放開。','Watch the receiver support the base before the fingers open.','M3 14h4l4 3h4a2 2 0 0 0-2-3l-4-2M3 20l4-1 5 2 9-6a2 2 0 0 0-3-1l-3 2M10 3h8v8h-8zM14 3v3'],
  ['tidy','收納','Tidy','把調味罐放回廚房層架。','Put the spice jar back on the kitchen shelf.','M3 9h18v11H3zM2 5h20v4H2zM9 13h6'],
@@ -2699,6 +2700,16 @@ const scenes107=[
  ['door','跨門檻','Step','觀察兩腳輪流支撐，腳尖怎麼越過門檻。','Compare foot clearance as support changes sides.','M2 20h7v-3h6v3h7M4 12h8V9h8M10 4h7v7M17 4l-7 7']
 ];
 const scenesSteps107={
+ retry:[
+ [0,1.4,'head0','球滾落','Ball drops','觀察紅球落地後的位置。','Watch where the red ball comes to rest.'],
+ [2,4.6,'knee0','蹲下','Lower','髖與膝一起彎曲，腳掌留在地面。','Both hips and knees bend with the feet planted.'],
+ [5,6.3,'finger3','抓空','Miss','手指合起來，球還留在地上。','The fingers close but the ball stays on the floor.'],
+ [7,7.6,'head0','再定位','Look again','重新看球的位置，張開手指。','Look at the ball again and reopen the hand.'],
+ [8.6,10.4,'hand0','重試一次','Retry once','修正落點，手指包住球後才抬起。','Reach the corrected position. Lift only after contact.'],
+ [11,13.6,'hip0','起身','Rise','握住球，伸直髖膝。','Hold the ball while extending the hips and knees.'],
+ [15,17.4,'wrist0','放回','Set down','球落穩再放手。','Release the ball after it rests.'],
+ [18,20.8,'hand0','收手','Withdraw','這是預先編排的示意，沒有使用相機。','Scripted illustration. No camera access.']
+ ],
  wipe:[
  [0,1.32,'head0','找污漬','Locate','相機提供桌面影像。這裡的污漬位置已預先設定。','The camera provides the view. Marks are preset in this example.'],
  [2,6.1,'elbow0','伸向抹布','Reach','肩膀向前，手肘伸展，手掌逐漸轉向桌面。','The shoulder leads and the elbow opens as the palm turns toward the table.'],
@@ -2738,7 +2749,11 @@ function scene113(a,pane){
  const message=rise&&cutRight?tr('右腕停用，看看哪隻手撐地','Right wrist off · Which hand takes over?'):tr('點機身，暫停拆解','Tap the robot to pause and inspect');
  $('#scene113 small').textContent=tr('OPTIMUS  /  教學模擬','OPTIMUS  /  SIMULATION');
  $('#scene113 strong').textContent=title;
- $('#scene113 span').textContent=message;
+ $('#scene113 span').textContent=task==='retry'?tr('點機身拆解 · 原創示意','Tap to inspect · Illustration'):message;
+ if(task==='retry'){
+ const t=a.time;
+ $('#scene113 strong').textContent=t<2.4?tr('球滾落了','Ball rolls away'):t<5?tr('蹲下伸手','Reach down'):t<6.8?tr('抓空了','Missed'):t<8.45?tr('重新看位置','Locate again'):t<10.48?tr('再抓一次','Try once more'):t<15?tr('握穩起身','Lift the ball'):t<18.5?tr('放回桌面','Set it down'):tr('放穩收手','Release');
+ }
  cut.textContent=cutRight?tr('恢復右腕','Restore wrist'):tr('停用右腕','Cut R wrist');
  cut.setAttribute('aria-pressed',String(cutRight))
 }
@@ -2790,7 +2805,7 @@ function chooseLife107(which){
  studyCup131=false;begin89();film89=true;paused58=null;focusTask46=true;
  armed33=false;active36='';probe35=null;clear32();
  lesson107=which==='cup'?'near':which;
- door45=which==='door';home36=['wipe','pass','tidy'].includes(which);
+ door45=which==='door';home36=['retry','wipe','pass','tidy'].includes(which);
  highSill45=false;startFilm()
 }
 let first89=!['mode','part','step','trace','item','side','lab','system','check','lesson','at','extra','trial'].some(k=>query.has(k));
@@ -2806,7 +2821,7 @@ function entry89(on){
 }
 function returnTask109(task){
  const scene=scenes107.find(row=>row[0]===task);
- return scene?tr('回到'+({wipe:'擦桌',pass:'遞物',tidy:'收納',cup:'拿杯',door:'跨步'})[task],'↩ '+scene[2]):tr('回到動作','Resume')
+ return scene?tr('回到'+({wipe:'擦桌',pass:'遞物',retry:'拾球',tidy:'收納',cup:'拿杯',door:'跨步'})[task],'↩ '+scene[2]):tr('回到動作','Resume')
 }
 function labels89(){
  $('#start89').textContent=tr('‹ 入口','‹ Start');
@@ -2965,6 +2980,9 @@ function sourceBox(event){
  sourceTrigger37=event?.currentTarget||$('#sources');
  if(mounted&&actor?.read().running)playFilm(false);
  const [part,level]=partLabel(0,pick),panel=$('#evidence37'),c=$('#credits');
+ $('#ref135').hidden=typeof lesson107==='undefined'||lesson107!=='retry';
+ $('#ref135 strong').textContent=tr('抓空之後，為什麼再看一次？','Why look again after missing?');
+ $('#ref135 p').textContent=tr('手指合起，球卻沒跟著動。模型重新對準球心，只重試一次。構想來自 Gen 3 官方影片標題及第三方報導，未獨立驗證影片動作或自主性。紅球、動作和時序由 Future Lab 編排，沿用 Gen 2 外觀示意，未驗證實機控制或訓練方式。','The hand closes but the ball stays put. The model aims again and retries once. Inspired by Gen 3 official video metadata and third-party reporting; autonomy and footage were not independently verified. Future Lab scripted the red ball, motion and timing on a Gen 2 illustration. Actual control and training methods are unverified.');
  $('#refs h2').textContent=fullName32(key32(),side)+tr('的資料依據',' · Evidence');
  $('#close').ariaLabel=tr('關閉資料依據','Close evidence');
  const status=document.createElement('strong'),note=document.createElement('p');
@@ -4535,7 +4553,7 @@ function renderControls31(){
  if(paused58&&!mounted){
   const label=returnTask109(paused58.pose.task);
   motion.textContent=label;
-  motion.title=motion.ariaLabel=en?'Return to paused '+({cup:'cup pickup',tidy:'tabletop task',door:'threshold crossing',wipe:'table wiping',pass:'handover'})[paused58.pose.task]:label+'的暫停位置'
+  motion.title=motion.ariaLabel=en?'Return to paused '+({cup:'cup pickup',retry:'retry pickup',tidy:'tabletop task',door:'threshold crossing',wipe:'table wiping',pass:'handover'})[paused58.pose.task]:label+'的暫停位置'
  }else{motion.removeAttribute('aria-label');motion.removeAttribute('title')}
  $('#transport31').hidden=!mounted;$('#badge31').hidden=!mounted;
  const copy={rew31:['重播','Replay'],settings31:['水杯','Cup'],far31:['試遠杯','Far cup'],center31:['杯位復原','Reset cup'],focus31:['拉近／全景','Focus'],local31:driving?['Ⅱ 暫停原理','Ⅱ Part']:['▶ 播放原理','▶ Part']};
@@ -4558,7 +4576,7 @@ function remember58(){
  return {...model,high:highSill45,route:route32,history:history32.slice(),hand:lastHand32}
 }
 function restoreMotion58(held){
- lesson107=held.lesson107||held.pose.task;home36=['wipe','pass','tidy'].includes(held.pose.task);door45=held.pose.task==='door';highSill45=held.high;
+ lesson107=held.lesson107||held.pose.task;home36=['retry','wipe','pass','tidy'].includes(held.pose.task);door45=held.pose.task==='door';highSill45=held.high;
  actor.restore58(held.saved,held.pose);
  lastHand32=held.hand;route32=held.route;history32=held.history;
  paused58=null;driving=false;
@@ -4638,7 +4656,7 @@ function startFilm(linked=null,held=null){
    }
  };
  const task=held?.lesson107||held?.pose.task||(door45?'door':lesson107||'cup');
- f.src='optimus.html?surface=motion&v=107'+(task==='near'&&studyCup131?'&study=cup':'')+(['tidy','pass','wipe','near'].includes(task)?'&lesson='+task:task==='door'?'&lesson=door'+((held?held.high:highSill45)?'&sill=high':''):'')+(en?'&lang=en':'')+'#cup';surface31.append(f)
+ f.src='optimus.html?surface=motion&v=107'+(task==='near'&&studyCup131?'&study=cup':'')+(['retry','tidy','pass','wipe','near'].includes(task)?'&lesson='+task:task==='door'?'&lesson=door'+((held?held.high:highSill45)?'&sill=high':''):'')+(en?'&lang=en':'')+'#cup';surface31.append(f)
 }
 function playFilm(on){
  if(on&&cuts33.size&&!jointLab82.active())return;
@@ -5502,8 +5520,8 @@ for(const el of $$('#systems36,#map36,#experiment33'))el.addEventListener('click
 
 // Original household exercise. The same WebGL scene and fault model stay active.
 let door45=query.get('lesson')==='door'&&query.get('mode')!=='body',highSill45=door45&&query.get('sill')==='high';
-let lesson107=['tidy','wipe','pass','near'].includes(query.get('lesson'))?query.get('lesson'):door45?'door':query.get('mode')==='demo'&&!query.has('at')&&!query.has('trace')?'near':'';
-let home36=['wipe','pass','tidy'].includes(lesson107)&&query.get('mode')!=='body';
+let lesson107=['retry','tidy','wipe','pass','near'].includes(query.get('lesson'))?query.get('lesson'):door45?'door':query.get('mode')==='demo'&&!query.has('at')&&!query.has('trace')?'near':'';
+let home36=['retry','wipe','pass','tidy'].includes(lesson107)&&query.get('mode')!=='body';
 const beats36=[
  [0,1.4,'head0','辨識','Locate','先看桌上的調味罐，再看層架的空位。模型使用預設位置。','Find the spice jar and the open spot on the shelf. This model uses preset positions.'],
  [2,3.1,'torso0','規劃','Plan','主控先確認距離，再規劃向上提、橫移、放下的路徑。電池經配電板供應運算和關節用電。','The computer plans a lift, transfer and descent. The battery feeds the computer and joints through the board.'],
@@ -5672,7 +5690,7 @@ function story36(){
  if(bar.nextElementSibling!==anchor)anchor.before(bar);
  sceneControls45();$('#zoom36').hidden=!guided;$('#settings31').hidden=guided;$('#tidy36').hidden=!guided;
  $('#switch36').disabled=!!cuts33.size;$('#switch36').textContent=guided?tr('改看拿杯','Cup demo'):tr('試試桌面收納','Tabletop task');
- $('#demoName36').textContent=lesson107==='wipe'?tr('擦桌子 · 教學模擬','Wipe a table · Simulation'):lesson107==='pass'?tr('遞東西 · 教學模擬','Hand over a tin · Simulation'):door45?tr('跨過玄關門檻｜未來生活情境／教學模擬，非 Optimus 實測','Step over a threshold · Future scenario / teaching simulation. No Optimus test data.'):home36?tr('桌面收納 · Future Lab 原創示意，非實機演示','Tabletop task · Future Lab concept, not a hardware demo'):tr('拿水杯 · 教學示意','Cup pickup · Teaching model');
+ $('#demoName36').textContent=lesson107==='retry'?tr('拾球重試 · 原創示意','Retry · Illustration'):lesson107==='wipe'?tr('擦桌子 · 教學模擬','Wipe a table · Simulation'):lesson107==='pass'?tr('遞東西 · 教學模擬','Hand over a tin · Simulation'):door45?tr('跨過玄關門檻｜未來生活情境／教學模擬，非 Optimus 實測','Step over a threshold · Future scenario / teaching simulation. No Optimus test data.'):home36?tr('桌面收納 · Future Lab 原創示意，非實機演示','Tabletop task · Future Lab concept, not a hardware demo'):tr('拿水杯 · 教學示意','Cup pickup · Teaching model');
  if(!guided||!showcase)return;
  const near=$('#zoom36');near.hidden=false;near.textContent=showcase.near?tr('看全景','Full view'):door45&&!stage?tr('看雙腳','Feet'):tr('看近景','Close-up');near.setAttribute('aria-pressed',String(showcase.near));
  const n=beat36(showcase.time),row=$('#beats36'),b=storyBeats45()[n];
@@ -5697,7 +5715,7 @@ function changeTask46(next){
  if(!mounted||cuts33.size)return;
  armed33=false;lastFault33=null;repaired33=false;recovered33=[];lastHand32='+';
  setMode31('body',false);
- studyCup131=false;lesson107=next==='cup'?'near':next;home36=['wipe','pass','tidy'].includes(next);door45=next==='door';highSill45=false;film89=true;
+ studyCup131=false;lesson107=next==='cup'?'near':next;home36=['retry','wipe','pass','tidy'].includes(next);door45=next==='door';highSill45=false;film89=true;
  focusTask46=true;startFilm()
 }
 let focusTask46=false;

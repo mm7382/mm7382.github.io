@@ -6275,6 +6275,19 @@ function band(m,rs,low,high,q=1,n=30,k=0){
    return meshes[variant]=parts
  }
  if(k==='table16'){
+   if(retry135){
+     // Rounded oak side table. All positions share the lesson floor.
+     box(5,559,-265,554,270,314,32,12);
+     for(let dx of [-1,1])for(let dy of [-1,1]){
+       const x=559+dx*105,y=-265+dy*127;
+       tube(3,[x+dx*12,y+dy*12,1],[x,y,541],12,17,24);
+       box(3,559,y,514,219,16,47,3)
+     }
+     pack();
+     const rows=Array.from({length:33},(_,i)=>{const a=(i/32-.5)*PI;return [32*sin(a),max(.01,32*cos(a))]});
+     loft(8,rows.map(([z,r])=>[z,0,0,r,r]),1,64);pack();
+     return meshes[variant]=parts
+   }
    if(doorTask45){
      // Oak transition with a cutaway near side that keeps the swinging foot visible.
      for(const top of [24,52]){
@@ -7075,10 +7088,11 @@ function footState45(g){
 let quiet107=false,clearRise113=false,entryView113=null;
 const household107=new URLSearchParams(location.search).get('lesson');
 // Home reference. Preserve the existing fault clock, levels and transfer points.
-const store118=household107==='tidy',drink118=household107==='near',daily118=store118||drink118;
+const retry135=household107==='retry';
+const store118=household107==='tidy',drink118=household107==='near',daily118=store118||drink118||retry135;
 const wipe107=household107==='wipe',pass107=household107==='pass';
-const tidyTask36=window.parent!==window&&['tidy','wipe','pass'].includes(household107);
-const tempo107=doorTask45?2.15:wipe107?2.8:tidyTask36?3:drink118?(new URLSearchParams(location.search).get("study")==="cup"?1.4:5.3):3.5;
+const tidyTask36=window.parent!==window&&['retry','tidy','wipe','pass'].includes(household107);
+const tempo107=retry135?2.1:doorTask45?2.15:wipe107?2.8:tidyTask36?3:drink118?(new URLSearchParams(location.search).get("study")==="cup"?1.4:5.3):3.5;
 const tidyGoal36=wipe107?[364,-93,850]:pass107?[396,-142,974]:[381,5,927];
 const release36=t=>tidyTask36?ease16(t,17.42,18.53):0;
 // Future Lab · observed cues / 擦桌動作研究
@@ -7154,6 +7168,19 @@ function chore107(p,t) {
 function support107(t){
  const q=ease16(t,12.8,15.72),take=ease16(t,18.78,21);
  return [396+214*(1-q)+137*take,-142+19*take,919-30*(1-q)+24*take];
+}
+// Fixed educational example. A missed hand cannot transport the ball.
+function pickup135(t){
+ const s=(a,b)=>ease16(t,a,b),rise=s(10.6,14.25),place=s(13.55,16.84),withdraw=s(18.62,21);
+ const crouch=s(1.42,5.18)*(1-rise),reach=s(12.2,16.45)*(1-withdraw);
+ const low=crouch,drop=lim((t-.86)/.68),bounce=lim((t-1.54)/.43),settle=lim((t-1.97)/.29);
+ const x=t<.86?548-124*(t/.86)**2:424-154*(1-(1-lim((t-.86)/1.54))**3);
+ const z=602-570*drop*drop+69*arc21(bounce)+15*arc21(settle);
+ const cup=[x+226*place,-270,z+660*rise-90*s(15.54,17.28)];
+ const move=s(1.75,5.04),locate=s(6.88,8.54);
+ const W=[37+46*move+115*locate+226*place-330*withdraw,-198-117.3*move+80*withdraw-44*s(18.39,19.35)*(1-withdraw),681-646*low-90*s(15.54,17.28)+14*rise+48*withdraw];
+ W[2]+=41*s(6.12,7.16)*(1-s(7.28,8.55));
+ return {cup,W,low,reach,withdraw,miss:s(4.82,5.58)*(1-s(6.12,6.86)),rise}
 }
 const D16=doorTask45?3.65:tidyTask36?21:14,zero16=[0,0,0],X16=[1,0,0],Y16=[0,1,0],Z16=[0,0,1],I16=[X16,Y16,Z16],
   restS16=[-3,-149,1033],restE16=[-6,-168,850],restW16=[36,-180,660],
@@ -7860,6 +7887,11 @@ function gait21(t,D){
  const root=[x,y,-down-5*(a-c)-1.5*(arc21(r)+arc21(l))-max(0,flex81-1/3)*(8+22*cue81)];
  // Keep the same gait anchors and solve the knees again against planted feet.
  const phr=follow112(t,sec,D);
+ if(retry135&&!fault82){
+  const {low,reach}=pickup135(t);
+  root.splice(0,3,-94*low+10*reach,-66*low-55*reach,-494*low-198*reach);
+  Object.assign(phr,{pelvis:[0,0,0],turn:-.12*low,tip:0,stanceYaw:0,balance:0,arm:0,shoulder:0})
+ }
  const active112=leverPose104?.drawing||fault82?.stance84?0:1-(fx?.buckle||0);
  for(let i=0;i<3;i++)root[i]+=active112*phr.pelvis[i];
  // The other foot must touch down before it can take any extra load.
@@ -8001,6 +8033,8 @@ function solve16(t){
  let {W,cup,lift,reach,align}=motionPath17(path,t),close=s(8.55,10.1)*(1-release36(t));
  if(fx)close*=1-fx.free;
  const gait=gait21(t,pl.step),offset=gait.root,park=1-reach;
+ const trial135=retry135&&!fault82?pickup135(t):null;
+ if(trial135){close=max(close,trial135.miss)}
  const swing=gait.feet[-1].swing-gait.feet[1].swing;
  const {phr,active112:live}=gait;
  // The same relaxed arm pose is used before either plan. Retargeting the glass must not snap the wrist.
@@ -8026,7 +8060,7 @@ function solve16(t){
  }
  // Roll the palm down as the elbow unfolds. Move the wrist and all five
  // fingertips in one pad frame. Release vertically before withdrawing.
- const homeReach118=daily118&&!pl.step&&pl.ok&&pl.x<390&&!leverPose104?.drawing&&!rise114flag();
+ const homeReach118=!retry135&&daily118&&!pl.step&&pl.ok&&pl.x<390&&!leverPose104?.drawing&&!rise114flag();
  if(homeReach118&&t<8.55){
    const ahead=s(.62,7.94),roll=s(.23,5.18),seat=s(5.02,8.5);
    W=[37+(path.T[0]-37)*ahead,-198+(path.T[1]+198)*s(1.37,8.25)-(store118?41:25)*arc21(ahead),681+offset[2]*(1-seat)+196*roll-27*seat];
@@ -8037,7 +8071,7 @@ function solve16(t){
  const jarSeat132=store118&&pl.ok&&!leverPose104?.drawing?s(6.31,8.46)*(1-s(18.52,20.82))*(1-(fx?.free||0)):0;
  // The near tumbler uses a continuous opposing grip, not the late pad snap.
  const glassWrap133=drink118&&pl.ok&&!pl.step&&pl.x<390&&!leverPose104?.drawing;
- const wrapSeat133=glassWrap133?s(6.31,8.46)*(1-(fx?.free||0)):jarSeat132;
+ const wrapSeat133=trial135?1:glassWrap133?s(6.31,8.46)*(1-(fx?.free||0)):jarSeat132;
  if(wrapSeat133){W[0]+=10*wrapSeat133;W[1]-=1.3*wrapSeat133}
  const wipe114=wipe107&&!rise114flag()&&pl.ok&&!leverPose104?.drawing;
  function rise114flag(){return !!fault82?.slip||!!fault82?.stance84}
@@ -8081,6 +8115,7 @@ function solve16(t){
    const roll=rise.back?ease16(fault82.age,2.57,5.14):rise.roll;
    angle=(land+(rise.fore?1.26-land:1.02-land)*roll+(rise.fore?.17:.39)*rise.shift)*(1-rise.stand);
  }
+ if(trial135)angle=1.296*trial135.low+.71*trial135.reach;
  const leanFrame=trunk18(angle);
  if(live){
   const a=phr.turn*live;
@@ -8159,6 +8194,11 @@ function solve16(t){
    if(len>lenA16+lenB16)W.splice(0,3,...add(S,delta,(lenA16+lenB16-.01)/len))
   }
  }
+ if(trial135){
+  W=trial135.W;cup=trial135.cup;
+  const dist=hypot(...sub(W,S));if(dist>lenA16+lenB16-1)W=add(S,unit(sub(W,S)),lenA16+lenB16-1)
+  if(t>=10.6&&t<17.28)cup=add(W,[72,45.3,-3]);
+ }
  const axis=sub(W,S),L=hypot(...axis),u=unit(axis),mid=(lenA16**2-lenB16**2+L*L)/(2*L);
  const guide116=wipe114?stroke116(t):null;
  const glide115=wipe114?(guide116.reach*2-1)*reach:0;
@@ -8182,10 +8222,13 @@ function solve16(t){
    const arc=add(mul(rim,cos(t)),up,sin(t));
    bend.splice(0,3,...unit(mix16(bend,arc,roll120.swivel)))
  }
+ if(trial135){
+  const hint=[-.55,-.93,-.51];bend.splice(0,3,...unit(add(hint,u,-dot(hint,u))))
+ }
  const swivel118=s(2.21,6.62)*(1-s(10.39,13.56))+(store118?.35*s(14.13,16.77)*(1-s(18.32,20.66)):0);
  const E=homeReach118&&!fx?clearElbow116(S,W,mid,u,bend,swivel118,11):wipe114&&!fx?clearElbow116(S,W,mid,u,bend,(s(3.18,6.48)*(1-s(17.42,19.68))),62+6*guide116.hint):add(add(S,u,mid),bend,sqrt(max(0,lenA16*lenA16-mid*mid)));
  const upper=boneEnds16(restS16,restE16,S,E),fore=boneEnds16(restE16,restW16,E,W);
- const action=homeReach118?.089+(PI/2-.089)*s(.82,4.86)-(store118?.34*s(19.38,21):0):doorTask45?.085:pl.step?.085+(PI/2-.085)*s(3.00,5.12):.085+(PI/2-.085)*s(1.12,5.55),a=fault82?.stance84 ? .085:action+(.085-action)*(rise?.stand||0),c=cos(a),ss=sin(a);
+ const action=trial135?.089+(PI/2-.089)*s(.9,4.23)-.46*trial135.withdraw:homeReach118?.089+(PI/2-.089)*s(.82,4.86)-(store118?.34*s(19.38,21):0):doorTask45?.085:pl.step?.085+(PI/2-.085)*s(3.00,5.12):.085+(PI/2-.085)*s(1.12,5.55),a=fault82?.stance84 ? .085:action+(.085-action)*(rise?.stand||0),c=cos(a),ss=sin(a);
  let basis=[[c,0,ss],Y16,[-ss,0,c]].map(spin81);
  if(wipe114){
    const pitch=.11+(PI/2-.11)*s(.32,3.42)-(PI/2-.11)*s(19.68,21);
@@ -8202,20 +8245,24 @@ function solve16(t){
  const neckBase=body.at([-10,0,1169]),focus=sub(cup,neckBase);
  // Look ahead to the hand-off, landing mark or next foothold before moving.
  if(doorTask45)focus[2]+=live*phr.stepEyes*900;
- if(tidyTask36){
+ if(tidyTask36&&!trial135){
    const ahead=chore107(path,Math.min(21,t+(wipe107?.43:1.85))).cup;
    const aim=wipe114?mix16([365,-95,829],ahead,.37):pass107?[532,-133,1190]:ahead;
    for(let i=0;i<3;i++)focus[i]+=(aim[i]-cup[i])*live*phr.eyes;
  }
+ if(trial135){
+  const wrong=s(2.28,4.8)*(1-s(5.96,7.17));
+  focus[0]-=115*wrong
+ }
  const gaze=doorTask45?-.055*live*phr.balance:.12+(Math.atan2(-focus[1],focus[0])-.12)*track,nod=.06+(clamp(Math.atan2(focus[2]*-1+26,hypot(focus[0],focus[1]))-.15,.16,.66)-.06)*track;
- const chin=nod+(homeReach118?.104*track:0)+(wipe114?(.163+.085*guide116.reach)*track:0)+(beats?(rise.back?.42:rise.fore?.3:.18)*beats.tuck:0);
+ const chin=trial135?nod+.46*trial135.low-.32*trial135.withdraw:nod+(homeReach118?.104*track:0)+(wipe114?(.163+.085*guide116.reach)*track:0)+(beats?(rise.back?.42:rise.fore?.3:.18)*beats.tuck:0);
  const hd=unit([cos(gaze)*cos(chin),-sin(gaze)*cos(chin),-sin(chin)]),hy=[sin(gaze),cos(gaze),0],pivot=[-10,0,1169];
  const neck=bone16(pivot,neckBase,[hd,hy,cross(hd,hy)].map(v=>fx?rx82(v,fx.lean*.84):v));
  let digits=[],ends=[],all=[];
  for(let ix=0;ix<=4;ix++){
    const thumb=!ix,j=ix-1,x=67-j*16,ll=[24,28,26,20][j],z=x-36;
    const relax118=homeReach118&&!fx?(.46+.041*ix)*(1-s(.5,4.01)+(store118?s(19.28,21):0)):0;
-   const g=relax118+(1-(fx?.free||0))*s(8.52+ix*.055,10.04+ix*.065)*(1-release36(t));
+   const g=(trial135?.miss||0)+relax118+(1-(fx?.free||0))*s(8.52+ix*.055,10.04+ix*.065)*(1-release36(t));
    let from=thumb?[[68,-172,637],[80,-162,617],[78,-152,596]]:[[x,-181,608],[x+1,-180,608-ll],[x,-175,591-ll],[x-3,-167,578-ll]];
    let opened=thumb?[[23,8,32],[29,35,36],[34,60,32]]:[[52,-1,z],[52+ll,-3,z],[69+ll,-6,z],[84+ll,-5,z-2]];
    let d=ll-24;
@@ -8228,6 +8275,10 @@ function solve16(t){
        [92.27+.856*d,10.35+.50*d,z],
        [[102.45,21.91,z-3],[104.65,25.08,z-3],[103.55,23.42,z-3],[100.02,19.08,z-3]][j]
      ];
+     if(trial135){
+       if(thumb){jar[2]=[41,63,14];jar[1]=[29,34,25]}
+       else {jar[2][1]+=[3,2,1,1][j];jar[3][1]+=[10,5.8,0,3][j]}
+     }
      if(glassWrap133){
        // The glass widens toward the lip. Match each pad to the cone at its own
        // height, before blending the articulated finger from its open pose.
@@ -8351,7 +8402,7 @@ function poseAvatar16(p){
    if(best<0||nearest>3)continue;
    // Keep the teaching marker on the contact point. Articulated grips already fit
    // the container without any additional vertex deformation.
-   if(store118||p.glassWrap133){p.ends[finger]=[v[best],v[best+1],v[best+2]];continue}
+   if(retry135||store118||p.glassWrap133){p.ends[finger]=[v[best],v[best+1],v[best+2]];continue}
    const d=lim((p.close-.80)*5)*clamp(nearest,0,1.8);
    for(let j=from;j<to;j+=8){
      let x=v[j]-x0,y=v[j+1]-y0,r=hypot(x,y);
@@ -8389,7 +8440,9 @@ function camera16(){
  scale=min((h-(small?90:52))/(zoom?332:1326),w/(zoom?406:1150))*mag;
  if(doorTask45&&!zoom&&!fault82){focus[2]=658;scale*=.912}
  if(doorTask45&&zoom&&!region)scale=sample46?min((h-58)/331,w/446)*mag:min((h-58)/510,w/610)*mag;
- if(drink118&&!zoom&&!fault82&&!drive81.watch&&!rig17.top&&rig17.x<390&&!motion16.pose.gait.step&&(!region||isArm(region))){
+ if(retry135&&!zoom&&!region){
+  focus.splice(0,3,199,-128,650);scale=min((h-84)/1415,w/1050)*mag
+ }else if(drink118&&!zoom&&!fault82&&!drive81.watch&&!rig17.top&&rig17.x<390&&!motion16.pose.gait.step&&(!region||isArm(region))){
     focus[0]=192;focus[1]=-87;focus[2]=826;
     scale=min((h-64)/1057,w/933)*mag
  }else if(tidyTask36&&!zoom&&!fault82&&!drive81.watch&&(!region||isArm(region))){
@@ -9138,7 +9191,7 @@ float joint=1.-smoothstep(.016,.455+${wipe107?"min(2.25,fwidth(p.y))":"fwidth(p.
         vec3 wood=timber117(vec2(world.x+world.z*.73,world.y+.12*world.z),84.);
         float glaze=pow(max(dot(refl,normalize(vec3(-.72,-.3,.42))),.0),18.);
         float stipple=(grain(gl_FragCoord.xy)-.5)*.029;
-        vec3 coat=mat==1?vec3(.87,.81,.692):mat==2?vec3(.201,.291,.273):mat==3?wood*vec3(.86,.73,.64):mat==4?vec3(.67,.36,.159):mat==6?vec3(.96,.916,.84):mat==8?vec3(.41,.185,.098):mat==7?vec3(.26,.156,.093):wood;
+        vec3 coat=mat==1?vec3(.87,.81,.692):mat==2?vec3(.201,.291,.273):mat==3?wood*vec3(.86,.73,.64):mat==4?vec3(.67,.36,.159):mat==6?vec3(.96,.916,.84):mat==8?vec3(${retry135?".84,.105,.048":".41,.185,.098"}):mat==7?vec3(.26,.156,.093):wood;
         float sheen=(mat==1||mat==2||mat==6||mat==8)?.165:.026;
         float edge=length(glassPos.xy-world.xy);
         float shadow=.43*(1.-smoothstep(28.,48.,edge))*(1.-smoothstep(0.,23.,abs(glassPos.z-world.z-55.)))*high;
@@ -9390,14 +9443,14 @@ float joint=1.-smoothstep(.016,.455+${wipe107?"min(2.25,fwidth(p.y))":"fwidth(p.
  function draw(list,pass,test){
    for(const [m,off,num,sz,rot,idx] of list){
      const isBody=m===avatar16;
-     if(doorTask45)gl.uniform1f(prop,num===-2?6:0);
+     if(retry135)gl.uniform1f(prop,num===-2?5:num===-3?4:0);else if(doorTask45)gl.uniform1f(prop,num===-2?6:0);
      else if(daily118){
        const furniture=fabricate('table16');
        gl.uniform1f(prop,num===-3&&store118?4:num===-2?(m===furniture[0]?1:m===furniture[7]?5:0):0)
      }else if(wipe107)gl.uniform1f(prop,num===-3?2:num===-2?(m===fabricate('table16')[0]?1:3):0);
      if(isBody)gl.enableVertexAttribArray(3);else gl.disableVertexAttribArray(3);
      if((num===-3&&(test||pass===1||pass===5))||((pass===1||pass===2)&&region&&num>=0&&num<5&&release[num]>.04))continue;
-     if(num===-3&&!wipe107&&!store118){gl.enable(gl.BLEND);gl.depthMask(false)}
+     if(num===-3&&!wipe107&&!store118&&!retry135){gl.enable(gl.BLEND);gl.depthMask(false)}
      let b=buffers.get(m.v);
 if(!b){buffers.set(m.v,b=gl.createBuffer());gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,m.v,(isBody||m.flex130)?gl.DYNAMIC_DRAW:gl.STATIC_DRAW);m.changed=false}
 else{gl.bindBuffer(gl.ARRAY_BUFFER,b);if((isBody||m.flex130)&&m.changed){gl.bufferSubData(gl.ARRAY_BUFFER,0,m.v);m.changed=false}}
@@ -9499,7 +9552,7 @@ function collectScene16(){
  const stand=bench17,cup=pose.cup;
  if(props&&doorTask45){
    const sill=props[Number(high45)];push(sill,add([sillX45,0,0],sill.off),-2)
- }else if(props)push(props[0],add(stand,props[0].off),-2);
+ }else if(props&&retry135)push(props[0],props[0].off,-2);else if(props)push(props[0],add(stand,props[0].off),-2);
  const shade=props&&!doorTask45?1-.85*pose.lift:0;
  if(shade>.23&&!wipe107&&!daily118)push(props[1],add((tidyTask36||fault82)?[cup[0],cup[1],795.5]:[rig17.x,rig17.y,795.5],props[1].off),-2,shade);
  push(avatar16,zero16,-1,1,I16,opened?arm13().body.f:baseBody.f);
@@ -9548,8 +9601,9 @@ function collectScene16(){
    }
  }
  if(!props||doorTask45)return scene;
+ if(retry135&&props){push(props[1],add(cup,props[1].off),-3);return scene}
  if(tidyTask36){
-   if(wipe107){
+  if(wipe107){
     for(let i=0;i<14;i++){
      const [x,y,phase]=stains116()[i];
      const size=1-ease16(lim((motion16.t-7)/10.28),phase,phase+.024);
@@ -11740,7 +11794,7 @@ if(window.parent!==window && new URLSearchParams(location.search).get('surface')
  language(en){if(doorTask45&&doorEn45!==en){doorEn45=en;refreshPins();requestA()}},
  compare:freeze46,
  sill(high){if(!doorTask45)return;stop();sample46=0;high45=!!high;updateTime16(mod16.t,true);requestA()},
- start(){if(!mod16.on)open('cup');if(doorTask45){stop();yaw=1.29;tilt=.188;seek16(0)}else if(tidyTask36){stop();adjust17(wipe107?350:336,wipe107?-253:-240,0,0,false);yaw=pass107?1.22:wipe107?1.07:1.25;tilt=wipe107?.315:pass107?.24:.235;seek16(0)}else if(household107==='near'){stop();adjust17(356,-182,rig17.ml,0,false);yaw=1.13;tilt=.215;seek16(0)}else id('sample18').click();if(!mod16.run)toggle16()},
+ start(){if(!mod16.on)open('cup');if(doorTask45){stop();yaw=1.29;tilt=.188;seek16(0)}else if(tidyTask36){stop();adjust17(wipe107?350:336,wipe107?-253:-240,0,0,false);yaw=retry135?1.14:pass107?1.22:wipe107?1.07:1.25;tilt=retry135?.16:wipe107?.315:pass107?.24:.235;seek16(0)}else if(household107==='near'){stop();adjust17(356,-182,rig17.ml,0,false);yaw=1.13;tilt=.215;seek16(0)}else id('sample18').click();if(!mod16.run)toggle16()},
  stop,play(){if(!mod16.run)toggle16()},
  seek(seconds){if(fault82){seekFault82(seconds,false);return}seek16(fromTime21(clamp(seconds,0,toTime21(D16))))},
  choose(k,d,n,idx){
