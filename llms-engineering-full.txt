@@ -388,13 +388,29 @@ From requirements to system design
 
 Explore parts and wiring hands-on. Cost estimates, simulation, and engineering drawings are planned.
 
-螢幕有畫面，為什麼不能觸控？
+工業電腦配線教學：螢幕有畫面，為什麼不能觸控？
 
-打開 3D 機台，找出 DP1 影像線與 USB 觸控線，了解兩者的差異。
+在免費 3D 機艙導覽 裡，開背門找出工業電腦，沿 DP1 找到影像控制板和螢幕；再沿另一條 USB 線追蹤觸控輸入。比較兩種訊號的方向與功能。這是教學配置，不能代替實機維修診斷。介面參考：VESA DisplayPort、USB-IF HID。
 
-Why does the screen show video but not respond to touch?
+Industrial computer wiring: why does the screen show video but not respond to touch?
 
-Open the 3D cabinet and trace the separate DP1 video and USB touch connections.
+In the free 3D cabinet tour, open the rear door to locate the industrial PC, trace DP1 to the display controller and screen, then follow a separate USB connection for touch input. Compare the direction and purpose of the two paths. This teaching configuration does not replace a physical device diagnosis. Interface references: VESA DisplayPort and USB-IF HID.
+
+人形機器人教學：感測、控制與動作
+
+在 免費人形機器人 3D 拆解 選擇拿水杯等日常動作，點選暫停並拆開機身部位，探索感測與關節控制；裝回再續播。架構室導覽 列出公開來源、專利及推測之間的區別。外型可參考 Optimus Gen 2，但內部為教學示意，並非原廠拆解或物理機器人實驗。
+
+Humanoid robot lesson: from sensing and control to movement
+
+In the free interactive humanoid robot teardown, choose an everyday task such as picking up a cup, pause the motion by selecting a body area, inspect the parts, reassemble and resume. The architecture guide separates public evidence, patent examples and engineering interpretation. Optimus Gen 2 informs the exterior reference; the internal model is illustrative, not a manufacturer teardown or physical robot test.
+
+電動車教學：控制訊號與驅動電力
+
+在 免費電動車 3D 教室 觀察踏板、動力電池、馬達與輪端，分辨踏板發出的控制訊號和電池供給的驅動能量。模型用於理解工程架構，不是實車維修依據。一般電動車的原理可參考 美國能源部 AFDC。
+
+Electric vehicle lesson: control information versus traction energy
+
+In the free 3D electric vehicle lesson, inspect the pedal, traction battery, motor and wheels. Distinguish the pedal's control request from electrical energy supplied by the battery. The model teaches architecture and is not a vehicle service guide. For general EV principles, see the U.S. Department of Energy AFDC.
 
 Linked sources and further reading:
 - 開始探索 → — https://mm7382.github.io/pec-ai-agent-training/ipc-design-studio.html?lang=zh-Hant&tour=1
@@ -407,6 +423,19 @@ Linked sources and further reading:
 - Explore → — https://mm7382.github.io/work/ev-design-studio.html?lang=en
 - 免費訂閱新作品 → — https://mm7382.github.io/pec-ai-agent-training/journal.html?lang=zh-Hant#subscribe
 - Subscribe to new exhibits → — https://mm7382.github.io/pec-ai-agent-training/journal.html?lang=en#subscribe
+- 3D 機艙導覽 — https://mm7382.github.io/pec-ai-agent-training/ipc-design-studio.html?lang=zh-Hant&tour=1
+- VESA DisplayPort — https://vesa.org/about-displayport/
+- USB-IF HID — https://usb.org/hid
+- 3D cabinet tour — https://mm7382.github.io/pec-ai-agent-training/ipc-design-studio.html?lang=en&tour=1
+- 免費人形機器人 3D 拆解 — https://mm7382.github.io/work/optimus-3d.html?lang=zh-Hant
+- 架構室導覽 — https://mm7382.github.io/work/optimus.html?lang=zh-Hant#guide
+- interactive humanoid robot teardown — https://mm7382.github.io/work/optimus-3d.html?lang=en
+- architecture guide — https://mm7382.github.io/work/optimus.html?lang=en#guide-en
+- 免費電動車 3D 教室 — https://mm7382.github.io/work/ev-design-studio.html?lang=zh-Hant#studio
+- 美國能源部 AFDC — https://afdc.energy.gov/vehicles/how-do-all-electric-cars-work
+- 3D electric vehicle lesson — https://mm7382.github.io/work/ev-design-studio.html?lang=en#studio
+- U.S. Department of Energy AFDC — https://afdc.energy.gov/vehicles/how-do-all-electric-cars-work
+
 
 ---
 
@@ -1926,6 +1955,34 @@ DESIGN STUDY　/　FL-0602DAA5 · R01
 
 Rear view · simulated power off
 
+Public bilingual reading note (2027-01-01):
+
+3D 工業電腦配線教學：有畫面，為什麼不能觸控？
+
+同一台設備的影像輸出和觸控輸入可能走不同介面。本教學配置中，主機的 DP 1 路徑經過影像控制板連到螢幕；觸控操作則透過另一條 USB 路徑回到主機。因此畫面正常顯示，不代表觸控訊號一定能到達電腦。
+
+免費操作：選擇開始導覽，開啟機艙看主機，再分別追蹤主屏影像和觸控路徑。拆裝與線路是教學預覽，非商用機台實機驗證，不涉及真錢遊玩或兌換。
+
+延伸閱讀：工業電腦設計室展廳的配線教案、3D 接頭間隙試裝台、VESA DisplayPort 基礎介紹、USB-IF HID 規格。介面原理參考不代表展示設備已取得實機測試或相容認證。
+
+3D industrial computer wiring lesson: why is there a picture but no touch input?
+
+Video output and touch input on the same device can use different interfaces. In this teaching configuration, the computer's DP 1 path runs through the display controller to the screen; touch events travel back to the computer over a separate USB path. A working picture therefore does not establish that touch events are reaching the computer.
+
+Try the free interactive tour: open the cabinet, locate the industrial PC, and trace the video and touch paths individually. The model and wiring are educational previews rather than a physical validation of commercial equipment. There is no real-money play or redemption.
+
+Further reading: the cabinet wiring activity in the exhibition, 3D connector fit and clearance lab, VESA DisplayPort overview, and USB-IF HID specifications. Interface references do not establish hardware testing or certification of this model.
+
+Linked sources and further reading:
+- 工業電腦設計室展廳的配線教案 — https://mm7382.github.io/pec-ai-agent-training/ipc-exhibition.html?lang=zh-Hant#wiring-lesson
+- 3D 接頭間隙試裝台 — https://mm7382.github.io/pec-ai-agent-training/connector-offset-clearance-calculator.html?lang=zh-Hant
+- VESA DisplayPort 基礎介紹 — https://vesa.org/about-displayport/
+- USB-IF HID 規格 — https://usb.org/hid
+- the cabinet wiring activity in the exhibition — https://mm7382.github.io/pec-ai-agent-training/ipc-exhibition.html?lang=en#wiring-lesson
+- 3D connector fit and clearance lab — https://mm7382.github.io/pec-ai-agent-training/connector-offset-clearance-calculator.html?lang=en
+- VESA DisplayPort overview — https://vesa.org/about-displayport/
+- USB-IF HID specifications — https://usb.org/hid
+
 
 ---
 
@@ -2386,11 +2443,36 @@ Design references
 
 An original Future Lab teaching vehicle. The powertrain lesson draws on the US 2024 Model Y Long Range AWD. The body, cabin, component positions and wiring are illustrative and unsuitable for vehicle service.
 
+Public bilingual reading note (2027-01-01):
+
+電動車教學：踩下電門到車輪轉動
+
+車輪轉動不只是電池通電。電門的輸入先經過控制系統形成扭矩需求；動力電池則經由功率電子裝置供給馬達，馬達透過傳動系統帶動車輪。控制訊號與驅動電力是不同路徑。再生煞車在適用條件下可讓部分動能回到電池，冷卻系統則協助元件維持合適的工作溫度。
+
+免費操作：進入 3D 電動車教室，觀察底盤、電池、馬達與車輪，按電門並切換控制訊號及電力的顯示路徑。這是 Future Lab 的互動教學示意，不是 Model Y 原廠零件圖、維修指引或實車性能測試；教案以美規 2024 Model Y Long Range AWD 的公開動力架構為參考。
+
+延伸閱讀：美國能源部 AFDC：純電動車如何運作；Tesla Model Y 公開維修文件（原廠參考，並非本模型實證）。
+
+Electric vehicle lesson: from accelerator to turning wheels
+
+Turning the wheels takes more than switching on a battery. The accelerator input becomes a torque request within the control system. Separately, the traction battery delivers energy through power electronics to the motor, which turns the wheels through the drivetrain. Control information and traction energy are different paths. Under suitable conditions, regenerative braking returns some motion energy to the battery, while cooling helps keep components at appropriate operating temperatures.
+
+Try it free: open the interactive 3D EV lesson, inspect the chassis, battery, motor and wheels, press the accelerator, and switch between the control and power paths. Future Lab's model is a teaching illustration drawing on public information for the US 2024 Model Y Long Range AWD powertrain. It is not a manufacturer's parts drawing, a service procedure, or a physical vehicle performance test.
+
+Further reading: U.S. Department of Energy AFDC: how all-electric cars work; Tesla Model Y public service documentation (manufacturer reference, not validation of this model).
+
 Linked sources and further reading:
 - 體驗 3D 拆解 — https://mm7382.github.io/work/ev-design-studio.html#studio
 - FSD 分級 — https://mm7382.github.io/work/ev-design-studio.html#fsd
 - 進入 3D 教室 — https://mm7382.github.io/work/ev-design-studio.html#studio
 - FSD 駕駛輔助 · L0 至 L5 — https://mm7382.github.io/work/ev-design-studio.html#fsd
+- 3D 電動車教室 — https://mm7382.github.io/work/ev-design-studio.html#studio
+- 美國能源部 AFDC：純電動車如何運作 — https://afdc.energy.gov/vehicles/how-do-all-electric-cars-work
+- Tesla Model Y 公開維修文件（原廠參考，並非本模型實證） — https://service.tesla.com/docs/ModelY/ServiceManual/en-us/
+- interactive 3D EV lesson — https://mm7382.github.io/work/ev-design-studio.html#studio
+- U.S. Department of Energy AFDC: how all-electric cars work — https://afdc.energy.gov/vehicles/how-do-all-electric-cars-work
+- Tesla Model Y public service documentation (manufacturer reference, not validation of this model) — https://service.tesla.com/docs/ModelY/ServiceManual/en-us/
+
 
 ---
 
