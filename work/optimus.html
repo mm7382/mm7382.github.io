@@ -8009,6 +8009,13 @@ function solve16(t){
    W=[37+(path.T[0]-37)*ahead,-198+(path.T[1]+198)*s(1.37,8.25)-(store118?41:25)*arc21(ahead),681+offset[2]*(1-seat)+196*roll-27*seat];
    reach=ahead;
  }
+ // Kitchen jar. Bring the knuckles past the near tangent before wrapping the tips.
+ // Poses are illustrative and stay in the same jar frame during transport.
+ const jarSeat132=store118&&pl.ok&&!leverPose104?.drawing?s(6.31,8.46)*(1-s(18.52,20.82))*(1-(fx?.free||0)):0;
+ // The near tumbler uses a continuous opposing grip, not the late pad snap.
+ const glassWrap133=drink118&&pl.ok&&!pl.step&&pl.x<390&&!leverPose104?.drawing;
+ const wrapSeat133=glassWrap133?s(6.31,8.46)*(1-(fx?.free||0)):jarSeat132;
+ if(wrapSeat133){W[0]+=10*wrapSeat133;W[1]-=1.3*wrapSeat133}
  const wipe114=wipe107&&!rise114flag()&&pl.ok&&!leverPose104?.drawing;
  function rise114flag(){return !!fault82?.slip||!!fault82?.stance84}
  const reach114=wipe114?s(.65,6.95):0,release114=s(17.42,18.96),pull114=s(17.59,20.60);
@@ -8190,6 +8197,26 @@ function solve16(t){
    let opened=thumb?[[23,8,32],[29,35,36],[34,60,32]]:[[52,-1,z],[52+ll,-3,z],[69+ll,-6,z],[84+ll,-5,z-2]];
    let d=ll-24;
    let closed=thumb?[[23,8,32],[34,34,27],[46,60,20]]:[[52,-1,z],[75+d,4.6,z+1],[92+d,6+0.27*d,z],[105+d,13+.81*d,z-3]];
+   if(wrapSeat133){
+     // Straight wall, four different phalanx lengths. The thumb opposes the other pads.
+     const jar=thumb?[[23,8,32],[28.73,34,27],[36.62,63.3,20]]:[
+       [52,-1,z],
+       [75.58+.994*d,4.76+.143*d,z+1],
+       [92.27+.856*d,10.35+.50*d,z],
+       [[102.45,21.91,z-3],[104.65,25.08,z-3],[103.55,23.42,z-3],[100.02,19.08,z-3]][j]
+     ];
+     if(glassWrap133){
+       // The glass widens toward the lip. Match each pad to the cone at its own
+       // height, before blending the articulated finger from its open pose.
+       const pad=jar[jar.length-1];
+       const taper=31.75+1.5*pad[2]/104-32.07;
+       const dx=pad[0]-72,dy=pad[1]-45.3;
+       const adjust=taper/hypot(dx,dy);
+       pad[0]+=dx*adjust;pad[1]+=dy*adjust
+     }
+     if(thumb)opened[2][0]-=7*wrapSeat133;
+     closed=closed.map((a,i)=>mix16(a,jar[i],wrapSeat133))
+   }
    let to=opened.map((o,i)=>{
     const [dx,dy,dz]=mix16(o,closed[i],g),q=[dz,dy,-dx];
     if(wipe114){
@@ -8224,7 +8251,7 @@ function solve16(t){
  const other=left85(leftArm,body,gait,rise);
  const segment21={pelvis:gait.pelvis,leftArm,other,...other.rows};
  for(const d of [-1,1])for(const [k,b] of Object.entries(gait.bones[d]))segment21['leg'+k+d]=b;
- return {W,E,S,cup,map,points,digits,ends,all,reach,close,lift,body,angle,grip,neck,upper,fore,palm,gait,...segment21}
+ return {W,E,S,cup,map,points,digits,ends,all,reach,close,lift,body,angle,grip,neck,upper,fore,palm,glassWrap133,gait,...segment21}
 }
 function posed16(k,a,d=side){
  return armFrame18(k,d).at(a)
@@ -8295,10 +8322,13 @@ function poseAvatar16(p){
    for(let j=from;j<to;j+=8){
       let z=v[j+2]-z0;
       if(z< -52||z>52)continue;
-      let dist=hypot(v[j]-x0,v[j+1]-y0)-(31.75+1.5*z/104);
+      let dist=hypot(v[j]-x0,v[j+1]-y0)-(store118?32.07:31.75+1.5*z/104);
       if(dist<nearest){nearest=dist;best=j}
    }
    if(best<0||nearest>3)continue;
+   // Keep the teaching marker on the contact point. Articulated grips already fit
+   // the container without any additional vertex deformation.
+   if(store118||p.glassWrap133){p.ends[finger]=[v[best],v[best+1],v[best+2]];continue}
    const d=lim((p.close-.80)*5)*clamp(nearest,0,1.8);
    for(let j=from;j<to;j+=8){
      let x=v[j]-x0,y=v[j+1]-y0,r=hypot(x,y);
