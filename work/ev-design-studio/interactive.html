@@ -4787,8 +4787,14 @@ function drawVisit(now){
    const shiftY=isTall?(H<520?-.034:.008):.028;
    camera.setViewOffset(W,H,-W*shiftX,-H*shiftY,W,H)
  }
- if(!m)floorReflection(target,st.cutaway&&sectionAmount()>0?1:f);
- finishLab.shade(engine,m?lab:frame,m?V(center,0,0):V(0,.53,0),m?4.4:6.25,['main',m,v,f,st.turn,st.cutaway,sectionAmount(),st.sub].join('/'),m||f>.01||st.cutaway);
+ // Only the transition back to an assembled car needs the original lights
+ // restored before the mirror pass. First open and outward study keep their order.
+ const studyLighting=m||f>.01||st.cutaway;
+ const restoring=!studyLighting&&flLastStudyLighting;
+ if(!m&&!restoring)floorReflection(target,st.cutaway&&sectionAmount()>0?1:f);
+ finishLab.shade(engine,m?lab:frame,m?V(center,0,0):V(0,.53,0),m?4.4:6.25,['main',m,v,f,st.turn,st.cutaway,sectionAmount(),st.sub].join('/'),studyLighting);
+ if(restoring)floorReflection(target,f);
+ flLastStudyLighting=studyLighting;
  renderer.render(engine,camera);
  updateMarker();const spot=project(m?V(bearing.position.x,.35,0):mounted(V(-1.45,.79,0)));
  const btn=$('hot');btn.style.left=clamp((spot.x+1)*W/2,btn.offsetWidth/2+8,W-btn.offsetWidth/2-8)+'px';btn.style.top=clamp((1-spot.y)*H/2-23,61,H-76)+'px';
@@ -7079,9 +7085,10 @@ window.addEventListener('hashchange',()=>{if(location.hash==='#body-lab')resumeE
 const flMain={...st};
 let flMeasured=false;let flRoute='',flDormant=false;
 let afterOpeningDraw=null;
+let flLastStudyLighting=false;
 const flEntries=new Map();
 function pauseVisit(){
- afterOpeningDraw=null;
+ afterOpeningDraw=null;flLastStudyLighting=false;
  if(!flRoute||flDormant)return;
  release(null,true);stopXP();auto=null;
  if(lens.mode==='parts'&&lens.active)flSaved=saveLoose();
