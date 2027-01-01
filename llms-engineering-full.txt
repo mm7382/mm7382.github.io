@@ -10,7 +10,7 @@ All 127 public journal page/language versions discovered in the site’s sitemap
 
 ## Key public sources and development status
 
-Currently open for educational trial: slot cabinet, humanoid robot and electric vehicle previews. Smart glasses has a public development preview (educational simulation, not a completed product); exoskeleton robot is in research (public introductory journal only); AI server is in development and 3D volumetric display is in research, without public interactive models. See the public exhibition for present status.
+Currently open for educational trial: slot cabinet, humanoid robot and electric vehicle previews. Smart glasses and AI server have public development previews; exoskeleton has a public research preview. These are educational simulations, not completed products, clinical validation, physical hardware tests or live AI inference. 3D volumetric display remains in research without a public interactive model. See the public exhibition for present status.
 
 - [Engineering portfolio and status](https://mm7382.github.io/pec-ai-agent-training/ipc-exhibition.html)
 - [Complete works](https://mm7382.github.io/pec-ai-agent-training/works.html)
@@ -20,6 +20,8 @@ Currently open for educational trial: slot cabinet, humanoid robot and electric 
 - [Humanoid robot architecture and guide](https://mm7382.github.io/work/optimus.html)
 - [Electric vehicle design studio interactive preview](https://mm7382.github.io/work/ev-design-studio.html)
 - [Smart glasses development preview / 智慧眼鏡設計室](https://mm7382.github.io/pec-ai-agent-training/smart-glasses-preview.html)
+- [Exoskeleton research preview / 外骨骼機器人研究預覽](https://mm7382.github.io/pec-ai-agent-training/exoskeleton-research-preview.html)
+- [AI server development preview / AI 伺服器設計室](https://mm7382.github.io/pec-ai-agent-training/ai-server-preview.html)
 - [Exoskeleton research introduction, English](https://mm7382.github.io/pec-ai-agent-training/journal-exoskeleton-human-limits-en.html)
 - [Exoskeleton research introduction, Traditional Chinese](https://mm7382.github.io/pec-ai-agent-training/journal-exoskeleton-human-limits.html)
 - [From asking AI to getting work done, English](https://mm7382.github.io/pec-ai-agent-training/journal-ai-from-answers-to-action-en.html)
@@ -33,6 +35,8 @@ Currently open for educational trial: slot cabinet, humanoid robot and electric 
 ### Public works and guides
 
 - [Future Lab · 智慧眼鏡設計室](https://mm7382.github.io/pec-ai-agent-training/smart-glasses-preview.html)
+- [外骨骼機器人研究預覽｜這一步，誰先動？](https://mm7382.github.io/pec-ai-agent-training/exoskeleton-research-preview.html)
+- [AI 伺服器設計室｜開發預覽](https://mm7382.github.io/pec-ai-agent-training/ai-server-preview.html)
 
 - [回來以後｜未來實驗室](https://mm7382.github.io/future-world/)
 - [Scene 1: The Skybridge – Upon Returning (English reading) | Future Lab](https://mm7382.github.io/future-world/en/skybridge.html)
@@ -33394,3 +33398,120 @@ Open lens
 
 Linked sources and further reading:
 - Engineering gallery development status — https://mm7382.github.io/pec-ai-agent-training/ipc-exhibition.html#smart-glasses
+
+---
+
+### 外骨骼機器人研究預覽｜這一步，誰先動？
+Source: https://mm7382.github.io/pec-ai-agent-training/exoskeleton-research-preview.html
+Language: zh-Hant
+Published description: Future Lab 外骨骼機器人研究預覽：比較穿戴助力與自主人形機器人。原創 3D 教學模擬，非實機或臨床測試。
+
+Visible initial view (interactive page):
+
+研究預覽｜AI 輔助原創構想，實際可操作 3D 教學模型；動作為預先編排，非實體設備或臨床成效驗證。
+
+這一步，誰先動？
+
+穿戴者
+
+人決定何時走
+
+自主人形機器人
+
+機器人接收目標
+
+左右拖曳轉動視角
+
+看這一步
+
+準備
+
+看左邊的人何時開始動，再看右邊的機器人怎麼選擇落腳點。
+
+全身構造、資料與模型範圍
+
+Additional rendered view: https://mm7382.github.io/pec-ai-agent-training/exoskeleton-research-preview.html?lang=en
+
+Research preview | AI-assisted original concept, interactive 3D educational models and scripted movement; no physical-device or clinical validation.
+
+Who starts the step?
+
+Wearer
+
+Decides when to step
+
+Autonomous humanoid
+
+Receives a goal
+
+Drag sideways to rotate
+
+Watch the step
+
+Ready
+
+Watch the wearer start, then see how the humanoid selects a place to land.
+
+Anatomy, sources and model scope
+
+Linked sources and further reading:
+- Sources and model scope / 研究依據 — https://mm7382.github.io/pec-ai-agent-training/exoskeleton-research-preview.html#sources
+- Engineering exhibition development status — https://mm7382.github.io/pec-ai-agent-training/ipc-exhibition.html#exoskeleton
+
+---
+
+### AI 伺服器設計室｜開發預覽
+Source: https://mm7382.github.io/pec-ai-agent-training/ai-server-preview.html
+Language: zh-Hant
+Published description: Future Lab independent AI server development preview: an illustrative, offline 3D teaching model based on public NVIDIA DGX GB200 NVL72 documentation, not actual AI inference or hardware telemetry.
+
+Visible initial view (interactive page):
+
+Future Lab
+
+AI 伺服器設計室
+
+English
+
+選單
+
+開發預覽 · 3D 互動導覽
+
+你說「你好」
+
+AI 怎麼回答？
+
+跟著橘光走進機房，親手拆開 AI 伺服器。
+
+模擬送出「你好」
+
+DGX GB200 NVL72
+
+離線教學模擬，非真實 AI
+
+Additional rendered view: https://mm7382.github.io/pec-ai-agent-training/ai-server-preview.html?lang=en
+
+Future Lab
+
+AI Server Studio
+
+繁中
+
+Menu
+
+DEVELOPMENT PREVIEW · 3D TOUR
+
+You say “Hello.”
+
+How does AI reply?
+
+Follow your message into a data hall and take an AI server apart.
+
+Simulate “Hello”
+
+DGX GB200 NVL72
+
+Offline simulation · Not live AI
+
+Linked sources and further reading:
+- Engineering exhibition development status — https://mm7382.github.io/pec-ai-agent-training/ipc-exhibition.html#ai-server
