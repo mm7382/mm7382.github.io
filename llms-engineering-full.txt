@@ -33580,6 +33580,10 @@ Public market and observation lessons (interactive teaching preview):
 
 The clues lesson compares hypothetical examples in which similar fabric traces hide different thigh positions. A connected hip link is evidence about the mechanical path, not about the wearer’s current intention. Visitors choose twice or change their minds; both views display the latest choice. No actual step has occurred, and the scripted market robot still waits for a signal. No force measurement, intent sensing, human signals, device control or saved answers; leaving clears the choice.
 
+「拆開髖側」可比較身體與束帶的相對位置：橘圈標示腰、腿的身體位置，綠點標示束帶。按「看束帶與身體錯開」，即使兩對標記錯開，髖連桿仍接著。復原後重合。這是定性的圖示，用於區分裝具連接與身體相對位移，未量測力量，也不是哈佛試驗數據。
+
+The hip view compares qualitative body and strap markers: orange rings represent the body at the waist and leg; green dots mark the straps. “Show relative movement” shifts both pairs out of alignment while the mechanical link remains connected; restore to line them up. Only markers move. This illustrates the distinction between connected linkage and relative body movement, not force measurements or Harvard trial data.
+
 Linked sources and further reading:
 - Sources and model scope / 研究依據 — https://mm7382.github.io/pec-ai-agent-training/exoskeleton-research-preview.html#research
 - Engineering exhibition development status — https://mm7382.github.io/pec-ai-agent-training/ipc-exhibition.html#exoskeleton
