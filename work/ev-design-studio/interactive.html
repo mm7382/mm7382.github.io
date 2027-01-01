@@ -2144,7 +2144,22 @@ for(const d of doors){
  }
  d.speakerX=xf;
 }
-box(cockpit,lining,-.168,.55,0,3.583,.096,1.63);
+// 2020–24 Model Y: ancillary bay cover beneath row two. This is a
+// teaching envelope, not a measured pack profile or a service layout.
+// Leave room beneath the rear seat without moving the cabin surface.
+{
+ const floor=new T.Shape();
+ floor.moveTo(-1.9595,-.815);floor.lineTo(1.6235,-.815);floor.lineTo(1.6235,.815);floor.lineTo(-1.9595,.815);floor.closePath();
+ const relief=new T.Path();
+ relief.moveTo(-.975,-.547);relief.lineTo(-.975,.547);
+ relief.quadraticCurveTo(-.975,.598,-.924,.598);relief.lineTo(-.563,.598);
+ relief.quadraticCurveTo(-.512,.598,-.512,.547);relief.lineTo(-.512,-.547);
+ relief.quadraticCurveTo(-.512,-.598,-.563,-.598);relief.lineTo(-.924,-.598);
+ relief.quadraticCurveTo(-.975,-.598,-.975,-.547);relief.closePath();
+ floor.holes.push(relief);
+ mesh(cockpit,new T.ExtrudeGeometry(floor,{depth:.055,bevelEnabled:false,curveSegments:5}).rotateX(-PI/2),lining,0,.502,0);
+ box(cockpit,lining,-.168,.5775,0,3.583,.041,1.63)
+}
 cushion(cockpit,lining,-1.55,.984,0,.701,.185,1.54);
 // Neither screen represents factory telemetry. The diagram identifies the electric path only.
 function panelFace(parent,x,y,z,w,h,kind){
@@ -2805,7 +2820,45 @@ const steel=flSheet,die=flCast,lip=flLip;
  pan(lid,flLip,2.175,1.332,-.004,.009,.067,.002);
  pan(lid,flClip,2.139,1.302,.004,.006,.066,.002);
  pan(lid,flSheet,2.116,1.282,.009,.015,.065,.006);
- for(const x of [-.847,-.566,-.283,0,.283,.566,.847]){
+  {
+  // Keep this stamping on the existing lid: loose part, chassis and thermal
+  // exploded study inherit one mesh. Model axes: front +X, up +Y.
+  const cx=-.744;
+  // A continuous, radiused draw with a splayed skirt and a rolled shoulder.
+  // Dimensions below are in model space only.
+  const wrap=(mat,xspan,zspan,curve)=>{
+   const p=[],idx=[],n=32;
+   for(const [j,[y,d]] of curve.entries()){
+    const a=xspan-d,b=zspan-d,r=Math.max(.014,.056-d*.59);
+    for(let k=0;k<n;k++){
+     const q=Math.floor(k/8),t=(q+(k%8)/7)*Math.PI/2;
+     p.push((q===0||q===3?a-r:r-a)+r*Math.cos(t),y,(q<2?b-r:r-b)+r*Math.sin(t));
+     if(!j)continue;
+     const lo=(j-1)*n+k,rt=(j-1)*n+(k+1)%n;
+     idx.push(lo,lo+n,rt,rt,lo+n,rt+n)
+    }
+   }
+   const last=p.length/3-n;
+   for(let k=1;k<n-1;k++)idx.push(last,last+k+1,last+k,0,k,k+1);
+   const g=new T.BufferGeometry();
+   g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setIndex(idx);g.computeVertexNormals();
+   mesh(lid,g,mat,cx,0,0)
+  };
+  // The dark reveal separates the formed cover from the main panel.
+  pan(lid,flSeal,.414,1.14,.0235,.006,.06,.0016,cx);
+  pan(lid,flTin,.408,1.134,.029,.0055,.057,.0014,cx);
+  wrap(flClip,.2,.563,[[.034,.001],[.036,0],[.041,.001],[.046,.005],[.084,.019],[.089,.02],[.092,.023]]);
+  pan(lid,flSeal,.387,1.103,.091,.006,.047,.0015,cx);
+  pan(lid,flLip,.389,1.105,.0965,.0055,.046,.0016,cx);
+  wrap(flSheet,.171,.529,[[.101,.001],[.103,0],[.107,.003],[.111,.009],[.118,.015],[.121,.021],[.122,.028]]);
+  // Very shallow shoulder beads catch the existing workshop reflection.
+  for(const u of [-1,1]){
+   drawBead(lid,flSheet,cx+u*.113,.122,0,.013,.004,.885);
+   for(const v of [-.449,-.222,0,.222,.449])head(lid,cx+u*.18,.102,v);
+   for(const v of [-.09,.09])head(lid,cx+v,.102,u*.54);
+  }
+ }
+ for(const x of [-.455,-.215,.038,.301,.566,.847]){
    const len=Math.abs(x)>.8?.954:1.084;
    drawBead(lid,flAlloy,x,.024,.0,.028,.014,len);
  }
@@ -3026,15 +3079,15 @@ function route(type,pts){
  lines.push({group:g,type,path,dot});
 }
 for(let s of [1,-1]){
- route('power',[[0,.463,.53],[s*.12,.503,.53],[s*1.005,.503,.53],[s*1.19,.594,.485],[s*1.34,.669,.27]]);
+ route('power',s<0?[[0,.463,.53],[-.14,.516,.53],[-.49,.635,.53],[-.987,.635,.53],[-1.19,.61,.485],[-1.34,.669,.27]]:[[0,.463,.53],[s*.12,.503,.53],[s*1.005,.503,.53],[s*1.19,.594,.485],[s*1.34,.669,.27]]);
  route('signal',[[.851,.672,-.354],[.861,.566,-.352],[.833,.585,-.268],[s*1.123,.592,.343],[s*1.32,.76,.22],[s*1.517,.72,.163]])
 }
 // Topological teaching overlays. Only the active example is drawn.
 const coreLineCount=lines.length;
 for(const q of [-1,1])route('torque',[[-1.45,.63,.04*q],[-1.49,.556,.32*q],[-1.49,.511,.685*q],[-1.49,.475,.972*q]]);
-route('regen',[[-1.49,.478,.95],[-1.49,.547,.48],[-1.49,.707,.088],[-1.215,.702,.215],[-.966,.563,.43],[0,.471,.43]]);
+route('regen',[[-1.49,.478,.95],[-1.49,.547,.48],[-1.49,.707,.088],[-1.215,.702,.215],[-.966,.642,.43],[-.49,.632,.43],[0,.471,.43]]);
 route('heat',[[0,.471,-.207],[.525,.504,-.435],[1.1,.563,-.52],[1.66,.695,-.413],[1.977,.674,-.188],[2.323,.909,-.188]]);
-route('ac',[[-2.248,.953,-.84],[-1.992,.828,-.735],[-1.245,.82,-.503],[-.966,.579,.338],[0,.499,.278]]);
+route('ac',[[-2.248,.953,-.84],[-1.992,.828,-.735],[-1.245,.82,-.503],[-.966,.643,.338],[-.49,.633,.315],[0,.499,.278]]);
 route('lv',[[1.02,.775,.414],[1.352,.832,.536],[1.921,.756,.479],[2.093,.575,.316]]);
 route('data',[[-1.49,.594,-.905],[-.926,.985,-.701],[.101,1.027,-.18],[.717,.891,0]]);
 route('brake',[[.882,.761,-.459],[1.183,.682,-.619],[.922,.562,-.704],[-.766,.489,-.711],[-1.386,.571,-.798],[-1.49,.429,-.878]]);
@@ -3474,7 +3527,7 @@ for(const d of doors){
  const name=(d.s<0?'左':'右')+(d.front?'前':'後');
  registerLoose('door'+(d.front?'F':'R')+(d.s<0?'L':'R'),d.hinge,name+'門',(d.front?'Front ':'Rear ')+(d.s<0?'left':'right')+' door','門外板、玻璃與內飾共同隔開座艙和外界。','Skin, glass and trim separate the cabin from the outside.');
 }
-registerLoose('pack',pack,'底盤電池','Battery pack','電池儲存能量，逆變器把直流電轉成驅動馬達所需的交流電。','The pack stores energy. The inverter converts DC to AC for the motor.');
+registerLoose('pack',pack,'底盤電池','Battery pack','第二排座椅下方有獨立艙蓋。轉到側面，看它如何高出電池上蓋。電池供應直流電，逆變器轉成馬達需要的交流電。','Turn the pack sideways. The raised cover sits under the second row. The pack supplies DC and the inverter converts it to AC for the motor.');
 for(const i of [0,1]){
  const zh=i?'前':'後', en=i?'Front':'Rear', tag=i?'F':'R';
  registerLoose('drive'+tag,flDrives[i],zh+'驅動單元',en+' drive','馬達產生扭力，經減速機構和差速器傳到左右半軸。','The motor sends torque to the half shafts through reduction gearing and a differential.');
@@ -3543,7 +3596,7 @@ function looseUI(r,o){
  $('bayTitle').textContent=f?L(f.name):bodyOff?txt('探索底盤','Explore the chassis'):txt('想先拆哪裡？','What comes off first?');
  $('bayExplain').textContent=f?L(f.desc):bodyOff?txt('點一下拆出零件，拖曳查看另一面。','Tap a part to lift it out. Drag to rotate.'):txt('點車門、車輪或車身。拆下車身，就能看到底盤。','Tap a door, wheel or body. Remove the body to see underneath.');
  say('bayNote','結構、管線與拆法為示意','Illustrative layout and routing');
- if(f?.id==='spring1'||f?.id==='spring3')say('bayNote','接點有原廠依據，支架外形與間距為示意','Documented joint. Shape and clearance illustrated.');if(f?.id==='pack')say('bayNote','示意外殼，電池包版本未確認','Illustrative housing. Pack variant unknown.');
+ if(f?.id==='spring1'||f?.id==='spring3')say('bayNote','接點有原廠依據，支架外形與間距為示意','Documented joint. Shape and clearance illustrated.');if(f?.id==='pack')say('bayNote','艙蓋位置有依據，外形與高度示意，電池版本未確認','Cover location documented. Shape and height illustrative. Pack variant unconfirmed.');
  if(f?.id==='spring0'||f?.id==='spring2')say('bayNote','共用下臂有原廠依據，形狀與間距為示意','Shared link documented. Profile and spacing illustrative.');
  const emptyCradle=bodyOff&&!f&&loose.removed.has('cool');
  if(f?.id==='cool'||emptyCradle)say('bayNote','接點有原廠依據，外形與走線為示意','Mounts documented. Shape and routing illustrative.');
@@ -3554,6 +3607,7 @@ function looseUI(r,o){
  }
  say('bayRef','原廠資料 ↗','Reference ↗');$('bayRef').href=flManual;const link={spring0:'D07A1ED1-49FC-46F9-92F6-28ED61A7F07C',spring1:'BDF6996D-415E-45A5-814D-5CBA6270EF61',spring2:'D07A1ED1-49FC-46F9-92F6-28ED61A7F07C',spring3:'BDF6996D-415E-45A5-814D-5CBA6270EF61',wiring:'9C66E8FE-E954-49C9-85A5-EEE5EA7A549B',driveF:'570C5BCC-9F9B-45C4-BB30-01359A87B55F'}[f?.id];
  if(link)$('bayRef').href=flManual+'GUID-'+link+'.html';
+ if(f?.id==='pack')$('bayRef').href='https://service.tesla.com/docs/ModelY/ServiceManual/en-us/GUID-4DF4EDD6-4E64-4468-9701-81F9C20C1BC1.html';
  if(f?.id==='cool'||f?.id==='wiring'||emptyCradle)$('bayRef').href=flManual+'GUID-96E50EF0-710A-4436-8AB7-585AC47703CF.html';
  const list=document.createElement('select');list.id='looseSelect';list.setAttribute('aria-label',txt('選擇零件','Choose a part'));
  const first=new Option(txt('選擇零件','Choose a part'),'');first.disabled=true;list.add(first);
@@ -3834,6 +3888,8 @@ if(lens.mode!=='parts')deckDialog.classList.remove('bareFrame'); deckDialog.clas
  }
  if(focus&&$(focus)&&$(focus)!==canvas)$(focus).focus({preventScroll:true});paintFrame()
 }
+
+
 function resetBayPose(){lens.yaw=0;lens.tilt=0;lens.zoom=1;paintFrame()}
 function inspectLayer(n,door=lens.door){
  deckDialog.classList.remove('showKit','showDoors');
