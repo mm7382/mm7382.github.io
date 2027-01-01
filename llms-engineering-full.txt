@@ -33784,6 +33784,12 @@ Public conceptual device animation (opened in the browser):
 
 Optical-trap principle simulation: a slowed, enlarged two-axis animation illustrates the moving light point. A virtual signal-loss state stops the simulated scan and can be restored; the thermal view illustrates heat transfer conceptually. Nine interactive positions and eight teaching steps describe virtual hardware, not a BYU replica or real-world laser construction or operation. Life-size hardware is not demonstrated.
 
+Public future-scene comparison (research preview):
+
+同一個居家場景可從虛構 Lucy 的人物投影構想切換到放大慢放的 BYU 小蝶教學，再返回 Lucy。兩個不同大小的蝴蝶模型以相同速度與時間作比較，用來理解放大時的更新率與亮度限制。BYU 2021 原型成像區約 1 cm³；人物大小投影只是未來構想，並非真人掃描、實機展示或已驗證的亮度。
+
+In the same home scene, switch from the fictional Lucy projection concept to an enlarged, slowed BYU butterfly lesson, then return to Lucy. Two conceptual butterfly sizes are compared at equal speed and time to illustrate refresh and brightness limitations as image size grows. The BYU 2021 prototype's drawing volume was about 1 cm³. Life-size human projection is a future concept, not a human scan, hardware demonstration or verified brightness result.
+
 Linked sources and further reading:
 - BYU · Nature 2018 ↗ — https://www.nature.com/articles/nature25176
 - BYU · Scientific Reports 2021 ↗ — https://www.nature.com/articles/s41598-021-86495-6
