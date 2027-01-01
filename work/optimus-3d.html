@@ -3118,42 +3118,36 @@ function metal(i){
      float floor114=s(-N.y+.11);
      vec3 warm114=vec3(1.,.83,.62),cool114=vec3(.78,.86,1.);
      if(mode==5.&&h>82.){
-       float high=s(dot(N,normalize(vec3(-.76,.75,.28))));
-       float diffuse=s(dot(N,normalize(vec3(.66,.3,.77))));
-       float wrap=s(.67*N.y+.36*N.z+.43);
-       vec3 pearl=vec3(.29,.294,.308)+vec3(.31,.274,.235)*high+vec3(.201,.21,.23)*diffuse+vec3(.185,.18,.169)*wrap;
-       pearl+=warm114*(sill*.122+glint*.108+.107*floor114+.08*rake);
-       pearl+=cool114*(.114*returnLight+.056*fr+.064*strip(R.y-.72,.245));
-       float endCap=strip(h-862.,26.)*s((ax-108.)/30.)+strip(h-655.,14.)+strip(h-352.,21.)+.78*strip(h-980.,13.)*s((ax-112.)/25.);
-       float flank=strip(ax-113.,29.)*strip(h-993.,137.);
-       float valley=strip(h-467.,258.)*(1.-smoothstep(21.,66.,ax));
-       pearl*=1.-.235*endCap-.17*flank-.2*valley;
-       pearl*=1.-.084*smoothstep(-104.,167.,raw.x);
-       // Broad wall light and a narrow window reflected in a satin shell.
-       float panel115=strip(R.x+.69,.34)*strip(R.y-.08,.92);
-       float edge115=strip(R.x+.74,.095)*strip(R.y-.16,.89);
-       float wrap115=s(dot(N,normalize(vec3(-.89,.23,.48)))*.66+.5);
-       float proximity115=strip(h-861.,13.)+strip(h-631.,15.)+strip(h-980.,11.)*s((ax-119.)/20.);
-       vec3 enamel115=vec3(.396,.385,.390)+vec3(.257,.243,.23)*wrap115+vec3(.087,.096,.108)*sky;
-       enamel115+=vec3(.94,.87,.79)*(.084*panel115+.148*edge115+.085*floor114+.085*rake);
-       enamel115+=vec3(.85,.90,1.)*(.196*returnLight+.093*fr);
-       enamel115*=1.-.15*endCap-.17*valley-.13*proximity115-.072*flank;
-       enamel115*=1.-.201*strip(h-1002.,65.)*smoothstep(65.,119.,ax)*s((141.-ax)/23.);
-       enamel115*=1.-.075*strip(h-868.,87.)*(1.-s(ax/121.))-.125*smoothstep(-34.,168.,raw.x);
-       f=mix(f,mix(pearl,enamel115,.80),studio113>.5?.94:.72);
+       // Broad satin return with a narrower coat reflection at grazing angles.
+       float flank=strip(ax-113.,26.)*strip(h-993.,134.);
+       float seam=strip(h-862.,20.)*s((ax-108.)/30.)+strip(h-655.,13.)+strip(h-352.,18.)+.78*strip(h-980.,13.)*s((ax-112.)/25.);
+       float valley=strip(h-467.,258.)*(1.-smoothstep(20.,65.,ax));
+       float side125=strip(abs(R.x)-.868,.37)*strip(R.y-.035,1.04)*smoothstep(-.36,.32,R.z);
+       float band=strip(abs(R.x)-.826,.137)*strip(R.y-.045,.89)*smoothstep(-.34,.29,R.z);
+       float chest=smoothstep(838.,875.,h)*(1.-smoothstep(100.,143.,ax));
+       float turn=s(dot(N,normalize(vec3(-.56,.4,.81))));
+       float up=s(.39+.69*N.y+.24*N.z);
+       vec3 light125=mix(vec3(1.,.946,.874),vec3(.94,.963,1.),smoothstep(-.72,.71,R.x));
+       vec3 satin=vec3(.285,.28,.291)+vec3(.266,.26,.252)*up+vec3(.224,.215,.211)*turn+.083*sky;
+       satin+=vec3(.095,.084,.071)*floor114+vec3(.052,.047,.037)*sill+.09*fr;
+       float edgeRoll=1.-.63*chest*(1.-smoothstep(21.,77.,ax));
+       satin+=light125*(side125*.231+band*.338)*(.51+.88*chest)*edgeRoll;
+       satin+=vec3(.041,.039,.038)*strip(R.y-.42,.5)*smoothstep(.13,.82,R.z);
+       satin*=1.-chest*(.069+.22*smoothstep(956.,1065.,h));
+       satin+=chest*vec3(.115,.103,.091)*strip(N.x-.61,.33)*strip(N.y,.67);
+       satin*=1.-.174*seam-.137*valley-.145*flank-.083*strip(h-868.,39.);
+       f=mix(f,satin,.91);
      }else if(h>650.&&h<860.&&ax<144.&&mode<=2.){
-       float belly=smoothstep(777.,796.,h)*(1.-smoothstep(98.,108.,ax));
-       vec3 black=vec3(.043,.047,.054)+vec3(.061,.066,.075)*sky+warm114*(.035*rake+.082*sill+.026*glint)+cool114*.058*returnLight;
-       black*=1.-.23*strip(h-859.,19.)-.25*strip(h-783.,16.);
-       float joint115=strip(h-710.,105.);
-       float varnish=strip(R.x+.79,.22)*strip(R.y-.24,.76);
-       vec3 charcoal=vec3(.032,.034,.04)+vec3(.039,.04,.045)*sky;
-       charcoal+=warm114*(.048*rake+.087*varnish+.068*glint)+cool114*.086*returnLight;
-       charcoal+=vec3(.078,.074,.072)*strip(R.y-.35,.19)*strip(R.x+.48,.58);
-       charcoal*=1.-.45*strip(h-858.,13.)-.22*strip(h-779.,16.);
-       float finish115=mode==2.?1.94:mode==1.?.67:1.;
-       vec3 graphite115=mix(f*.89,charcoal*finish115,.61)+.092*strip(abs(R.x)-.57,.19)*strip(R.y-.12,.83)*finish115;
-       f=mix(graphite115*(1.-.2*joint115*(1.-sky)),charcoal*finish115,belly*.98);
+       float belly=smoothstep(775.,803.,h)*(1.-smoothstep(96.,110.,ax));
+       float lip=strip(abs(R.x)-.90,.179)*strip(R.y-.1,.85);
+       float clear=strip(abs(R.x)-.87,.062)*strip(R.y-.06,.86);
+       vec3 black=vec3(.019,.022,.027)+vec3(.048,.049,.051)*sky;
+       black+=mix(vec3(.95,.85,.77),cool114,smoothstep(-.7,.7,R.x))*(.201*lip+.099*clear+.061*sill+.095*returnLight);
+       black+=(.076+.117*(1.-belly))*strip(R.y-.57,.27)*strip(R.x,.86);
+       black+=.071*fr*sky;
+       float part=mode==2.?1.48:mode==1.?.52:.94;
+       f=mix(f,black*part,.84+.12*belly);
+       f*=1.-.32*strip(h-857.,15.)-.25*strip(h-778.,15.)-.17*strip(h-640.,9.);
      }else if(h<74.&&mode<=2.){
        float layer=smoothstep(10.,17.,h);
        vec3 toe=vec3(.038,.04,.045)+.057*sky+vec3(.05,.046,.037)*rake+.051*cool114*returnLight+.039*warm114*sill;
@@ -3546,18 +3540,18 @@ function shell38(piece,s,emit){
   // Surface reconstruction from public silhouettes, not a mechanical drawing.
   // The waist has one broad belly cover and a much narrower rotary connection.
   const apron=(h,t)=>ss(t)**2*blend((851-h)/63)*12+blend((839-h)/57)*(1-cc(t))*3.4;
-  around(0,smooth([[775,0,0,24,28],[778,0,0,34,46],[781,-1,0,48,65],[786,-2,0,57,79],[794,-2,0,63,89],[809,-2,0,68,94],[843,-2,0,71,96.5],[855,-2,0,71.4,96.6],[860,-2,0,69,95],[862,-2,0,68,94]]),.78,84,apron);
+  around(0,smooth([[775,0,0,24,28],[778,0,0,34,46],[781,-1,0,48,65],[786,-2,0,59,80],[794,-2,0,65,90],[800,-2,0,67.5,93.6],[810,-2,0,69,95],[812,-2,0,69,95.2],[813,-2,0,68.5,94.4],[813.6,-2,0,67,93.5],[815,-2,0,67,93.5],[815.5,-2,0,69.8,95.7],[817,-2,0,70,95.9],[843,-2,0,71.5,96.5],[855,-2,0,71.4,96.6],[860,-2,0,69,95],[862,-2,0,68,94]]),.78,84,apron);
   around(1,[[854,-2,0,71.6,96.8],[856,-2,0,71.8,96.9],[858,-2,0,71.6,96.6],[861,-2,0,71.3,96.6],[864,-2,0,71.3,96.4]],.8,80);
   around(1,[[770,0,0,27,29],[773,0,0,32,38],[776,0,0,41,51],[781,0,0,48,65],[783,0,0,52,69]],.85,68,apron);
   // Recessed vertical facets at each side of the black abdominal cover.
   for(const d of [-1,1]){
-   sweep(1,[[790,58,80],[796,63.8,89],[808,68.5,94.2],[831,70.8,95.9],[850,71.6,96.9],[854,71.5,96.8]],22,([z,x,y],u)=>{
+   sweep(1,[[790,58,80],[796,63.8,89],[808,69.1,94.6],[812,69,94.9],[814,67.1,93],[816,70,95.5],[831,70.8,95.9],[850,71.6,96.9],[854,71.5,96.8]],22,([z,x,y],u)=>{
     const t=.88+.92*u+.13*blend((844-z)/44);
     return [-2+(x+.8)*pow(cc(t),.78),d*(y+.7)*pow(ss(t),.78),z+apron(z,t)]
    },false);
   }
   around(0,[[718,0,0,32,31],[729,0,0,32,30],[736,0,0,27,25],[744,0,0,22,22],[763,0,0,22,22],[770,0,0,25,25],[776,0,0,27,27]],.99,58);
-  for(const [h,r,h2] of [[728,34,6],[735,28,6],[745,24,3.4],[758,24,3.4],[764,28,6]]){
+  for(const [h,r,h2] of [[728,34,6],[736,30,4],[743,26,9],[758,26,3],[763,30,7]]){
    around(2,[[h,0,0,r-2,r-2],[h+.9,0,0,r,r],[h+h2-.75,0,0,r,r],[h+h2,0,0,r-2,r-2]],.99,60);
    around(1,[[h+1,0,0,r+.25,r+.25],[h+1.7,0,0,r+.25,r+.25]],.99,60)
   }
@@ -3607,21 +3601,21 @@ function shell38(piece,s,emit){
   for(const j of [51,58,90,96])hub(1,[[j,41],[j+.8,43.4],[j+2,43.5],[j+2.6,41]]);
   hub(2,[[92,33],[94,43.8],[101,43.8],[106,41],[111,37],[111,28]]);
   // Split the outer hip into a dark load case, a faceplate and a recessed drive ring.
-  around(0,[[612,0,79,53,47],[628,0,79,55,49],[645,0,79,54,49],[661,0,78,53,48],[688,0,78,49,44],[709,0,78,45,42],[721,0,78,41,39],[728,0,78,33,35],[732,0,78,23,26],[732,0,78,1,1]],.73,58,(z,t)=>(4*cc(t)-5*ss(t))*blend((z-689)/27)*blend((733-z)/4));
+  around(0,[[612,0,79,53,47],[628,0,79,55,49],[641,0,79,53,48],[645,0,79,49,45],[650,0,78,47,44],[659,0,78,45,42],[682,0,78,44,41],[701,0,78,43,40],[709,0,78,42,40],[721,0,78,39,37],[728,0,78,33,35],[732,0,78,23,26],[732,0,78,1,1]],.73,58,(z,t)=>(4*cc(t)-5*ss(t))*blend((z-689)/27)*blend((733-z)/4));
   around(1,[[636,0,78,54,50],[638,0,78,55,50],[641,0,78,55,50],[644,0,78,54,49]],.73,54,(z,t)=>10*ss(t)-5*cc(t));
   hub(1,[[105,30],[115,37],[121,35],[125,33],[128,29],[129,23],[129,7],[129,.1]]);
   hub(2,[[125,30],[126,32],[128.6,31],[129.8,29],[129.8,26],[128.7,25.7]]);
   hub(0,[[129,22],[130,23],[131,20],[131,2],[131,.15]]);
   hub(2,[[130,12],[131.5,12],[132,10],[132,5],[131,4]]);
   const face=(m,y,z,r,x,depth,n=28)=>sweep(m,[[x-6,r*.54],[x-1,r],[x+depth-.6,r],[x+depth,r*.86],[x+depth,r*.13],[x+depth,.06]],n,([X,R],u)=>[X,s*(y+R*cc(u*2*pi)),z+R*ss(u*2*pi)]);
-  face(1,78,685,18,48,4,48);face(2,78,685,15.7,51,2.3,48);face(0,78,685,13.8,53,1.5,48);face(2,78,685,7,54,1,36);
+  face(1,78,685,20,44,4,48);face(2,78,685,17.6,47,2.3,48);face(0,78,685,15.6,49,1.5,48);face(2,78,685,8,50,1,36);
   for(const u of [-1,1]){
    sweep(2,[[650,53,26,4.4],[656,54,26,4.7],[674,52,24,4.6],[694,49,23,4.1],[708,46,21,4.1],[717,40,16,3.7],[724,33,11,2]],18,([h,x,y,r],v)=>[x-5+r*cc(v*2*pi),s*(78+u*y+r*.74*ss(v*2*pi)),h])
   }
-  for(const [y,z,x] of [[54,665,50],[102,665,50],[58,705,45],[98,705,45]]){
+  for(const [y,z,x] of [[54,665,46],[102,665,46],[58,705,42],[98,705,42]]){
    face(1,y,z,4.1,x,2.4);face(3,y,z,2.65,x+2,1.2,18);face(0,y,z,1.54,x+3,.48,6)
   }
-  around(1,[[641,1,78,49,45],[657,1,78,48,46],[677,1,78,44,45],[693,1,78,42,44],[701,1,78,39,42]],.78,48);
+  around(1,[[641,1,78,49,45],[655,1,78,44,42],[677,1,78,41,40],[693,1,78,42,44],[701,1,78,39,42]],.78,48);
   for(const u of [-1,1]){
    const rail=(m,pts)=>sweep(m,pts,14,([h,x,y,r],a)=>[u*x+r*cc(a*2*pi),s*(y+r*ss(a*2*pi)),h]);
    rail(2,[[650,44,103,5],[657,44,102,5],[682,43,99,4.7],[696,40,98,4.7]]);

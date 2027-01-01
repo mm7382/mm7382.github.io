@@ -2685,18 +2685,18 @@ function shell38(piece,s,emit){
   // Surface reconstruction from public silhouettes, not a mechanical drawing.
   // The waist has one broad belly cover and a much narrower rotary connection.
   const apron=(h,t)=>ss(t)**2*blend((851-h)/63)*12+blend((839-h)/57)*(1-cc(t))*3.4;
-  around(0,smooth([[775,0,0,24,28],[778,0,0,34,46],[781,-1,0,48,65],[786,-2,0,57,79],[794,-2,0,63,89],[809,-2,0,68,94],[843,-2,0,71,96.5],[855,-2,0,71.4,96.6],[860,-2,0,69,95],[862,-2,0,68,94]]),.78,84,apron);
+around(0,smooth([[775,0,0,24,28],[778,0,0,34,46],[781,-1,0,48,65],[786,-2,0,59,80],[794,-2,0,65,90],[800,-2,0,67.5,93.6],[810,-2,0,69,95],[812,-2,0,69,95.2],[813,-2,0,68.5,94.4],[813.6,-2,0,67,93.5],[815,-2,0,67,93.5],[815.5,-2,0,69.8,95.7],[817,-2,0,70,95.9],[843,-2,0,71.5,96.5],[855,-2,0,71.4,96.6],[860,-2,0,69,95],[862,-2,0,68,94]]),.78,84,apron);
   around(1,[[854,-2,0,71.6,96.8],[856,-2,0,71.8,96.9],[858,-2,0,71.6,96.6],[861,-2,0,71.3,96.6],[864,-2,0,71.3,96.4]],.8,80);
   around(1,[[770,0,0,27,29],[773,0,0,32,38],[776,0,0,41,51],[781,0,0,48,65],[783,0,0,52,69]],.85,68,apron);
   // Recessed vertical facets at each side of the black abdominal cover.
   for(const d of [-1,1]){
-   sweep(1,[[790,58,80],[796,63.8,89],[808,68.5,94.2],[831,70.8,95.9],[850,71.6,96.9],[854,71.5,96.8]],22,([z,x,y],u)=>{
+sweep(1,[[790,58,80],[796,63.8,89],[808,69.1,94.6],[812,69,94.9],[814,67.1,93],[816,70,95.5],[831,70.8,95.9],[850,71.6,96.9],[854,71.5,96.8]],22,([z,x,y],u)=>{
     const t=.88+.92*u+.13*blend((844-z)/44);
     return [-2+(x+.8)*pow(cc(t),.78),d*(y+.7)*pow(ss(t),.78),z+apron(z,t)]
    },false);
   }
   around(0,[[718,0,0,32,31],[729,0,0,32,30],[736,0,0,27,25],[744,0,0,22,22],[763,0,0,22,22],[770,0,0,25,25],[776,0,0,27,27]],.99,58);
-  for(const [h,r,h2] of [[728,34,6],[735,28,6],[745,24,3.4],[758,24,3.4],[764,28,6]]){
+for(const [h,r,h2] of [[728,34,6],[736,30,4],[743,26,9],[758,26,3],[763,30,7]]){
    around(2,[[h,0,0,r-2,r-2],[h+.9,0,0,r,r],[h+h2-.75,0,0,r,r],[h+h2,0,0,r-2,r-2]],.99,60);
    around(1,[[h+1,0,0,r+.25,r+.25],[h+1.7,0,0,r+.25,r+.25]],.99,60)
   }
@@ -2746,21 +2746,21 @@ function shell38(piece,s,emit){
   for(const j of [51,58,90,96])hub(1,[[j,41],[j+.8,43.4],[j+2,43.5],[j+2.6,41]]);
   hub(2,[[92,33],[94,43.8],[101,43.8],[106,41],[111,37],[111,28]]);
   // Split the outer hip into a dark load case, a faceplate and a recessed drive ring.
-  around(0,[[612,0,79,53,47],[628,0,79,55,49],[645,0,79,54,49],[661,0,78,53,48],[688,0,78,49,44],[709,0,78,45,42],[721,0,78,41,39],[728,0,78,33,35],[732,0,78,23,26],[732,0,78,1,1]],.73,58,(z,t)=>(4*cc(t)-5*ss(t))*blend((z-689)/27)*blend((733-z)/4));
+around(0,[[612,0,79,53,47],[628,0,79,55,49],[641,0,79,53,48],[645,0,79,49,45],[650,0,78,47,44],[659,0,78,45,42],[682,0,78,44,41],[701,0,78,43,40],[709,0,78,42,40],[721,0,78,39,37],[728,0,78,33,35],[732,0,78,23,26],[732,0,78,1,1]],.73,58,(z,t)=>(4*cc(t)-5*ss(t))*blend((z-689)/27)*blend((733-z)/4));
   around(1,[[636,0,78,54,50],[638,0,78,55,50],[641,0,78,55,50],[644,0,78,54,49]],.73,54,(z,t)=>10*ss(t)-5*cc(t));
   hub(1,[[105,30],[115,37],[121,35],[125,33],[128,29],[129,23],[129,7],[129,.1]]);
   hub(2,[[125,30],[126,32],[128.6,31],[129.8,29],[129.8,26],[128.7,25.7]]);
   hub(0,[[129,22],[130,23],[131,20],[131,2],[131,.15]]);
   hub(2,[[130,12],[131.5,12],[132,10],[132,5],[131,4]]);
   const face=(m,y,z,r,x,depth,n=28)=>sweep(m,[[x-6,r*.54],[x-1,r],[x+depth-.6,r],[x+depth,r*.86],[x+depth,r*.13],[x+depth,.06]],n,([X,R],u)=>[X,s*(y+R*cc(u*2*pi)),z+R*ss(u*2*pi)]);
-  face(1,78,685,18,48,4,48);face(2,78,685,15.7,51,2.3,48);face(0,78,685,13.8,53,1.5,48);face(2,78,685,7,54,1,36);
+face(1,78,685,20,44,4,48);face(2,78,685,17.6,47,2.3,48);face(0,78,685,15.6,49,1.5,48);face(2,78,685,8,50,1,36);
   for(const u of [-1,1]){
    sweep(2,[[650,53,26,4.4],[656,54,26,4.7],[674,52,24,4.6],[694,49,23,4.1],[708,46,21,4.1],[717,40,16,3.7],[724,33,11,2]],18,([h,x,y,r],v)=>[x-5+r*cc(v*2*pi),s*(78+u*y+r*.74*ss(v*2*pi)),h])
   }
-  for(const [y,z,x] of [[54,665,50],[102,665,50],[58,705,45],[98,705,45]]){
+for(const [y,z,x] of [[54,665,46],[102,665,46],[58,705,42],[98,705,42]]){
    face(1,y,z,4.1,x,2.4);face(3,y,z,2.65,x+2,1.2,18);face(0,y,z,1.54,x+3,.48,6)
   }
-  around(1,[[641,1,78,49,45],[657,1,78,48,46],[677,1,78,44,45],[693,1,78,42,44],[701,1,78,39,42]],.78,48);
+around(1,[[641,1,78,49,45],[655,1,78,44,42],[677,1,78,41,40],[693,1,78,42,44],[701,1,78,39,42]],.78,48);
   for(const u of [-1,1]){
    const rail=(m,pts)=>sweep(m,pts,14,([h,x,y,r],a)=>[u*x+r*cc(a*2*pi),s*(y+r*ss(a*2*pi)),h]);
    rail(2,[[650,44,103,5],[657,44,102,5],[682,43,99,4.7],[696,40,98,4.7]]);
@@ -7215,6 +7215,36 @@ function setRise84(f){
 // Directed fall examples are authored illustrations. Motion references for the
 // distinction between supine roll and prone push: https://humanoid-getup.github.io/
 // No physical controller or inferred Optimus telemetry.
+// A forefoot rocker for the illustrative rig only. A fixed contact patch,
+// not the ankle centre, holds the sole on the floor in the kneeling pose.
+function rocker124(leg,A,ankle){
+ const a=leg.arc124,c=cos(a),s=sin(a);
+ const sole=bone16(A,ankle,[[c,0,-s],Y16,[s,0,c]]);
+ const base=leg.pad124,heel=sole.at;
+ sole.at=p=>{
+   if(p[0]<=25)return heel(p);
+   const t=1-ease16(p[0],25,72),u=a*t,x=p[0]-72,z=p[2]-27;
+   return [base[0]+72+x*cos(u)+z*sin(u),base[1]+p[1]-A[1],base[2]+27+z*cos(u)-x*sin(u)]
+ };
+ // Compute one rigid basis per longitudinal section, including
+ // this section's own surface normal at the curved transition.
+ sole.move124=(idx,v,b)=>{
+  const lut=new Map();
+  for(const j of idx){
+    const x=b[j];let r=lut.get(x);
+    if(!r){
+      const t=lim((x-25)/47),u=a*(1-ease16(x,25,72)),w=-a*30*t*t*(1-t)*(1-t)/47;
+      const m=cos(u),n=sin(u),dx=x-72;
+      r=[m,n,w,base[0]+72+m*dx,base[2]+27-n*dx];lut.set(x,r)
+    }
+    const [m,n,w,X,Z]=r,z=b[j+2]-27;
+    v[j]=X+n*z;v[j+1]=base[1]+b[j+1]-A[1];v[j+2]=Z+m*z;
+    const nx=(b[j+3]+w*(x-72)*b[j+5])/Math.max(.14,1+w*z),ny=b[j+4],nz=b[j+5],inv=1/(hypot(nx,ny,nz)||1);
+    v[j+3]=(m*nx+n*nz)*inv;v[j+4]=ny*inv;v[j+5]=(m*nz-n*nx)*inv
+  }
+ };
+ return sole
+}
 function recovery119(u,f,feet,root){
  const t=f.age,h=(a,b)=>ease16(t,a,b),r=f.fallSide;
  const b=fallBeats112(f),down=b.drop,seat=u.roll;
@@ -7243,10 +7273,24 @@ function recovery119(u,f,feet,root){
  // Lower the support side through the last part of the landing.
  // Blend the hips back out of contact as the supporting palm takes the load.
  const settle=u.back?18.05*h(1.35,1.98)*(1-.134*h(2.99,3.72))*(1-h(3.5,4.95)):
-   u.fore?0:r>0?15.64*h(1.82,2.52)*(1-h(3.02,3.56)):
+   u.fore&&f.slip?31.38*h(1.41,1.99)*(1-h(2.75,3.35))+48*h(3.28,4.125)*(1-h(4.125,4.76)):u.fore?0:r>0?15.64*h(1.82,2.52)*(1-h(3.02,3.56)):
    22.84*h(1.59,2.46)*(1-h(3.47,4.34));
  q[2]-=settle;
  if(f.slip&&f.direction===-1&&!f.rightOff112)q[2]+=.37*h(1.86,2.38)*(1-h(3.44,3.92));
+ if(u.fore&&f.slip){
+   const lift=h(.72,1.48)*(1-h(3.80,4.63)),a=1.015*lift;
+   const travel=72*(1-cos(a))+35*sin(a);
+   const offset=travel-5.78*lift;
+   if(lift>0){
+     q[0]+=offset;
+     for(const d of [-1,1]){
+       const leg=feet[d],ank=leg.ankle;
+       leg.pad124=[ank[0],ank[1],leg.height];leg.arc124=a;leg.pass124=3*h(.72,1.48)*(1-h(4.22,4.62));
+       ank[0]+=travel;
+       ank[2]=leg.height+27+72*sin(a)+35*cos(a);
+     }
+   }
+ }
  root.splice(0,3,...q)
 }
 // Right lateral recovery. The observational reference covers the transition
@@ -7380,7 +7424,7 @@ function fallBeats112(f){
  const fore=f.direction===2,back=f.direction===-2,hit=fore?1.44:back?1.55:1.64;
  const arrest=h(hit,hit+.18)*(1-h(hit+.18,hit+.54));
  return {
-  drop:.085*h(.04,.69)+.915*descent(.55,hit)-.024*arrest,
+  drop:.085*h(.04,.69)+.915*descent(.55,hit)-(fore&&f.slip?0:.024)*arrest,
   fold:descent(.22,hit+.16,.64),
   pitch:(fore?.11:.045)*h(.08,.68)+(fore?.89:.955)*descent(fore?.47:.83,hit+.39,.65),
   check:h(.08,.55)*(1-h(.55,1.04)),
@@ -7416,7 +7460,10 @@ function frame83(f){
    out.counter+=.22*b.guard
   }
   out.lean*=1-u.roll;
-  if(u.back)out.lean+=u.blend*.43*sin(PI*u.roll);
+  if(u.back){
+   // Positive rotation lifts the left shoulder. Roll into the usable side.
+   out.lean+=f.slip?-u.blend*.35*ease16(f.age,2.73,3.78)*(1-ease16(f.age,3.87,4.97)):u.blend*.43*sin(PI*u.roll)
+  }
  }
  return out
 }
@@ -7532,6 +7579,27 @@ function clearElbow116(S,W,mid,dir,pole,blend,raise){
 // Left-side teaching animation. The published supine-to-sit study
 // (doi:10.1038/s41598-023-38779-2) motivates the free arm leading the
 // trunk and the elbow-to-hand sequence. Timing and geometry are our own.
+// Backwards demo only. From supine, transfer from the elbow to the
+// same-side palm and let the opposite arm lead the trunk. The sequence
+// draws on PMC10350449 and PMID 3340655. Coordinates and timing are authored.
+// Front descent only. Keep the arm slightly flexed through extension;
+// once the palm is planted the moving shoulder drives passive elbow flexion.
+function approach123(S,W,f){
+ const d=sub(W,S),r=hypot(...d),range=lenA16+lenB16;
+ const a=range+13-(20+61*(1-ease16(f.age,.85,1.55)))*ease16(f.age,.49,1.01),on=a-12;
+ if(f.age<2.48&&r>on)W.splice(0,3,...add(S,d,(on+12*Math.tanh((r-on)/12))/r))
+}
+function supine122(f,u){
+ if(!f?.slip||!u?.back||f.leftOff112||!u.reachL)return null;
+ const t=f.age,h=(a,b)=>ease16(t,a,b),a=u.reachL;
+ const transfer=h(4.03,5.15);
+ const palmZ=heel84()[1]-restW16[1];
+ return {plant:h(1.37,2.55)*a*(1-h(6.98,7.79)),flatten:h(1.42,2.40)*(1-h(4.91,5.31))*a,
+   pad:[-395+365*transfer,-292+29*transfer,palmZ+44*(1-h(2.81,3.57))+88*sin(PI*transfer)],
+   height:41.46+5.64*h(2.715,3.26)+88*(1-h(1.77,2.57)),press:h(3.10,3.72),roll:h(3.29,4.22),angle:0,
+   reachAcross:f.rightOff112?0:h(2.01,3.31)*(1-h(3.87,5.29))*a,
+   scoop:h(3.14,4.98)};
+}
 function sideSeat121(f,u){
  if(!f?.slip||f.direction!==1||!u||f.leftOff112||!u.reachL)return null;
  const t=f.age,h=(a,b)=>ease16(t,a,b),a=u.reachL;
@@ -7584,9 +7652,10 @@ function left85(left,body,gait,u){
   }
   const q=max(u.reachL*u.turn,seat?.flatten||0),m=u.reach*(1-u.lift);
   const ready=add(S,[95,-82,-Math.min(243,S[2]-164)]);
-  const pad=mix16([ground84(gait.feet)+46,-263,heel84()[1]-restW16[1]],[519,-213,heel84()[1]-restW16[1]],u.brace119||0);
+  const pad=mix16([ground84(gait.feet)+46,-263,heel84()[1]-restW16[1]],[519+(gait.feet[1].pass124||0)-30*(1+u.blend),-213,heel84()[1]-restW16[1]],max(u.brace119||0,(u.lead123||0)*(1+u.blend)*.5));
   W=mix16(W,ready,u.turn);
   W=seat?mix16(W,seat.pad,seat.plant*(1-u.lift)):mix16(W,pad,m*u.reachL);
+  if(u.fore&&fault82.slip&&!fault82.leftOff112)approach123(S,W,fault82);
   const delta=sub(W,S),span=Math.min(lenA16+lenB16-.005,hypot(...delta)),dir=unit(delta);
   W=add(S,dir,span);
   const mid=(lenA16**2-lenB16**2+span**2)/(2*span);
@@ -7792,7 +7861,7 @@ function gait21(t,D){
    const bend=unit(add(facing,axis,-dot(facing,axis)));
    const knee=add(add(hip,axis,m),bend,sqrt(max(0,L*L-m*m)));
    const thigh=boneEnds16(H,K,hip,knee),shin=boneEnds16(K,A,knee,ankle);
-   const co=cos(leg.roll),si=sin(leg.roll),sole=bone16(A,ankle,[[co,0,-si],Y16,[si,0,co]]);
+   const co=cos(leg.roll),si=sin(leg.roll),sole=leg.arc124?rocker124(leg,A,ankle):bone16(A,ankle,[[co,0,-si],Y16,[si,0,co]]);
    Object.assign(leg,{hip,knee,foot:sole.at(stance21('foot',d)),thigh,shin,sole,load:d<0?rightLoad:1-rightLoad});
    bones[d]={hip:thigh,knee:thigh,ankle:shin,foot:sole}
  }
@@ -7904,11 +7973,19 @@ function solve16(t){
  if(!pl.ok){cup[0]=pl.x;cup[1]=pl.y}
  const rise=motion84(),basePitch=(fx?.angle||0)+(fault82?.stance84?0:path.angle*s(pl.step?2.91:1.32,6.55)*(1-lift));
  const beats=fx?.fall112,roll120=lateral120(rise,fault82);
- if(rise)rise.seat121=sideSeat121(fault82,rise);
+ if(rise)rise.seat121=rise.back?supine122(fault82,rise):sideSeat121(fault82,rise);
  if(rise?.fore&&fault82?.slip){
-   const h=(a,b)=>ease16(fault82.age,a,b),turn=h(.46,1.36)*(1-h(3.35,4.67)),reach=h(.78,1.94)*(1-h(3.35,4.49));
+   const h=(a,b)=>ease16(fault82.age,a,b),turn=h(.39,1.19)*(1-h(3.35,4.67)),reach=h(.80,1.585)*(1-h(3.35,4.49));
+   // Keep one support point fixed until weight has moved back over the feet.
+   const press=h(1.17,1.62)*(1-h(4.135,4.79));
    rise.brace119=reach;
+   rise.lead123=press;
    rise.turn=max(rise.turn,turn);rise.reach=max(rise.reach,reach);
+   const lead=(d)=>press*(1+d*rise.blend)*.5;
+   rise.turn=max(rise.turn,press);
+   rise.reach=max(rise.reach,press);
+   if(!fault82.leftOff112)rise.reachL=max(rise.reachL,lead(1));
+   if(!fault82.rightOff112)rise.reachR=max(rise.reachR,lead(-1));
    if(!fault82.leftOff112)rise.reachL=max(rise.reachL,turn);
    if(!fault82.rightOff112)rise.reachR=max(rise.reachR,turn)
  }
@@ -7917,8 +7994,8 @@ function solve16(t){
  let angle=rise?(landing+(1.02-landing)*rise.roll+.39*rise.shift)*(1-rise.stand):basePitch;
  if(fault82?.slip&&rise){
    const b=fallBeats112(fault82);
-   let land=rise.fore?1.88*b.pitch:rise.back?-.35*b.fold-1.40*ease16(fault82.age,1.21,2.25):.16*b.fold;
-   const roll=rise.roll;
+   let land=rise.fore?1.88*b.pitch:rise.back?-.35*b.fold-1.492*ease16(fault82.age,1.21,2.32):.16*b.fold;
+   const roll=rise.back?ease16(fault82.age,2.57,5.14):rise.roll;
    angle=(land+(rise.fore?1.26-land:1.02-land)*roll+(rise.fore?.17:.39)*rise.shift)*(1-rise.stand);
  }
  const leanFrame=trunk18(angle);
@@ -7975,7 +8052,7 @@ function solve16(t){
    }else W.splice(0,3,...mix16(protectedW,add(S,[-8,-82,-98]),tuck))
   }
   if(rise&&rise.reach){
-   const pad=mix16([ground84(gait.feet)+46,-263,heel84()[1]-restW16[1]],[519,-213,heel84()[1]-restW16[1]],rise.brace119||0);
+   const pad=mix16([ground84(gait.feet)+46,-263,heel84()[1]-restW16[1]],[519+(gait.feet[-1].pass124||0)-30*(1-rise.blend),-213,heel84()[1]-restW16[1]],max(rise.brace119||0,(rise.lead123||0)*(1-rise.blend)*.5));
    const rest=add(S,[95,-82,-Math.min(243,S[2]-164)]);
    const heel=roll120?roll120.pad:pad;
    const palmTarget=mix16(W,mix16(rest,heel,rise.reachR),rise.reach);
@@ -7988,6 +8065,11 @@ function solve16(t){
    const high=96*ease16(fault82.age,.56,1.44)*(1-ease16(fault82.age,4.23,4.80));
    W.splice(0,3,...mix16(W,add(S,[258-55*k,-54-29*k,-33-87*k+high]),guide.lead))
   }
+  if(rise?.seat121?.reachAcross){
+   const k=rise.seat121.scoop;
+   W.splice(0,3,...mix16(W,add(S,[207+59*k,25-154*k,191-226*k]),rise.seat121.reachAcross))
+  }
+  if(rise?.fore&&fault82.slip&&!fault82.rightOff112)approach123(S,W,fault82);
   if(roll120?.hold)W.splice(0,3,...mix16(W,roll120.pad,roll120.hold));
   if(!fault82.carrying||fx.free>0||fx.buckle>0){
    const delta=sub(W,S),len=hypot(...delta);
@@ -8006,6 +8088,10 @@ function solve16(t){
    const m=.89*ease16(fault82.age,.63,1.62)*(1-ease16(fault82.age,4.33,4.93));
    const outward=[0,-1,.17],guide=unit(add(outward,u,-dot(outward,u)));
    bend.splice(0,3,...unit(mix16(bend,guide,m*rise.reachL)))
+ }
+ if(rise?.seat121?.reachAcross){
+   const b=[-.27,-1,.32],v=unit(add(b,u,-dot(b,u)));
+   bend.splice(0,3,...unit(mix16(bend,v,rise.seat121.reachAcross)))
  }
  if(roll120?.swivel){
    const rim=unit([u[1],-u[0],0]),up=unit(cross(rim,u));
@@ -8134,6 +8220,7 @@ function poseAvatar16(p){
  if(!boneGroups16.length)initAvatar16();
  const a=baseBody.v,v=avatar16.v;
  for(let [id,idx] of boneGroups16){
+   if(p[id]?.move124){p[id].move124(idx,v,a);continue}
    const {o,p:q,m:[A,B,C]}=id[0]==='f'&&id!=='fore'?p.digits[+id[1]][+id[2]]:(p[id]||p.leftArm);
    for(let j of idx){
      const x=a[j]-o[0],y=a[j+1]-o[1],z=a[j+2]-o[2];
@@ -8182,11 +8269,16 @@ function camera16(){
  const atHand=!region||side<0&&['wrist','hand','finger'].includes(region);
  const target=atHand?mix16(motion16.pose.W,motion16.pose.cup,.63):region==='torso'?motion16.pose.body.at([32,0,978]):anchor16();
  const small=w<786,focus=doorTask45?(zoom?(region?anchor16():sample46?[sillX45,-51,118]:[sillX45,0,181]):[167,0,640]):zoom?target:[94,0,663];focus23=focus;
+ // Hold the recumbent body in frame during a side orbit. The old framing
+ // followed the knees before the head and support arm had come up.
+ const side122=!zoom&&fault82?.slip&&fault82.direction===-2?
+   ease16(abs(sin(yaw)),.36,.83)*ease16(fault82.age,.13,1.74)*(1-ease16(fault82.age,6.72,9.13)):0;
  if(fault82&&!zoom){
   const shift=frame83(fault82);
   const u=motion84();
   focus[1]+=shift.sideFall*298*(1-(u?.roll||0));focus[2]-=shift.buckle*289*(1-(u?.stand||0));
-  if(u?.back)focus[0]-=318*shift.buckle*(1-u.roll)
+  if(u?.back)focus[0]-=318*shift.buckle*(1-u.roll);
+  if(side122)focus[0]+=side122*(-354+304*ease16(fault82.age,3.86,5.24)-focus[0])
  }
  scale=min((h-(small?90:52))/(zoom?332:1326),w/(zoom?406:1150))*mag;
  if(doorTask45&&!zoom&&!fault82){focus[2]=658;scale*=.912}
@@ -8207,7 +8299,7 @@ function camera16(){
  }
  const unpack27=region==='knee'&&w>=1010&&w/h>1.51?ease12(level*.94):0;
  const aim=zoom?(small?.5:.567):(small?.5-.055*sin(yaw):.556-(.077+.055*unpack27)*sin(yaw));
- cx=w*aim-dot(focus,right)*scale;cy=h*.5+dot(focus,up)*scale;
+ cx=w*(aim+(.5-aim)*side122)-dot(focus,right)*scale;cy=h*.5+dot(focus,up)*scale;
  if(!zoom)cy-=small?4:8
 }
 
@@ -8594,6 +8686,8 @@ function renderer16(){
  uniform vec3 paint[18],alloy[15];uniform float chosen,head,hit,alpha,over,passId,code;
  uniform vec3 glassPos,viewPos;
  uniform vec4 footA,footB;
+ uniform vec4 toes124;
+ uniform vec3 bendA124,bendB124,handA124,handB124;
  uniform mat3 basis;
  uniform vec2 res;
  uniform highp sampler2D shadeMap,cameraMap;
@@ -8707,12 +8801,27 @@ function renderer16(){
    float joint=1.-smoothstep(.016,.455+fwidth(p.y)*.4,min(v,factor-v));
    return vec3(.628,.488,.371)*(1.+deep+fine*(1.-w)-.234*joint);
  }
+ // Soft occlusion follows the actual floor patches rather than the heel.
+ float imprint124(vec2 xy,vec3 centre,vec2 size,float height){
+   float z=max(0.,centre.z-height);
+   vec2 d=(xy-centre.xy)/(size+z*.28);
+   return exp(-dot(d,d)-.035*z);
+ }
  vec3 floor23(){
    vec2 p=world.xy,uv=gl_FragCoord.xy/res;
    float fleck=value(p*vec2(.23,.35)),cloud=value(p*.004);
    vec2 seam=abs(fract((p+vec2(717,602))/1510.)-.5)*1510.;
    float joint=1.-smoothstep(.45,2.+length(fwidth(p)),min(seam.x,seam.y));
    vec3 f=floorFoot(footA)+floorFoot(footB);
+   if(toes124.w>0.){
+     vec2 span=vec2(32.,35.);
+     vec3 foreA=vec3(toes124.x+98.,footA.y-4.,footA.z);
+     vec3 foreB=vec3(toes124.y+98.,footB.y+4.,footB.z);
+     float toeShade=imprint124(p,foreA,span,0.)+imprint124(p,foreB,span,0.);
+     float kneeShade=imprint124(p,bendA124,vec2(46.,39.),41.)+imprint124(p,bendB124,vec2(46.,39.),41.);
+     float palmShade=imprint124(p,handA124,vec2(59.,34.),0.)+imprint124(p,handB124,vec2(59.,34.),0.);
+     f.x=mix(f.x,.87*toeShade,smoothstep(.0,.60,toes124.w))+(.59*kneeShade+.54*palmShade)*smoothstep(.0,.25,toes124.w);
+   }
    float dist=length(p)*.00022;
    vec3 base=mix(vec3(.232,.225,.226),vec3(.105,.115,.128),smoothstep(.06,1.5,dist));
    base+=.054*(cloud-.5)+.031*(fleck-.5)+.018*(value(p*vec2(.011,.29))-.5)-joint*.036;
@@ -8977,12 +9086,13 @@ function renderer16(){
      rgb+=vec3(1.,.546,.238)*.164*flank27;
      rgb+=vec3(.72,.829,.945)*.033*card(v.y+v.x*.23-.15,.082);
      rgb*=.914+.086*occ;
-     vec3 coating114=vec3(.85,.837,.81)*(.32+.465*light+.153*sky)*mask;
-     coating114+=vec3(1.,.821,.63)*(.085*card(x+.68,.39)+.056*flank27)+env*.063*occ;
-     vec3 satin115=vec3(.836,.821,.81)*(.273+.436*light+.182*sky)*mask;
-     satin115+=vec3(.116,.103,.087)*card(x+.73,.28)*card(y-.04,.83)+vec3(.059,.064,.071)*F;
-     satin115+=.091*env*occ+vec3(.055,.044,.032)*flank27;
-     rgb=mix(rgb,satin115,.69);
+     vec3 panel125=basis*refl;
+     float l=card(abs(panel125.x)-.86,.29)*card(panel125.y-.06,.77);
+     float r=card(abs(panel125.x)-.85,.14)*card(panel125.y-.08,.72);
+     vec3 satin=vec3(.876,.863,.854)*(.256+.475*light+.155*sky)*mask;
+     satin+=(l*.21+r*.28)*occ*mix(vec3(1.,.869,.718),vec3(.852,.917,1.),smoothstep(-.8,.8,panel125.x));
+     satin+=.096*env*occ+vec3(.059,.053,.045)*F+vec3(.065,.049,.038)*flank27;
+     rgb=mix(rgb,satin,.79);
    }else if(mat==14){
      float d=length(glassPos.xy-world.xy);
      float contact=(1.-smoothstep(23.,65.,d))*sat(1.-(glassPos.z-850.)*.007);
@@ -9035,6 +9145,13 @@ function renderer16(){
      rgb=(paint24*(light*1.08+micro)+env*(gloss+.168*F)+sky*.026)*mask;
      rgb+=occ*(warm*.54+kicker*.53+bounce*.37+vec3(.10,.121,.142)*F);
      rgb+=occ*(strips27*(mat==2?.48:.18)+vec3(.069,.074,.084)*sky*pow(g,2.));
+     if(mat<3&&(abs(obj)==8.||abs(obj)==9.)){
+       vec3 w125=basis*refl;
+       float side125=card(abs(w125.x)-.89,.179)*card(w125.y-.08,.83);
+       float lip125=card(abs(w125.x)-.87,.062)*card(w125.y-.05,.86);
+       vec3 cover125=(vec3(.02,.023,.03)+.042*sky+.056*env+(.171*side125+.074*lip125)*vec3(1.,.953,.879))*mask;
+       rgb=mix(rgb,cover125*(mat==2?1.47:mat==1?.62:1.),.76);
+     }
      if(mat==7)rgb*=vec3(.51,.614,.68);
      if(mat<3&&world.z<74.){
        vec3 rubber=vec3(.041,.041,.047)+vec3(.074,.068,.067)*sky+.046*room;
@@ -9060,7 +9177,7 @@ function renderer16(){
  gl.linkProgram(pr);
  if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){console.warn(gl.getProgramInfoLog(pr));return null;}
  gl.useProgram(pr);
- for(let k of 'basis rot offset clip unitSize code paint chosen head hit over glassPos alpha lens focus passId alloy viewPos res shadeMap polish cell footA footB cameraMap studio24 bare119'.split(' '))loc[k]=gl.getUniformLocation(pr,k);
+ for(let k of 'basis rot offset clip unitSize code paint chosen head hit over glassPos alpha lens focus passId alloy viewPos res shadeMap polish cell footA footB toes124 bendA124 bendB124 handA124 handB124 cameraMap studio24 bare119'.split(' '))loc[k]=gl.getUniformLocation(pr,k);
  gl.uniform3fv(loc.paint,new Float32Array(rgb.flat().map(x=>x/255)));
  const boneIds=new Float32Array(bZones.length);
  for(let i=0;i<bZones.length;i++)boneIds[i]=Math.sign(bZones[i])*(64+(fingerMap13[i]?50+fingerMap13[i]:abs(bZones[i])));
@@ -9221,6 +9338,14 @@ function renderer16(){
    const pose=motion16.on?motion16.pose:rest27,g=pose.gait;
    gl.uniform3fv(loc.glassPos,pose.cup);uni('bare119',fault82?.slip||doorTask45?1:0);uni('hit',+test);uni('over',overZone);
    if(!test){
+const aa=g.feet[-1],bb=g.feet[1],heel=aa.arc124||0;
+gl.uniform4f(loc.toes124,aa.pad124?.[0]||0,bb.pad124?.[0]||0,0,heel);
+if(heel){
+gl.uniform3fv(loc.bendA124,aa.knee);
+gl.uniform3fv(loc.bendB124,bb.knee);
+gl.uniform3fv(loc.handA124,pose.palm.at(heel84()));
+   gl.uniform3fv(loc.handB124,pose.Lpalm.at(reflect85(heel84())))
+     }
      for(let d of [-1,1]){
        const f=g.feet[d];
        gl.uniform4f(d<0?loc.footA:loc.footB,f.foot[0],f.foot[1],f.height,
