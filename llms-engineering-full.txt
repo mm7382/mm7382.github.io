@@ -33479,7 +33479,7 @@ English
 
 AI 怎麼回答？
 
-跟著橘光走進機房，親手拆開 AI 伺服器。
+跟著橘光拆開伺服器，找出幫 AI 算答案的 GPU。
 
 模擬送出「你好」
 
@@ -33503,13 +33503,19 @@ You say “Hello.”
 
 How does AI reply?
 
-Follow your message into a data hall and take an AI server apart.
+Follow your message into the server and find the GPUs behind the reply.
 
 Simulate “Hello”
 
 DGX GB200 NVL72
 
 Offline simulation · Not live AI
+
+Public reply lesson (opened in the browser):
+
+06 / 06 收到回覆：從「你好」改問「冷板怎麼散熱」，可切回「你好」，比較兩種預寫回覆。這是離線教學模擬，不會送出訊息，也不是實際 AI 推論。保留六站供電與冷卻導覽及伺服器拆裝。
+
+06 / 06 Reply: “Ask about cooling” changes the example prompt; “Say hello again” restores the first preset. The demonstration illustrates the distinction between asking a different question and retraining a model. Both replies are scripted; nothing is sent online. The six-station tour and its power, cooling and reassembly views remain educational simulations, not actual telemetry.
 
 Linked sources and further reading:
 - Engineering exhibition development status — https://mm7382.github.io/pec-ai-agent-training/ipc-exhibition.html#ai-server
@@ -33662,6 +33668,12 @@ Edition 2026-12-31. The equipment, image points and rooms are teaching models. S
 BYU’s 2018 paper covers trapping and color scattering. The 2021 study separates physical drawing volume from apparent depth through parallax. AIST’s 2006 demonstration reports point rate and exposure. Its 2009 paper describes the plasma display.
 
 BYU · Nature 2018 ↗BYU · Scientific Reports 2021 ↗AIST · 2006 ↗AIST · 2009 ↗
+
+Public conceptual device animation (opened in the browser):
+
+光捕捉原理模擬更新：以放慢、放大的雙軸掃描動畫解釋光點移動。虛擬訊號中斷時動畫中的掃描停止，可復原；散熱只呈現概念熱傳遞。九個互動位置及八個教學步驟是數位教具，不是 BYU 原機，也不是實體雷射製作或操作指引，未證明人形大小成像。
+
+Optical-trap principle simulation: a slowed, enlarged two-axis animation illustrates the moving light point. A virtual signal-loss state stops the simulated scan and can be restored; the thermal view illustrates heat transfer conceptually. Nine interactive positions and eight teaching steps describe virtual hardware, not a BYU replica or real-world laser construction or operation. Life-size hardware is not demonstrated.
 
 Linked sources and further reading:
 - BYU · Nature 2018 ↗ — https://www.nature.com/articles/nature25176
