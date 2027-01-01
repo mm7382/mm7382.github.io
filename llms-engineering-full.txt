@@ -2010,6 +2010,8 @@ Optimus
 
 開發預覽 · Gen 2 外觀參考 · 非實機
 
+拾球
+
 擦桌子
 
 遞東西
@@ -2036,6 +2038,8 @@ How does it get back up?
 
 Development preview · Gen 2 exterior · Simulation
 
+Retry
+
 Wipe
 
 Pass
@@ -2054,9 +2058,13 @@ Systems
 
 Public motion and joint inspection (development preview):
 
-五種生活動作（擦桌、遞物、收納、拿杯、跨門檻）與四個方向跌倒起身是教學動畫。跨門檻時可點膝、踝、腰或髖，暫停並逐層查看，裝回後從原動作時間續播。拿杯教學亦可查看手肘馬達與力感測；原廠公開、專利設計及工程推測分開標示，外觀與動作仍非實機驗證。
+六種生活動作（拾球、擦桌、遞物、收納、拿杯、跨門檻）與四個方向跌倒起身是教學動畫。跨門檻時可點膝、踝、腰或髖，暫停並逐層查看，裝回後從原動作時間續播。拿杯教學亦可查看手肘馬達與力感測；原廠公開、專利設計及工程推測分開標示，外觀與動作仍非實機驗證。
 
-Five household actions and four directional fall-and-recovery animations are illustrative. During a step, select the knee, ankle, waist or hip to hold the motion and inspect its layers, then reassemble to resume. In the cup lesson, the visible “Elbow motor” and “Force sensor” labels illustrate a patent option and a teaching feedback path. “Reassemble & resume” returns to the held motion. Geometry, materials, force, wiring and actual protection logic are not validated on real hardware.
+Six household actions and four directional fall-and-recovery animations are illustrative. During a step, select the knee, ankle, waist or hip to hold the motion and inspect its layers, then reassemble to resume. In the cup lesson, the visible “Elbow motor” and “Force sensor” labels illustrate a patent option and a teaching feedback path. “Reassemble & resume” returns to the held motion. Geometry, materials, force, wiring and actual protection logic are not validated on real hardware.
+
+新增「拾球」：紅球滾落地面，機器人蹲下抓空，球仍在原處。重新看位置、張開手，再試一次，握住後才起身，放回原桌再鬆手。抓空可點手肘，握球可點手掌，暫停、拆解並裝回續播。此情節依 Gen 3 官方影片標題及第三方報導啟發；影片動作與自主性未獨立驗證，使用 Gen 2 外觀的 Future Lab 原創編排，不使用相機、實機控制或真實訓練資料。
+
+New Retry pickup lesson: a red ball rolls off the table, the first grasp misses and the ball stays put. The robot looks again, opens its hand, retries once, lifts after securing the ball, and releases after returning it to the table. Select the elbow during the miss or the palm during the grasp to hold the motion, inspect its parts and reassemble to resume. This original scripted teaching scene is inspired by Gen 3 official video metadata and reporting; footage and autonomy have not been independently verified. The model uses Gen 2 visual references, no camera access, real robot control or verified training method.
 
 Direct English cup teaching preview: https://mm7382.github.io/work/optimus-3d.html?lang=en&mode=demo
 
