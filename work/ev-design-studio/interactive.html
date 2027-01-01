@@ -3550,9 +3550,10 @@ registerLoose('pipes',flPlumbing,'冷卻管路','Coolant pipes','冷卻液將熱
 const loose={removed:new Set(),focus:'',inner:null,view:null,origin:null};
 function saveLoose(){
  const {yaw,tilt,zoom}=lens;
- return {removed:[...loose.removed],focus:loose.focus,view:loose.view,orbit:{yaw,tilt,zoom}}
+ return {thermal:loose.thermal,removed:[...loose.removed],focus:loose.focus,view:loose.view,orbit:{yaw,tilt,zoom}}
 }
 function prepareLoose(saved){
+ loose.thermal=['cool','pipes'].includes(saved?.thermal)?saved.thermal:'';
  loose.removed=new Set((saved?.removed||[]).filter(k=>looseCatalog.has(k)));
  loose.focus=loose.removed.has(saved?.focus)?saved.focus:'';
  loose.view=saved?.view||null;
@@ -3577,6 +3578,8 @@ function pickLoose(){
  return null
 }
 function looseAction(id,action){
+ // Remember the teaching context even when refitting clears the part focus.
+ loose.thermal=['cool','pipes'].includes(id)?id:'';
  if(!loose.focus&&action==='out')loose.view={yaw:lens.yaw,tilt:lens.tilt,zoom:lens.zoom};
  if(action==='out'){
   loose.removed.add(id);loose.focus=id;
@@ -3619,7 +3622,8 @@ function looseUI(r,o){
  }else if(!bodyOff)bayButton(r,'liftBody',txt('移開車身','Lift body'),true,()=>{loose.removed.add('shell');resetBayPose();bayUI()});
  else bayButton(r,'restoreShell',txt('裝回車身','Refit body'),null,()=>looseAction('shell','in'));
  bayButton(o,'refitAll',txt('整車還原','Restore all'),null,()=>looseAction('','all'));
- bayButton(o,'seeJourney',txt('看系統路徑','Trace a path'),null,()=>switchLens('journey',['cool','pipes'].includes(f?.id)?'heat':['wiring','pack'].includes(f?.id)?'power':f?.id?.startsWith('door')?'lv':'torque'));
+ const thermal=['cool','pipes'].includes(f?.id)||(!f&&loose.thermal);
+ bayButton(o,'seeJourney',thermal?txt('看散熱路徑','Trace heat'):txt('看系統路徑','Trace a path'),null,()=>switchLens('journey',thermal?'heat':['wiring','pack'].includes(f?.id)?'power':f?.id?.startsWith('door')?'lv':'torque'));
  if(f&&['pack','driveF','driveR'].includes(f.id))bayButton(o,'detailLoose',txt('看內部','Inside'),null,()=>{closeBay();if(f.id==='pack')enterStudy(true);else toggleStudy()});
  if(f?.id.startsWith('door'))bayButton(o,'detailLoose',txt('拆門板','Door trim'),null,()=>{switchLens('cabin',doors.find(d=>d.hinge===f.root));inspectLayer(2)});
  if(emptyCradle)bayButton(o,'refitCooling',txt('裝回散熱組件','Refit cooling unit'),null,()=>looseAction('cool','in'));
@@ -3878,7 +3882,15 @@ if(lens.mode!=='parts')deckDialog.classList.remove('bareFrame'); deckDialog.clas
   const paths=document.createElement('select');paths.id='traceSelect';paths.setAttribute('aria-label',txt('選擇系統路徑','Select path'));paths.style.setProperty('--trace',j[1]);
   journey.forEach((q,i)=>paths.add(new Option(String(i+1).padStart(2,'0')+'  /  '+q[2+st.lang],q[0])));
   paths.value=lens.route;paths.onchange=()=>{lens.route=paths.value;lens.start=performance.now();lens.held=envless.matches;lens.at=880;bayUI()};r.appendChild(paths);
-  bayButton(r,'traceToFree',txt('自由拆解','Free teardown'),null,()=>switchLens('parts'));
+  if(lens.route==='heat'){
+   const id=flSaved?.focus==='pipes'||(!flSaved?.focus&&flSaved?.thermal==='pipes')?'pipes':'cool';
+   const label=flSaved?.removed?.includes(id)?(id==='pipes'?txt('看冷卻管路','View pipes'):txt('看散熱組件','View cooling unit')):(id==='pipes'?txt('拆冷卻管路','Lift pipes'):txt('拆散熱組件','Lift cooling unit'));
+   bayButton(r,'traceToFree',label,null,()=>{
+    switchLens('parts');
+    if(loose.focus!==id)looseAction(id,'out');
+    $('refitOne')?.focus({preventScroll:true})
+   })
+  }else bayButton(r,'traceToFree',txt('自由拆解','Free teardown'),null,()=>switchLens('parts'));
 
 
 
