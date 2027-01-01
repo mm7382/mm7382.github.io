@@ -1633,7 +1633,7 @@ body[data-first89] #actions89>#play89{background:#15383c;color:#b7fff3}
  #intro89 p,html:lang(en) #intro89 p{justify-content:flex-start;flex-wrap:wrap;font-size:12px}
 }
 </style><script src="optimus-board.js?v=92"></script></head><body>
-<header><a class="brand" href="/" aria-label="Future Lab">FUTURE LAB</a><a class="home" href="optimus.html#guide"></a><button id="start89" type="button"></button><nav id="tabs31" aria-label="Optimus">
+<header><a class="brand" href="/pec-ai-agent-training/index.html?lang=zh-Hant" aria-label="Future Lab">FUTURE LAB</a><a class="home" href="optimus.html#guide"></a><button id="start89" type="button"></button><nav id="tabs31" aria-label="Optimus">
 <button id="body31" data-mode="body"></button><button id="motion31" data-mode="demo"></button><button id="sensors31" data-mode="sense"></button><button id="wire31" data-mode="wire"></button><button id="ai73" aria-controls="lab73" aria-expanded="false">AI</button><button id="radio75" aria-controls="radioPanel75" aria-pressed="false" disabled>通訊</button></nav><button id="sources"></button><button id="lang"></button></header>
 <main><div id="desk">
 <div id="stage">
@@ -2452,7 +2452,7 @@ function sync(){
  checkRoute32();
  stageEl.classList.toggle("open",stage>0);
  document.documentElement.lang=tr('zh-Hant','en');document.title=tr('Optimus · 3D 全身拆解','Optimus · Interactive 3D anatomy')+' | Future Lab';
- $('.brand').href=en?'/en/':'/';$('.home').href='optimus.html#guide'+(en?'-en':'');$('.home').textContent=tr('‹ 架構室','‹ Robotics Lab');$('#lang').textContent=tr('EN','繁中');$('#sources').textContent=tr('資料與限制','Sources');
+ $('.brand').href='/pec-ai-agent-training/index.html?lang='+(en?'en':'zh-Hant');$('.home').href='optimus.html#guide'+(en?'-en':'');$('.home').textContent=tr('‹ 架構室','‹ Robotics Lab');$('#lang').textContent=tr('EN','繁中');$('#sources').textContent=tr('資料與限制','Sources');
  $('#typeA').textContent=tr('Gen 2 外觀 · 教學重建','Gen 2 · teaching model');
  $('#turn').textContent=tr('轉背面','Rotate 180°');$('#turn').title=tr('前後翻轉 180°','Turn 180°');$('#minus').ariaLabel=tr('縮小','Zoom out');$('#plus').ariaLabel=tr('放大','Zoom in');$('#reset').ariaLabel=$('#reset').title=tr('全部還原','Reset all');
  canvas.ariaLabel=tr('點機身拆解，拖曳零件特寫獨立旋轉。方向鍵轉動整機。','Select a region on Optimus or use the menu below. Use arrow keys to orbit.');
