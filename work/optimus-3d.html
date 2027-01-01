@@ -2306,7 +2306,7 @@ body[data-first89] header{background:#10151a}
 <div id="board31" hidden><div class="bar31"><h2 id="net31"></h2><div id="filters31"></div></div><div id="terminals31"></div><p id="wireNote31"></p></div>
 <div id="pathway"><span id="flowTitle"></span><div id="flow"></div><button id="more"></button></div><p id="scope"></p>
 <div id="advanced31" hidden><div id="opt31"><button data-deep="sensor"></button><button data-deep="field"></button><button data-deep="person"></button><button id="dismiss31" hidden>×</button></div><div id="inline31"></div></div></section></main>
-<dialog id="refs" aria-labelledby="evidenceTitle37"><button id="close" aria-label="Close">×</button><h2 id="evidenceTitle37"></h2><section id="ref135" hidden><strong></strong><p></p><a href="https://youtu.be/QdqXwaX1sqg" target="_blank" rel="noopener">Tesla · Gen 3 ↗</a> · <a href="https://www.teslarati.com/tesla-optimus-gen-3-autonomous/" target="_blank" rel="noopener">Teslarati ↗</a> · <a target="_blank" rel="noopener" href="https://ng.investing.com/news/stock-market-news/teslas-new-gen-3-optimus-robot-can-play-soccer-can-it-work-a-full-shift-2880656">Investing.com ↗</a></section><section id="carryRef136" hidden><strong></strong><p></p><a href="https://www.teslarati.com/tesla-optimus-gen-3-autonomous/" target="_blank" rel="noopener noreferrer">Teslarati ↗</a> · <a href="https://www.teslarati.com/wp-content/uploads/2026/12/tesla-optimus-gen-3-carrying-couch.jpg" target="_blank" rel="noopener noreferrer">Tesla/X · Photo ↗</a></section><section id="evidence37"></section><div id="credits"></div><details><summary>模型與軟體授權 / Licenses</summary><pre>Three.js r160
+<dialog id="refs" aria-labelledby="evidenceTitle37"><button id="close" aria-label="Close">×</button><h2 id="evidenceTitle37"></h2><section id="ref135" hidden><strong></strong><p></p><a href="https://youtu.be/QdqXwaX1sqg" target="_blank" rel="noopener">Tesla · Gen 3 ↗</a> · <a href="https://www.teslarati.com/tesla-optimus-gen-3-autonomous/" target="_blank" rel="noopener">Teslarati ↗</a> · <a target="_blank" rel="noopener" href="https://ng.investing.com/news/stock-market-news/teslas-new-gen-3-optimus-robot-can-play-soccer-can-it-work-a-full-shift-2880656">Investing.com ↗</a></section><section id="carryRef136" hidden><strong></strong><p></p><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=QdqXwaX1sqg&amp;t=64s">Tesla · 1:04 ↗</a> · <a href="https://www.teslarati.com/tesla-optimus-gen-3-autonomous/" target="_blank" rel="noopener noreferrer">Teslarati ↗</a> · <a href="https://www.teslarati.com/wp-content/uploads/2026/12/tesla-optimus-gen-3-carrying-couch.jpg" target="_blank" rel="noopener noreferrer">Tesla/X · Photo ↗</a></section><section id="evidence37"></section><div id="credits"></div><details><summary>模型與軟體授權 / Licenses</summary><pre>Three.js r160
 The MIT License
 
 Copyright © 2010-2023 three.js authors
@@ -2692,7 +2692,7 @@ function updateNotes(){
 }
 // The welcome view uses the normal ray caster and renderer. Deep links skip it.
 const scenes107=[
- ['carry','搬沙發','Carry','兩台機器人共同轉向','Turn together','M3 17h18V9h-3v4H6V9H3z'],
+ ['carry','搬沙發','Carry','合搬、放下、換邊再抬起','Carry, set down, switch sides and lift','M3 17h18V9h-3v4H6V9H3z'],
  ['retry','拾球','Retry','球滾走了，抓空後再找一次。','Miss, locate the ball and try once more.','M4 12a8 8 0 1 1 8 8M4 6v6h6'],
  ['wipe','擦桌子','Wipe','看手掌如何壓住抹布，來回擦掉污漬。','Watch the hand guide the cloth across the marks.','M3 16h18v4H3zM5 16l1-4h12l1 4M10 12V7a2 2 0 1 1 4 0v5M3 4v4M1 6h4M20 5v5M18 7h4'],
  ['pass','遞東西','Pass','看對方掌心托住罐底，手指才放開。','Watch the receiver support the base before the fingers open.','M3 14h4l4 3h4a2 2 0 0 0-2-3l-4-2M3 20l4-1 5 2 9-6a2 2 0 0 0-3-1l-3 2M10 3h8v8h-8zM14 3v3'],
@@ -2701,7 +2701,7 @@ const scenes107=[
  ['door','跨門檻','Step','觀察兩腳輪流支撐，腳尖怎麼越過門檻。','Compare foot clearance as support changes sides.','M2 20h7v-3h6v3h7M4 12h8V9h8M10 4h7v7M17 4l-7 7']
 ];
 const scenesSteps107={
- carry:[[0,2,'wrist1','托住','Reach','雙方屈膝，手掌伸到沙發底座下方。','Bend the knees and reach beneath the sofa base.'],[3,5,'knee2','抬起','Lift','雙方一起伸膝托起。','Both sides extend the knees.'],[6,10,'foot0','換腳','Step','兩腳輪流承重，手跟著沙發轉。','Alternate support while keeping hands under the base.'],[15,16,'hip1','輕放','Lower','兩邊同時屈髖。','Lower both ends together.'],[17.2,19,'hand0','收手','Release','落地才鬆手。','Withdraw after touchdown.']],
+ carry:[[0,2,'foot0','合搬','Carry','兩端托在底座下，一方前進，另一方後退。','Support the base. One walks forward and the other backs up.'],[4.3,6.7,'knee2','下蹲','Lower','彎膝屈髖，底座保持平穩。','Bend knees and hips while keeping the base level.'],[8.18,8.4,'hand0','落地','Set down','沙發腳落地後再抽手。','Wait for floor contact before releasing.'],[10.6,13,'hip1','換邊','Walk around','沙發留在原地，兩台從前後換邊。','Leave the sofa still and walk around opposite sides.'],[17,18.6,'wrist1','再托住','Reach','從另一端蹲下，雙手伸到底座下方。','Squat at the other end and reach under the base.'],[19.48,20.6,'knee2','抬起','Lift','兩端同時抬起。運動軌跡為示意。','Lift together. The motion is illustrative.']],
  retry:[
  [0,1.4,'head0','球滾落','Ball drops','觀察紅球落地後的位置。','Watch where the red ball comes to rest.'],
  [2,4.6,'knee0','蹲下','Lower','髖與膝一起彎曲，腳掌留在地面。','Both hips and knees bend with the feet planted.'],
@@ -2753,7 +2753,7 @@ function scene113(a,pane){
  $('#scene113 strong').textContent=title;
  $('#scene113 span').textContent=task==='retry'?tr('點機身拆解 · 原創示意','Tap to inspect · Illustration'):message;
  if(task==='carry'){
- $('#scene113 strong').textContent=a.time<3?tr('托住兩端','Take both ends'):a.time<6?tr('一起抬起','Lift together'):a.time<15?tr('換腳轉向','Step and turn'):a.time<17.2?tr('輕放','Lower together'):tr('放穩收手','Release');
+ $('#scene113 strong').textContent=a.time<4.3?tr('一起搬運','Carry together'):a.time<8.18?tr('屈膝輕放','Lower together'):a.time<10.6?tr('落地收手','Release'):a.time<17?tr('繞行換邊','Switch sides'):a.time<19.48?tr('蹲下托底','Reach under'):tr('一起抬起','Lift together');
  $('#scene113 span').textContent=tr('原創示意 · 點機身拆解','Illustration · Tap either robot');
  }if(task==='retry'){
  const t=a.time;
@@ -2990,7 +2990,7 @@ function sourceBox(event){
  $('#ref135 p').textContent=tr('手指合起，球卻沒跟著動。模型重新對準球心，只重試一次。構想來自 Gen 3 官方影片標題及第三方報導，未獨立驗證影片動作或自主性。紅球、動作和時序由 Future Lab 編排，沿用 Gen 2 外觀示意，未驗證實機控制或訓練方式。','The hand closes but the ball stays put. The model aims again and retries once. Inspired by Gen 3 official video metadata and third-party reporting; autonomy and footage were not independently verified. Future Lab scripted the red ball, motion and timing on a Gen 2 illustration. Actual control and training methods are unverified.');
  $('#carryRef136').hidden=typeof lesson107==='undefined'||lesson107!=='carry';
  $('#carryRef136 strong').textContent=tr('合搬沙發 · 動作參考','Cooperative sofa carry · Visual reference');
- $('#carryRef136 p').textContent=tr('Teslarati 刊載的 Tesla/X 靜態照片可看見藍色沙發、雙機從下方托住及低頭的姿勢；未獨立驗證完整官方影片。蹲下、踏步、轉向、放置與時序由 Future Lab 編排，沿用 Gen 2 外觀示意，並非 Gen 3 實機結構、受力或自主性驗證。','A Tesla/X still published by Teslarati shows a blue sofa, support from below by two robots and lowered heads. The complete official footage was not independently verified. Squatting, stepping, turning, placement and timing are scripted by Future Lab on a Gen 2 illustration, not verification of Gen 3 hardware, load capability or autonomy.');
+ $('#carryRef136 p').textContent=tr('參照 Tesla《Optimus Gen 3》約 1:04–1:18。留意沙發先落地，兩台再從前後繞行換邊。Future Lab 沿用 Gen 2 外觀，步數、握點、關節軌跡與時序為教學推演，未驗證實機受力或自主性。','See Tesla’s Optimus Gen 3 at 1:04–1:18. The sofa stays on the floor as the robots switch sides. This Gen 2 illustration uses scripted footwork, contacts and timing. Forces and autonomy are unverified.');
  $('#refs h2').textContent=fullName32(key32(),side)+tr('的資料依據',' · Evidence');
  $('#close').ariaLabel=tr('關閉資料依據','Close evidence');
  const status=document.createElement('strong'),note=document.createElement('p');

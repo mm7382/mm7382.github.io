@@ -7101,7 +7101,7 @@ const pair136=household107==='carry';const retry135=pair136||household107==='ret
 const store118=household107==='tidy',drink118=household107==='near',daily118=store118||drink118||retry135;
 const wipe107=household107==='wipe',pass107=household107==='pass';
 const tidyTask36=window.parent!==window&&['carry','retry','tidy','wipe','pass'].includes(household107);
-const tempo107=retry135?2.1:doorTask45?2.15:wipe107?2.8:tidyTask36?3:drink118?(new URLSearchParams(location.search).get("study")==="cup"?1.4:5.3):3.5;
+const tempo107=pair136?1.45:retry135?2.1:doorTask45?2.15:wipe107?2.8:tidyTask36?3:drink118?(new URLSearchParams(location.search).get("study")==="cup"?1.4:5.3):3.5;
 const tidyGoal36=wipe107?[364,-93,850]:pass107?[396,-142,974]:[381,5,927];
 const release36=t=>tidyTask36?ease16(t,17.42,18.53):0;
 // Future Lab · observed cues / 擦桌動作研究
@@ -8353,12 +8353,18 @@ function anchor16(k=region){
 const avatar16={v:baseBody.v.slice(),f:baseBody.f,dynamic:true,body:true},boneGroups16=[];
 let first136=0; const pairMesh=pair136?{...avatar16,v:baseBody.v.slice()}:null;
 function pairPose(t,p,k){
- const s=(a,b)=>ease16(t,a,b),seat=s(.1,2.32)*(1-s(18.8,20.97)),insert=s(2.23,3.15)*(1-s(18,18.95)),hold=s(3.16,4)*(1-s(17.2,18.2)),lift=s(4,6.65)*(1-s(14.7,17.2));
- const ang=.23*s(6,15),spin=a=>[[cos(a),sin(a),0],[-sin(a),cos(a),0],[0,0,1]],R=spin(k*PI+ang),C=[850,0,0],world=v=>add(C,rot16(R,v));
- const loc=(x,y,z)=>world([x-850,y,z]);
- const phase=t-.18*k,dx=s(6.35+.18*k,8.05+.18*k),dy=s(8.65+.18*k,10.35+.18*k),ex=s(10.85+.18*k,12.55+.18*k),ey=s(13.05+.18*k,14.75+.18*k);
- const shift=55*(-s(5.5,6.35)+2*s(8,8.7)-2*s(10.3,10.9)+2*s(12.5,13.1)-s(14.75,15.45));
- const O=loc(-32-159*seat+180*lift,shift,-76-373*seat+409*lift-6*(sin(PI*dx)+sin(PI*dy)+sin(PI*ex)+sin(PI*ey)));
+ // Future Lab. Key poses from Tesla QdqXwaX1sqg 63.9–78.4s. The feet and trajectories are illustrative.
+ const s=(a,b)=>ease16(t,a,b),seat=1-s(8.83,10.63)+s(17,18.82),insert=1-s(8.6,9.04)+s(18.72,19.15),hold=1-s(8.18,8.57)+s(19.17,19.46),lift=1-s(4.3,8.16)+s(19.48,21);
+ const spin=a=>[[cos(a),sin(a),0],[-sin(a),cos(a),0],[0,0,1]],travel=x=>-510*(1-ease16(x,0,4.12));
+ const C=[850+travel(t),0,0],time=t-.064*k*ease16(t,9,10);
+ // Change ends only after release. Heading turns first, with independent planted foot targets.
+ const walk=x=>{let q=lim((x-10.68)/6.23),a=PI*(q-sin(2*PI*q)*.103),theta=PI*k+a;
+ const heading=theta-PI*.5*(ease16(q,0,.22)-ease16(q,.78,1));
+ return {theta,heading,origin:add([850+travel(x),0,0],rot16(spin(theta),[-881,0,0]))}};
+ const path=walk(time),R=spin(path.heading),world=v=>add(path.origin,rot16(R,v)),loc=(x,y,z)=>world([x+31,y,z]);
+ const walking=s(10.5,11.4)*(1-s(16.28,17)),sw=sin((time-10.68)/6.23*16*PI);
+ const shift=-34*walking*sw+23*sin(4*PI*t/4.12)*(1-s(3.6,4.12));
+ const O=loc(-32-159*seat+180*lift,shift,-76-373*seat+409*lift-10*walking*sw*sw);
  const pelvis=bone16(zero16,O,R),lean=.19+.98*seat-.92*lift,body=bone16(waistAxis18,pelvis.at(waistAxis18),trunk18(lean).m.map(v=>rot16(R,v)));
  const neck=bone16([-10,0,1169],body.at([-10,0,1169]),trunk18(.20+.72*seat-.27*lift).m.map(v=>rot16(R,v)));
  Object.assign(p,{neck,pelvis,body,close:0,cup:loc(280,0,174+526*lift),lift,angle:lean});
@@ -8371,17 +8377,29 @@ function pairPose(t,p,k){
  }
  for(let d of [-1,1]){
   const h=stance21('hip',d),n=stance21('knee',d),a=stance21('ankle',d);
-  const f=d>0?dx:dy,g=d>0?ex:ey,b=d>0?.068:.128,turn=b*f+(.23-b)*g,shoe=spin(k*PI+turn),height=52*(sin(PI*f)+sin(PI*g));
-  const hip=pelvis.at(h),ankle=add(C,rot16(shoe,[-881,d*103,62+height])),knee=joint(hip,ankle,hypot(...sub(n,h)),hypot(...sub(a,n)),R[0]);
+  let mark=0,next=0,progress=0;
+  const stride=(begin,span,N,lead)=>{
+   for(let i=0;i<N;i++)if(d===(i%2?-lead:lead)){
+    const start=begin+i*span/N,end=start+.94*span/N;
+    if(time<start)break;
+    mark=next;next=i>=N-2?begin+span:begin+(i+1.5)*span/N;
+    progress=ease16(time,start,end);
+   }
+  };
+  stride(0,4.12,4,k?1:-1);stride(10.68,6.23,16,1);
+  const A0=walk(mark),A1=walk(next),shoe=spin(A0.heading+(A1.heading-A0.heading)*progress),height=(time>10?49:36)*sin(PI*progress);
+  const land=p=>add(p.origin,rot16(spin(p.heading),[0,d*103,62]));
+  const hip=pelvis.at(stance21('hip',d)),ankle=add(mix16(land(A0),land(A1),progress),[0,0,height]),knee=joint(hip,ankle,hypot(...sub(n,h)),hypot(...sub(a,n)),R[0]);
   const thigh=boneEnds16(h,n,hip,knee,R[1]),shin=boneEnds16(n,a,knee,ankle,R[1]),sole=bone16(a,ankle,shoe);
   Object.assign(p.gait.feet[d],{hip,knee,ankle,height,thigh,shin,sole,foot:sole.at(stance21('foot',d))});
   Object.assign(p.gait.bones[d],{hip:thigh,knee:thigh,ankle:shin,foot:sole});
   for(let [name,bone] of Object.entries(p.gait.bones[d]))p['leg'+name+d]=bone;
   const mirror=v=>[v[0],-d*v[1],v[2]],A=mirror(restS16),B=mirror(restE16),D=mirror(restW16);
-  const S=body.at(A),W=loc(94+29*seat+80*insert,d*175,633.45-496.51*seat+18*hold+526*lift);
+  const S=body.at(A),W=loc(94+29*seat+80*insert+walking*(d*72*sw-56),d*175,633.45-496.51*seat+18*hold+526*lift+walking*(9+9*sw*sw));
   const E=joint(S,W,lenA16,lenB16,rot16(R,[-.94,.42*d,-.72]));
   const upper=boneEnds16(A,B,S,E,R[1]),fore=boneEnds16(B,D,E,W,R[1]);
-  const palm=bone16(D,W,[mul(R[1],d),mul(R[2],-d),mul(R[0],-1)]);
+  const relax=1-seat,phi=relax*PI/2;
+  const palm=bone16(D,W,[mul(R[1],d),rot16(R,[-d*sin(phi),0,-d*cos(phi)]),rot16(R,[-cos(phi),0,sin(phi)])]);
   const obj=d<0?p:p.other;
   Object.assign(obj.map,{shoulder:upper,elbow:upper,wrist:fore,hand:palm,finger:palm});
   Object.assign(obj.points,{shoulder:S,elbow:E,wrist:W,hand:palm.at(mirror([36,-180,627])),finger:palm.at(mirror([50,-179,570]))});
@@ -8392,7 +8410,7 @@ function pairPose(t,p,k){
   if(d<0)p.digits[0]=[thumb,thumb];else {p.Lf00=thumb;p.Lf01=thumb}
 
  }
- p.so=[spin(ang),[850,0,526*lift]];return p
+ p.so=[I16,[C[0],0,526*lift]];return p
 }
 
 function initAvatar16(){
@@ -8495,7 +8513,7 @@ function camera16(){
  if(doorTask45&&!zoom&&!fault82){focus[2]=658;scale*=.912}
  if(doorTask45&&zoom&&!region)scale=sample46?min((h-58)/331,w/446)*mag:min((h-58)/510,w/610)*mag;
  if(retry135&&!zoom&&!region){
-  if(pair136){focus.splice(0,3,850,0,610);scale=min((h-95)/1630,w/2440)*mag}else focus.splice(0,3,199,-128,650);if(!pair136)scale=min((h-84)/1415,w/1050)*mag
+  if(pair136){focus.splice(0,3,motion16.pose.so?.[1][0]??850,0,620);scale=min((h-95)/1850,w/(small?2580:2410))*mag}else focus.splice(0,3,199,-128,650);if(!pair136)scale=min((h-84)/1415,w/1050)*mag
  }else if(drink118&&!zoom&&!fault82&&!drive81.watch&&!rig17.top&&rig17.x<390&&!motion16.pose.gait.step&&(!region||isArm(region))){
     focus[0]=192;focus[1]=-87;focus[2]=826;
     scale=min((h-64)/1057,w/933)*mag
@@ -11862,7 +11880,7 @@ if(window.parent!==window && new URLSearchParams(location.search).get('surface')
  language(en){if(doorTask45&&doorEn45!==en){doorEn45=en;refreshPins();requestA()}},
  compare:freeze46,
  sill(high){if(!doorTask45)return;stop();sample46=0;high45=!!high;updateTime16(mod16.t,true);requestA()},
- start(){if(!mod16.on)open('cup');if(doorTask45){stop();yaw=1.29;tilt=.188;seek16(0)}else if(tidyTask36){stop();adjust17(wipe107?350:336,wipe107?-253:-240,0,0,false);yaw=pair136?1.20:retry135?1.14:pass107?1.22:wipe107?1.07:1.25;tilt=retry135?.16:wipe107?.315:pass107?.24:.235;seek16(0)}else if(household107==='near'){stop();adjust17(356,-182,rig17.ml,0,false);yaw=1.13;tilt=.215;seek16(0)}else id('sample18').click();if(!mod16.run)toggle16()},
+ start(){if(!mod16.on)open('cup');if(doorTask45){stop();yaw=1.29;tilt=.188;seek16(0)}else if(tidyTask36){stop();adjust17(wipe107?350:336,wipe107?-253:-240,0,0,false);yaw=pair136?1.55:retry135?1.14:pass107?1.22:wipe107?1.07:1.25;tilt=pair136?.095:retry135?.16:wipe107?.315:pass107?.24:.235;seek16(0)}else if(household107==='near'){stop();adjust17(356,-182,rig17.ml,0,false);yaw=1.13;tilt=.215;seek16(0)}else id('sample18').click();if(!mod16.run)toggle16()},
  stop,play(){if(!mod16.run)toggle16()},
  seek(seconds){if(fault82){seekFault82(seconds,false);return}seek16(fromTime21(clamp(seconds,0,toTime21(D16))))},
  choose(k,d,n,idx){
