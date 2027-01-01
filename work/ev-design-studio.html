@@ -264,6 +264,15 @@ html.evActive,html.evActive body{overflow:hidden}
 #labNav:after{content:"EV DESIGN STUDIO";color:#c9cfd2;font:500 11px/1.4 system-ui;letter-spacing:.15em}
 #labNav:has(#loadNote:not([hidden])):after{display:none}
 </style>
+<style id="public-education-note-style">
+#ev-education{padding-block:24px 40px}
+#ev-education h2{font:600 clamp(1.23rem,2vw,1.55rem)/1.4 system-ui,sans-serif;letter-spacing:0;margin:0 0 12px}
+#ev-education p{max-width:75ch;line-height:1.7;margin:0 0 12px;color:#d2d2d1;text-wrap:pretty}
+#ev-education a{color:#ffc084;text-decoration:underline;text-underline-offset:.18em}
+#ev-education a:focus-visible{outline:2px solid #ffc084;outline-offset:4px}
+#ev-education .education-references{font-size:.9rem}
+html[lang^=en] #ev-education [lang="zh-Hant"],html:not([lang^=en]) #ev-education [lang="en"]{display:none}
+</style>
 </head>
 <body id="top">
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -322,6 +331,20 @@ html.evActive,html.evActive body{overflow:hidden}
 </div></div>
 </section>
 <aside class="wrap notes"><strong data-copy="scope"></strong><p data-copy="source"></p></aside>
+<section class="wrap" id="ev-education" aria-label="電動車工程教學 / Electric vehicle engineering lesson">
+ <div lang="zh-Hant">
+  <h2>電動車教學：踩下電門到車輪轉動</h2>
+  <p>車輪轉動不只是電池通電。電門的輸入先經過控制系統形成扭矩需求；動力電池則經由功率電子裝置供給馬達，馬達透過傳動系統帶動車輪。控制訊號與驅動電力是不同路徑。再生煞車在適用條件下可讓部分動能回到電池，冷卻系統則協助元件維持合適的工作溫度。</p>
+  <p>免費操作：進入 <a href="#studio">3D 電動車教室</a>，觀察底盤、電池、馬達與車輪，按電門並切換控制訊號及電力的顯示路徑。這是 Future Lab 的互動教學示意，不是 Model Y 原廠零件圖、維修指引或實車性能測試；教案以美規 2024 Model Y Long Range AWD 的公開動力架構為參考。</p>
+  <p class="education-references">延伸閱讀：<a href="https://afdc.energy.gov/vehicles/how-do-all-electric-cars-work">美國能源部 AFDC：純電動車如何運作</a>；<a href="https://service.tesla.com/docs/ModelY/ServiceManual/en-us/">Tesla Model Y 公開維修文件（原廠參考，並非本模型實證）</a>。</p>
+ </div>
+ <div lang="en">
+  <h2>Electric vehicle lesson: from accelerator to turning wheels</h2>
+  <p>Turning the wheels takes more than switching on a battery. The accelerator input becomes a torque request within the control system. Separately, the traction battery delivers energy through power electronics to the motor, which turns the wheels through the drivetrain. Control information and traction energy are different paths. Under suitable conditions, regenerative braking returns some motion energy to the battery, while cooling helps keep components at appropriate operating temperatures.</p>
+  <p>Try it free: open the <a href="#studio">interactive 3D EV lesson</a>, inspect the chassis, battery, motor and wheels, press the accelerator, and switch between the control and power paths. Future Lab's model is a teaching illustration drawing on public information for the US 2024 Model Y Long Range AWD powertrain. It is not a manufacturer's parts drawing, a service procedure, or a physical vehicle performance test.</p>
+  <p class="education-references">Further reading: <a href="https://afdc.energy.gov/vehicles/how-do-all-electric-cars-work">U.S. Department of Energy AFDC: how all-electric cars work</a>; <a href="https://service.tesla.com/docs/ModelY/ServiceManual/en-us/">Tesla Model Y public service documentation (manufacturer reference, not validation of this model)</a>.</p>
+ </div>
+</section>
 </main>
 <footer><div class="wrap foot"><a class="brand" href="https://mm7382.github.io/pec-ai-agent-training/index.html?lang=zh-Hant"><img alt="" class="mark">FUTURE LAB</a><a href="#top"><span data-copy="top"></span><svg aria-hidden="true"><use href="#up"/></svg></a></div></footer>
 <dialog id="viewer" aria-labelledby="dTitle" aria-describedby="detail">
