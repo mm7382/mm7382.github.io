@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mm7382.github.io/work/ev-design-studio.html">
 <meta property="og:description" content="從一腳電門到車輪轉動，拆開教學車看清控制訊號和動力，認識 FSD 的駕駛監督責任。">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src 'self'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src 'self' about:; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>電動車設計室｜Future Lab</title>
 <link rel="icon" href="data:,">
 <style>
@@ -263,6 +263,27 @@ html.evActive,html.evActive body{overflow:hidden}
 #labFrame{flex:1;min-height:0;border:none;width:100%;display:block;background:#0b0d0f}
 #labNav:after{content:"EV DESIGN STUDIO";color:#c9cfd2;font:500 11px/1.4 system-ui;letter-spacing:.15em}
 #labNav:has(#loadNote:not([hidden])):after{display:none}
+
+#takeApart{padding:0 18px;margin-left:auto;margin-right:12px;min-height:44px;background:#fdd1a3;color:#21170f;border-radius:4px;font-size:15px;font-weight:650;white-space:nowrap}
+#takeApart:hover{background:#ffe1bf}
+#labNav:after{display:none}
+#labNav{justify-content:flex-start;gap:clamp(6px,2vw,24px);padding-inline:3%;min-height:48px}
+#labNav :is(a,button){display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 4px;white-space:nowrap;background:none;color:#f1ede6;font:500 14px/1.25 system-ui;text-decoration:none}
+#labNav [hidden]{display:none}
+#labNav #flHome{font-weight:800;letter-spacing:.05em}
+#labNav #freeExplore{margin-left:auto;color:#ffd2a5}
+#labNav #exitLab{color:#ffd2a5}
+#labNav :is(a,button):hover{text-decoration:underline;text-underline-offset:4px}
+#loadNote{margin:auto;padding:18px}
+@media(max-width:560px){
+ #viewer .eyebrow{display:none}
+ #takeApart{font-size:14px;margin-right:5px;padding:0 10px}
+ #labNav{padding-inline:8px;gap:6px;justify-content:space-between}
+ #labNav :is(a,button){font-size:12px;padding-inline:1px}
+ #labNav #flHome{max-width:52px;white-space:normal;line-height:1.1}
+ #labNav #freeExplore{margin-left:0}
+}
+@media(max-width:360px){#labNav{gap:3px}#labNav :is(a,button){font-size:11px}}
 </style>
 <style id="public-education-note-style">
 #ev-education{padding-block:24px 40px}
@@ -349,7 +370,7 @@ html[lang^=en] #ev-education [lang="zh-Hant"],html:not([lang^=en]) #ev-education
 <footer><div class="wrap foot"><a class="brand" href="https://mm7382.github.io/pec-ai-agent-training/index.html?lang=zh-Hant"><img alt="" class="mark">FUTURE LAB</a><a href="#top"><span data-copy="top"></span><svg aria-hidden="true"><use href="#up"/></svg></a></div></footer>
 <dialog id="viewer" aria-labelledby="dTitle" aria-describedby="detail">
 <div class="dbar"><div class="index"><span class="eyebrow" data-copy="fig"></span><div class="counter"><b id="number">01</b><i></i>06</div></div>
-<button type="button" class="round" id="close" autofocus data-label="close"><svg aria-hidden="true"><use href="#x"/></svg></button></div>
+<button id="takeApart" type="button"></button><button type="button" class="round" id="close" data-label="close"><svg aria-hidden="true"><use href="#x"/></svg></button></div>
 <img alt="" id="big">
 <div class="dbar bottom"><div class="dText" aria-live="polite"><div class="dTitle"><h2 id="dTitle"></h2><span class="state" data-copy="status"></span></div><p id="detail"></p></div>
 <div class="control"><button type="button" class="round" id="left" data-label="prev"><svg aria-hidden="true"><use href="#back"/></svg></button><button type="button" class="round" id="right" data-label="next"><svg aria-hidden="true"><use href="#arrow"/></svg></button></div></div>
@@ -358,7 +379,7 @@ html[lang^=en] #ev-education [lang="zh-Hant"],html:not([lang^=en]) #ev-education
 'use strict';
 const $=s=>document.querySelector(s), list=s=>[...document.querySelectorAll(s)];
 const copy={
-goLesson:['FSD 分級','FSD levels'],enter:['進入 3D 教室','Open 3D lab'],fsdLink:['FSD 駕駛輔助 · L0 至 L5','FSD and driving levels L0–L5'],nav:['主選單','Navigation'],show:['旗艦展間','Showroom'],gal:['概念圖集','Concept gallery'],class:['第一課','Lesson 01'],status:['開放試用','Early access'],switch:['Switch to English','切換至繁體中文'],
+goLesson:['FSD 分級','FSD levels'],enter:['進入 3D 教室','Open 3D lab'],fsdLink:['FSD 駕駛輔助 · L0 至 L5','FSD and driving levels L0–L5'],nav:['主選單','Navigation'],show:['旗艦展間','Showroom'],gal:['概念圖集','Concept gallery'],class:['第一課','Lesson 01'],status:['開發預覽','Dev preview'],switch:['Switch to English','切換至繁體中文'],
 kicker:['EV DESIGN STUDIO','FUTURE LAB  /  INTERACTIVE'],title:['電動車設計室','EV Design Studio'],first:['踩下電門，車輪為什麼會轉？','What makes the wheels turn?'],second:['從整車拆到馬達，看懂動力怎麼來。','Trace the path from pedal to motor.'],view:['體驗 3D 拆解','Explore in 3D'],expand:['放大石墨黑整車概念圖','Enlarge the graphite exterior concept'],
 sub:['CONCEPT GALLERY',''],prev:['上一張','Previous image'],next:['下一張','Next image'],close:['關閉大圖','Close viewer'],fig:['概念設計','Concept study'],
 note:['點圖可放大。進入 3D 教室，在同一瀏覽器接續拆解進度。座艙互動仍在開發中。','Select an image to enlarge it. Resume a teardown in the same browser. Interactive cabin exploration is in development.'],
@@ -416,7 +437,7 @@ window.addEventListener('resize',count);
 $('#next').onclick=()=>move(1);
 $('#prev').onclick=()=>move(-1);
 function show(k){
-slide=(k+pics.length)%pics.length;
+slide=(k+pics.length)%pics.length;$('#takeApart').textContent=en?'Explore in 3D ↗':'拆解這個部位 ↗';
 const [title,description]=photos[slide][en];
 $('#big').src=pics[slide].src;$('#big').alt=title;
 $('#number').textContent=pad(slide+1);
@@ -433,70 +454,84 @@ $('#big').addEventListener('touchstart',e=>touch=e.touches.length===1?e.touches[
 $('#big').addEventListener('touchend',e=>{if(touch&&e.changedTouches.length){let x=e.changedTouches[0].clientX-touch.clientX,y=e.changedTouches[0].clientY-touch.clientY;if(Math.abs(x)>45&&Math.abs(x)>Math.abs(y)*1.5)show(slide+(x<0?1:-1))}touch=null},{passive:true});
 translate();count();
 
-// The showroom stays lightweight and its six original images remain available.
+
+const cabinReview=window!==window.top&&new URL(location.href).searchParams.get('review')==='cabin';
 const lab=document.createElement('div');lab.id='evLab';lab.hidden=true;
-lab.innerHTML='<div id="labNav"><button id="exitLab" type="button"></button><span role="status" id="loadNote"></span></div>';
+lab.innerHTML='<div id="labNav" role="navigation"><a id="flHome" target="_top">FUTURE LAB</a><button id="flRoom"></button><button id="freeExplore"></button><button id="flLang"></button><button id="exitLab"></button></div><span role="status" id="loadNote"></span>';
 document.body.append(lab);
-const routes=['#studio','#fsd','#compare'],exitLab=$('#exitLab'),loadNote=$('#loadNote');
-let frame=null,returnFocus=null,routeFrom='',timer=0;
-function syncLabels(){
- exitLab.textContent=en?'← Showroom':'← 返回展間';
- if(frame)frame.title=en?'Interactive EV lesson':'電動車互動教室';
+if(cabinReview){
+ $('#labNav').style.display='none';
+ window.addEventListener('message',e=>{
+   if(e.source!==window.parent||e.data?.kind!=='fl.cabin'||!ready||last!=='#part-3')return;
+
+   if(e.data.lang!==en){en=Number(e.data.lang===1);childAction('language',en)}
+   childAction('seat',e.data.inside===true);
+ })
 }
-function leaveLab(){
- if(!frame)return;
- const backURL=new URL(location.href);
- if(en)backURL.searchParams.set('lang','en');else backURL.searchParams.delete('lang');
- if(backURL.href!==location.href)history.replaceState(history.state,'',backURL);
- clearTimeout(timer);frame.remove();frame=null;lab.hidden=true;
- document.documentElement.classList.remove('evActive');
- for(const el of list('body > header,body > main,body > footer'))el.inert=false;
- returnFocus?.focus({preventScroll:true});returnFocus=null
-}
-function closeLab(){
- if(history.state?.fromEVShowroom){history.back();return}
- history.replaceState(null,'',location.pathname+location.search+routeFrom);leaveLab()
+const exitLab=$('#exitLab'),loadNote=$('#loadNote'),partButton=$('#takeApart');
+let frame,ready=false,last='',trigger,fromPicture=null,timer=0;
+function setLabels(){
+ $('#flHome').href=$('header a.brand').href;
+ $('#flRoom').textContent=en?'EV Studio':'電動車設計室';
+ $('#flLang').textContent=en?'繁中':'EN';
+ $('#freeExplore').textContent=en?'Free teardown':'自由拆解';
+ exitLab.hidden=fromPicture===null;exitLab.textContent=en?'← Gallery':'← 返回圖集';
+ if(frame)frame.title=en?'EV Design Studio':'電動車設計室';
 }
 function showLab(){
- const request=location.hash;
- if(!routes.includes(request)){leaveLab();return}
- if(frame)return;
+ const key=location.hash,match=/^#part-([0-5])$/.exec(key);
+ if(!match&&!['#fsd','#studio','#compare'].includes(key)){
+  if(lab.hidden)return;
+  if(ready)childAction('pause');
+  clearTimeout(timer);lab.hidden=true;last='';document.documentElement.classList.remove('evActive');
+  for(const el of list('body > header,body > main,body > footer'))el.inert=false;
+  if(fromPicture!==null){openPicture(fromPicture);partButton.focus({preventScroll:true})}
+  else trigger?.focus({preventScroll:true});
+  fromPicture=null;return
+ }
+ if(!lab.hidden&&last===key)return;
+ last=key;fromPicture=match?Number(match[1]):null;
  if(viewer.open)viewer.close();
  for(const el of list('body > header,body > main,body > footer'))el.inert=true;
- document.documentElement.classList.add('evActive');
- lab.hidden=false;frame=document.createElement('iframe');frame.id='labFrame';
- syncLabels();loadNote.hidden=false;loadNote.textContent=en?'Loading the 3D lesson…':'正在載入互動教室…';
- const current=frame;
- function failed(){loadNote.hidden=false;loadNote.textContent=en?'Could not load. Return and retry.':'載入未完成，請返回展間再試。'}
+ document.documentElement.classList.add('evActive');lab.hidden=false;setLabels();
+ if(ready){childAction('go',key,en);return}
+ if(frame)return;
+ loadNote.hidden=false;loadNote.textContent=en?'Loading the interactive car…':'正在載入互動教學車…';
+ frame=document.createElement('iframe');frame.id='labFrame';if(cabinReview)frame.dataset.cabinReview='1';frame.dataset.lang=String(en);
+ setLabels();
+ function failed(){loadNote.textContent=en?'3D needs WebGL. Return to the showroom and retry.':'3D 需要 WebGL，請先返回展間再試。';loadNote.hidden=false}
  timer=setTimeout(failed,60000);
- frame.onload=()=>{
-  if(frame!==current)return;
-  clearTimeout(timer);
-  const doc=frame.contentDocument;
-  if(!doc?.getElementById('fsdOpen')){failed();return}
-  loadNote.hidden=true;
-  const innerLang=doc.getElementById('language');
-  innerLang.addEventListener('click',()=>{
-    en=Number(doc.documentElement.lang==='en');translate();syncLabels();
-    const href=new URL(location.href);href.searchParams.set('lang',en?'en':'zh-Hant');history.replaceState(history.state,'',href)
-  });
-  if(request!=='#studio'){
-    const pop=doc.getElementById(request==='#fsd'?'fsd':'conceptReview');
-    pop.addEventListener('close',()=>{if(frame===current)history.replaceState(history.state,'',location.pathname+location.search+'#studio')},{once:true})
-  }
+ const receive=ev=>{
+  if(ev.source!==frame.contentWindow||(ev.origin!==location.origin&&!(location.protocol==='file:'&&ev.origin==='null'))||ev.data?.lab!=='ev3')return;
+  if(ev.data.view==='seat'&&cabinReview){window.parent.postMessage({kind:'fl.seat',inside:!!ev.data.on},'*');return}
+  if(ev.data.view==='failed'){clearTimeout(timer);failed();return}
+  if(ev.data.view!=='ready')return;
+  clearTimeout(timer);loadNote.hidden=true;ready=true;childAction('symbol',$('header .brand img').src);
+  if(!lab.hidden)childAction('go',last,en)
  };
- frame.src='./ev-design-studio/interactive.html?lang='+(en?'en':'zh-Hant')+(request==='#studio'?'':request);
- lab.append(frame);exitLab.focus({preventScroll:true});
+ window.addEventListener('message',receive);
+ frame.src='./ev-design-studio/interactive.html'+(cabinReview?'?view=cabin':'');
+ lab.appendChild(frame)
 }
-for(const el of list('a[href="#studio"],a[href="#fsd"]'))el.addEventListener('click',e=>{
+function childAction(cmd,value,language){
+ if(!ready||!frame?.contentWindow)return;
+ frame.contentWindow.postMessage({lab:'ev3',cmd,value,language},location.protocol==='file:'?'*':location.origin)
+}
+function enterLab(key,el){
+ trigger=el;
+ history.pushState({fl:true,from:location.hash},'',key);showLab()
+}
+partButton.onclick=()=>enterLab('#part-'+slide,partButton);
+for(const el of list('a[href="#studio"],a[href="#fsd"],a[href="#compare"]'))el.addEventListener('click',e=>{
  if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
- e.preventDefault();returnFocus=el;routeFrom=location.hash;
- history.pushState({fromEVShowroom:true},'',el.hash);showLab()
+ e.preventDefault();enterLab(el.hash,el)
 });
-exitLab.onclick=closeLab;
-window.addEventListener('popstate',showLab);
-window.addEventListener('hashchange',showLab);
-showLab();
+$('#freeExplore').onclick=()=>{if(ready)childAction('free')};
+$('#flRoom').onclick=()=>{fromPicture=null;trigger=$('#expand');history.replaceState(null,'','#top');showLab();window.scrollTo({left:0,top:0,behavior:'instant'})};
+$('#flLang').onclick=()=>{en=1-en;translate();setLabels();if(ready)childAction('language',en)};
+exitLab.onclick=()=>{if(history.state?.fl)history.back();else{history.replaceState(null,'','#top');showLab()}};
+window.addEventListener('popstate',showLab);window.addEventListener('hashchange',showLab);showLab();
+
 </script>
 </body>
 </html>
