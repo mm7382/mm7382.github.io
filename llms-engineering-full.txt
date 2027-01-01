@@ -6,7 +6,7 @@
 
 Each record links to the original publicly accessible page; cite the original page for a claim. Content is extracted from public HTTP 200 HTML main/article text, with visible browser-rendered text for selected dynamic works and language views. Navigation, embedded script and model geometry, third-party block quotes, hidden markup and private project materials are omitted. Interactive behavior is not reproduced here. Dates and measurements are the author’s published observations where stated, not independently validated. An illustrative model is not physical hardware validation.
 
-All 127 public journal page/language versions discovered in the site’s sitemaps, public journal links, and existing llms indexes are included. Separate translated pages retain their own source URLs. Explicit noindex URLs, duplicate canonical pages and non-HTML files are not included. Development status comes from the public exhibition, not unpublished project folders. Open now means the current public educational preview, not a finished commercial product.
+All 129 public journal page/language versions discovered in the site’s sitemaps, public journal links, and existing llms indexes are included. Separate translated pages retain their own source URLs. Explicit noindex URLs, duplicate canonical pages and non-HTML files are not included. Development status comes from the public exhibition, not unpublished project folders. Open now means the current public educational preview, not a finished commercial product.
 
 ## Key public sources and development status
 
@@ -156,6 +156,8 @@ Currently open for educational trial: slot cabinet, humanoid robot and electric 
 
 ### Learning journal pages and language editions
 
+- [2027，我覺得是機器人元年｜未來實驗室](https://mm7382.github.io/pec-ai-agent-training/journal-robot-era-2027.html)
+- [2027: I Think This Is the Dawn of the Robot Era｜Future Lab](https://mm7382.github.io/pec-ai-agent-training/journal-robot-era-2027-en.html)
 - [AI 什麼都能做之後，我想把它放進機器人的腦袋 - 未來實驗室](https://mm7382.github.io/pec-ai-agent-training/journal-agentic-rd-robot-mind.html)
 - [I Told My AI Agents to Talk to Me Like I'm Five](https://mm7382.github.io/pec-ai-agent-training/journal-ai-agent-explain-like-im-five.html)
 - [讓 AI 幫我清 Mac 硬碟：資料夾名字會騙人](https://mm7382.github.io/pec-ai-agent-training/journal-ai-agent-mac-disk-cleanup-zh.html)
@@ -33827,3 +33829,113 @@ Linked sources and further reading:
 - BYU · Scientific Reports 2021 ↗ — https://www.nature.com/articles/s41598-021-86495-6
 - AIST · 2006 ↗ — https://www.aist.go.jp/aist_j/press_release/pr2006/pr20060207/pr20060207.html
 - AIST · 2009 ↗ — https://www.jstage.jst.go.jp/article/oubutsu/78/11/78_1044/_article/-char/en
+
+---
+
+### 2027，我覺得是機器人元年｜未來實驗室
+Source: https://mm7382.github.io/pec-ai-agent-training/journal-robot-era-2027.html
+Language: zh-Hant
+Published description: 2027 年，我覺得可能是機器人的元年。從 Tesla 公開展示、工廠部署到日常生活，我想看看人形機器人怎麼學習真實世界的工作。
+Alternate (en): https://mm7382.github.io/pec-ai-agent-training/journal-robot-era-2027-en.html
+Alternate (zh-Hant): https://mm7382.github.io/pec-ai-agent-training/journal-robot-era-2027.html
+
+Public page text:
+
+2027 年，我覺得可能不太一樣
+
+我覺得 2027 年可能會是機器人的元年。剛好在 2027 年的第一天看到 Tesla 公開了 Optimus Gen 3 的影片，這也讓我對接下來幾年有一些不一樣的想法。我覺得今年我們會陸續看到很多原型機器人被發表，甚至到了年底，有機會開始量產，真正走進工廠裡面工作。到了 2028 年，可能就會慢慢看到一些商家、商店開始使用人形機器人。再往後，也許我們走在路上、去買東西，甚至在平常的生活中，都會遇到這些機器人。當然，這是我自己對未來幾年的看法，實際發展不一定會完全照這個時間表走。
+
+為什麼我會這樣想？
+
+其實現在不只是 Tesla 一家公司在做這件事情。馬斯克去年在第三季財報會議上就有提到，Optimus 有機會在 2027 年底左右開始交付給其他公司的客戶。Tesla 自己的第三季報告也提到，Fremont 的機器人產線已經進入初期生產階段。另外，Boston Dynamics 也在跟 Hyundai 合作，準備把 Atlas 放到工廠的實際工作環境中。黃仁勳之前談到 Physical AI（實體 AI），他的意思是 AI 不再只是在電腦裡回答我們問題，而是開始理解真實世界、做判斷，甚至實際去執行一些事情。這也是我覺得這兩年會很值得觀察的地方。不過，有產線、有原型，還不代表每台機器人都可以穩定工作一整天。
+
+Tesla 已經開始訓練機器人做日常生活的事
+
+這一次 Tesla 公開的影片，讓我看到機器人已經不只是走路或做一些單純的展示動作，而是開始學習我們在日常生活中會做的事情。根據這次公開影片及相關報導，我把幾個比較有意思的動作整理出來：
+
+兩台機器人一起搬沙發，配合彼此的動作。
+
+物品掉到地上，第一次沒抓到，重新調整後再撿起來。
+
+從貨架上取下物品，放進收納容器。
+
+利用手指做較精細的零件操作。
+
+我覺得這才是接下來值得觀察的地方，因為真正走進日常生活，遇到的狀況不會每次都一樣。Tesla 表示影片中動作是由機身攝影機與 AI 運算自主執行、沒有遙控；這是原廠的說法，實際長時間運作的表現仍需要觀察。
+
+我為什麼想做未來實驗室？
+
+這也是為什麼最近我一直在開發我的人形機器人架構室。我希望可以把我在網路上看到的這些機器人在訓練的日常生活動作，慢慢做到未來實驗室裡面。像拿水杯、收納、擦桌子，還有抓不到東西重新撿起來的動作，現在已經可以透過 3D 模擬去看它們怎麼運作。我想做的不只是讓大家看機器人在動，還可以在它動作的過程中去點選、拆解，看看它的感測器、馬達、關節等是怎麼互相配合的。畢竟現在一般人還沒有什麼機會去接觸到這些機器人，我希望透過未來實驗室提供這種方式，讓有興趣的人可以更深入了解機器人背後運作的原理和相關知識。裡面的內容是根據公開資料做的教學模擬，不是 Tesla 真實機器人的拆機。如果你也對這個領域有興趣，可以到我的人形機器人架構室看看。
+
+進入人形機器人架構室 ↗
+
+Tesla 官方影片使用原始 YouTube 播放器，進入頁面時預設靜音播放。若目前的預覽環境限制嵌入播放，可使用各影片下方的 YouTube 原始連結。Tesla／NVIDIA 影片及報告均以原發布者連結提供。Tesla 公開展示畫面係連至 NextBigFuture 報導中的外部圖片，圖片僅以外部來源連結呈現，未下載或重新託管；原著作權歸各權利人，本文不主張圖片授權。Future Lab 畫面為原網站教學模擬截圖。
+
+Linked sources and further reading:
+- https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q2-2026-Update.pdf#page=18
+- https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q3-2026-Update.pdf#page=6
+- https://finance.yahoo.com/quote/TSLA/earnings/TSLA-Q3-2026-earnings_call-712902.html
+- https://bostondynamics.com/news/boston-dynamics-opens-robotics-metaplant-application-center-to-train-humanoid-robots-for-manufacturing-tasks/
+- https://nvidianews.nvidia.com/news/nvidia-releases-new-physical-ai-models-as-global-partners-unveil-next-generation-robots
+- https://youtu.be/0NBILspM4c4?t=2878
+- https://www.nextbigfuture.com/2026/12/tesla-optimus-version-3-picking-up-fruit-and-furniture.html
+- https://www.youtube.com/watch?v=QdqXwaX1sqg
+- https://www.teslarati.com/tesla-optimus-gen-3-autonomous/
+- https://www.youtube.com/watch?v=EAzGx65lo7A
+- https://mm7382.github.io/work/optimus-3d.html?lang=zh-Hant&part=torso&step=1&item=1
+- https://mm7382.github.io/work/optimus.html
+
+---
+
+### 2027: I Think This Is the Dawn of the Robot Era｜Future Lab
+Source: https://mm7382.github.io/pec-ai-agent-training/journal-robot-era-2027-en.html
+Language: en
+Published description: I think 2027 may be the dawn of the robot era. From Tesla’s demonstrations and factory deployment to everyday life, I want to see how humanoid robots learn to do real-world work.
+Alternate (en): https://mm7382.github.io/pec-ai-agent-training/journal-robot-era-2027-en.html
+Alternate (zh-Hant): https://mm7382.github.io/pec-ai-agent-training/journal-robot-era-2027.html
+
+Public page text:
+
+I Think 2027 Could Be Different
+
+I think 2027 could be the dawn of the robot era. On the very first day of 2027, I saw Tesla’s new Optimus Gen 3 video, and it got me thinking differently about the next few years. I think we’ll see many prototype robots unveiled this year. By the end of the year, there may even be a chance to begin mass production and put them to work in factories. In 2028, perhaps we’ll start seeing humanoid robots in businesses and shops. Farther down the road, we might encounter robots on the street, when shopping, or in our everyday lives. Of course, this is my personal view of the next few years. Things may not follow this timeline exactly.
+
+Why Do I Think This?
+
+It’s not just Tesla working on this. At last year’s third-quarter earnings call, Elon Musk mentioned that Optimus could start being delivered to outside customers around the end of 2027. Tesla’s own Q3 report said the robot production line in Fremont had entered its early ramp. Boston Dynamics is also working with Hyundai to bring Atlas into factory work environments. Jensen Huang has talked about Physical AI before. The idea is that AI is no longer just answering questions on a computer; it’s beginning to understand the physical world, make decisions, and actually carry out tasks. That’s another reason I think the next two years will be worth watching. Still, having a production line and a prototype doesn’t mean every robot can work reliably all day.
+
+Tesla Is Already Training Robots to Do Everyday Tasks
+
+Tesla’s latest video shows me that robots are no longer just walking around or performing simple demonstrations. They’re starting to learn the things we do in daily life. From the public video and related reports, here are a few actions I found particularly interesting:
+
+Two robots move a sofa together, coordinating their movements.
+
+An object falls on the floor; the first grasp misses, so the robot adjusts and tries again.
+
+Taking objects off a shelf and placing them into a storage container.
+
+Using fingers to manipulate small parts with greater precision.
+
+I think these are the things worth watching next, because when robots truly enter daily life, situations won’t always be the same. Tesla says the movements shown were performed autonomously using onboard cameras and AI computing, without remote control. That is the manufacturer’s claim; real long-term performance still needs to be observed.
+
+Why Do I Want to Build Future Lab?
+
+That’s also why I’ve been developing my Humanoid Robot Architecture Studio recently. I want to gradually bring the everyday actions I see robots training on online into Future Lab. Taking a cup of water, putting things away, wiping a table, and trying again after a missed grasp can already be explored through 3D simulations. I don’t just want people to watch a robot move. I want them to be able to click and take it apart during the movement, and see how its sensors, motors, and joints work together. Most people still don’t have many opportunities to interact with these robots, so I hope Future Lab gives anyone who’s curious a way to understand the principles and knowledge behind how they operate. The content is an educational simulation based on public information, not a teardown of an actual Tesla robot. If you’re interested in this field too, feel free to visit my Humanoid Robot Architecture Studio.
+
+Explore the Humanoid Robot Architecture Studio
+
+Tesla’s official video uses the original YouTube player, with muted autoplay. If the embedded player is restricted, use the original YouTube link. Tesla and NVIDIA videos and reports are linked to the original publishers. Tesla’s demonstration images are linked directly to the external images in NextBigFuture’s report, not downloaded or rehosted. Copyright remains with the respective rights holders; this article does not claim image licenses. The Future Lab image is a screenshot of the original educational simulation.
+
+Linked sources and further reading:
+- https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q2-2026-Update.pdf#page=18
+- https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q3-2026-Update.pdf#page=6
+- https://finance.yahoo.com/quote/TSLA/earnings/TSLA-Q3-2026-earnings_call-712902.html
+- https://bostondynamics.com/news/boston-dynamics-opens-robotics-metaplant-application-center-to-train-humanoid-robots-for-manufacturing-tasks/
+- https://nvidianews.nvidia.com/news/nvidia-releases-new-physical-ai-models-as-global-partners-unveil-next-generation-robots
+- https://youtu.be/0NBILspM4c4?t=2878
+- https://www.nextbigfuture.com/2026/12/tesla-optimus-version-3-picking-up-fruit-and-furniture.html
+- https://www.youtube.com/watch?v=QdqXwaX1sqg
+- https://www.teslarati.com/tesla-optimus-gen-3-autonomous/
+- https://www.youtube.com/watch?v=EAzGx65lo7A
+- https://mm7382.github.io/work/optimus-3d.html?lang=zh-Hant&part=torso&step=1&item=1
+- https://mm7382.github.io/work/optimus.html
