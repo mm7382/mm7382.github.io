@@ -2068,19 +2068,25 @@ Public motion and joint inspection (development preview):
 
 Seven household actions and four directional fall-and-recovery animations are illustrative. During a step, select the knee, ankle, waist or hip to hold the motion and inspect its layers, then reassemble to resume. In the cup lesson, the visible “Elbow motor” and “Force sensor” labels illustrate a patent option and a teaching feedback path. “Reassemble & resume” returns to the held motion. Geometry, materials, force, wiring and actual protection logic are not validated on real hardware.
 
-新增「拾球」：紅球滾落地面，機器人蹲下抓空，球仍在原處。重新看位置、張開手，再試一次，握住後才起身，放回原桌再鬆手。抓空可點手肘，握球可點手掌，暫停、拆解並裝回續播。此情節依 Gen 3 官方影片標題及第三方報導啟發；影片動作與自主性未獨立驗證，使用 Gen 2 外觀的 Future Lab 原創編排，不使用相機、實機控制或真實訓練資料。
+「拾球」：紅球滾落，第一次俯身失手後球仍留在地面；先直起身張開手，再低頭對準、第二次蹲下握球、起身放回桌面。抓空可點手肘、握球可點手掌拆裝續播。網站以 Tesla Gen 3 1:26–1:36 作為兩次俯身與中間起身的動作參考；失手、重新定位及桌面放置是 Future Lab 教學解讀，沒有確認感測、力量、自主程度或真實訓練方式。
 
-New Retry pickup lesson: a red ball rolls off the table, the first grasp misses and the ball stays put. The robot looks again, opens its hand, retries once, lifts after securing the ball, and releases after returning it to the table. Select the elbow during the miss or the palm during the grasp to hold the motion, inspect its parts and reassemble to resume. This original scripted teaching scene is inspired by Gen 3 official video metadata and reporting; footage and autonomy have not been independently verified. The model uses Gen 2 visual references, no camera access, real robot control or verified training method.
+Retry: after a red ball rolls away, the first reach misses; rise and reopen the hand before looking down, lowering again, grasping and returning the ball to the table. Inspect the elbow during the miss or palm during the grasp, then reassemble to resume. The page cites Tesla Gen 3 at 1:26–1:36 as a visual cue for two reaches with a rise between them. The missed grasp, re-localisation and table placement are illustrative; sensing, forces, autonomy and actual training are unverified.
 
-新增「搬沙發」：兩台機器人共同托住木扶手下方、一起伸膝抬起、交替支撐再共同轉向、同步放低，沙發落地才鬆手。過程可點選兩台機器人的手肘，暫停、深入拆解後裝回續播。這是 Future Lab 原創的編排教學示意，沒有量測實際搬運力量、載重能力、平衡安全或驗證 Tesla 實機自主協作。
+「搬沙發」：雙機托住底座，一前一後共同移動，同步屈膝屈髖放低，沙發落地才鬆手。沙發留在地面，兩台從相反方向繞行換邊，再從另一端蹲下、雙手托底、一起抬起。可點任一機器人的手肘暫停逐層拆裝並續播。網站引用 Tesla Gen 3 1:04–1:18 及 Teslarati 刊載的 Tesla/X 靜態姿勢參考；沿用 Gen 2 外觀，步數、握點、關節軌跡與時序均為教學編排，非 Gen 3 真實結構、力量、載重、安全或自主協作驗證。
 
-New Carry lesson: two robots reach under the wooden rails, extend their knees together to lift the sofa, alternate support while turning together, lower both ends, then release after touchdown. Select either robot’s elbow to hold the scene, inspect deeper layers and reassemble to resume. This is an original scripted Future Lab teaching illustration, not a measurement of actual carrying force, load limits or safety, nor a validation of real Tesla autonomous cooperation.
+Carry: two robots support the base, one walking ahead and one backing up; bend knees and hips together to lower it, release only after floor contact. The sofa remains on the floor as they walk around opposite sides, squat at the other ends, reach underneath and lift together. Inspect either elbow, then reassemble and resume. The page cites Tesla Gen 3 at 1:04–1:18 and Tesla/X stills reported by Teslarati as visual references. This Gen 2 illustration scripts footwork, contacts and timing; actual Gen 3 hardware, load capacity, safety and autonomous cooperation are unverified.
 
-搬沙發的姿勢參考：Teslarati 刊載的 Tesla/X 靜態照片顯示藍色沙發、雙機由下方托住及低頭姿勢；完整官方影片尚未獨立驗證。本教案的屈膝、踏步、轉向、放置和時間安排仍為 Future Lab 原創編排，沿用 Gen 2 外觀，不代表 Gen 3 實機結構、受力或自主性驗證。
+Other visible motion-study references / 其他公開動作參考（只連原來源，非物理量測）:
+- Wipe / 擦桌 1:26–1:35 — supporting the table with one hand while the other reaches and returns on another strip; the real tool differs from the model cloth. https://www.youtube.com/watch?v=ds-lIT1l6Rg&t=86s
+- Pass / 遞物 0:05–0:07 — LASA reaching, taking and withdrawing example; the robot arm differs, and under-base tin support is an original illustration. https://www.youtube.com/watch?v=Ac4kgipC7A0&t=5s
+- Tidy / 收納 4:03–4:06 — shelf placement and alignment; the model uses one hand and sets the base before a small nudge. https://www.youtube.com/watch?v=tFC7hwINpTE&t=243s
+- Cup / 拿杯 0:05–0:09 — side approach, close fingers and lift inward; the overhead view cannot establish finger pressure. https://www.youtube.com/watch?v=2_wd4r-YfVs&t=5s
+- Step / 跨門檻 0:10–0:14 — sequence of lead step, weight shift and following foot, compared with a person using walking aids; no measured obstacle height/load is transferred. https://www.youtube.com/watch?v=h7ZHPcywNNs&t=10s
+- Retry / 拾球 1:26–1:36 — https://youtu.be/QdqXwaX1sqg?t=86
+- Carry / 搬沙發 1:04–1:18 — https://www.youtube.com/watch?v=QdqXwaX1sqg&t=64s
+- Published visual reference / 報導 — https://www.teslarati.com/tesla-optimus-gen-3-autonomous/
 
-Visual reference for Carry: a Tesla/X still published by Teslarati depicts a blue sofa, two robots supporting it from below and lowered heads; the complete official footage was not independently verified. The squatting, stepping, turning, lowering and timing remain scripted on a Gen 2 illustration, not validation of Gen 3 hardware, force, load or autonomy.
-
-Published visual reference: https://www.teslarati.com/tesla-optimus-gen-3-autonomous/
+All examples apply the page’s stated visual cues as qualitative educational illustrations, not Tesla tests, clinical results, or measured forces. The source links are supplied by the original public page; no external video or transcript has been reproduced.
 
 Direct English cup teaching preview: https://mm7382.github.io/work/optimus-3d.html?lang=en&mode=demo
 
