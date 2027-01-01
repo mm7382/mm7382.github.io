@@ -7072,10 +7072,15 @@ function freeze46(index){
  if(start){mod16.focus=true;mag=1;yaw=1.51;tilt=.083;rig17.top=false}
  sample46=index;seek16(fromTime21(peak46))
 }
-function stepArc45(u,top=sample46===2?24:sillTop45()){
+function stepArc45(u,top=sample46===2?24:sillTop45(),trailing=false){
  // Lift before the toe reaches the near edge. Lower only after the heel clears the far edge.
- const f=ease16(u,.18,.82),s=ease16(u,0,.36)*(1-ease16(u,.64,1));
- return {f,swing:s,height:(top+27+9*arc21(u))*s,roll:-.074*(1-2*f)*s}
+ const f=trailing?ease16(u,.204,.818):ease16(u,.18,.82);
+ const s=ease16(u,0,trailing?.31:.36)*(1-ease16(u,trailing?.665:.65,1));
+ // Right foot leads with toes up. Left heel rolls off, then the knee carries
+ // the shoe over the threshold. Support and comparison times stay fixed.
+ const pitch=trailing?.124*(1-ease16(u,.3,.58))-.056*ease16(u,.58,.79):-.125*(1-2*f)**2;
+ const clearance=top+27+9*arc21(u)+(trailing?13*arc21(ease16(u,.05,.82)):0);
+ return {f,swing:s,height:clearance*s,roll:pitch*s}
 }
 // Teaching animation only. Roll the trailing shoe over the existing sole's
 // lower outline. Matching arc length at each pivot keeps the contact from sliding.
@@ -7112,7 +7117,7 @@ const release36=t=>tidyTask36?ease16(t,17.42,18.53):0;
 // 5.50–9.17 s. Separate right-arm timing reference, Namburi MIT PE OptiTrack
 // Normal. Normalised aggregate phase profiles from 54 half strokes. The two
 // recordings are independent. Legs, support and loads are illustrative IK.
-const curves116=[[[0.0,166,131,61,46.44],[0.15909,210,129,61,44.94],[0.25,88,127,63,41.34],[0.40909,226,132,67,38.18],[0.52273,212,149,74,41.47],[0.70455,332,198,92,44.64],[0.86364,176,179,106,38.15],[1.0,212,152,98,32.6]],[0.0,0.0414,0.1611,0.3266,0.5138,0.695,0.8501,0.9606,1.0],[0.0,-0.1086,-0.2127,-0.3005,-0.3636,-0.3973,-0.3817,-0.3356,-0.2386],[0.0,0.0787,0.2028,0.3602,0.5172,0.6512,0.7415,0.7805,0.763]];
+const curves116=[[[0,166,131,61,46.44],[.232,304,177,78,41.5],[.450,100,134,68,37.6],[.729,332,197,100,43.2],[1,138,146,86,35.3]],[0.0,0.0414,0.1611,0.3266,0.5138,0.695,0.8501,0.9606,1.0],[0.0,-0.1086,-0.2127,-0.3005,-0.3636,-0.3973,-0.3817,-0.3356,-0.2386],[0.0,0.0787,0.2028,0.3602,0.5172,0.6512,0.7415,0.7805,0.763]];
 function profile116(v,t){
  const q=lim(t)*(v.length-1),i=min(v.length-2,Math.floor(q)),u=q-i;
  const A=v[i],B=v[i+1],d=i?(B-v[i-1])*.5:0,e=i+2<v.length?(v[i+2]-A)*.5:0;
@@ -7131,10 +7136,11 @@ function stroke116(t){
  const bend=lim((interp(4)-32.6)/13.84);
  // Table tangent follows the wrist, with a bow on the return stroke.
  const loop=dx*(profile116(arc,phase)-m*arc[8]);
- const lateral=-110+43*reach+loop*.51+10*sin(PI*u*2);
+ // Round each reversal by carrying the cloth into the neighbouring lane.
+ const lateral=-119+39*reach+.31*loop+13*sin(PI*u*2.6)+26*u;
  const hint=(profile116(elbow,phase)-m*elbow[8])*dx/14;
  return {x:310+248*reach,y:lateral,reach,hip,shoulder,bend,hint,
-    yaw:.043+.12*reach+.0025*(lateral+85)};
+    yaw:.018+.127*reach+.0031*(lateral+87)+.085*sin(u*PI*4)};
 }
 // A contact must be under the actual oriented cloth before a mark fades.
 // Cache the first touch so backward seeking and replay use identical geometry.
@@ -7158,38 +7164,43 @@ function chore107(p,t) {
  if(wipe107){
   const q=stroke116(t);X=q.x;Y=q.y;
  }else if(pass107){
-  const rise=s(10.54,13.17),travel=s(11.38,15.52),settle=s(15.52,16.6);
-  take=s(18.78,21);
+  const rise=s(10.54,13.41),travel=s(11.62,15.86),settle=s(14.31,15.88);
+  take=s(18.57,21);
   X+=(gx-X)*travel+137*take;Y+=(gy-Y)*travel+19*take;
-  Z+=(gz-850+17)*rise-17*settle+24*take;
+  Z+=(gz-850+17)*rise-17*settle-21*take;
   Y-=10*arc21(travel);
   lift=rise
  }else{
   // The carried base clears the shelf before the jar moves inwards.
-  const u=s(10.48,13.08),travel=s(11.33,16.67),lower=s(15.48,17.32);
-  lift=u-lower; Y+=(gy-Y)*travel;
-  X+=(gx-X)*travel-14*arc21(travel);
-  Z+=138*u-61*lower
+  const u=s(10.48,12.93),travel=s(11.46,16.21),lower=s(14.12,16.68);
+  // Arrive just above the shelf, then set down and guide the base into line.
+  const fine=s(16.68,17.36);
+  lift=u-lower; Y+=(gy-17-Y)*travel+17*fine;
+  X+=(gx-X)*travel-21*arc21(travel);
+  Z+=121*u-44*lower
  }
- const pull=s(18.53,20.96);
- return {cup:[X,Y,Z],delta:[X-p.x-137*take-(store118?149*s(18.86,20.98):86*pull),Y-p.y-19*take-(store118?154*s(18.4,20.74):48*pull),Z-850-24*take+13*pull-(store118?83*s(19.48,21):0)],lift}
+ const pull=pass107?s(18.43,20.54):s(18.53,20.96);
+ return {cup:[X,Y,Z],delta:[X-p.x-137*take-(store118?149*s(18.86,20.98):86*pull),Y-p.y-19*take-(store118?154*s(18.4,20.74):48*pull),Z-850+(pass107?21:-24)*take+13*pull-(store118?83*s(19.48,21):0)],lift}
 }
 function support107(t){
- const q=ease16(t,12.8,15.72),take=ease16(t,18.78,21);
- return [396+214*(1-q)+137*take,-142+19*take,919-30*(1-q)+24*take];
+ const q=ease16(t,11.46,15.32),take=ease16(t,18.57,21);
+ return [396+214*(1-q)+137*take,-142+19*take,919-30*(1-q)-22*arc21(q)-21*take];
 }
 // Fixed educational example. A missed hand cannot transport the ball.
 function pickup135(t){
  const s=(a,b)=>ease16(t,a,b),rise=s(10.6,14.25),place=s(13.55,16.84),withdraw=s(18.62,21);
- const crouch=s(1.42,5.18)*(1-rise),reach=s(12.2,16.45)*(1-withdraw);
+ // Gen 3 footage shows a pronounced recovery between reaches. This rig is illustrative.
+ const recovery=s(5.17,6.94)*(1-s(7.05,9.28));
+ const crouch=s(1.48,4.68)*(1-.951*recovery)*(1-rise),reach=s(12.2,16.45)*(1-withdraw);
  const low=crouch,drop=lim((t-.86)/.68),bounce=lim((t-1.54)/.43),settle=lim((t-1.97)/.29);
  const x=t<.86?548-124*(t/.86)**2:424-154*(1-(1-lim((t-.86)/1.54))**3);
  const z=602-570*drop*drop+69*arc21(bounce)+15*arc21(settle);
  const cup=[x+226*place,-270,z+660*rise-90*s(15.54,17.28)];
- const move=s(1.75,5.04),locate=s(6.88,8.54);
+ const move=s(1.75,4.65),locate=s(6.83,9.31);
  const W=[37+46*move+115*locate+226*place-330*withdraw,-198-117.3*move+80*withdraw-44*s(18.39,19.35)*(1-withdraw),681-646*low-90*s(15.54,17.28)+14*rise+48*withdraw];
- W[2]+=41*s(6.12,7.16)*(1-s(7.28,8.55));
- return {cup,W,low,reach,withdraw,miss:s(4.82,5.58)*(1-s(6.12,6.86)),rise}
+ W[0]-=39*recovery; W[1]+=62*recovery;
+ W[2]+=22*s(5.07,6.46)*(1-s(7.15,9.31));
+ return {cup,W,low,reach,withdraw,miss:s(4.59,5.12)*(1-s(5.74,6.83)),recovery,rise}
 }
 const D16=doorTask45?3.65:tidyTask36?21:14,zero16=[0,0,0],X16=[1,0,0],Y16=[0,1,0],Z16=[0,0,1],I16=[X16,Y16,Z16],
   restS16=[-3,-149,1033],restE16=[-6,-168,850],restW16=[36,-180,660],
@@ -7818,16 +7829,16 @@ function follow112(t,sec,D){
  const pad=wipe107?s(2.22,6.25)*(1-s(17.35,20.56)):0;
  const cycle=lim((t-7)/10.28);
  const sweep=pad*(-cos(cycle*3*PI+.29));
- const offer=pass107?s(10.48,15.3)*(1-s(17.22,21)):0;
+ const offer=pass107?s(10.74,15.18)*(1-s(17.78,20.67)):0;
  const place=tidyTask36&&!pass107&&!wipe107?s(11.4,15.68)*(1-s(17.2,20.96)):0;
  const load=wipe107?0:lift*(1-leave);
  const dip=D?arc21(w(.2,1.54))+.74*arc21(w(2.42,4.14))+.72*arc21(w(5.92,7.22)):0;
  const pick=reach*(1-leave);
  if(daily118&&!D&&rig17.plan.ok&&rig17.x<390){
    // Hip and rib cage start the reach. Let the arm clear the jar before relaxing.
-   const hold=store118?s(10.25,15.6)*(1-s(18.6,21)):0;
+   const hold=store118?s(10.25,15.12)*(1-s(18.6,21)):0;
    const look=s(.10,2.25),liftOff=s(10.24,13.52);
-   const lean=s(.23,7.20)*(1-.87*liftOff)+hold*.43;
+   const lean=s(.23,7.20)*(1-.87*liftOff)+hold*(.43+.23*s(14.31,16.29)*(1-s(17.47,19.76)));
    const q=s(.64,7.56)*(1-s(17.2,21));
    return {turn:-.109*q+.348*hold+.032*liftOff,tip:.213*lean+.089*hold,
        shoulder:.106*q-.178*hold,stanceYaw:-.047*q+.125*hold,
@@ -7837,22 +7848,22 @@ function follow112(t,sec,D){
  if(wipe107&&!D){
    // Slow mass transfer follows the reach envelope, not each wrist reversal.
    const load=s(.22,5.9)*(1-s(17.7,21)),lean=s(.53,6.32)*(1-s(17.94,21));
-   const hip=stroke116(t+.32), chest=stroke116(t+.13), hand=stroke116(t);
+   const hip=stroke116(t+.56), chest=stroke116(t+.27), hand=stroke116(t);
    const across=hip.shoulder,settle=s(.67,5.8)*(1-s(18.24,21));
    const yaw=load*(-.06+.123*across+.045*hip.hip);
    return {turn:lean*(-.012+.18*chest.shoulder+.046*chest.reach),
     tip:lean*(.476+.111*chest.bend+.075*chest.shoulder+.048*chest.reach),
     shoulder:0,stanceYaw:yaw,
-    pelvis:[load*(-26.4+19.6*hip.hip+5.4*across),load*(-17.6+20*hip.hip+13.7*across-4.7*hip.bend),
+    pelvis:[load*(-30.4+27.6*hip.hip+11.4*across),load*(-17.6+20*hip.hip+13.7*across-4.7*hip.bend),
      -settle*(11.9+5.4*hip.bend+6.3*across-2.6*hip.hip)],
     balance:lean*(1.18-.83*chest.shoulder-.62*chest.hip),arm:0,falloff:0,
     brace:s(.05,4.68)*(1-s(18.25,21)),clock:t,eyes:s(.13,3.27)*(1-s(17.78,20.89)),stepEyes:0}
  }
  return {
    turn:.074*pick-.037*load+.056*offer+.082*place+.098*sweep-.078*counter,
-   tip:.038*pick-.03*load+.037*offer+.031*place+.136*pad+.035*stance,
+   tip:.038*pick-.03*load+.113*offer+.031*place+.136*pad+.035*stance,
    shoulder:.071*pick-.045*load+.055*offer+.058*place+.04*sweep,
-   pelvis:[4.8*pick+3*offer,-7*pick+4*place+17.5*sweep,-5.7*pick+3.8*load-6.4*dip],
+   pelvis:[4.8*pick+14*offer,-7*pick+4*place+17.5*sweep,-5.7*pick+3.8*load-6.4*dip],
    balance:weight,arm:counter,falloff:stance,
    eyes:tidyTask36?s(9.52,12.84)*(1-s(17.7,20.95)):0,
    stepEyes:doorTask45?w(1.72,5.63):0
@@ -7871,7 +7882,7 @@ function gait21(t,D){
  let down=0;
  // Both targets are locked in world space throughout their respective support intervals.
  for(const d of [-1,1]){
-   const A=stance21('ankle',d),sill=doorTask45?stepArc45(d<0?r:l):null;
+   const A=stance21('ankle',d),sill=doorTask45?stepArc45(d<0?r:l,undefined,d>0):null;
    const f=sill?sill.f:d<0?r:l;
    const swing=sill?sill.swing:arc21(f),height=sill?sill.height:(d<0?167:121)*swing*(.78+.44*f);
    const stagger=wipe107&&!D?1:daily118&&!D&&rig17.x<390&&!fault82?.stance84 ? .5 : 0;
@@ -8021,8 +8032,8 @@ function motionPath17(plan,t){
  if(drink118&&plan.ok&&!plan.step&&plan.x<390){
    // Vertical clearance before inward transport, then a soft stop at chest height.
    const dz=144*s(10.45,13.95)-3*s(13.39,14);
-   const arc=s(10.91,13.83);
-   const cup=[x-min(86,x-230)*arc,y+(-162-y)*.43*arc-8*arc21(arc),850+dz];
+   const arc=s(10.53,13.97);
+   const cup=[x-min(104,x-230)*arc,y+(-139-y)*.69*arc-12*arc21(arc),850+dz];
    return {cup,W:add(cup,[-82,-44,0]),lift,reach,align}
  }
  const dx=-min(63,(x-212)*.45)*lift,dy=(-166-y)*.24*lift,dz=141*lift;
@@ -8044,7 +8055,7 @@ function base136(t){
  if(fx)close*=1-fx.free;
  const gait=gait21(t,pl.step),offset=gait.root,park=1-reach;
  const trial135=retry135&&!fault82?pickup135(t):null;
- if(trial135){close=max(close,trial135.miss)}
+ if(trial135){close=max(s(9.28,10.43)*(1-release36(t)),trial135.miss)}
  const swing=gait.feet[-1].swing-gait.feet[1].swing;
  const {phr,active112:live}=gait;
  // The same relaxed arm pose is used before either plan. Retargeting the glass must not snap the wrist.
@@ -8072,8 +8083,8 @@ function base136(t){
  // fingertips in one pad frame. Release vertically before withdrawing.
  const homeReach118=!retry135&&daily118&&!pl.step&&pl.ok&&pl.x<390&&!leverPose104?.drawing&&!rise114flag();
  if(homeReach118&&t<8.55){
-   const ahead=s(.62,7.94),roll=s(.23,5.18),seat=s(5.02,8.5);
-   W=[37+(path.T[0]-37)*ahead,-198+(path.T[1]+198)*s(1.37,8.25)-(store118?41:25)*arc21(ahead),681+offset[2]*(1-seat)+196*roll-27*seat];
+   const ahead=drink118?s(.25,7.67):s(.62,7.94),roll=drink118?s(.17,5.63):s(.23,5.18),seat=drink118?s(5.63,8.22):s(5.02,8.5);
+   W=[37+(path.T[0]-37)*ahead,-198+(path.T[1]+198)*s(1.37,8.25)-(store118?41:38)*arc21(ahead),681+offset[2]*(1-seat)+(drink118?179:196)*roll-(drink118?10:27)*seat];
    reach=ahead;
  }
  // Kitchen jar. Bring the knuckles past the near tangent before wrapping the tips.
@@ -8238,7 +8249,7 @@ function base136(t){
  const swivel118=s(2.21,6.62)*(1-s(10.39,13.56))+(store118?.35*s(14.13,16.77)*(1-s(18.32,20.66)):0);
  const E=homeReach118&&!fx?clearElbow116(S,W,mid,u,bend,swivel118,11):wipe114&&!fx?clearElbow116(S,W,mid,u,bend,(s(3.18,6.48)*(1-s(17.42,19.68))),62+6*guide116.hint):add(add(S,u,mid),bend,sqrt(max(0,lenA16*lenA16-mid*mid)));
  const upper=boneEnds16(restS16,restE16,S,E),fore=boneEnds16(restE16,restW16,E,W);
- const action=trial135?.089+(PI/2-.089)*s(.9,4.23)-.46*trial135.withdraw:homeReach118?.089+(PI/2-.089)*s(.82,4.86)-(store118?.34*s(19.38,21):0):doorTask45?.085:pl.step?.085+(PI/2-.085)*s(3.00,5.12):.085+(PI/2-.085)*s(1.12,5.55),a=fault82?.stance84 ? .085:action+(.085-action)*(rise?.stand||0),c=cos(a),ss=sin(a);
+ const action=trial135?.089+(PI/2-.089)*s(.9,4.23)-.73*trial135.recovery-.46*trial135.withdraw:homeReach118?.089+(PI/2-.089)*s(.82,4.86)-(store118?.34*s(19.38,21):0):doorTask45?.085:pl.step?.085+(PI/2-.085)*s(3.00,5.12):.085+(PI/2-.085)*s(1.12,5.55),a=fault82?.stance84 ? .085:action+(.085-action)*(rise?.stand||0),c=cos(a),ss=sin(a);
  let basis=[[c,0,ss],Y16,[-ss,0,c]].map(spin81);
  if(wipe114){
    const pitch=.11+(PI/2-.11)*s(.32,3.42)-(PI/2-.11)*s(19.68,21);
@@ -8261,7 +8272,7 @@ function base136(t){
    for(let i=0;i<3;i++)focus[i]+=(aim[i]-cup[i])*live*phr.eyes;
  }
  if(trial135){
-  const wrong=s(2.28,4.8)*(1-s(5.96,7.17));
+  const wrong=s(2.28,4.38)*(1-s(5.31,6.32));
   focus[0]-=115*wrong
  }
  const gaze=doorTask45?-.055*live*phr.balance:.12+(Math.atan2(-focus[1],focus[0])-.12)*track,nod=.06+(clamp(Math.atan2(focus[2]*-1+26,hypot(focus[0],focus[1]))-.15,.16,.66)-.06)*track;
@@ -8272,7 +8283,7 @@ function base136(t){
  for(let ix=0;ix<=4;ix++){
    const thumb=!ix,j=ix-1,x=67-j*16,ll=[24,28,26,20][j],z=x-36;
    const relax118=homeReach118&&!fx?(.46+.041*ix)*(1-s(.5,4.01)+(store118?s(19.28,21):0)):0;
-   const g=(trial135?.miss||0)+relax118+(1-(fx?.free||0))*s(8.52+ix*.055,10.04+ix*.065)*(1-release36(t));
+   const g=(trial135?.miss||0)+relax118+(1-(fx?.free||0))*s((trial135?9.26:glassWrap133?8.31:8.52)+ix*.055,10.04+ix*.065)*(1-release36(t));
    let from=thumb?[[68,-172,637],[80,-162,617],[78,-152,596]]:[[x,-181,608],[x+1,-180,608-ll],[x,-175,591-ll],[x-3,-167,578-ll]];
    let opened=thumb?[[23,8,32],[29,35,36],[34,60,32]]:[[52,-1,z],[52+ll,-3,z],[69+ll,-6,z],[84+ll,-5,z-2]];
    let d=ll-24;
