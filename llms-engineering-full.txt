@@ -2052,6 +2052,14 @@ Watch it rise
 
 Systems
 
+Public motion and joint inspection (development preview):
+
+五種生活動作（擦桌、遞物、收納、拿杯、跨門檻）與四個方向跌倒起身是教學動畫。跨門檻時可點膝、踝、腰或髖，暫停並逐層查看，裝回後從原動作時間續播。拿杯教學亦可查看手肘馬達與力感測；原廠公開、專利設計及工程推測分開標示，外觀與動作仍非實機驗證。
+
+Five household actions and four directional fall-and-recovery animations are illustrative. During a step, select the knee, ankle, waist or hip to hold the motion and inspect its layers, then reassemble to resume. In the cup lesson, the visible “Elbow motor” and “Force sensor” labels illustrate a patent option and a teaching feedback path. “Reassemble & resume” returns to the held motion. Geometry, materials, force, wiring and actual protection logic are not validated on real hardware.
+
+Direct English cup teaching preview: https://mm7382.github.io/work/optimus-3d.html?lang=en&mode=demo
+
 
 ---
 
@@ -33362,13 +33370,21 @@ EN
 
 一行字。
 
-手機傳來通知。
+手機｜會議改到下午三點
 
-電池供電，光機投出文字。
-
-波導把光送到眼前。
+你看見綠字，旁人偶爾看見綠光。
 
 打開鏡片
+
+復原
+
+眼鏡視野 · 模擬
+
+顯示中
+
+會議改到下午三點
+
+試試戴偏眼鏡
 
 Additional rendered view: https://mm7382.github.io/pec-ai-agent-training/smart-glasses-preview.html#en
 
@@ -33386,13 +33402,27 @@ Light into
 
 words.
 
-Your phone sends an alert.
+Phone · Meeting moved to 3 PM
 
-The battery powers the projector.
-
-A waveguide directs light to your eyes.
+You see words. Others may see a faint green glow.
 
 Open lens
+
+Reset
+
+GLASSES · DEMO
+
+Text on
+
+Meeting moved to 3 PM
+
+Shift the glasses
+
+Public optics lesson (interactive teaching preview):
+
+手機預設通知「會議改到下午三點」。佩戴者看見綠字，旁人可能只看到微弱綠光。戴偏時有些光到不了眼睛；可戴回正位。取下波導使光路中斷，但手機通知仍在；裝回波導恢復眼前文字。可回佩戴者視野及實驗，保留光學狀態，探索電源、雙眼視野、鏡架與離線腳本翻譯。Even G2 B 外觀參考，內部配置為教學示意，非實機測試或錄音。
+
+The preset “Meeting moved to 3 PM” remains on the phone. The wearer sees green text; other people may see a faint green glow. Shift and recenter the frame, then lift out or refit the waveguide: the optical path is blocked or restored while the phone alert remains. The wearer view and lab can be resumed with the optical state retained. Explore power, binocular viewing, frame mechanics and scripted offline translation. The Even G2 B exterior is a reference; internals are illustrative, not a physical-device test or actual recording.
 
 Linked sources and further reading:
 - Engineering gallery development status — https://mm7382.github.io/pec-ai-agent-training/ipc-exhibition.html#smart-glasses
@@ -33406,55 +33436,134 @@ Published description: Future Lab 外骨骼機器人研究預覽：比較穿戴�
 
 Visible initial view (interactive page):
 
-研究預覽｜AI 輔助原創構想，實際可操作 3D 教學模型；動作為預先編排，非實體設備或臨床成效驗證。
+開發中 · 研究教學預覽
+
+穿戴者與自主人形機器人
 
 這一步，誰先動？
 
-穿戴者
+想走的人先動，裝具依髖部動作輔助大腿。另一邊，機器人依送貨目標安排自己的腳步。
 
-人決定何時走
+再走一步
 
-自主人形機器人
+停下看看
 
-機器人接收目標
+買菜的人
 
-左右拖曳轉動視角
+送貨機器人
 
-看這一步
+綠印表示接地
+
+拖曳旋轉 · 回正
+
+一腳離地，一腳留地
 
 準備
 
-看左邊的人何時開始動，再看右邊的機器人怎麼選擇落腳點。
+感測
 
-全身構造、資料與模型範圍
+抬腳
+
+落腳
+
+移除裝具
+
+線索不明
+
+藍綠虛線是角度線索，橘線是助力路徑。
+
+拆開髖側
+
+拆看機械膝
+
+穿戴者
+
+人主動抬腿，橘線顯示助力從髖側傳到大腿束帶。膝蓋由人自己彎。
+
+機器人
+
+膝側驅動組透過輸出轂帶動小腿。
+
+綠印只表示接地。兩邊的時序是教學安排，無法比較速度或承重。
+
+接著看菜攤讓路 →
+
+概念示意 AI 輔助原創模型。動作與情境經過編排，沒有讀取人體訊號、控制實機或驗證臨床效果。自測不記錄答案。
+
+設計取捨與未解問題
+
+公開依據與研究界線
 
 Additional rendered view: https://mm7382.github.io/pec-ai-agent-training/exoskeleton-research-preview.html?lang=en
 
-Research preview | AI-assisted original concept, interactive 3D educational models and scripted movement; no physical-device or clinical validation.
+In development · Teaching preview
 
-Who starts the step?
+WEARER AND AUTONOMOUS ROBOT
 
-Wearer
+Who moves first?
 
-Decides when to step
+The wearer moves first. The device follows hip motion to help swing the thigh. The robot plans its own step toward a delivery goal.
 
-Autonomous humanoid
+Take a step
 
-Receives a goal
+Stay here
 
-Drag sideways to rotate
+Shopper
 
-Watch the step
+Delivery robot
+
+Green · Ground contact
+
+Drag to turn · Reset
+
+One foot stays down
 
 Ready
 
-Watch the wearer start, then see how the humanoid selects a place to land.
+Sense
 
-Anatomy, sources and model scope
+Swing
+
+Landing
+
+Remove kit
+
+Unclear cue
+
+Teal dashes show a motion cue. Orange traces the assist path.
+
+Open hip
+
+Open robot knee
+
+Shopper
+
+The person initiates swing. Orange traces help from the hip drive to the thigh cuff. The wearer bends their knee.
+
+Robot
+
+The knee drive turns the lower leg through the hub.
+
+Green means contact. Timing is scripted. Neither speed nor weight bearing is measured.
+
+Next · Yield at the market →
+
+Concept study An original AI-assisted model with scripted motion. No human signals, device control or clinical validation. Answers are not recorded.
+
+Design choices and open questions
+
+Public evidence and limits
+
+Public market and observation lessons (interactive teaching preview):
+
+「看讓路」由按鈕指定菜攤情境，前傾也可能只是想看價格。髖部角度本身不能確定意圖；感測器仍在也不能證明助力傳遞路徑仍相連。兩題自測觀察姿勢與結構，不記錄答案。沒有感測行人、辨識意圖、判斷通行安全、讀取人體訊號、控制實機或臨床驗證。
+
+“Yielding” uses a scripted market scene controlled by the visitor’s choices. A lean could simply mean looking at a price. Hip angle alone cannot establish intent, and a sensor’s presence does not prove the mechanical assist path remains connected. The two observation questions do not record answers. The preview does not sense people, infer intent, determine passing safety, read human signals, control a device or validate clinical outcomes.
 
 Linked sources and further reading:
-- Sources and model scope / 研究依據 — https://mm7382.github.io/pec-ai-agent-training/exoskeleton-research-preview.html#sources
+- Sources and model scope / 研究依據 — https://mm7382.github.io/pec-ai-agent-training/exoskeleton-research-preview.html#research
 - Engineering exhibition development status — https://mm7382.github.io/pec-ai-agent-training/ipc-exhibition.html#exoskeleton
+
 
 ---
 
