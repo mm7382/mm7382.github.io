@@ -33492,6 +33492,8 @@ Visible initial view (interactive page):
 
 接著看菜攤讓路 →
 
+看線索
+
 概念示意 AI 輔助原創模型。動作與情境經過編排，沒有讀取人體訊號、控制實機或驗證臨床效果。自測不記錄答案。
 
 設計取捨與未解問題
@@ -33552,6 +33554,8 @@ Green means contact. Timing is scripted. Neither speed nor weight bearing is mea
 
 Next · Yield at the market →
 
+Clues
+
 Concept study An original AI-assisted model with scripted motion. No human signals, device control or clinical validation. Answers are not recorded.
 
 Design choices and open questions
@@ -33563,6 +33567,10 @@ Public market and observation lessons (interactive teaching preview):
 「看讓路」由按鈕指定菜攤情境，前傾也可能只是想看價格。髖部角度本身不能確定意圖；感測器仍在也不能證明助力傳遞路徑仍相連。兩題自測觀察姿勢與結構，不記錄答案。沒有感測行人、辨識意圖、判斷通行安全、讀取人體訊號、控制實機或臨床驗證。
 
 “Yielding” uses a scripted market scene controlled by the visitor’s choices. A lean could simply mean looking at a price. Hip angle alone cannot establish intent, and a sensor’s presence does not prove the mechanical assist path remains connected. The two observation questions do not record answers. The preview does not sense people, infer intent, determine passing safety, read human signals, control a device or validate clinical outcomes.
+
+「看線索」比較褲管軌跡相似、但大腿位置不同的假設。髖連桿是否接上只說明助力路徑是否相連，不能確定穿戴者現在想走或想停。訪客可先選、再改變心意，兩欄只顯示最新選擇；尚未跨步，菜攤機器人仍等待示意。無實測力量、意圖辨識、人體訊號、實機控制或答案儲存；離開清除選擇。
+
+The clues lesson compares hypothetical examples in which similar fabric traces hide different thigh positions. A connected hip link is evidence about the mechanical path, not about the wearer’s current intention. Visitors choose twice or change their minds; both views display the latest choice. No actual step has occurred, and the scripted market robot still waits for a signal. No force measurement, intent sensing, human signals, device control or saved answers; leaving clears the choice.
 
 Linked sources and further reading:
 - Sources and model scope / 研究依據 — https://mm7382.github.io/pec-ai-agent-training/exoskeleton-research-preview.html#research
@@ -33633,6 +33641,10 @@ Public reply lesson (opened in the browser):
 點選 Grace CPU 會說明 CPU 分派工作，並提示點選橘框 GPU；CPU 本身不會直接觸發回覆。點選 GPU 才進入預寫回覆，藉此區別兩者的教學角色，非真實晶片運算。
 
 Identify the Grace CPU and the GPUs separately: selecting CPU explains its coordination role and highlights the GPU to select next. Selecting a GPU opens the scripted reply, not actual chip computation or live AI inference.
+
+機櫃內可分辨運算托盤與 NVLink 交換托盤；後者示範櫃內互連。點網路埠會解釋機櫃間資料交換，不會誤開上蓋；點托盤邊護管會提示護管留在托盤，改點銅色冷板才能查看 GPU。冷板需貼合晶片散熱，拆解只是教學觀察，既有 CPU／GPU 預寫回覆不變。
+
+Distinguish compute trays from NVLink switch trays for within-rack connectivity. Selecting a network port explains data exchange between racks rather than opening the lid. Selecting the protective sleeve explains that it stays on the tray and directs the visitor to the copper-colored cold plate covering the GPU. Cold plates must contact the chips for cooling; the cutaway is illustrative and the CPU/GPU reply remains scripted and offline.
 
 Linked sources and further reading:
 - Engineering exhibition development status — https://mm7382.github.io/pec-ai-agent-training/ipc-exhibition.html#ai-server
