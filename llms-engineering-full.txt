@@ -10,7 +10,7 @@ All 127 public journal page/language versions discovered in the site’s sitemap
 
 ## Key public sources and development status
 
-Currently open for educational trial: slot cabinet, humanoid robot and electric vehicle previews. Smart glasses and AI server have public development previews; exoskeleton has a public research preview. These are educational simulations, not completed products, clinical validation, physical hardware tests or live AI inference. 3D volumetric display remains in research without a public interactive model. See the public exhibition for present status.
+Currently open for educational trial: slot cabinet, humanoid robot and electric vehicle previews. Smart glasses and AI server have public development previews; exoskeleton has a public research preview. These are educational simulations, not completed products, clinical validation, physical hardware tests or live AI inference. 3D volumetric display has a public development preview of research-scale principles and fictional future applications; no life-size hardware or physical laser procedure is demonstrated. See the public exhibition for present status.
 
 - [Engineering portfolio and status](https://mm7382.github.io/pec-ai-agent-training/ipc-exhibition.html)
 - [Complete works](https://mm7382.github.io/pec-ai-agent-training/works.html)
@@ -22,6 +22,7 @@ Currently open for educational trial: slot cabinet, humanoid robot and electric 
 - [Smart glasses development preview / 智慧眼鏡設計室](https://mm7382.github.io/pec-ai-agent-training/smart-glasses-preview.html)
 - [Exoskeleton research preview / 外骨骼機器人研究預覽](https://mm7382.github.io/pec-ai-agent-training/exoskeleton-research-preview.html)
 - [AI server development preview / AI 伺服器設計室](https://mm7382.github.io/pec-ai-agent-training/ai-server-preview.html)
+- [3D volumetric projection development preview / 3D 立體投影設計室](https://mm7382.github.io/pec-ai-agent-training/volumetric-projection-preview/index.html)
 - [Exoskeleton research introduction, English](https://mm7382.github.io/pec-ai-agent-training/journal-exoskeleton-human-limits-en.html)
 - [Exoskeleton research introduction, Traditional Chinese](https://mm7382.github.io/pec-ai-agent-training/journal-exoskeleton-human-limits.html)
 - [From asking AI to getting work done, English](https://mm7382.github.io/pec-ai-agent-training/journal-ai-from-answers-to-action-en.html)
@@ -37,6 +38,7 @@ Currently open for educational trial: slot cabinet, humanoid robot and electric 
 - [Future Lab · 智慧眼鏡設計室](https://mm7382.github.io/pec-ai-agent-training/smart-glasses-preview.html)
 - [外骨骼機器人研究預覽｜這一步，誰先動？](https://mm7382.github.io/pec-ai-agent-training/exoskeleton-research-preview.html)
 - [AI 伺服器設計室｜開發預覽](https://mm7382.github.io/pec-ai-agent-training/ai-server-preview.html)
+- [3D 立體投影設計室｜開發預覽](https://mm7382.github.io/pec-ai-agent-training/volumetric-projection-preview/index.html)
 
 - [回來以後｜未來實驗室](https://mm7382.github.io/future-world/)
 - [Scene 1: The Skybridge – Upon Returning (English reading) | Future Lab](https://mm7382.github.io/future-world/en/skybridge.html)
@@ -2000,17 +2002,13 @@ Published description: 旋轉 Optimus 3D 教學模型，探索六大系統，逐
 
 Visible initial view (interactive page):
 
-載入 Optimus…
+拆胸腔
 
 Optimus
 
-選動作
+跌倒後，怎麼站起來？
 
-點機身暫停拆解
-
-裝回續播
-
-Gen 2 外觀參考 · 內部為教學示意
+開發預覽 · Gen 2 外觀參考 · 非實機
 
 擦桌子
 
@@ -2024,6 +2022,8 @@ Gen 2 外觀參考 · 內部為教學示意
 
 自由拆解
 
+看它站起來
+
 探索系統
 
 Additional rendered view: https://mm7382.github.io/work/optimus-3d.html?lang=en
@@ -2032,13 +2032,9 @@ Chest
 
 Optimus
 
-Pick a task
+How does it get back up?
 
-Tap robot to inspect
-
-Resume
-
-Gen 2 exterior · Illustrative internals
+Development preview · Gen 2 exterior · Simulation
 
 Wipe
 
@@ -2051,6 +2047,8 @@ Pick up
 Step
 
 Disassemble
+
+Watch it rise
 
 Systems
 
@@ -33515,3 +33513,158 @@ Offline simulation · Not live AI
 
 Linked sources and further reading:
 - Engineering exhibition development status — https://mm7382.github.io/pec-ai-agent-training/ipc-exhibition.html#ai-server
+
+---
+
+### 3D 立體投影設計室｜開發預覽
+Source: https://mm7382.github.io/pec-ai-agent-training/volumetric-projection-preview/index.html
+Language: zh-Hant-TW
+Published description: Independent Future Lab development preview: interactive optical-trap and air-plasma principles, research-scale limitations, and fictional future applications. No life-size hardware or physical laser procedure is demonstrated.
+
+Visible initial view (interactive page):
+
+開發預覽 · 3D 立體投影
+
+把時間停住
+
+一個光點，怎麼畫出一整隻蝴蝶？
+
+暫停
+
+拆解裝置
+
+原理模擬 ・ 放大示意
+
+復原
+
+科學實驗
+
+誰在發光？
+
+儲存教材
+
+原理模擬
+
+BYU
+
+光捕捉
+
+微粒散射彩色光
+
+AIST
+
+空氣電漿
+
+空氣電漿自行發光
+
+同步播放
+
+慢動作
+
+點底座看拆解
+
+復原
+
+成像原理
+
+目前瓶頸
+
+研究構想
+
+證據與來源
+
+走進未來
+
+未來構想・模擬
+
+復原
+
+Additional rendered view: https://mm7382.github.io/pec-ai-agent-training/volumetric-projection-preview/index.html?lang=en
+
+Development preview · 3D projection
+
+Freeze time
+
+Can one point draw a butterfly?
+
+Pause
+
+Take apart
+
+Principle simulation · Enlarged view
+
+Reset
+
+Experiments
+
+What lights up?
+
+Save lesson
+
+Principle simulation
+
+BYU
+
+Optical trap
+
+A particle scatters light
+
+AIST
+
+Air plasma
+
+Plasma emits light
+
+Play both
+
+Slow trace
+
+Tap a base to open
+
+Reset
+
+How it works
+
+Limits
+
+Research ideas
+
+Evidence
+
+Step into tomorrow
+
+Future concept · Simulation
+
+Reset
+
+Public limits and evidence panels (opened in the browser):
+
+BYU 2021 年原型的典型工作體積約 1 立方公分。毫米級向量圖曾達 28 Hz，視差示範則採 12 Hz。每秒約一萬次繪製，在 12 Hz 下每幅約有 833 次機會。更大的圖需要取捨細節與刷新速度。
+
+AIST 早期示範報告每秒 100 點，照片曝光 3 秒。這不代表每秒 100 幅。全彩、亮度、可用視角、散熱及人身安全仍需分別驗證。
+
+為什麼同一隻蝶難以放大？BYU 要讓微粒及時趕到每一點，AIST 則要讓每次閃光出現在新的空間位置。手機畫面上的蝶翼有多大、多亮，無法用來推算兩台原型的性能。
+
+資料版本 2026-12-31。光點、器材和房間均為教學模型。播放速度及畫面尺寸不等於研究裝置的實測值。下列連結會開啟原始研究。
+
+BYU 的 2018 年論文說明光捕捉與彩色散射，2021 年研究區分真實成像體積與視差造成的遠景。AIST 的 2006 年示範記錄點數與曝光時間，2009 年論文介紹空氣電漿顯示原理。
+
+BYU · Nature 2018 ↗BYU · Scientific Reports 2021 ↗AIST · 2006 ↗AIST · 2009 ↗
+
+The 2021 BYU prototype typically worked within about 1 cm³. Millimeter drawings reached 28 Hz. The perspective demo ran at 12 Hz. At roughly 10,000 writes per second that leaves about 833 per frame, trading detail for refresh rate.
+
+AIST’s early demonstration reported 100 dots per second and a three-second photograph. This is not 100 frames per second. Full color, brightness, viewing range, heat and safety need separate verification.
+
+Why is a larger butterfly difficult? BYU must move the particle to every point in time. AIST must position a new flash for each point. The size and brightness of the wings on your screen cannot tell us how either prototype performed.
+
+Edition 2026-12-31. The equipment, image points and rooms are teaching models. Size and playback speed are illustrative. Links open the original research.
+
+BYU’s 2018 paper covers trapping and color scattering. The 2021 study separates physical drawing volume from apparent depth through parallax. AIST’s 2006 demonstration reports point rate and exposure. Its 2009 paper describes the plasma display.
+
+BYU · Nature 2018 ↗BYU · Scientific Reports 2021 ↗AIST · 2006 ↗AIST · 2009 ↗
+
+Linked sources and further reading:
+- BYU · Nature 2018 ↗ — https://www.nature.com/articles/nature25176
+- BYU · Scientific Reports 2021 ↗ — https://www.nature.com/articles/s41598-021-86495-6
+- AIST · 2006 ↗ — https://www.aist.go.jp/aist_j/press_release/pr2006/pr20060207/pr20060207.html
+- AIST · 2009 ↗ — https://www.jstage.jst.go.jp/article/oubutsu/78/11/78_1044/_article/-char/en
