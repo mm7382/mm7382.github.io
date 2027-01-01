@@ -10,7 +10,7 @@ All 127 public journal page/language versions discovered in the site’s sitemap
 
 ## Key public sources and development status
 
-Currently open for educational trial: slot cabinet, humanoid robot and electric vehicle previews. Exoskeleton robot is in research (public introductory journal only); AI server and smart glasses are in development; 3D volumetric display is in research. None of the latter four is represented as a released interactive model. See the public exhibition for present status.
+Currently open for educational trial: slot cabinet, humanoid robot and electric vehicle previews. Smart glasses has a public development preview (educational simulation, not a completed product); exoskeleton robot is in research (public introductory journal only); AI server is in development and 3D volumetric display is in research, without public interactive models. See the public exhibition for present status.
 
 - [Engineering portfolio and status](https://mm7382.github.io/pec-ai-agent-training/ipc-exhibition.html)
 - [Complete works](https://mm7382.github.io/pec-ai-agent-training/works.html)
@@ -19,6 +19,7 @@ Currently open for educational trial: slot cabinet, humanoid robot and electric 
 - [Humanoid robot interactive teaching model](https://mm7382.github.io/work/optimus-3d.html)
 - [Humanoid robot architecture and guide](https://mm7382.github.io/work/optimus.html)
 - [Electric vehicle design studio interactive preview](https://mm7382.github.io/work/ev-design-studio.html)
+- [Smart glasses development preview / 智慧眼鏡設計室](https://mm7382.github.io/pec-ai-agent-training/smart-glasses-preview.html)
 - [Exoskeleton research introduction, English](https://mm7382.github.io/pec-ai-agent-training/journal-exoskeleton-human-limits-en.html)
 - [Exoskeleton research introduction, Traditional Chinese](https://mm7382.github.io/pec-ai-agent-training/journal-exoskeleton-human-limits.html)
 - [From asking AI to getting work done, English](https://mm7382.github.io/pec-ai-agent-training/journal-ai-from-answers-to-action-en.html)
@@ -30,6 +31,8 @@ Currently open for educational trial: slot cabinet, humanoid robot and electric 
 ## Table of source pages
 
 ### Public works and guides
+
+- [Future Lab · 智慧眼鏡設計室](https://mm7382.github.io/pec-ai-agent-training/smart-glasses-preview.html)
 
 - [回來以後｜未來實驗室](https://mm7382.github.io/future-world/)
 - [Scene 1: The Skybridge – Upon Returning (English reading) | Future Lab](https://mm7382.github.io/future-world/en/skybridge.html)
@@ -33324,3 +33327,61 @@ Linked sources and further reading:
 - 閱讀 2027 年度指南 — https://mm7382.github.io/learn/2027-ziwei-year-guide.html
 - Read the 2027 Annual Guide — https://mm7382.github.io/learn/en/2027-ziwei-year-guide.html
 - 易經與紫微斗數入門比較 — https://mm7382.github.io/pec-ai-agent-training/i-ching-vs-ziwei.html
+
+---
+
+### Future Lab · 智慧眼鏡設計室
+Source: https://mm7382.github.io/pec-ai-agent-training/smart-glasses-preview.html
+Language: zh-Hant
+Published description: Future Lab independent bilingual smart-glasses educational simulation, currently a development preview. Model appearance references Even G2 B; internal layouts and device behavior are illustrative.
+
+Visible initial view (interactive page):
+
+FUTURE LAB
+
+所有單元
+
+EN
+
+智慧眼鏡　/　EVEN G2 B
+
+開發預覽 · 教學模擬，非實機
+
+一束光，
+
+一行字。
+
+手機傳來通知。
+
+電池供電，光機投出文字。
+
+波導把光送到眼前。
+
+打開鏡片
+
+Additional rendered view: https://mm7382.github.io/pec-ai-agent-training/smart-glasses-preview.html#en
+
+FUTURE LAB
+
+All labs
+
+繁中
+
+SMART GLASSES　/　EVEN G2 B
+
+Development preview · Educational simulation
+
+Light into
+
+words.
+
+Your phone sends an alert.
+
+The battery powers the projector.
+
+A waveguide directs light to your eyes.
+
+Open lens
+
+Linked sources and further reading:
+- Engineering gallery development status — https://mm7382.github.io/pec-ai-agent-training/ipc-exhibition.html#smart-glasses
