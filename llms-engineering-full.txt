@@ -2076,6 +2076,12 @@ New Retry pickup lesson: a red ball rolls off the table, the first grasp misses 
 
 New Carry lesson: two robots reach under the wooden rails, extend their knees together to lift the sofa, alternate support while turning together, lower both ends, then release after touchdown. Select either robot’s elbow to hold the scene, inspect deeper layers and reassemble to resume. This is an original scripted Future Lab teaching illustration, not a measurement of actual carrying force, load limits or safety, nor a validation of real Tesla autonomous cooperation.
 
+搬沙發的姿勢參考：Teslarati 刊載的 Tesla/X 靜態照片顯示藍色沙發、雙機由下方托住及低頭姿勢；完整官方影片尚未獨立驗證。本教案的屈膝、踏步、轉向、放置和時間安排仍為 Future Lab 原創編排，沿用 Gen 2 外觀，不代表 Gen 3 實機結構、受力或自主性驗證。
+
+Visual reference for Carry: a Tesla/X still published by Teslarati depicts a blue sofa, two robots supporting it from below and lowered heads; the complete official footage was not independently verified. The squatting, stepping, turning, lowering and timing remain scripted on a Gen 2 illustration, not validation of Gen 3 hardware, force, load or autonomy.
+
+Published visual reference: https://www.teslarati.com/tesla-optimus-gen-3-autonomous/
+
 Direct English cup teaching preview: https://mm7382.github.io/work/optimus-3d.html?lang=en&mode=demo
 
 
