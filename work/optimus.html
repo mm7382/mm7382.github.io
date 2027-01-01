@@ -6275,6 +6275,17 @@ function band(m,rs,low,high,q=1,n=30,k=0){
    return meshes[variant]=parts
  }
  if(k==='table16'){
+   if(pair136){
+    for(let d of [-1,1]){
+     for(let y of [-210,210])tube(3,[d*415,y,0],[d*400,y,153],19,26,22);
+     box(2,d*460,0,344,90,560,419,29);
+     box(3,d*550,0,640,174,518,40,10);
+     box(2,d*476,0,538,112,550,172,30);
+     box(2,d*204,-32,310,403,477,127,34);
+     box(2,d*204,185,538,400,132,347,40)
+    }
+    box(3,0,0,162,922,522,48,12);box(2,0,0,221,931,548,105,28);box(2,0,250,423,920,83,525,25);pack();return meshes[variant]=parts
+   }
    if(retry135){
      // Rounded oak side table. All positions share the lesson floor.
      box(5,559,-265,554,270,314,32,12);
@@ -7088,10 +7099,10 @@ function footState45(g){
 let quiet107=false,clearRise113=false,entryView113=null;
 const household107=new URLSearchParams(location.search).get('lesson');
 // Home reference. Preserve the existing fault clock, levels and transfer points.
-const retry135=household107==='retry';
+const pair136=household107==='carry';const retry135=pair136||household107==='retry';
 const store118=household107==='tidy',drink118=household107==='near',daily118=store118||drink118||retry135;
 const wipe107=household107==='wipe',pass107=household107==='pass';
-const tidyTask36=window.parent!==window&&['retry','tidy','wipe','pass'].includes(household107);
+const tidyTask36=window.parent!==window&&['carry','retry','tidy','wipe','pass'].includes(household107);
 const tempo107=retry135?2.1:doorTask45?2.15:wipe107?2.8:tidyTask36?3:drink118?(new URLSearchParams(location.search).get("study")==="cup"?1.4:5.3):3.5;
 const tidyGoal36=wipe107?[364,-93,850]:pass107?[396,-142,974]:[381,5,927];
 const release36=t=>tidyTask36?ease16(t,17.42,18.53):0;
@@ -8025,7 +8036,8 @@ function motionPath17(plan,t){
 }
 // Shoulder comparison uses the same rig and camera. Its static load is independent of the pickup.
 let leverPose104=null;
-function solve16(t){
+function solve16(t){if(pair136&&!fault82){let p=pairPose(t,base136(0),first136);p.partner=pairPose(t,base136(0),1-first136);return p}return base136(t)}
+function base136(t){
  const pl=rig17.plan;
  if(!pl.ok)t=min(t,8.54);
  const s=(a,b)=>ease16(t,a,b),path=pl.ok?pl:plan17(reach18(pl.y)-.01,pl.y,pl.ml);
@@ -8341,6 +8353,50 @@ function anchor16(k=region){
  return posed16(k,armMount13(k))
 }
 const avatar16={v:baseBody.v.slice(),f:baseBody.f,dynamic:true,body:true},boneGroups16=[];
+let first136=0; const pairMesh=pair136?{...avatar16,v:baseBody.v.slice()}:null;
+function pairPose(t,p,k){
+ const s=(a,b)=>ease16(t,a,b),seat=s(.3,3)*(1-s(18.2,20.85)),hold=s(3,4)*(1-s(17.2,18.2)),lift=s(4,6)*(1-s(15.2,17.2));
+ const ang=.23*s(6,15),spin=a=>[[cos(a),sin(a),0],[-sin(a),cos(a),0],[0,0,1]],R=spin(k*PI+ang),C=[850,0,0],world=v=>add(C,rot16(R,v));
+ const loc=(x,y,z)=>world([x-850,y,z]);
+ const phase=t-.18*k,dx=s(6.35+.18*k,8.05+.18*k),dy=s(8.65+.18*k,10.35+.18*k),ex=s(10.85+.18*k,12.55+.18*k),ey=s(13.05+.18*k,14.75+.18*k);
+ const shift=55*(-s(5.5,6.35)+2*s(8,8.7)-2*s(10.3,10.9)+2*s(12.5,13.1)-s(14.75,15.45));
+ const O=loc(-36+26*lift,shift,-123+80*lift-6*(sin(PI*dx)+sin(PI*dy)+sin(PI*ex)+sin(PI*ey)));
+ const pelvis=bone16(zero16,O,R),lean=.23+.18*seat-.18*lift,body=bone16(waistAxis18,pelvis.at(waistAxis18),trunk18(lean).m.map(v=>rot16(R,v)));
+ const neck=bone16([-10,0,1169],body.at([-10,0,1169]),trunk18(.22+.16*seat-.24*lift).m.map(v=>rot16(R,v)));
+ Object.assign(p,{neck,pelvis,body,close:0,cup:loc(280,0,548+80*lift),lift,angle:lean});
+ Object.assign(p.map,{head:neck,torso:body,waist:body});
+ Object.assign(p.points,{head:neck.at([69,0,1241]),torso:body.at([81,0,1005]),waist:body.at([-32,-46,791])});
+ p.gait.root=O;p.gait.pelvis=pelvis;p.gait.com=pelvis.at([22,0,715]);p.gait.floor=[...p.gait.com.slice(0,2),0];
+ function joint(A,B,L,H,hint){
+  const v=sub(B,A),r=hypot(...v),u=unit(v),m=(r*r+L*L-H*H)/(2*r);
+  return add(add(A,u,m),unit(add(hint,u,-dot(u,hint))),sqrt(max(0,L*L-m*m)))
+ }
+ for(let d of [-1,1]){
+  const h=stance21('hip',d),n=stance21('knee',d),a=stance21('ankle',d);
+  const f=d>0?dx:dy,g=d>0?ex:ey,b=d>0?.068:.128,turn=b*f+(.23-b)*g,shoe=spin(k*PI+turn),height=52*(sin(PI*f)+sin(PI*g));
+  const hip=pelvis.at(h),ankle=add(C,rot16(shoe,[-881,d*103,62+height])),knee=joint(hip,ankle,hypot(...sub(n,h)),hypot(...sub(a,n)),R[0]);
+  const thigh=boneEnds16(h,n,hip,knee,R[1]),shin=boneEnds16(n,a,knee,ankle,R[1]),sole=bone16(a,ankle,shoe);
+  Object.assign(p.gait.feet[d],{hip,knee,ankle,height,thigh,shin,sole,foot:sole.at(stance21('foot',d))});
+  Object.assign(p.gait.bones[d],{hip:thigh,knee:thigh,ankle:shin,foot:sole});
+  for(let [name,bone] of Object.entries(p.gait.bones[d]))p['leg'+name+d]=bone;
+  const mirror=v=>[v[0],-d*v[1],v[2]],A=mirror(restS16),B=mirror(restE16),D=mirror(restW16);
+  const S=body.at(A),W=loc(85+114*seat,d*185,582.49+18*hold+80*lift);
+  const E=joint(S,W,lenA16,lenB16,rot16(R,[-.94,.42*d,-.72]));
+  const upper=boneEnds16(A,B,S,E,R[1]),fore=boneEnds16(B,D,E,W,R[1]);
+  const palm=bone16(D,W,[mul(R[1],d),mul(R[2],-d),mul(R[0],-1)]);
+  const obj=d<0?p:p.other;
+  Object.assign(obj.map,{shoulder:upper,elbow:upper,wrist:fore,hand:palm,finger:palm});
+  Object.assign(obj.points,{shoulder:S,elbow:E,wrist:W,hand:palm.at(mirror([36,-180,627])),finger:palm.at(mirror([50,-179,570]))});
+  if(d<0){Object.assign(p,{S,E,W,upper,fore,palm});p.digits=p.digits.map(row=>row.map(()=>palm));p.all=p.all.map(row=>row.map((v,i)=>palm.at([40,-180,607-i*18])));p.ends=p.all.map(row=>row.at(-1))}
+  else{Object.assign(p,{Lupper:upper,Lfore:fore,Lpalm:palm,leftArm:upper});p.other.palm=palm;for(let id in p)if(/^Lf[0-4]/.test(id))p[id]=palm}
+  const T=mirror([68,-172,637]),c=cos(.73),sn=d*sin(.73);
+  const thumb=bone16(T,palm.at(T),[[1,0,0],[0,c,sn],[0,-sn,c]].map(axis=>rot16(palm.m,axis)));
+  if(d<0)p.digits[0]=[thumb,thumb];else {p.Lf00=thumb;p.Lf01=thumb}
+
+ }
+ p.so=[spin(ang),[850,0,80*lift]];return p
+}
+
 function initAvatar16(){
  let groups=new Map();
  for(let j=0;j<baseBody.v.length;j+=8){
@@ -8370,11 +8426,11 @@ function initAvatar16(){
  }
  for(let [key,idx] of groups)boneGroups16.push([key,new Uint32Array(idx)])
 }
-function poseAvatar16(p){
+function poseAvatar16(p){if(p.partner){let hold=avatar16.v;avatar16.v=pairMesh.v;try{poseAvatar16(p.partner);pairMesh.changed=true}finally{avatar16.v=hold}}
  if(!boneGroups16.length)initAvatar16();
  const a=baseBody.v,v=avatar16.v;
  for(let [id,idx] of boneGroups16){
-   if(p[id]?.move124){p[id].move124(idx,v,a);continue}
+   if(p.so&&/^Lf[1-4]/.test(id))p[id]=p.Lpalm;if(p[id]?.move124){p[id].move124(idx,v,a);continue}
    const {o,p:q,m:[A,B,C]}=id[0]==='f'&&id!=='fore'?p.digits[+id[1]][+id[2]]:(p[id]||p.leftArm);
    for(let j of idx){
      const x=a[j]-o[0],y=a[j+1]-o[1],z=a[j+2]-o[2];
@@ -8441,7 +8497,7 @@ function camera16(){
  if(doorTask45&&!zoom&&!fault82){focus[2]=658;scale*=.912}
  if(doorTask45&&zoom&&!region)scale=sample46?min((h-58)/331,w/446)*mag:min((h-58)/510,w/610)*mag;
  if(retry135&&!zoom&&!region){
-  focus.splice(0,3,199,-128,650);scale=min((h-84)/1415,w/1050)*mag
+  if(pair136){focus.splice(0,3,850,0,610);scale=min((h-95)/1630,w/2440)*mag}else focus.splice(0,3,199,-128,650);if(!pair136)scale=min((h-84)/1415,w/1050)*mag
  }else if(drink118&&!zoom&&!fault82&&!drive81.watch&&!rig17.top&&rig17.x<390&&!motion16.pose.gait.step&&(!region||isArm(region))){
     focus[0]=192;focus[1]=-87;focus[2]=826;
     scale=min((h-64)/1057,w/933)*mag
@@ -8844,7 +8900,7 @@ function renderer16(){
  in vec3 n,world,local24;in float ao;flat in int mat;flat in float obj;
  uniform vec3 paint[18],alloy[15];uniform float chosen,head,hit,alpha,over,passId,code;
  uniform vec3 glassPos,viewPos;
- uniform vec4 footA,footB;
+ uniform vec4 footA,footB,otherA,otherB;
  uniform vec4 toes124;
  uniform vec3 bendA124,bendB124,handA124,handB124;
  uniform mat3 basis;
@@ -8971,7 +9027,7 @@ float joint=1.-smoothstep(.016,.455+${wipe107?"min(2.25,fwidth(p.y))":"fwidth(p.
    float fleck=value(p*vec2(.23,.35)),cloud=value(p*.004);
    vec2 seam=abs(fract((p+vec2(717,602))/1510.)-.5)*1510.;
    float joint=1.-smoothstep(.45,2.+length(fwidth(p)),min(seam.x,seam.y));
-   vec3 f=floorFoot(footA)+floorFoot(footB);
+   vec3 f=floorFoot(footA)+floorFoot(footB);if(otherA.w>0.)f+=floorFoot(otherA)+floorFoot(otherB);
    if(toes124.w>0.){
      vec2 span=vec2(32.,35.);
      vec3 foreA=vec3(toes124.x+98.,footA.y-4.,footA.z);
@@ -9004,7 +9060,12 @@ float joint=1.-smoothstep(.016,.455+${wipe107?"min(2.25,fwidth(p.y))":"fwidth(p.
      vec2 u=p-vec2(${daily118?"528.,-111.":"475.,-41."});
      float T=exp(-dot(u,u)*.000005);
      float occ=(.32*exp(-dot(inset,inset)*.0014)+.19*T)*(1.-bare119)+broad*.24;
-     float ao=sat(.29*sh+.88*f.x+occ);
+     if(otherA.w>0.){
+ vec2 dual=p-(otherA.xy+otherB.xy)*.5+vec2(188.,-128.);
+ vec2 spot=vec2(dot(dual,vec2(-.8,.6)),dot(dual,vec2(.6,.8)))/vec2(602.,195.);
+ vec2 rug=(p-vec2(850.,0.))/vec2(619.,319.);
+ occ=.24*(broad+exp(-dot(spot,spot)))+.38*exp(-dot(rug,rug));}
+ float ao=sat(.29*sh+.88*f.x+occ);
      vec2 v=vec2(p.y+.03*p.x,p.x-.03*p.y);
      vec3 plank=timber117(v,163.);
      float joint=abs(fract((v.x+grain(vec2(floor(v.y/163.),.2))*1480.)/1730.)-.5);
@@ -9344,7 +9405,7 @@ float joint=1.-smoothstep(.016,.455+${wipe107?"min(2.25,fwidth(p.y))":"fwidth(p.
  gl.linkProgram(pr);
  if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){console.warn(gl.getProgramInfoLog(pr));return null;}
  gl.useProgram(pr);
- for(let k of 'basis rot offset clip unitSize code paint chosen head hit over glassPos alpha lens focus passId alloy viewPos res shadeMap polish cell footA footB toes124 bendA124 bendB124 handA124 handB124 cameraMap studio24 bare119'.split(' '))loc[k]=gl.getUniformLocation(pr,k);
+ for(let k of 'basis rot offset clip unitSize code paint chosen head hit over glassPos alpha lens focus passId alloy viewPos res shadeMap polish cell footA footB otherA otherB toes124 bendA124 bendB124 handA124 handB124 cameraMap studio24 bare119'.split(' '))loc[k]=gl.getUniformLocation(pr,k);
  gl.uniform3fv(loc.paint,new Float32Array(rgb.flat().map(x=>x/255)));
  const boneIds=new Float32Array(bZones.length);
  for(let i=0;i<bZones.length;i++)boneIds[i]=Math.sign(bZones[i])*(64+(fingerMap13[i]?50+fingerMap13[i]:abs(bZones[i])));
@@ -9442,7 +9503,7 @@ float joint=1.-smoothstep(.016,.455+${wipe107?"min(2.25,fwidth(p.y))":"fwidth(p.
 
  function draw(list,pass,test){
    for(const [m,off,num,sz,rot,idx] of list){
-     const isBody=m===avatar16;
+     const isBody=m===avatar16||m===pairMesh;
      if(retry135)gl.uniform1f(prop,num===-2?5:num===-3?4:0);else if(doorTask45)gl.uniform1f(prop,num===-2?6:0);
      else if(daily118){
        const furniture=fabricate('table16');
@@ -9505,6 +9566,7 @@ else{gl.bindBuffer(gl.ARRAY_BUFFER,b);if((isBody||m.flex130)&&m.changed){gl.buff
    const pose=motion16.on?motion16.pose:rest27,g=pose.gait;
    gl.uniform3fv(loc.glassPos,pose.cup);uni('bare119',fault82?.slip||doorTask45?1:0);uni('hit',+test);uni('over',overZone);
    if(!test){
+if(pose.partner){for(let d of [-1,1]){let foot=pose.partner.gait.feet[d];gl.uniform4f(d<0?loc.otherA:loc.otherB,foot.foot[0],foot.foot[1],foot.height,1)}}else gl.uniform4f(loc.otherA,0,0,0,0);
 const aa=g.feet[-1],bb=g.feet[1],heel=aa.arc124||0;
 gl.uniform4f(loc.toes124,aa.pad124?.[0]||0,bb.pad124?.[0]||0,0,heel);
 if(heel){
@@ -9550,7 +9612,10 @@ function collectScene16(){
  const scene=[],pose=motion16.on?motion16.pose:rest27,props=motion16.on&&!fault82?.slip?fabricate('table16'):null,torso=fabricate('torso'),module=isModule(region),opened=module&&level>.001;
  const push=(m,at,k,sz=1,M=I16,f=m.f)=>scene.push([m,at,k,sz,M,f]);
  const stand=bench17,cup=pose.cup;
- if(props&&doorTask45){
+ if(pose.partner){
+  const [r,o]=pose.so;
+  push(props[0],add(o,rot16(r,props[0].off)),-2,1,r);push(pairMesh,zero16,-1);
+ }else if(props&&doorTask45){
    const sill=props[Number(high45)];push(sill,add([sillX45,0,0],sill.off),-2)
  }else if(props&&retry135)push(props[0],props[0].off,-2);else if(props)push(props[0],add(stand,props[0].off),-2);
  const shade=props&&!doorTask45?1-.85*pose.lift:0;
@@ -9601,7 +9666,7 @@ function collectScene16(){
    }
  }
  if(!props||doorTask45)return scene;
- if(retry135&&props){push(props[1],add(cup,props[1].off),-3);return scene}
+ if(pose.partner)return scene; if(retry135&&props){push(props[1],add(cup,props[1].off),-3);return scene}
  if(tidyTask36){
   if(wipe107){
     for(let i=0;i<14;i++){
@@ -11477,6 +11542,11 @@ screen.addEventListener('pointerdown',e=>{
  down={id:e.pointerId,x:e.clientX,y:e.clientY,a:yaw,b:tilt,moved:false};
  const r=screen.getBoundingClientRect();
  const x=e.clientX-r.left,y=e.clientY-r.top;
+ if(pair136&&!region&&mod16.pose?.partner){
+   const dist=q=>Math.min(...[q.points,q.other.points,...Object.values(q.gait.feet)].flatMap(row=>Object.entries(row).filter(([k,v])=>k!=='cup'&&Array.isArray(v)&&v.length===3).map(([k,v])=>{let a=project(v);return hypot(x-a[0],y-a[1])})));
+   const other=dist(mod16.pose.partner);
+   if(other<dist(mod16.pose)&&other<Math.max(46,scale*203)){first136=1-first136;updateTime16(mod16.t,true);poseAvatar16(mod16.pose);requestA()}
+ }
  down.joint106=nearJoint106(x,y,e.pointerType==='touch');
  if(mod16.on&&mod16.run){down.hit=pickAt(x,y);down.clock=mod16.t;down.rev=mod16.returning}
  if(traceCB32&&!(fault82&&!region&&activePins83(mod16.pose).some(({a})=>hypot(x-a[0],y-a[1])<10)))down.line32=nearest32(liveLines32,x,y,e.pointerType==='touch',targets.map(v=>v[1]));
@@ -11794,7 +11864,7 @@ if(window.parent!==window && new URLSearchParams(location.search).get('surface')
  language(en){if(doorTask45&&doorEn45!==en){doorEn45=en;refreshPins();requestA()}},
  compare:freeze46,
  sill(high){if(!doorTask45)return;stop();sample46=0;high45=!!high;updateTime16(mod16.t,true);requestA()},
- start(){if(!mod16.on)open('cup');if(doorTask45){stop();yaw=1.29;tilt=.188;seek16(0)}else if(tidyTask36){stop();adjust17(wipe107?350:336,wipe107?-253:-240,0,0,false);yaw=retry135?1.14:pass107?1.22:wipe107?1.07:1.25;tilt=retry135?.16:wipe107?.315:pass107?.24:.235;seek16(0)}else if(household107==='near'){stop();adjust17(356,-182,rig17.ml,0,false);yaw=1.13;tilt=.215;seek16(0)}else id('sample18').click();if(!mod16.run)toggle16()},
+ start(){if(!mod16.on)open('cup');if(doorTask45){stop();yaw=1.29;tilt=.188;seek16(0)}else if(tidyTask36){stop();adjust17(wipe107?350:336,wipe107?-253:-240,0,0,false);yaw=pair136?1.20:retry135?1.14:pass107?1.22:wipe107?1.07:1.25;tilt=retry135?.16:wipe107?.315:pass107?.24:.235;seek16(0)}else if(household107==='near'){stop();adjust17(356,-182,rig17.ml,0,false);yaw=1.13;tilt=.215;seek16(0)}else id('sample18').click();if(!mod16.run)toggle16()},
  stop,play(){if(!mod16.run)toggle16()},
  seek(seconds){if(fault82){seekFault82(seconds,false);return}seek16(fromTime21(clamp(seconds,0,toTime21(D16))))},
  choose(k,d,n,idx){
