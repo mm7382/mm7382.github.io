@@ -33366,13 +33366,13 @@ EN
 
 開發預覽 · 教學模擬，非實機
 
-一束光，
+手機在口袋，
 
-一行字。
+通知在眼前。
 
 手機｜會議改到下午三點
 
-你看見綠字，旁人偶爾看見綠光。
+戴上眼鏡就能讀。旁人可能看到微光。
 
 打開鏡片
 
@@ -33384,7 +33384,7 @@ EN
 
 會議改到下午三點
 
-試試戴偏眼鏡
+戴偏眼鏡／模擬未送達
 
 Additional rendered view: https://mm7382.github.io/pec-ai-agent-training/smart-glasses-preview.html#en
 
@@ -33398,13 +33398,13 @@ SMART GLASSES　/　EVEN G2 B
 
 Development preview · Educational simulation
 
-Light into
+Phone alerts
 
-words.
+in your glasses.
 
 Phone · Meeting moved to 3 PM
 
-You see words. Others may see a faint green glow.
+Read it without taking out your phone. Others may see a faint glow.
 
 Open lens
 
@@ -33416,13 +33416,17 @@ Text on
 
 Meeting moved to 3 PM
 
-Shift the glasses
+Shift glasses / Missed alert
 
 Public optics lesson (interactive teaching preview):
 
 手機預設通知「會議改到下午三點」。佩戴者看見綠字，旁人可能只看到微弱綠光。戴偏時有些光到不了眼睛；可戴回正位。取下波導使光路中斷，但手機通知仍在；裝回波導恢復眼前文字。可回佩戴者視野及實驗，保留光學狀態，探索電源、雙眼視野、鏡架與離線腳本翻譯。Even G2 B 外觀參考，內部配置為教學示意，非實機測試或錄音。
 
 The preset “Meeting moved to 3 PM” remains on the phone. The wearer sees green text; other people may see a faint green glow. Shift and recenter the frame, then lift out or refit the waveguide: the optical path is blocked or restored while the phone alert remains. The wearer view and lab can be resumed with the optical state retained. Explore power, binocular viewing, frame mechanics and scripted offline translation. The Even G2 B exterior is a reference; internals are illustrative, not a physical-device test or actual recording.
+
+區分兩種情況：通知已送達時，戴偏會使部分文字離開視野；戴正可回復。同一通知未送達的模擬則顯示示意時鐘 09:41，按「重送通知」才恢復通知。時間與訊息都是離線範例，沒有連接真實手機，也不能據此診斷故障。
+
+Distinguish a delivered alert with an offset image from a missed alert. The missed-alert example displays a demo clock (09:41); “Resend alert” restores the notification. Shifting and recentering instead change the optical view while preserving delivery state. All examples are local simulations, not personal phone data, real device pairing or fault diagnosis.
 
 Linked sources and further reading:
 - Engineering gallery development status — https://mm7382.github.io/pec-ai-agent-training/ipc-exhibition.html#smart-glasses
@@ -33625,6 +33629,10 @@ Public reply lesson (opened in the browser):
 06 / 06 收到回覆：從「你好」改問「冷板怎麼散熱」，可切回「你好」，比較兩種預寫回覆。這是離線教學模擬，不會送出訊息，也不是實際 AI 推論。保留六站供電與冷卻導覽及伺服器拆裝。
 
 06 / 06 Reply: “Ask about cooling” changes the example prompt; “Say hello again” restores the first preset. The demonstration illustrates the distinction between asking a different question and retraining a model. Both replies are scripted; nothing is sent online. The six-station tour and its power, cooling and reassembly views remain educational simulations, not actual telemetry.
+
+點選 Grace CPU 會說明 CPU 分派工作，並提示點選橘框 GPU；CPU 本身不會直接觸發回覆。點選 GPU 才進入預寫回覆，藉此區別兩者的教學角色，非真實晶片運算。
+
+Identify the Grace CPU and the GPUs separately: selecting CPU explains its coordination role and highlights the GPU to select next. Selecting a GPU opens the scripted reply, not actual chip computation or live AI inference.
 
 Linked sources and further reading:
 - Engineering exhibition development status — https://mm7382.github.io/pec-ai-agent-training/ipc-exhibition.html#ai-server
