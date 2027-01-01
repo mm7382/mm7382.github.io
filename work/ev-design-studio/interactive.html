@@ -4717,6 +4717,12 @@ function renderInspector(now){if(lens.mode==='parts'){renderParts();return}
 }
 function render(now){
  frameId=0;if(flDormant||!flRoute||!W||!H)return;if(!flWarmRequest&&!(lens.active&&lens.mode==='parts'&&loose.removed.has('shell')))getStudioTextures();
+ drawVisit(now);
+ if(afterOpeningDraw){
+  const done=afterOpeningDraw;afterOpeningDraw=null;done()
+ }
+}
+function drawVisit(now){
  if(lens.active){renderInspector(now);return}if(xp.active){flTrace.reset();xpRender(now);return}
 
  if(auto){const k=clamp((now-auto.t)/auto.duration,0,1);st[progressKey()]=k===1?auto.to:auto.from+(auto.to-auto.from)*smooth(0,1,k);if(k>=1){auto=null;dirty()}setSlide()}
@@ -7072,8 +7078,10 @@ window.addEventListener('hashchange',()=>{if(location.hash==='#body-lab')resumeE
 
 const flMain={...st};
 let flMeasured=false;let flRoute='',flDormant=false;
+let afterOpeningDraw=null;
 const flEntries=new Map();
 function pauseVisit(){
+ afterOpeningDraw=null;
  if(!flRoute||flDormant)return;
  release(null,true);stopXP();auto=null;
  if(lens.mode==='parts'&&lens.active)flSaved=saveLoose();
@@ -7093,8 +7101,9 @@ function switchLens(mode,arg){
  if(mode==='parts'&&flSaved?.orbit)Object.assign(lens,flSaved.orbit);
  resize();paintFrame()
 }
-function resumeVisit(id,lang){
+function resumeVisit(id,lang,afterDraw=null){
  if(!flDormant&&flRoute)pauseVisit();
+ afterOpeningDraw=id==='#studio'?afterDraw:null;
  flRoute=id;flDormant=false; if(id!=='#part-1'){if(flWarmRequest&&!workshop.material.uniforms.plateReady.value&&!window.FL_BAY_MEDIA&&!document.querySelector('script[src*="studio-"]'))flWarmRequest=null;getStudioTextures()}
  const prev=flEntries.get(id);
  flSaved=prev?.parts||((id==='#part-1'||id==='#part-5')?{removed:['shell']}:null);
@@ -7196,7 +7205,10 @@ installAssistance();
  window.addEventListener('message',ev=>{
   if(ev.source!==window.parent||(ev.origin!==location.origin&&!(location.protocol==='file:'&&ev.origin==='null'))||ev.data?.lab!=='ev3')return;
   const {cmd,value,language}=ev.data;
-  if(cmd==='go'&&/^#(studio|part-[0-5]|compare|fsd)$/.test(value))api.go(value,Number(language===1));
+  if(cmd==='go'&&/^#(studio|part-[0-5]|compare|fsd)$/.test(value)){
+   const visit=ev.data.visit;
+   api.go(value,Number(language===1),()=>toParent('painted',visit))
+  }
   if(cmd==='symbol'&&typeof value==='string'&&value.startsWith('data:image/png;base64,')){const symbol=document.getElementById('evSymbol');symbol.src=value;symbol.hidden=false}
   if(cmd==='pause')api.pause();
   if(cmd==='language')api.language(Number(value===1));

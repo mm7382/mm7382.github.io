@@ -470,11 +470,29 @@ if(cabinReview){
 }
 const exitLab=$('#exitLab'),loadNote=$('#loadNote'),partButton=$('#takeApart');
 let frame,ready=false,last='',trigger,fromPicture=null,timer=0;
+// A click belongs to this visit only, including the gap between iframe ready
+// and the full car's first draw. Repeated clicks coalesce into one request.
+let visit=0,opening=false,requested=false,loadFailed=false;
+function resetOpening(start=false){
+ visit++;opening=start;requested=false;
+ $('#freeExplore').removeAttribute('aria-busy')
+}
+function freeLabel(){
+ const b=$('#freeExplore');
+ b.textContent=requested?(en?'Opening…':'拆解準備中…'):(en?'Free teardown':'自由拆解');
+ if(requested)b.setAttribute('aria-busy','true');else b.removeAttribute('aria-busy')
+}
+function finishOpening(id){
+ if(id!==visit||!opening||!ready||lab.hidden||last!=='#studio')return;
+ const open=requested;
+ opening=false;requested=false;freeLabel();
+ if(open)childAction('free')
+}
 function setLabels(){
  $('#flHome').href=$('header a.brand').href;
  $('#flRoom').textContent=en?'EV Studio':'電動車設計室';
  $('#flLang').textContent=en?'繁中':'EN';
- $('#freeExplore').textContent=en?'Free teardown':'自由拆解';
+ freeLabel();
  exitLab.hidden=fromPicture===null;exitLab.textContent=en?'← Gallery':'← 返回圖集';
  if(frame)frame.title=en?'EV Design Studio':'電動車設計室';
 }
@@ -483,6 +501,7 @@ function showLab(){
  if(!match&&!['#fsd','#studio','#compare'].includes(key)){
   if(lab.hidden)return;
   if(ready)childAction('pause');
+  resetOpening();
   clearTimeout(timer);lab.hidden=true;last='';document.documentElement.classList.remove('evActive');
   for(const el of list('body > header,body > main,body > footer'))el.inert=false;
   if(fromPicture!==null){openPicture(fromPicture);partButton.focus({preventScroll:true})}
@@ -490,6 +509,7 @@ function showLab(){
   fromPicture=null;return
  }
  if(!lab.hidden&&last===key)return;
+ resetOpening(key==='#studio'&&!loadFailed);
  last=key;fromPicture=match?Number(match[1]):null;
  if(viewer.open)viewer.close();
  for(const el of list('body > header,body > main,body > footer'))el.inert=true;
@@ -499,13 +519,15 @@ function showLab(){
  loadNote.hidden=false;loadNote.textContent=en?'Loading the interactive car…':'正在載入互動教學車…';
  frame=document.createElement('iframe');frame.id='labFrame';if(cabinReview)frame.dataset.cabinReview='1';frame.dataset.lang=String(en);
  setLabels();
- function failed(){loadNote.textContent=en?'3D needs WebGL. Return to the showroom and retry.':'3D 需要 WebGL，請先返回展間再試。';loadNote.hidden=false}
+ function failed(){loadFailed=true;resetOpening();freeLabel();loadNote.textContent=en?'3D needs WebGL. Return to the showroom and retry.':'3D 需要 WebGL，請先返回展間再試。';loadNote.hidden=false}
  timer=setTimeout(failed,60000);
  const receive=ev=>{
   if(ev.source!==frame.contentWindow||(ev.origin!==location.origin&&!(location.protocol==='file:'&&ev.origin==='null'))||ev.data?.lab!=='ev3')return;
   if(ev.data.view==='seat'&&cabinReview){window.parent.postMessage({kind:'fl.seat',inside:!!ev.data.on},'*');return}
   if(ev.data.view==='failed'){clearTimeout(timer);failed();return}
-  if(ev.data.view!=='ready')return;
+  if(ev.data.view==='painted'){finishOpening(ev.data.on);return}
+  if(ev.data.view!=='ready'||ready)return;
+  loadFailed=false;
   clearTimeout(timer);loadNote.hidden=true;ready=true;childAction('symbol',$('header .brand img').src);
   if(!lab.hidden)childAction('go',last,en)
  };
@@ -515,7 +537,7 @@ function showLab(){
 }
 function childAction(cmd,value,language){
  if(!ready||!frame?.contentWindow)return;
- frame.contentWindow.postMessage({lab:'ev3',cmd,value,language},location.protocol==='file:'?'*':location.origin)
+ frame.contentWindow.postMessage({lab:'ev3',cmd,value,language,visit},location.protocol==='file:'?'*':location.origin)
 }
 function enterLab(key,el){
  trigger=el;
@@ -526,7 +548,11 @@ for(const el of list('a[href="#studio"],a[href="#fsd"],a[href="#compare"]'))el.a
  if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
  e.preventDefault();enterLab(el.hash,el)
 });
-$('#freeExplore').onclick=()=>{if(ready)childAction('free')};
+$('#freeExplore').onclick=()=>{
+ if(lab.hidden||loadFailed)return;
+ if(opening){requested=true;freeLabel();return}
+ if(ready)childAction('free')
+};
 $('#flRoom').onclick=()=>{fromPicture=null;trigger=$('#expand');history.replaceState(null,'','#top');showLab();window.scrollTo({left:0,top:0,behavior:'instant'})};
 $('#flLang').onclick=()=>{en=1-en;translate();setLabels();if(ready)childAction('language',en)};
 exitLab.onclick=()=>{if(history.state?.fl)history.back();else{history.replaceState(null,'','#top');showLab()}};
