@@ -2344,29 +2344,29 @@ CONCEPT GALLERY
 
 車身與底盤
 
-開放試用
+開發預覽
 
 馬達剖面
 
-開放試用
+開發預覽
 
 駕駛座艙
 
-開放試用
+開發預覽
 
 底盤電池
 
-開放試用
+開發預覽
 
 傳動軸與車輪
 
-開放試用
+開發預覽
 
 點圖可放大。進入 3D 教室，在同一瀏覽器接續拆解進度。座艙互動仍在開發中。
 
 第一課
 
-開放試用
+開發預覽
 
 一腳電門，兩條路徑
 
@@ -2406,29 +2406,29 @@ Concept gallery
 
 Body and chassis
 
-Early access
+Dev preview
 
 Inside the motor
 
-Early access
+Dev preview
 
 Driver’s cockpit
 
-Early access
+Dev preview
 
 Battery pack
 
-Early access
+Dev preview
 
 Drive shaft and wheel
 
-Early access
+Dev preview
 
 Select an image to enlarge it. Resume a teardown in the same browser. Interactive cabin exploration is in development.
 
 LESSON 01
 
-Early access
+Dev preview
 
 One pedal, two paths
 
@@ -2463,6 +2463,15 @@ Turning the wheels takes more than switching on a battery. The accelerator input
 Try it free: open the interactive 3D EV lesson, inspect the chassis, battery, motor and wheels, press the accelerator, and switch between the control and power paths. Future Lab's model is a teaching illustration drawing on public information for the US 2024 Model Y Long Range AWD powertrain. It is not a manufacturer's parts drawing, a service procedure, or a physical vehicle performance test.
 
 Further reading: U.S. Department of Energy AFDC: how all-electric cars work; Tesla Model Y public service documentation (manufacturer reference, not validation of this model).
+
+Public concept-gallery 3D destinations (development preview):
+
+- 石墨黑旗艦車 / Graphite exterior — https://mm7382.github.io/work/ev-design-studio.html#part-0
+- 車身與底盤 / Body and chassis — https://mm7382.github.io/work/ev-design-studio.html#part-1
+- 馬達剖面 / Inside the motor — https://mm7382.github.io/work/ev-design-studio.html#part-2
+- 駕駛座艙 / Driver’s cockpit — https://mm7382.github.io/work/ev-design-studio.html#part-3
+- 底盤電池 / Battery pack — https://mm7382.github.io/work/ev-design-studio.html#part-4
+- 傳動軸與車輪 / Drive shaft and wheel — https://mm7382.github.io/work/ev-design-studio.html#part-5
 
 Linked sources and further reading:
 - 體驗 3D 拆解 — https://mm7382.github.io/work/ev-design-studio.html#studio
