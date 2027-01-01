@@ -2,6 +2,18 @@
 
 > Independent bilingual creative and engineering portfolio: autonomous AI worlds, original films and interactive fiction, free engineering and educational browser tools, AI-agent workflow resources, and I Ching, Bazi, Zi Wei Dou Shu and Western astrology learning apps. Learning tools are not guarantees about the future.
 
+## Engineering studios and public research / 工程設計室與公開研究
+
+- [Public engineering, AI and creative work text archive / 工程、AI、作品與學習日誌正文索引](https://mm7382.github.io/llms-engineering-full.txt): 2027-01-01 snapshot of 237 public, indexable source pages, including 127 journal pages/language editions. Original source URLs, visible text, published descriptions and reference links; interactive pages include separately labelled visible initial views. This companion does not replace the existing cultural archive.
+- [IPC Design Studio / 工業電腦設計室](https://mm7382.github.io/pec-ai-agent-training/ipc-exhibition.html?lang=en): Public exhibit directory; slot cabinet, humanoid robot and EV demos are open for educational trial. [繁中](https://mm7382.github.io/pec-ai-agent-training/ipc-exhibition.html?lang=zh-Hant).
+- [Slot cabinet hardware teaching preview / 拉霸機硬體導覽](https://mm7382.github.io/pec-ai-agent-training/ipc-design-studio.html?lang=en&tour=1): Explore the industrial PC, display and wiring in an educational simulation.
+- [Humanoid robot / 人形機器人](https://mm7382.github.io/work/optimus-3d.html?lang=en): Interactive teardown teaching model and everyday motion. Internals are illustrative, not a physical Tesla teardown. [Architecture and guide](https://mm7382.github.io/work/optimus.html).
+- [Electric vehicle design studio / 電動車設計室](https://mm7382.github.io/work/ev-design-studio.html?lang=en): Public interactive preview showing body, battery, motor, control and drive power. Teaching study, not production-vehicle validation.
+- [Exoskeleton robot / 外骨骼機器人](https://mm7382.github.io/pec-ai-agent-training/ipc-exhibition.html?lang=en#exoskeleton): Research in progress; [English introductory journal](https://mm7382.github.io/pec-ai-agent-training/journal-exoskeleton-human-limits-en.html) and [繁中](https://mm7382.github.io/pec-ai-agent-training/journal-exoskeleton-human-limits.html). Interactive product not yet released.
+- [AI server, smart glasses, 3D volumetric display development status](https://mm7382.github.io/pec-ai-agent-training/ipc-exhibition.html?lang=en#ai-server): AI server and smart glasses in development; 3D volumetric display in research. No public interactive model claimed.
+- [From asking AI to getting work done / 從問 AI 到讓 AI 做事](https://mm7382.github.io/pec-ai-agent-training/journal-ai-from-answers-to-action-en.html): Learning journal. [繁中](https://mm7382.github.io/pec-ai-agent-training/journal-ai-from-answers-to-action.html).
+- [Complete portfolio / 完整作品集](https://mm7382.github.io/pec-ai-agent-training/works.html?lang=en) · [Learning journal / 學習日誌](https://mm7382.github.io/pec-ai-agent-training/journal.html?lang=en).
+
 ## Featured original projects and free interactive resources / 原創作品與免費互動資源
 
 - [Five free interactive experiments / 五個免費互動實驗](https://mm7382.github.io/pec-ai-agent-training/field-lab-en.html): Free browser-based guide for learners and educators: 3D connector fit, Wi-Fi placement, autonomous AI, interactive fiction and AI identity. Includes challenges and printable discussion materials. [繁中](https://mm7382.github.io/pec-ai-agent-training/field-lab.html).
