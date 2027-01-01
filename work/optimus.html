@@ -6277,14 +6277,12 @@ function band(m,rs,low,high,q=1,n=30,k=0){
  if(k==='table16'){
    if(pair136){
     for(let d of [-1,1]){
-     for(let y of [-210,210])tube(3,[d*415,y,0],[d*400,y,153],19,26,22);
-     box(2,d*460,0,344,90,560,419,29);
-     box(3,d*550,0,640,174,518,40,10);
-     box(2,d*476,0,538,112,550,172,30);
-     box(2,d*204,-32,310,403,477,127,34);
-     box(2,d*204,185,538,400,132,347,40)
+     for(let y of [-245,245])tube(3,[d*470,y,0],[d*450,y,194],17,25,24);
+     box(2,d*550,0,320,86,608,260,24);
+     box(2,d*246,-55,312,486,481,98,29);
+     box(2,d*246,193,420,484,127,259,34);
     }
-    box(3,0,0,162,922,522,48,12);box(2,0,0,221,931,548,105,28);box(2,0,250,423,920,83,525,25);pack();return meshes[variant]=parts
+    box(3,0,0,192,1160,580,36,8);box(2,0,0,242,1184,600,83,21);box(2,0,250,384,1096,86,319,23);pack();return meshes[variant]=parts
    }
    if(retry135){
      // Rounded oak side table. All positions share the lesson floor.
@@ -8355,15 +8353,15 @@ function anchor16(k=region){
 const avatar16={v:baseBody.v.slice(),f:baseBody.f,dynamic:true,body:true},boneGroups16=[];
 let first136=0; const pairMesh=pair136?{...avatar16,v:baseBody.v.slice()}:null;
 function pairPose(t,p,k){
- const s=(a,b)=>ease16(t,a,b),seat=s(.3,3)*(1-s(18.2,20.85)),hold=s(3,4)*(1-s(17.2,18.2)),lift=s(4,6)*(1-s(15.2,17.2));
+ const s=(a,b)=>ease16(t,a,b),seat=s(.1,2.32)*(1-s(18.8,20.97)),insert=s(2.23,3.15)*(1-s(18,18.95)),hold=s(3.16,4)*(1-s(17.2,18.2)),lift=s(4,6.65)*(1-s(14.7,17.2));
  const ang=.23*s(6,15),spin=a=>[[cos(a),sin(a),0],[-sin(a),cos(a),0],[0,0,1]],R=spin(k*PI+ang),C=[850,0,0],world=v=>add(C,rot16(R,v));
  const loc=(x,y,z)=>world([x-850,y,z]);
  const phase=t-.18*k,dx=s(6.35+.18*k,8.05+.18*k),dy=s(8.65+.18*k,10.35+.18*k),ex=s(10.85+.18*k,12.55+.18*k),ey=s(13.05+.18*k,14.75+.18*k);
  const shift=55*(-s(5.5,6.35)+2*s(8,8.7)-2*s(10.3,10.9)+2*s(12.5,13.1)-s(14.75,15.45));
- const O=loc(-36+26*lift,shift,-123+80*lift-6*(sin(PI*dx)+sin(PI*dy)+sin(PI*ex)+sin(PI*ey)));
- const pelvis=bone16(zero16,O,R),lean=.23+.18*seat-.18*lift,body=bone16(waistAxis18,pelvis.at(waistAxis18),trunk18(lean).m.map(v=>rot16(R,v)));
- const neck=bone16([-10,0,1169],body.at([-10,0,1169]),trunk18(.22+.16*seat-.24*lift).m.map(v=>rot16(R,v)));
- Object.assign(p,{neck,pelvis,body,close:0,cup:loc(280,0,548+80*lift),lift,angle:lean});
+ const O=loc(-32-159*seat+180*lift,shift,-76-373*seat+409*lift-6*(sin(PI*dx)+sin(PI*dy)+sin(PI*ex)+sin(PI*ey)));
+ const pelvis=bone16(zero16,O,R),lean=.19+.98*seat-.92*lift,body=bone16(waistAxis18,pelvis.at(waistAxis18),trunk18(lean).m.map(v=>rot16(R,v)));
+ const neck=bone16([-10,0,1169],body.at([-10,0,1169]),trunk18(.20+.72*seat-.27*lift).m.map(v=>rot16(R,v)));
+ Object.assign(p,{neck,pelvis,body,close:0,cup:loc(280,0,174+526*lift),lift,angle:lean});
  Object.assign(p.map,{head:neck,torso:body,waist:body});
  Object.assign(p.points,{head:neck.at([69,0,1241]),torso:body.at([81,0,1005]),waist:body.at([-32,-46,791])});
  p.gait.root=O;p.gait.pelvis=pelvis;p.gait.com=pelvis.at([22,0,715]);p.gait.floor=[...p.gait.com.slice(0,2),0];
@@ -8380,7 +8378,7 @@ function pairPose(t,p,k){
   Object.assign(p.gait.bones[d],{hip:thigh,knee:thigh,ankle:shin,foot:sole});
   for(let [name,bone] of Object.entries(p.gait.bones[d]))p['leg'+name+d]=bone;
   const mirror=v=>[v[0],-d*v[1],v[2]],A=mirror(restS16),B=mirror(restE16),D=mirror(restW16);
-  const S=body.at(A),W=loc(85+114*seat,d*185,582.49+18*hold+80*lift);
+  const S=body.at(A),W=loc(94+29*seat+80*insert,d*175,633.45-496.51*seat+18*hold+526*lift);
   const E=joint(S,W,lenA16,lenB16,rot16(R,[-.94,.42*d,-.72]));
   const upper=boneEnds16(A,B,S,E,R[1]),fore=boneEnds16(B,D,E,W,R[1]);
   const palm=bone16(D,W,[mul(R[1],d),mul(R[2],-d),mul(R[0],-1)]);
@@ -8394,7 +8392,7 @@ function pairPose(t,p,k){
   if(d<0)p.digits[0]=[thumb,thumb];else {p.Lf00=thumb;p.Lf01=thumb}
 
  }
- p.so=[spin(ang),[850,0,80*lift]];return p
+ p.so=[spin(ang),[850,0,526*lift]];return p
 }
 
 function initAvatar16(){
@@ -9252,7 +9250,7 @@ float joint=1.-smoothstep(.016,.455+${wipe107?"min(2.25,fwidth(p.y))":"fwidth(p.
         vec3 wood=timber117(vec2(world.x+world.z*.73,world.y+.12*world.z),84.);
         float glaze=pow(max(dot(refl,normalize(vec3(-.72,-.3,.42))),.0),18.);
         float stipple=(grain(gl_FragCoord.xy)-.5)*.029;
-        vec3 coat=mat==1?vec3(.87,.81,.692):mat==2?vec3(.201,.291,.273):mat==3?wood*vec3(.86,.73,.64):mat==4?vec3(.67,.36,.159):mat==6?vec3(.96,.916,.84):mat==8?vec3(${retry135?".84,.105,.048":".41,.185,.098"}):mat==7?vec3(.26,.156,.093):wood;
+        vec3 coat=mat==1?vec3(.87,.81,.692):mat==2?vec3(${pair136?".105,.237,.321":".201,.291,.273"}):mat==3?wood*vec3(.86,.73,.64):mat==4?vec3(.67,.36,.159):mat==6?vec3(.96,.916,.84):mat==8?vec3(${retry135?".84,.105,.048":".41,.185,.098"}):mat==7?vec3(.26,.156,.093):wood;
         float sheen=(mat==1||mat==2||mat==6||mat==8)?.165:.026;
         float edge=length(glassPos.xy-world.xy);
         float shadow=.43*(1.-smoothstep(28.,48.,edge))*(1.-smoothstep(0.,23.,abs(glassPos.z-world.z-55.)))*high;
