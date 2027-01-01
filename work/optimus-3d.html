@@ -8864,4 +8864,24 @@ const linkedArm106=(()=>{
 
 init();
 })();
-</script></body></html>
+</script><div style="text-align:center;padding:10px 0;color:inherit"><span class="mal-privacy-notice"><a href="/pec-ai-agent-training/privacy.html?lang=zh-Hant" style="color:inherit;font-size:12px">匿名流量統計 · 隱私說明</a></span></div><script>
+/* Ordinary top-level viewing only; existing analytics identity and opt-out are unchanged. */
+(() => {
+  const notice = document.querySelector('.mal-privacy-notice');
+  if (window.top !== window.self) { notice.hidden = true; return; }
+  const sync = () => {
+    const en = document.documentElement.lang === 'en' ||
+      new URLSearchParams(location.search).get('lang') === 'en' || location.hash === '#guide-en';
+    const link = notice.querySelector('a');
+    link.href = '/pec-ai-agent-training/privacy.html?lang=' + (en ? 'en' : 'zh-Hant');
+    link.textContent = en ? 'Anonymous analytics · Privacy' : '匿名流量統計 · 隱私說明';
+  };
+  sync();
+  new MutationObserver(sync).observe(document.documentElement, {attributes:true,attributeFilter:['lang']});
+  window.addEventListener('hashchange', sync);
+  const s = document.createElement('script');
+  s.src = '/pec-ai-agent-training/assets/site-analytics.js';
+  document.head.append(s);
+})();
+</script>
+</body></html>

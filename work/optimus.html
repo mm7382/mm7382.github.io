@@ -160,7 +160,7 @@ html[data-surface] body{background:#0e151d}html[data-surface=motion] #oplab #ax 
 <p>Tap the robot to pause. Select <b>全部展開</b> to inspect the parts, then press play to continue.</p>
 <p>This independent teaching model combines public footage, patent drawings and engineering estimates. The internal layout and motion are illustrative. Photorealistic materials and lighting are in development.</p>
 <a href="/pec-ai-agent-training/index.html?lang=en">Future Lab home ↗</a></section></details>
-</nav>
+<span class="mal-privacy-notice"><a href="/pec-ai-agent-training/privacy.html?lang=zh-Hant" style="color:inherit;font-size:12px">匿名流量統計 · 隱私說明</a></span></nav>
 <div id="oplab" lang="zh-Hant" aria-label="Tesla Optimus Gen 2 全身拆解、六鏡視野與感測互動地圖">
 <section id="ax" aria-label="Optimus 全身互動拆解" hidden>
  <header class="ax-top"><div><b>FUTURE LAB</b><span>人形機器人架構室</span></div>
@@ -11870,6 +11870,31 @@ root.dataset.ready='true';root.dataset.engine=gl&&!forceSoft?'gpu':'cpu';
    history.replaceState(null,'',location.href.split('#')[0]+(new URLSearchParams(location.search).get('lang')==='en'?'#guide-en':'#guide'))
  }
  addEventListener('hashchange',follow);follow();
+})();
+</script>
+<script>
+/* Ordinary top-level viewing only; existing analytics identity and opt-out are unchanged. */
+(() => {
+  const notice = document.querySelector('.mal-privacy-notice');
+  if (window.top !== window.self) { notice.hidden = true; return; }
+  const guide = document.getElementById('tour27');
+  const sync = () => {
+    const parent = guide?.open ? guide.querySelector('.halltop') : document.querySelector('.fl-release');
+    if (parent && notice.parentElement !== parent) parent.append(notice);
+    const en = (guide?.open && guide.lang === 'en') || document.documentElement.lang === 'en' ||
+      new URLSearchParams(location.search).get('lang') === 'en' || location.hash === '#guide-en';
+    const link = notice.querySelector('a');
+    link.href = '/pec-ai-agent-training/privacy.html?lang=' + (en ? 'en' : 'zh-Hant');
+    link.textContent = en ? 'Privacy' : '隱私說明';
+    link.title = en ? 'Anonymous analytics · Privacy' : '匿名流量統計 · 隱私說明';
+  };
+  sync();
+  new MutationObserver(sync).observe(document.documentElement, {attributes:true,attributeFilter:['lang']});
+  if (guide) new MutationObserver(sync).observe(guide, {attributes:true,attributeFilter:['open','lang']});
+  window.addEventListener('hashchange', sync);
+  const s = document.createElement('script');
+  s.src = '/pec-ai-agent-training/assets/site-analytics.js';
+  document.head.append(s);
 })();
 </script>
 </body></html>
